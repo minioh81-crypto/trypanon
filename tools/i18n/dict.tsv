@@ -2444,3 +2444,4 @@ H빔	H-beam	H形鋼
 콘크리트 {}/분 (재료 1씩→2)	Concrete {}/min (1 of each → 2)	コンクリート {}/分 (材料各1→2)
 시멘트+모래+자갈 → 콘크리트 2배로 자동 배합	Cement+sand+gravel → double concrete, auto-mixed	セメント+砂+砂利 → コンクリート2倍で自動配合
 🔧 함체 안 공사 중	🔧 Inside the tube	🔧 函体内で工事中
+🏗 현장 보너스: 모든 공장 생산 ×{} (뒤 현장일수록 자재가 많이 필요해서)	🏗 Site bonus: all factory output ×{} (later sites need more materials)	🏗 現場ボーナス：全工場の生産 ×{}（後の現場ほど資材が多く必要）
