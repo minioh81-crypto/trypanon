@@ -894,7 +894,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩 기록은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v407 · 2026-12-01</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v408 · 2026-12-01</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -14527,103 +14527,61 @@ const trSection=(r,i)=>TR_ROUTE_SECTIONS[r.k][i];
 const trSteps=r=>[0,-1,...TR_ROUTE_SECTIONS[r.k].slice(1).map((_,i)=>i+1)];
 const trBlank=()=>({phase:0,grading:[],repair:0,score:0});
 const trFresh=()=>({selected:'olympic',view:'road',cash:60000,crew:{earth:1,pave:1,bridge:1},projects:{},open:{},supplied:{},job:null});
+/* v408 도로 공사 단순화: 노선 길이(m)가 시간마다 쌓이는 방치형 · 가운데 터널은 개통해야 넘어감 · 재료는 터널 공장 자재(시멘트·모래·자갈 + 철도는 철근)를 같이 씀 */
+const TR_TIER=[{n:'기본 장비',lv:1,c:'#f2b51e'},{n:'고급 장비',lv:3,c:'#ff8a1a'},{n:'대형 장비',lv:5,c:'#e8e8ec'}];
+const trTier=lv=>lv>=5?2:lv>=3?1:0;
+const trLen=r=>Math.round(r.reward/30);
+const trUse=r=>r.rail?{gravel:.06,sand:.02,cement:.02,rebar:.03}:{gravel:.06,sand:.04,cement:.03};
+const trSpeed=()=>.5*(1+.3*(TU.road.crew.earth-1))*(1+.3*(TU.road.crew.pave-1));
+const trGate=r=>trLen(r)/2;
 function trLoad(raw){
   const f=trFresh(),r=raw&&typeof raw==='object'?raw:{};
   const finite=(v,base,min,max)=>typeof v==='number'&&Number.isFinite(v)?Math.max(min,Math.min(max,v)):base;
   f.selected=trRoute(r.selected)?.k||f.selected;f.view=r.view==='tunnel'?'tunnel':'road';
   f.cash=finite(r.cash,f.cash,0,Number.MAX_SAFE_INTEGER);
   for(const k of Object.keys(TR_CREWS))f.crew[k]=Math.floor(finite(r.crew?.[k],1,1,6));
+  f.active=trRoute(r.active)?.k||null;f.prog={};
   for(const q of TR_ROUTES){
-    const parts=r.projects?.[q.k];
-    if(Array.isArray(parts))f.projects[q.k]=TR_ROUTE_SECTIONS[q.k].map((_,i)=>{
-      const s=parts[i]||{};
-      const grading=Array.isArray(s.grading)?s.grading.slice(0,2).map(v=>finite(v,70,0,100)):[];
-      const phase=Math.floor(finite(s.phase,0,0,3));
-      return {phase:Math.min(phase,grading.length<2?grading.length:3),grading,repair:s.repair?1:0,score:finite(s.score,0,0,100)};
-    });
-    const open=r.open?.[q.k];
-    if(open&&f.projects[q.k]?.every(p=>p.phase===3)){
-      f.open[q.k]={score:finite(open.score,70,0,100),at:finite(open.at,0,0,Number.MAX_SAFE_INTEGER)};
-    }
+    const L=trLen(q);let p=finite(r.prog?.[q.k],-1,0,L);
+    if(p<0){/* v408 이전 구간 방식 저장 → 완공한 구간 비율만큼 길이로 */const parts=r.projects?.[q.k];p=Array.isArray(parts)?L*parts.filter(s=>s&&s.phase>=3).length/TR_ROUTE_SECTIONS[q.k].length:0;if(p>0&&p<L)p=Math.min(p,L);}
+    if(r.open?.[q.k]){f.open[q.k]={at:finite(r.open[q.k].at,0,0,Number.MAX_SAFE_INTEGER)};p=L;}
+    if(p>0)f.prog[q.k]=p;
     if(r.supplied?.[q.k])f.supplied[q.k]=1;
   }
-  const j=r.job,site=j&&trRoute(j.route),part=site&&f.projects[site.k]?.[j.index];
-  if(part && Number.isInteger(j.index) && part.phase<3 && Object.hasOwn(TR_WORK,j.work) &&
-     j.work===(j.work==='repair'&&part.phase===2&&!part.repair?'repair':trWorkName(site,j.index,part.phase))){
-    const total=finite(j.total,0,0,3600),left=finite(j.left,0,0,total);
-    if(total>0)f.job={route:site.k,index:j.index,work:j.work,total,left,score:finite(j.score,70,0,100),paid:finite(j.paid,0,0,25000),assist:finite(j.assist,0,0,2)};
-  }
+  if(r.job&&finite(r.job.paid,0,0,25000))f.cash+=r.job.paid;
+  if(!f.active){const old=r.job&&trRoute(r.job.route);f.active=old?old.k:null;}
+  if(f.active&&f.open[f.active])f.active=null;
+  f.boost=finite(r.boost,0,0,30);
   return f;
 }
-const trProject=r=>TU.road.projects[r.k]||(TU.road.projects[r.k]=TR_ROUTE_SECTIONS[r.k].map(trBlank));
 function trTunnelKey(r){return r.k==='geoga'&&TU.done.includes('gadeok')?'gadeok':r.tk;}
 const trTunnelDone=r=>TU.done.includes(trTunnelKey(r));
-function trNext(r){
-  const parts=trProject(r);
-  return trSteps(r).find(i=>i===-1?!trTunnelDone(r):parts[i].phase<3);
-}
-function trWorkName(r,i,phase){return phase===0?(trSection(r,i)[2]==='bridge'?'deck':'ground'):phase===1?'pavement':'';}
-const trTotal=(s)=>s.grading.length===2?Math.min(100,Math.round((s.grading[0]+s.grading[1])/2)+(s.repair?9:0)):0;
-const trGrade=score=>score>=94?'S':score>=85?'A':'B';
-const trGradeRate=score=>score>=94?1.45:score>=85?1.22:1;
-function trQuote(r,i,key,reinforced){
-  const w=TR_WORK[key],t=TR_TERRAINS[trSection(r,i)[1]],lv=TU.road.crew[w.crew];
-  const price=key==='repair'?w.price:w.price+t.fee+(reinforced?3200:0);
-  const total=Math.max(5,(w.sec*t.speed*(reinforced?1.15:1))/(1+(lv-1)*.22));
-  const score=key==='repair'?0:Math.min(100,Math.round(83+t.quality+(reinforced?15:0)+(lv-1)*1.4));
-  return {price,total,score};
-}
-function trStartWork(r,mode){
-  const tr=TU.road,i=trNext(r);
-  if(tr.job||i==null||i<0)return false;
-  const s=trProject(r)[i],repair=mode==='repair';
-  if(repair?(s.phase!==2||s.repair||trTotal(s)>=100):s.phase>=2)return false;
-  const work=repair?'repair':trWorkName(r,i,s.phase),q=trQuote(r,i,work,mode==='reinforced');
-  if(tr.cash<q.price)return false;
-  tr.cash-=q.price;tr.job={route:r.k,index:i,work,total:q.total,left:q.total,score:q.score,paid:q.price};
-  tuSave();return true;
-}
-function trTraffic(){
-  return TR_ROUTES.reduce((sum,r)=>sum+(TU.road.open[r.k]?Math.round(r.flow*trGradeRate(TU.road.open[r.k].score)):0),0);
-}
+const trProg=r=>TU.road.prog[r.k]||0;
+/* 상태: open 개통 · ready 개통 버튼 · gate 터널 대기 · lack 자재 부족 · work 공사 중 · idle 다른 노선 공사 중/착공 전 */
+function trState(r){const p=trProg(r),L=trLen(r);if(TU.road.open[r.k])return 'open';if(p>=L)return 'ready';if(TU.road.active!==r.k)return 'idle';if(p>=trGate(r)&&!trTunnelDone(r))return 'gate';return trRun.lack===r.k?'lack':'work';}
+function trTraffic(){return TR_ROUTES.reduce((sum,r)=>sum+(TU.road.open[r.k]?r.flow:0),0);}
 function trRun(dt){
-  const tr=TU.road;
-  if(!tr)return;
+  const tr=TU.road;if(!tr)return;
   if(dt>0)tr.cash+=trTraffic()/60*dt;
-  const j=tr.job;
-  if(!j)return;
-  j.left=Math.max(0,j.left-dt);
-  if(j.left>1e-6)return;
-  const r=trRoute(j.route),s=trProject(r)[j.index];
-  if(j.work==='repair')s.repair=1;
-  else{
-    s.grading.push(j.score);s.phase++;
-    /* 보강 시공비 일부는 검수 정산에서 회수한다. */
-    tr.cash+=Math.min(j.paid,TR_WORK[j.work].price+TR_TERRAINS[trSection(r,j.index)[1]].fee)+850;
-  }
-  tr.job=null;
+  const r=trRoute(tr.active);if(!r||tr.open[r.k]||dt<=0)return;
+  const L=trLen(r),p=trProg(r),cap=trTunnelDone(r)?L:trGate(r);if(p>=cap){trRun.lack=null;return;}
+  let d=Math.min(cap-p,trSpeed()*dt*(tr.boost>0?2:1));if(tr.boost>0)tr.boost=Math.max(0,tr.boost-dt);
+  const use=trUse(r);let k=1,short=null;for(const [m,u] of Object.entries(use)){const have=TU.m[m]||0,need=u*d;if(need>have){const kk=have/need;if(kk<k){k=kk;short=m;}}}
+  d*=k;for(const [m,u] of Object.entries(use))TU.m[m]=Math.max(0,(TU.m[m]||0)-u*d);
+  tr.prog[r.k]=p+d;trRun.lack=k<.999?r.k:null;trRun.short=short;
 }
-function trInspect(r){
-  const i=trNext(r);
-  if(TU.road.job||i==null||i<0)return false;
-  const s=trProject(r)[i];
-  if(s.phase!==2)return false;
-  s.score=trTotal(s);s.phase=3;
-  TU.road.cash+=Math.round(4800*trGradeRate(s.score));tuSave();return true;
-}
+function trStart(r){if(TU.road.open[r.k]||trProg(r)>=trLen(r))return false;TU.road.active=r.k;tuSave();return true;}
 function trCommission(r){
-  if(trNext(r)!=null||TU.road.open[r.k])return false;
-  const scores=trProject(r).map(s=>s.score),score=Math.round(scores.reduce((sum,x)=>sum+x,0)/scores.length);
-  TU.road.open[r.k]={score,at:Date.now()};
-  TU.road.cash+=Math.round(r.reward*.32*trGradeRate(score));
-  TU.money+=Math.round(r.reward*trGradeRate(score));
+  if(TU.road.open[r.k]||trProg(r)<trLen(r))return false;
+  TU.road.open[r.k]={at:Date.now()};if(TU.road.active===r.k)TU.road.active=null;
+  TU.road.cash+=Math.round(r.reward*.4);TU.money+=Math.round(r.reward*1.2);
   tuSave();return true;
 }
 function trUpgrade(k){
   if(!Object.hasOwn(TR_CREWS,k))return false;
   const crew=TU.road.crew,lv=crew[k],price=trCrewCost(k);
   if(lv>=6||TU.road.cash<price)return false;
-  TU.road.cash-=price;crew[k]++;tuSave();return true;
+  TU.road.cash-=price;crew[k]++;tuSave();if(tr3)tr3.tierKey='';return true;
 }
 const trCrewCost=k=>Math.round(TR_CREWS[k].price*1.82**(TU.road.crew[k]-1));
 let tuMode='road',trArtFrame=0,trStationKey='';
@@ -14638,108 +14596,69 @@ const TR_STYLE=`
 #tuWin .trschedule{padding:9px}.trstages{list-style:none;margin:0;padding:0;display:grid;gap:4px}.trstages li{min-height:31px;display:flex;align-items:center;gap:6px;border-radius:6px;padding:4px 7px;background:#182733;color:#e8f0f5;font-size:11.5px}.trstages li.active{background:#344139;box-shadow:inset 2px 0 var(--amber);color:#ffdd9d}.trstages li.complete{color:var(--mint)}.trstages b{flex:1}.trstages small{text-align:right}.trsite canvas{display:block;width:100%;height:auto;background:#203d47}.trcanvas{position:relative}.trcanvas>span{position:absolute;top:7px;left:8px;border-radius:5px;padding:4px 7px;background:#10252de7;color:#e5f6ee;font-size:11px;font-weight:800}.trwork{padding:10px 12px;display:grid;gap:8px}.trwork p{line-height:1.45;color:#cedde2}.tracts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px}.trroad button.tract{min-height:37px;padding:6px 9px;border-radius:8px;border:1px solid #95cfb6;background:#214739;color:#dbffee;font-weight:850;font-size:12px;line-height:1.25}.trroad button.tract.primary{background:#eaba76;border-color:#ffd695;color:#1c2327}.trroad button.tract:disabled{opacity:.5;cursor:default}.trroad button.tract small{color:inherit;display:block;margin-top:2px;font-size:10px;font-weight:650}.trroad button:focus-visible,.trroad summary:focus-visible,.trmodes button:focus-visible{outline:2px solid #ffdb9b;outline-offset:-2px}
 .trtiming{height:11px;background:#2b3946;border-radius:7px;position:relative;overflow:hidden}.trtiming::before{content:"";position:absolute;left:44%;width:16%;height:100%;background:#5bbda0}.trtiming i{position:absolute;left:0;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 4px #fff}.trcrew{padding:0 9px 8px;display:grid;gap:5px}.trcrew div{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#1c2d38;padding:6px 8px;border-radius:8px}.trcrew div>span{display:grid;gap:3px}.trcrew .tract{flex-shrink:0}
 @media(max-width:370px){.trmapgrid{grid-template-columns:43% minmax(0,1fr);gap:5px}.trroads button{font-size:10px}.trproject,.trwork{padding:8px}.trroad{gap:7px}}`;
+const TR_CREWS2={earth:{n:'토공 장비',d:'굴착기 · 덤프트럭 · 흙 다짐 롤러'},pave:{n:'포장 장비',d:'레미콘 · 포장기 · 탠덤 롤러 (철도: 궤도 부설기·다짐기)'}};
 function trMap(r){
+  const act=trRoute(TU.road.active);
   const lines=TR_ROUTES.map(q=>{
-    const path=TR_MAP.road[q.k],on=q===r,opened=!!TU.road.open[q.k];
-    return `<path d="${path}" fill="none" stroke="#0d252f" stroke-width="${on?9:5}" opacity=".87"/><path d="${path}" fill="none" stroke="${q.c}" stroke-width="${on?4:2.4}" opacity="${on||opened?1:.68}"/>`;
+    const path=TR_MAP.road[q.k],on=q===r,opened=!!TU.road.open[q.k],wk=act===q;
+    return `<path d="${path}" fill="none" stroke="#071a22" stroke-width="${on||wk?11:7}" stroke-linecap="round" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="${q.c}" stroke-width="${on?5.5:wk?4.5:3.2}" stroke-linecap="round" stroke-linejoin="round" opacity="${on||opened||wk?1:.75}" ${q.rail?'stroke-dasharray="7 3"':''}/>${opened?`<path d="${path}" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7"/>`:''}${wk?`<path class="trglow" d="${path}" fill="none" stroke="#fff6b0" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 14"/>`:''}`;
   }).join('');
-  const targets=TR_ROUTES.map(q=>`<path class="trhit" data-trroute="${q.k}" d="${TR_MAP.road[q.k]}" fill="none" stroke="transparent" stroke-width="12"/>`).join('');
-  const places=['서울','대전','대구','광주','부산','춘천','울산','제주'].map(n=>{
-    const [x,y]=TR_MAP.pt[n];
-    return `<circle cx="${x}" cy="${y}" r="2.3" fill="#f1ead1"/><text x="${x+(n==='울산'?-6:5)}" y="${y-5}" text-anchor="${n==='울산'?'end':'start'}">${n}</text>`;
-  }).join('');
-  const [x,y]=TR_MAP.pt[r.spot];
-  return `<svg viewBox="66 35 330 425" aria-hidden="true"><defs><pattern id="trGrid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#376071" opacity=".5"/></pattern></defs><rect x="65" y="35" width="332" height="425" fill="url(#trGrid)"/><path d="${TR_MAP.north}" fill="#284451" stroke="#4a676c"/><path d="${TR_MAP.land}" fill="#30585a" stroke="#76a494" stroke-width="1.3"/>${lines}${targets}<g fill="#f1ead1" font-size="12" font-weight="800" stroke="#142d36" stroke-width="2.4" paint-order="stroke fill" pointer-events="none">${places}<circle cx="${x}" cy="${y}" r="6" fill="${r.c}" stroke="#152c36" stroke-width="2"/></g></svg>`;
+  const targets=TR_ROUTES.map(q=>`<path class="trhit" data-trroute="${q.k}" d="${TR_MAP.road[q.k]}" fill="none" stroke="transparent" stroke-width="16"/>`).join('');
+  const places=['서울','대전','대구','광주','부산','춘천','강릉','울산','제주'].map(n=>{const [x,y]=TR_MAP.pt[n];return `<circle cx="${x}" cy="${y}" r="3" fill="#fff8e0" stroke="#142d36" stroke-width="1.2"/><text x="${x+(n==='울산'?-7:6)}" y="${y-6}" text-anchor="${n==='울산'?'end':'start'}">${n}</text>`;}).join('');
+  return `<svg viewBox="80 35 290 420" class="trsvg" aria-hidden="true"><defs><radialGradient id="trSea" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1c4a5e"/><stop offset="1" stop-color="#0c2230"/></radialGradient><filter id="trGl"><feGaussianBlur stdDeviation="2.2"/></filter></defs><rect x="70" y="30" width="310" height="430" fill="url(#trSea)"/><path d="${TR_MAP.north}" fill="#2b4650" stroke="#5a7a80" stroke-width="1"/><path d="${TR_MAP.land}" fill="#3f7266" stroke="#a8d8c0" stroke-width="1.6" stroke-linejoin="round"/>${lines}${targets}<g font-size="13" font-weight="900" fill="#fff8e0" stroke="#0c2230" stroke-width="3" paint-order="stroke fill" pointer-events="none">${places}</g><g id="trPin" pointer-events="none"><circle r="11" fill="#ffd36a" opacity=".45" filter="url(#trGl)"><animate attributeName="r" values="7;14;7" dur="1.4s" repeatCount="indefinite"/></circle><circle r="5.5" fill="#ffd36a" stroke="#1a2a30" stroke-width="2"/></g></svg>`;
 }
+/* 지도 핀: 공사 중인 노선 위 진행 지점(진행률만큼 선을 따라감), 아니면 고른 노선 중간 */
+function trPin(){const sv=$('#tuBody .trsvg'),pin=$('#trPin');if(!sv||!pin)return;const act=trRoute(TU.road.active),r=act||trRoute(TU.road.selected);const p=[...sv.querySelectorAll('path.trhit')].find(x=>x.dataset.trroute===r.k);if(!p)return;
+  const f=act?Math.min(1,trProg(r)/trLen(r)):.5,pt=p.getPointAtLength(p.getTotalLength()*f);pin.setAttribute('transform',`translate(${pt.x},${pt.y})`);pin.style.display='';}
 const trButton=(attr,label,sub='',primary=false,cost=0,disabled=false)=>`<button type="button" class="tract${primary?' primary':''}" ${attr} ${cost?`data-trcost="${cost}"`:''} ${disabled||(cost&&TU.road.cash<cost)?'disabled':''}><span>${label}</span>${sub?`<small>${sub}</small>`:''}</button>`;
-const trGradeLabel=score=>`${trGrade(score)}등급`;
 let trMapOpen=true,trCrewOpen=false;
-function trStateKey(){
-  const r=trRoute(TU.road.selected),i=trNext(r);
-  return [r.k,i,i>=0?trProject(r)[i].phase:'',!!TU.road.open[r.k],TU.road.job?.route,TU.road.job?.work].join('/');
-}
+function trStateKey(){const r=trRoute(TU.road.selected);return [r.k,trState(r),TU.road.boost>0,TU.road.active,Object.keys(TU.road.open).length,TU.road.crew.earth,TU.road.crew.pave,trLocked(r)].join('/');}
+const trStTxt={open:'개통 완료',ready:'개통 준비 완료',gate:'터널 개통 대기',lack:'자재 부족',work:'공사 중',idle:'대기'};
 function trRender(){
-  const B=$('#tuBody'),r=trRoute(TU.road.selected),i=trNext(r),open=TU.road.open[r.k],j=TU.road.job,parts=trProject(r),steps=trSteps(r);
-  const tunnel=trTunnel(r.tk),section=i>=0?trSection(r,i):null,s=i>=0?parts[i]:null,terrain=section?TR_TERRAINS[section[1]]:null;
-  const done=steps.filter(idx=>idx===-1?trTunnelDone(r):parts[idx].phase===3).length;
+  const B=$('#tuBody'),r=trRoute(TU.road.selected),st=trState(r),L=trLen(r),p=trProg(r),tunnel=trTunnel(r.tk),act=trRoute(TU.road.active);
   if(B.querySelector('#trMap'))trMapOpen=B.querySelector('#trMap').open;
-  if(B.querySelector('#trCrew'))trCrewOpen=B.querySelector('#trCrew').open;
   const opened=Object.keys(TU.road.open).length;
-  const roadPays=`<small><span>기본 개통 보상</span> ${won(r.reward)} · <span>통행 수입</span> ${won(r.flow)}<span>/분</span></small><small class="trfx">🏅 <span>개통 보유 효과</span> ${tbFxTxt(TB_RFX[r.k])}</small>`;
-  let scene='road',label='',work='';
-  if(open){
-    scene=r.k==='geoga'?'bridgeOpen':'complete';label=r.rail?'열차 운행 중':'차량 통행 중';
-    work=`<h3>노선 개통 완료</h3><p><b>${trGradeLabel(open.score)} · ${open.score}<span>점</span></b> · <span>통행 수입</span> ${won(Math.round(r.flow*trGradeRate(open.score)))}<span>/분</span></p><small>통행 수입으로 다른 노선의 공사와 장비 강화를 할 수 있어요.</small><small class="trfx">🏅 <span>보유 효과 적용 중</span> ${tbFxTxt(TB_RFX[r.k])}</small>`;
-  }else if(i==null){
-    scene=r.k==='geoga'?'bridgeOpen':'ready';label='개통 준비 완료';
-    work=`<h3>전 구간 연결 완료</h3><p>개통하면 터널 자금과 도로 예산을 받고 차량 통행이 시작돼요.</p><div class="tracts">${trButton('data-trcommission','노선 개통','',true)}</div>`;
-  }else if(i===-1){
-    scene=r.k==='geoga'?'sea':'wait';label='개통 대기';
-    work=trLocked(r)?`<h3>${tunnel.n}</h3><p>이 터널은 「터널 공사」에서 앞 터널부터 순서대로 개통해요. 지금 차례: <b>${tuActive()?.n||'-'}</b></p><div class="tracts">${trButton('data-trtunnel','순서 대기','앞 터널을 먼저 개통',false,0,true)}</div>`:`<h3>${tunnel.n}</h3><p>터널이 완공되면 이어지는 ${r.rail?'철도':'도로'} 구간에 착공할 수 있어요.</p><div class="tracts">${trButton('data-trtunnel','터널 현장으로','',true)}</div>`;
-  }else{
-    const active=j?.route===r.k&&j?.index===i;
-    const job=active?j.work:trWorkName(r,i,s.phase),unit=TR_WORK[job];
-    scene=section[2]==='bridge'?(s.phase===0?'bridge':'bridgePave'):job==='ground'?'road':'paver';label=unit?trCN(r,unit.crew):'구간 검수';
-    const place=`<small><b>${terrain.n}</b> · <span>${terrain.hint}</span></small>`;
-    if(active){
-      work=`<div class="trtitle"><h3>${trWN(r,job)}</h3><b id="trJobTime"></b></div><span class="trbar"><i id="trJobFill"></i></span>${j.assist?`<small>${j.assist===2&&j.work!=='repair'?'정밀 조작 성공 · 품질 향상':'현장 지원 완료'}</small>`:`${reduceMotion?'':`<div class="trtiming" aria-hidden="true"><i id="trTiming"></i></div><small>표시가 초록 구간에 올 때 조작하면 품질이 올라요. 작업당 한 번만 조작할 수 있어요.</small>`}<div class="tracts">${trButton('data-trboost','장비 조작')}</div>`}`;
-    }else if(j){
-      work=`<h3>${trRoute(j.route).n}</h3><p>다른 노선에 작업반이 투입돼 있어요. 터널 공사는 함께 진행할 수 있어요.</p><div class="tracts">${trButton(`data-trroute="${j.route}"`,'작업 중인 노선 보기')}</div>`;
-    }else if(s.phase===2){
-      const score=trTotal(s);
-      work=`<div class="trtitle"><h3>구간 검수</h3><b style="color:var(--mint)">${trGradeLabel(score)} · ${score}<span>점</span></b></div><small>품질이 높을수록 개통 보상과 통행 수입이 커져요.</small><div class="tracts">${!s.repair&&score<100?trButton('data-trwork="repair"','품질 보수',`+9 · ${won(trQuote(r,i,'repair',false).price)}`,false,trQuote(r,i,'repair',false).price):''}${trButton('data-trinspect','검수 완료','',true)}</div>`;
-    }else{
-      const options=[['standard','표준 시공',false],['reinforced','보강 시공',true]].map(([mode,name,reinforced])=>{
-        const q=trQuote(r,i,job,reinforced);
-        return trButton(`data-trwork="${mode}"`,name,`${won(q.price)} · ${Math.ceil(q.total)}초 · ${q.score}점`,reinforced,q.price);
-      }).join('');
-      work=`<div class="trtitle"><h3>${trWN(r,job)}</h3><small>${section[0]}</small></div>${place}<div class="tracts">${options}</div><small>공정 완료 후 기본 공사비가 정산돼요.</small>`;
-    }
-    if(i===0&&!trTunnelDone(r)){
-      work+=`<div class="tracts">${(trLocked(r)?trButton('data-trtunnel',tunnel.n,`순서 대기 · 지금 차례 ${tuActive()?.n||'-'}`,false,0,true):trButton('data-trtunnel',tunnel.n,'지금 착공 가능'))}</div>`;
-    }
-  }
-  const scroll=B.scrollTop;
+  const chip=q=>{const s=trState(q);return `<button type="button" aria-pressed="${q===r}" data-trroute="${q.k}" class="${s==='open'?'op':''} ${TU.road.active===q.k?'wk':''}" style="--route:${q.c}"><span class="trrouteicon">${q.sign}</span><span>${q.short}</span><i>${s==='open'?'✓':TU.road.active===q.k?'🚧':''}</i></button>`;};
+  const gate=trGate(r)/L*100,pc=Math.min(100,p/L*100);
+  let btn='',msg='';
+  if(st==='open'){msg=`${r.rail?'🚄 열차 운행 중':'🚗 차량 통행 중'} · 통행 수입 <b>${won(r.flow)}</b>/분`;}
+  else if(st==='ready'){msg='전 구간 연결 완료!';btn=trButton('data-trcommission',`${r.rail?'노선':'노선'} 개통`,`보상 ${won(Math.round(r.reward*1.2))} + 통행 수입`,true);}
+  else if(st==='gate'){msg=trLocked(r)?`가운데 <b>${tunnel.n}</b>이 개통돼야 이어서 공사해요 · 터널은 순서대로 (지금 차례: ${tuActive()?.n||'-'})`:`가운데 <b>${tunnel.n}</b>이 개통돼야 이어서 공사해요`;btn=trLocked(r)?'':trButton('data-trtunnel',`${tunnel.n} 현장으로`,'터널 공사',true);}
+  else if(st==='idle'){msg=act?`지금은 <b>${act.n}</b>을(를) 공사 중이에요`:'아직 착공 전이에요';btn=trButton('data-trstart',act?'이 노선으로 옮겨 공사':'이 노선 공사 시작','진행은 노선마다 저장돼요',true);}
+  else{const sp=trSpeed();msg=st==='lack'?`<b style="color:#ff9a7a">자재 부족: ${TU_M.find(m=>m.k===trRun.short)?.n||''}</b> · 터널 「자재」 탭에서 공장을 늘려요`:`🚧 공사 중 · <b>${sp.toFixed(1)}m/초</b>${TU.road.boost>0?' · <b style="color:#ffd36a">가속 ×2</b>':''} · 3D 화면을 톡톡 누르면 빨라져요`;}
+  const use=trUse(r);
   B.innerHTML=`<div class="trroad" style="--route:${r.c}">
-    <details id="trMap" class="trpanel" ${trMapOpen?'open':''}><summary>노선 지도 <small style="float:right"><span>개통</span> ${opened} / ${TR_ROUTES.length}</small></summary><div class="trmapgrid">${trMap(r)}<div class="trroads">${[['🛣 도로',0],['🚄 철도',1]].map(([h,rl])=>`<h4>${h}</h4>`+TR_ROUTES.filter(q=>!!q.rail===!!rl).map(q=>`<button type="button" aria-pressed="${q===r}" data-trroute="${q.k}" style="--route:${q.c}"><span class="trrouteicon">${q.sign}</span><span>${q.short}</span>${TU.road.open[q.k]?' ✓':''}</button>`).join('')).join('')}</div></div><small class="trmapnote">실제 도로의 대표 구간을 짧게 재구성했어요.</small></details>
-    <section class="trpanel trproject"><div class="trtitle"><h3 tabindex="-1"><span class="trrouteicon">${r.sign}</span><span>${r.n}</span></h3><small>${done} / ${steps.length}</small></div><small>${r.type}</small><p class="trends"><span>${r.a}</span> → <span>${r.b}</span></p><span class="trbar"><i style="width:${done/steps.length*100}%"></i></span>
-    ${open?'':roadPays}</section>
-    ${(()=>{const rk=TR_ROUTES.filter(q=>!q.rail),lk=TR_ROUTES.filter(q=>q.rail),ro=rk.filter(q=>TU.road.open[q.k]).length,lo=lk.filter(q=>TU.road.open[q.k]).length,pc=v=>+(v*colK()).toFixed(1);return `<section class="trpanel trall${ro===rk.length?' on':''}"><b>🇰🇷 국토 대동맥 ${ro} / ${rk.length}</b><small>${ro===rk.length?'모든 도로 노선 개통! 보유 효과 적용 중':'도로 노선을 모두 개통하면 큰 보유 효과'} · 본공 굴착력·본공 굴착 보상·원정 굴착력 각각 +${pc(6)}%</small></section><section class="trpanel trall${lo===lk.length?' on':''}"><b>🚄 철도망 완성 ${lo} / ${lk.length}</b><small>${lo===lk.length?'모든 철도 노선 개통! 보유 효과 적용 중':'철도 노선 4개를 모두 개통하면'} · 굴착력·보상·원정 각각 +${pc(4)}%</small></section>`;})()}
-    <section class="trpanel trsite"><div class="trcanvas"><canvas id="trArt" width="800" height="260" aria-hidden="true"></canvas><span>${label}</span></div><div class="trwork">${work}</div></section>
-    <section class="trpanel trschedule" aria-label="공사 구간"><ol class="trstages">${steps.map(idx=>{
-      const finished=idx===-1?trTunnelDone(r):parts[idx].phase===3;
-      return `<li class="${finished?'complete':idx===i?'active':''}"><span aria-hidden="true">${finished?'✓':idx===-1?'●':'○'}</span><b>${idx===-1?tunnel.n:trSection(r,idx)[0]}</b><small>${finished?(idx===-1?'개통':trGradeLabel(parts[idx].score)):idx===-1?'터널 공사':idx===i?'다음 공정':'대기'}</small></li>`;
-    }).join('')}</ol></section>
-    <details id="trCrew" class="trpanel" ${trCrewOpen?'open':''}><summary>장비 강화 <small id="trFlow" style="float:right">${won(trTraffic())}<span>/분</span></small></summary><div class="trcrew">${Object.entries(TR_CREWS).map(([k,c])=>{const lv=TU.road.crew[k],price=trCrewCost(k);return `<div><span><b>${c.n}</b><small>Lv.${lv} / 6</small></span>${trButton(`data-trupgrade="${k}"`,lv===6?'최고 레벨':'강화',lv===6?'':won(price),false,lv===6?0:price,lv===6)}</div>`;}).join('')}</div></details>
+    <details id="trMap" class="trpanel" ${trMapOpen?'open':''}><summary>🗺 노선 지도 <small style="float:right">개통 ${opened} / ${TR_ROUTES.length}</small></summary><div class="trmapw">${trMap(r)}</div><div class="trroads">${[['🛣 도로',0],['🚄 철도',1]].map(([h,rl])=>`<h4>${h}</h4><div>${TR_ROUTES.filter(q=>!!q.rail===!!rl).map(chip).join('')}</div>`).join('')}</div></details>
+    <section class="trpanel trproject"><div class="trtitle"><h3 tabindex="-1"><span class="trrouteicon">${r.sign}</span><span>${r.n}</span></h3><button type="button" class="trfxb" data-trfx aria-label="개통 보유 효과 보기">🏅</button></div>
+      <small>${r.type}</small>
+      <div class="trline"><span>${r.a}</span><div class="trlbar"><i style="width:${pc}%"></i><em style="left:${gate}%" class="${trTunnelDone(r)?'ok':''}" title="${tunnel.n}">${trTunnelDone(r)?'✓':'⛰'}</em></div><span>${r.b}</span></div>
+      <div class="trlnum"><b id="trPr">${Math.floor(p).toLocaleString('ko-KR')}m</b> / ${L.toLocaleString('ko-KR')}m <span class="trst ${st}">${trStTxt[st]}</span></div>
+      <p class="trmsg" id="trMsg">${msg}</p>${btn?`<div class="tracts">${btn}</div>`:''}</section>
+    <section class="trpanel trsite"><div class="trcanvas"><span>${st==='open'?(r.rail?'열차 운행 중':'차량 통행 중'):st==='work'||st==='lack'?(r.rail?'철도 공사':'도로 공사'):trStTxt[st]}</span></div>
+      <div class="trmats">${Object.keys(use).map(k=>{const m=TU_M.find(x=>x.k===k);return `<span>${m.ic} ${m.n} <b data-trm="${k}">${Math.floor(TU.m[k]||0).toLocaleString('ko-KR')}</b></span>`;}).join('')}<small>터널 공장 자재를 같이 써요</small></div></section>
+    <section class="trpanel trcrew2"><h4>🔧 장비 강화 <small>속도 ×${trSpeed().toFixed(2)} · 도로 예산 ${won(TU.road.cash)} · 통행 수입 ${won(trTraffic())}/분</small></h4>${Object.entries(TR_CREWS2).map(([k,c])=>{const lv=TU.road.crew[k],t=TR_TIER[trTier(lv)],nx=lv<6?TR_TIER[trTier(lv+1)]:null,price=trCrewCost(k);return `<div class="trcr"><span class="trtier" style="background:${t.c}"></span><span class="trcn"><b>${c.n} <em>Lv.${lv}</em></b><small>${t.n} · ${c.d}</small>${nx&&nx!==t?`<small class="trnx">Lv.${nx.lv}에 「${nx.n}」으로 모습이 바뀌어요</small>`:''}</span>${trButton(`data-trupgrade="${k}"`,lv===6?'최고':'강화',lv===6?'':won(price),false,lv===6?0:price,lv===6)}</div>`;}).join('')}</section>
   </div>`;
-  B.scrollTop=scroll;
-  trStationKey=trStateKey();trMountArt(scene,section?.[1],!!(j&&j.route===r.k&&j.index===i));
-  /* v405 노반·포장 공정은 3D 작업 행렬로 */{const host=B.querySelector('.trcanvas'),art=$('#trArt'),use3=(scene==='road'||scene==='paver'||scene==='complete'||(r.rail&&(scene==='ready'||scene==='wait')))&&host;if(use3&&tr3Mount(host,!!(j&&j.route===r.k),{rail:!!r.rail,done:scene==='complete'})){art.style.display='none';cancelAnimationFrame(trArtFrame);trArtFrame=0;}else if(art){art.style.display='';}}
-  trTick();
+  trStationKey=trStateKey();
+  {const host=B.querySelector('.trcanvas');if(host&&!tr3Mount(host,st==='work',{rail:!!r.rail,done:st==='open'}))host.insertAdjacentHTML('beforeend','<canvas id="trArt" width="800" height="260"></canvas>');}
+  trPin();trTick();
 }
-const trAim=j=>{
-  const p=((j.total-j.left)/2)%2;
-  return p<1?p:2-p;
-};
-function trBoost(){
-  const j=TU.road.job;
-  if(!j||j.route!==TU.road.selected||j.assist)return false;
-  const p=trAim(j),ok=reduceMotion||(p>=.44&&p<=.60);
-  j.assist=ok?2:1;
-  if(ok&&j.work!=='repair')j.score=Math.min(100,j.score+6);
-  j.left=Math.max(0,j.left-(ok?4:2));
-  trRun(0);tuSave();return true;
-}
+/* 🏅 보유 효과 모아 보기 */
+function trFxSheet(){const h=tbHold(),row=(ic,n,f,on)=>`<li class="${on?'on':''}"><span>${ic}</span><b>${n}</b><small>${tbFxTxt(f)}</small><i>${on?'✓':''}</i></li>`;
+  const rk=TR_ROUTES.filter(q=>!q.rail),lk=TR_ROUTES.filter(q=>q.rail),pc=v=>+(v*colK()).toFixed(1);
+  const o=document.createElement('div');o.id='trNews';o.innerHTML=`<div class="trnb trfxs"><b>🏅 개통 보유 효과</b><small class="trnf">개통하면 본편(한·일·중) 어디서나 적용돼요</small>
+    <h5>세트</h5><ul><li class="${h.all?'on':''}"><span>🇰🇷</span><b>국토 대동맥 <em>${rk.filter(q=>TU.road.open[q.k]).length}/${rk.length}</em></b><small>도로 노선 전부 · 굴착력·보상·원정 각 +${pc(6)}%</small><i>${h.all?'✓':''}</i></li><li class="${h.rail?'on':''}"><span>🚄</span><b>철도망 완성 <em>${lk.filter(q=>TU.road.open[q.k]).length}/${lk.length}</em></b><small>철도 노선 전부 · 각 +${pc(4)}%</small><i>${h.rail?'✓':''}</i></li></ul>
+    <h5>노선</h5><ul>${TR_ROUTES.map(q=>row(q.rail?'🚄':'🛣',q.n,TB_RFX[q.k],!!TU.road.open[q.k])).join('')}</ul>
+    <h5>터널</h5><ul>${TU_T.map(t=>row(t.ic,t.n,TB_TFX[t.k],TU.done.includes(t.k))).join('')}</ul>
+    <div class="trnbt"><button type="button" class="ifbtn" data-x="0">닫기</button></div></div>`;
+  document.getElementById('tuWin').appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))o.remove();});}
+function trBoost(){TU.road.boost=Math.min(30,(TU.road.boost||0)+1.2);return false;}
 function trTick(){
   if(trStationKey!==trStateKey()){trRender();return;}
-  const j=TU.road.job,fill=$('#trJobFill'),needle=$('#trTiming'),money=$('#tuMoney');
-  money.textContent=won(TU.road.cash);
-  if(fill&&j){
-    fill.style.width=`${100*(1-j.left/j.total)}%`;
-    const t=$('#trJobTime'),value=`${Math.ceil(j.left)}초`;
-    if(t.textContent!==value)t.textContent=value;
-    if(needle)needle.style.left=`${trAim(j)*100}%`;
-  }
+  const r=trRoute(TU.road.selected),money=$('#tuMoney');money.textContent=won(TU.road.cash);
+  const pr=$('#trPr');if(pr){pr.textContent=Math.floor(trProg(r)).toLocaleString('ko-KR')+'m';const f=$('#tuBody .trlbar i');if(f)f.style.width=Math.min(100,trProg(r)/trLen(r)*100)+'%';}
+  $('#tuBody').querySelectorAll('[data-trm]').forEach(e=>{const v=Math.floor(TU.m[e.dataset.trm]||0).toLocaleString('ko-KR');if(e.textContent!==v)e.textContent=v;});
+  if(tr3)tr3.working=trState(r)==='work';
+  if((trTick.n=(trTick.n||0)+1)%10===0)trPin();
   $('#tuBody').querySelectorAll('[data-trcost]').forEach(b=>b.disabled=TU.road.cash<Number(b.dataset.trcost));
 }
 function trMode(mode){
@@ -14779,10 +14698,9 @@ function trClick(button){
     tuSave();trRender();$('#tuBody').scrollTop=0;$('#tuBody .trproject h3')?.focus({preventScroll:true});return true;
   }
   if('trtunnel' in d){trVisitTunnel(r);return true;}
+  if('trfx' in d){trFxSheet();return true;}
   let changed=false;
-  if(d.trwork)changed=trStartWork(r,d.trwork);
-  if('trboost' in d)changed=trBoost();
-  if('trinspect' in d)changed=trInspect(r);
+  if('trstart' in d){changed=trStart(r);if(changed)tuMsg(`🚧 ${r.n} 공사 시작!`);}
   if(d.trupgrade)changed=trUpgrade(d.trupgrade);
   if('trcommission' in d){
     changed=trCommission(r);
@@ -14856,7 +14774,7 @@ function tr3Train(){const T=THREE,G=new T.Group(),W=tuPaint('#f4f6f8',.4,.3),B=t
   const add=(g,m,x,y,z)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);G.add(o);return o;};
   for(let c=0;c<4;c++){const x=-c*2.35;add(tuRB(2.25,.6,.62,.14),W,x,.42,0);add(new T.BoxGeometry(2.2,.08,.63),B,x,.3,0);add(new T.BoxGeometry(2.0,.14,.635),gl,x,.55,0);for(const dx of [-.75,.75])add(new T.BoxGeometry(.5,.12,.5),K,x+dx,.08,0);}
   const nose=add(new T.SphereGeometry(.32,20,14),W,1.12,.42,0);nose.scale.set(2.2,.92,.96);add(new T.BoxGeometry(.4,.12,.4),gl,1.45,.55,0);G.scale.setScalar(.85);return G;}
-function tr3Scene(rail){const T=THREE,sc=new T.Scene();sc.background=new T.Color('#a8d4f0');sc.fog=new T.Fog('#c8e0f0',18,46);
+function tr3Scene(rail,tE=0,tP=0){const T=THREE,sc=new T.Scene();sc.background=new T.Color('#a8d4f0');sc.fog=new T.Fog('#c8e0f0',18,46);
   sc.add(new T.HemisphereLight('#ffffff','#6a7a5a',.75));const sun=new T.DirectionalLight('#fff2d8',1.05);sun.position.set(6,10,7);sc.add(sun);
   const M=(c,r=.95)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:0}),add=(g,m,x,y,z,p=sc)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o;};
   const tex=(k,w,h,f,rx,ry)=>{const t=tuTex(k,w,h,f).clone();t.needsUpdate=true;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);return t;};
@@ -14888,28 +14806,36 @@ function tr3Scene(rail){const T=THREE,sc=new T.Scene();sc.background=new T.Color
   const dp=tuDump();dp.scale.setScalar(1.2);dp.position.set(5.0,0,1.0);dp.rotation.y=Math.PI;sc.add(dp);
   const sr=tuSoilRollerM();sr.position.set(1.4,0,-.45);sc.add(sr);
   // 뒤 포장조
-  const crew=[];for(let i=0;i<3;i++){const w=tuWorker('stand');w.position.set(-.7-i*.55,0,-.9+i*.85);w.rotation.y=Math.PI*(.4+i*.15);const rk=new T.Mesh(new T.CylinderGeometry(.012,.012,.9,6),M('#8a6a44'));rk.position.set(.2,.4,0);rk.rotation.z=.9;w.add(rk);sc.add(w);crew.push(w);}
-  const mx=tuMixerM();mx.position.set(-2.4,0,-2.6);mx.rotation.y=0;mx.userData.ch.rotation.y=-.9;sc.add(mx);
+  /* v408 인부: 제각기 다른 일 · 다른 방향 (삽질·갈퀴·측정·신호수) */
+  const crew=[],tool=(w,len,col,rz)=>{const rk=new T.Mesh(new T.CylinderGeometry(.012,.012,len,6),M(col));rk.position.set(.18,.38,0);rk.rotation.z=rz;w.add(rk);w.userData.tool=rk;w.userData.rz=rz;return w;};
+  for(const [x,z,ry,len,col,rz,pose] of [[-6.4,1.35,Math.PI*.05,.9,'#8a6a44',.9,'stand'],[-4.0,-1.35,Math.PI*.9,.8,'#6a6a70',1.1,'stand'],[-1.2,1.3,-Math.PI*.6,.9,'#8a6a44',.9,'kneel'],[.3,-1.2,Math.PI*.55,.7,'#c8c8c8',.5,'stand']]){const w=tool(tuWorker(pose),len,col,rz);w.position.set(x,0,z);w.rotation.y=ry;sc.add(w);crew.push(w);}
+  /* v408 레미콘은 도로 위에서 포장기 앞에 붙어 슈트로 호퍼에 콘크리트를 부음 */const mx=tuMixerM();mx.position.set(-2.3,0,.1);mx.rotation.y=0;mx.userData.ch.rotation.z=-.35;sc.add(mx);
   const pv=rail?tr3Gantry():tuPaverM();pv.position.set(-5.1,0,0);sc.add(pv);
-  const rl=rail?tr3Tamper():tuRollerM();rl.position.set(-7.4,0,0);sc.add(rl);if(rail)mx.position.set(-2.4,0,-2.9);
+  const rl=rail?tr3Tamper():tuRollerM();rl.position.set(-8.6,0,0);sc.add(rl);if(rail)mx.position.set(-2.4,0,-2.9);
   const train=rail?tr3Train():null;if(train){train.position.set(-30,.1,0);sc.add(train);}
-  const flagger=tuWorker('stand');flagger.position.set(-10,0,-2.3);flagger.rotation.y=Math.PI/2;sc.add(flagger);
+  const flagger=tuWorker('reach');flagger.position.set(-10.2,0,-2.3);flagger.rotation.y=-Math.PI/2;sc.add(flagger);{const fl=new T.Mesh(new T.BoxGeometry(.02,.16,.22),M('#ff3a2a',.6));fl.position.set(.0,1.05,.25);flagger.add(fl);}
   const car1=tuCar('sedan','#e84a3a');car1.position.set(-15,0,.75);car1.rotation.y=0;sc.add(car1);const car2=tuCar('sedan','#3a7ae8');car2.position.set(-21,0,-.75);car2.rotation.y=Math.PI;sc.add(car2);
   // 먼지 · 콘크리트 · 김
   const pts=(n,c,sz,op)=>{const g=new T.BufferGeometry(),a=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(a,3));sc.add(new T.Points(g,new T.PointsMaterial({color:c,size:sz,map:tuSoft(),transparent:true,opacity:op,depthWrite:false})));return {g,a,v:Array.from({length:n},()=>Math.random())};};
-  const dust=pts(30,'#c8a878',.5,.35),steam=pts(24,'#f0ece4',.4,.3),pour=pts(20,'#8e8c86',.12,.9);
-  const work=[ex,pile,dp,sr,mx,pv,rl,surveyor,flagger,...crew,...sc.children.filter(o=>o.isGroup&&o.position.x>9.4&&o.position.z<-2)];
-  sc.userData={L,props,asphT:rail?railT:asphT,ex,dp,sr,crew,mx,pv,rl,car1,car2,dust,steam,pour,train,rail,work,steamOn:!rail};if(rail){car1.visible=car2.visible=false;}
+  const smoke=pts(40,'#3a3a40',.62,.62),dust=pts(30,'#c8a878',.5,.35),steam=pts(24,'#f0ece4',.4,.3),pour=pts(20,'#8e8c86',.12,.9);
+  /* v408 장비 단계 외형: 고급(Lv.3~) 주황 도장 + 덤프 1대 추가 · 대형(Lv.5~) 흰·파랑 도장, 크게, 굴착기·덤프 더 */
+  const tint=(g,t)=>{if(!t)return;const col=['','#ff7a14','#f2f4f8'][t];g.traverse(o=>{const pp=o.isMesh&&o.material&&o.material.userData&&o.material.userData.pp;if(pp&&pp[0]==='#f2b51e')o.material=tuPaint(col,pp[1],pp[2]);});if(t===2){g.scale.multiplyScalar(1.12);g.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHexString()==='1c1c20'){}});const st=new T.Mesh(new T.BoxGeometry(.6,.05,.02),M('#1f5fd0',.4));st.position.set(0,.62,.5);g.add(st);}};
+  for(const g of [ex,dp,sr])tint(g,tE);for(const g of [mx,pv,rl])tint(g,tP);
+  const extra=[];if(tE>=1){const d2=tuDump();d2.scale.setScalar(1.2*(tE===2?1.12:1));tint(d2,tE);d2.position.set(6.2,0,-2.7);d2.rotation.y=Math.PI;sc.add(d2);extra.push(d2);}
+  if(tE>=2){const e2=tuExc();e2.scale.setScalar(1.4);tint(e2,2);e2.position.set(9.6,-.06,1.6);e2.rotation.y=Math.PI*1.15;sc.add(e2);extra.push(e2);}
+  if(tP>=2&&!rail){const r2=tuRollerM();tint(r2,2);r2.position.set(-6.8,0,-2.7);sc.add(r2);extra.push(r2);}
+  const work=[ex,pile,dp,sr,mx,pv,rl,surveyor,flagger,...crew,...extra,...sc.children.filter(o=>o.isGroup&&o.position.x>9.4&&o.position.z<-2)];
+  sc.userData={smoke,extra,tE,tP,L,props,asphT:rail?railT:asphT,ex,dp,sr,crew,mx,pv,rl,car1,car2,dust,steam,pour,train,rail,work,steamOn:!rail};if(rail){car1.visible=car2.visible=false;}
   U2:{const ex=[];const TY=['suv','truck','compact','bus','ev'],CL=['#f2f2f2','#2a6ad8','#f2c21a','#3aa860','#1a1a1e'];for(let i=0;i<5;i++){const c=tuCar(TY[i],CL[i]);c.position.set(-24+i*10,0,i%2?-.75:.75);c.rotation.y=i%2?Math.PI:0;c.visible=false;c.userData.dir=i%2?-1:1;sc.add(c);ex.push(c);}sc.userData.extra=ex;}
   return sc;}
 function tr3Mount(host,working,o={}){if(typeof THREE==='undefined')return false;const T=THREE;
   if(!tr3){try{const ren=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.outputEncoding=T.sRGBEncoding;
-    const cam=new T.PerspectiveCamera(34,3,.1,90);tr3={ren,cam,sc:tr3Scene(!!o.rail),yaw:-.32,pitch:.3,dist:12.5,t:0,last:0,raf:0,auto:true,spd:0};
+    const cam=new T.PerspectiveCamera(34,3,.1,90);tr3={ren,cam,sc:null,yaw:-.32,pitch:.3,dist:14,t:0,last:0,raf:0,auto:true,spd:0};
     const c=ren.domElement;c.className='tr3c';let dr=null;c.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,yaw:tr3.yaw,pitch:tr3.pitch};tr3.auto=false;});
     window.addEventListener('pointermove',e=>{if(!dr||!tr3)return;tr3.yaw=dr.yaw-(e.clientX-dr.x)*.008;tr3.pitch=Math.max(.12,Math.min(1.1,dr.pitch+(e.clientY-dr.y)*.005));});
-    window.addEventListener('pointerup',()=>{dr=null;});c.addEventListener('wheel',e=>{e.preventDefault();tr3.dist=Math.max(7,Math.min(26,tr3.dist*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
-    try{pinchZoom(c,()=>tr3.dist,v=>{tr3.dist=Math.max(7,Math.min(26,v));dr=null;});}catch(e){}c.addEventListener('dblclick',()=>{tr3.yaw=-.32;tr3.pitch=.3;tr3.dist=12.5;tr3.auto=true;});}catch(e){tr3=null;return false;}}
-  if(!!tr3.sc.userData.rail!==!!o.rail)tr3.sc=tr3Scene(!!o.rail);
+    window.addEventListener('pointerup',e=>{if(dr&&tr3&&Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6&&tr3.working!==undefined){/* v408 톡톡 = 가속 */trBoost();tr3.tap=.35;try{sfx('click');}catch(_){}}dr=null;});c.addEventListener('wheel',e=>{e.preventDefault();tr3.dist=Math.max(7,Math.min(26,tr3.dist*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
+    try{pinchZoom(c,()=>tr3.dist,v=>{tr3.dist=Math.max(7,Math.min(26,v));dr=null;});}catch(e){}c.addEventListener('dblclick',()=>{tr3.yaw=-.32;tr3.pitch=.3;tr3.dist=14;tr3.auto=true;});}catch(e){tr3=null;return false;}}
+  {const tE=trTier(TU.road.crew.earth),tP=trTier(TU.road.crew.pave),key=[!!o.rail,tE,tP].join();if(tr3.tierKey!==key){tr3.tierKey=key;tr3.sc=tr3Scene(!!o.rail,tE,tP);}}
   /* v406 개통한 노선: 장비·인부·콘을 치우고 완성 도로(철도)를 끝까지 · 차(열차)가 달림 */{const U=tr3.sc.userData,d=!!o.done;U.done=d;for(const w of U.work)w.visible=!d;for(const p of U.props){if(p.userData.work)p.visible=!d;if(p.userData.pole)p.visible=!U.rail&&(d||p.position.x<-8.6);}for(const c of U.extra)c.visible=d&&!U.rail;
     const L=U.L;L.done.scale.x=d?52/17.4:1;L.done.position.x=d?0:-17.3;for(const k of ['fresh','base','sub','cut'])L[k].visible=!d;if(!U.rail){U.car1.visible=U.car2.visible=true;}}
   tr3.working=working&&!o.done;const c=tr3.ren.domElement;if(c.parentNode!==host)host.insertBefore(c,host.firstChild);
@@ -14923,14 +14849,15 @@ function tr3Tick(dt){const s=tr3,U=s.sc.userData;s.t+=dt;const t=s.t,W=s.working
   {const ex=U.ex.userData,a=(t*.55)%1,dig=a<.5;if(ex.up)ex.up.rotation.y=dig?0:Math.sin((a-.5)*2*Math.PI)*1.1;if(ex.boom)ex.boom.rotation.z=(dig?-.25+Math.sin(a*2*Math.PI)*.25:.15);if(ex.stick)ex.stick.rotation.z=dig?Math.sin(a*4*Math.PI)*.35:-.3;if(ex.bucket)ex.bucket.rotation.z=dig?.4*Math.sin(a*2*Math.PI):-.6;}
   {const d=U.dp.userData;if(d.beacon)d.beacon.material.color.setHSL(.08,1,.45+.25*Math.sin(t*12));if(d.bed)d.bed.rotation.z=0;}
   U.sr.position.x=1.4+Math.sin(t*.6)*.9;U.sr.userData.drum.rotation.y=-U.sr.position.x/.34;U.sr.userData.bc.material.color.setHSL(.08,1,.45+.25*Math.sin(t*12+1));
-  U.crew.forEach((w,i)=>{w.rotation.z=Math.sin(t*3+i)*.06;w.children[w.children.length-1].rotation.z=.9+Math.sin(t*3+i*1.3)*.35;});
+  U.crew.forEach((w,i)=>{const k=W?1:.25;w.rotation.z=Math.sin(t*3+i)*.05*k;if(w.userData.tool)w.userData.tool.rotation.z=w.userData.rz+Math.sin(t*(2.6+i*.4)+i*1.3)*.4*k;});
   U.mx.userData.drum.rotation.x+=dt*(W?2.2:.6);U.pv.userData.bc.material.color.setHSL(.08,1,.45+.25*Math.sin(t*12));
-  U.rl.position.x=-7.4+Math.sin(t*.7)*.75;U.rl.userData.drums.forEach(d=>d.rotation.y=-U.rl.position.x/.25);U.rl.userData.bc.material.color.setHSL(.08,1,.45+.25*Math.sin(t*12+2));
+  U.rl.position.x=-8.6+Math.sin(t*.7)*.6;U.rl.userData.drums.forEach(d=>d.rotation.y=-U.rl.position.x/.25);U.rl.userData.bc.material.color.setHSL(.08,1,.45+.25*Math.sin(t*12+2));
   {const P=U.dust,a=P.g.attributes.position.array;for(let i=0;i<30;i++){P.v[i]+=dt*.35;if(P.v[i]>1)P.v[i]-=1;const u=P.v[i],src=i%2?U.ex.position:U.sr.position;a[i*3]=src.x+Math.sin(i*1.7)*.6+u*.6;a[i*3+1]=U.done?-9:.1+u*1.2;a[i*3+2]=src.z+Math.cos(i*2.3)*.5;}P.g.attributes.position.needsUpdate=true;}
   if(U.rl.userData.tines)U.rl.userData.tines.position.y=Math.abs(Math.sin(t*5))*.12;if(U.pv.userData.hk)U.pv.userData.hk.position.x=Math.sin(t*.5)*.4;
   {const P=U.steam,a=P.g.attributes.position.array;for(let i=0;i<24;i++){P.v[i]+=dt*.3;if(P.v[i]>1)P.v[i]-=1;const u=P.v[i];a[i*3]=-6.2-(i%6)*.4;a[i*3+1]=U.steamOn&&!U.done?.06+u*1.1:-9;a[i*3+2]=Math.sin(i*1.9)*1.2;}P.g.attributes.position.needsUpdate=true;}
-  {const P=U.pour,a=P.g.attributes.position.array,ox=U.mx.position.x-1.3,oz=U.mx.position.z+.75;for(let i=0;i<20;i++){P.v[i]+=dt*(W?1.4:0);if(P.v[i]>1)P.v[i]-=1;const u=P.v[i];a[i*3]=ox+Math.sin(i)*.04;a[i*3+1]=W?.55-u*.5:-5;a[i*3+2]=oz+u*.5;}P.g.attributes.position.needsUpdate=true;}
-  const cam=s.cam,cx=-.2,cy=.2,d=s.dist;cam.position.set(cx+Math.sin(s.yaw)*Math.cos(s.pitch)*d,cy+Math.sin(s.pitch)*d,Math.cos(s.yaw)*Math.cos(s.pitch)*d);cam.lookAt(cx,cy,0);
+  {const P=U.pour,a=P.g.attributes.position.array,ox=U.mx.position.x-1.42,oz=U.mx.position.z;for(let i=0;i<20;i++){P.v[i]+=dt*(W&&!U.rail?1.4:0);if(P.v[i]>1)P.v[i]-=1;const u=P.v[i];a[i*3]=ox-u*.18+Math.sin(i)*.03;a[i*3+1]=W&&!U.rail?.58-u*.18:-5;a[i*3+2]=oz+Math.sin(i*2.1)*.06;}P.g.attributes.position.needsUpdate=true;}
+  /* v408 장비 배기 연기 */{const P=U.smoke,a=P.g.attributes.position.array,src=[[U.ex,.1,1.55,.35],[U.dp,.75,1.25,-.3],[U.sr,-.2,1.3,.3],[U.pv,.3,1.45,.3],[U.mx,.42,1.3,.0],[U.rl,-.2,1.0,0]].filter(x=>x[0].visible);for(let i=0;i<40;i++){P.v[i]+=dt*(.45+(i%5)*.08);if(P.v[i]>1)P.v[i]-=1;const u=P.v[i],q=src[i%src.length];if(!q||U.done){a[i*3+1]=-9;continue;}const g=q[0],sc2=g.scale.x;a[i*3]=g.position.x+q[1]*sc2*Math.cos(g.rotation.y)-u*.5;a[i*3+1]=g.position.y+q[2]*sc2+u*(W?1.3:.6);a[i*3+2]=g.position.z-q[1]*sc2*Math.sin(g.rotation.y)+q[3]+Math.sin(i*1.7+t)*u*.25;}P.g.attributes.position.needsUpdate=true;}
+  const cam=s.cam,cx=-1.1,cy=.2,d=s.dist;cam.position.set(cx+Math.sin(s.yaw)*Math.cos(s.pitch)*d,cy+Math.sin(s.pitch)*d,Math.cos(s.yaw)*Math.cos(s.pitch)*d);cam.lookAt(cx,cy,0);
   s.ren.render(s.sc,cam);}
 function tr3Stop(){if(tr3){cancelAnimationFrame(tr3.raf);tr3.raf=0;}}
 function tr3Dispose(){if(!tr3)return;tr3Stop();try{tr3.ren.dispose();tr3.ren.forceContextLoss&&tr3.ren.forceContextLoss();tr3.ren.domElement.remove();}catch(e){}tr3=null;}
@@ -15161,7 +15088,15 @@ function tuBuild(){if($('#tuWin'))return;infBuild();document.head.insertAdjacent
 #tuBody{flex:1;overflow:auto;overscroll-behavior:none;padding:0 12px calc(env(safe-area-inset-bottom) + 14px)}
 .tu3{position:relative;height:min(40dvh,330px);border-radius:14px;overflow:hidden;border:1px solid rgba(140,190,255,.35);background:linear-gradient(#141c28,#0a0c12);touch-action:none;cursor:pointer}.tu3 canvas{display:block;width:100%!important;height:100%!important}
 .tu3 .tuh{position:absolute;left:0;right:0;top:0;padding:6px 10px;font-weight:900;font-size:13px;background:linear-gradient(rgba(0,0,0,.6),transparent);pointer-events:none;display:flex;justify-content:space-between}
-.tuhide{display:none!important}.trfx{display:block;margin-top:4px;color:#9fe8c0}.trall{padding:10px 14px}.trall b{display:block;font-size:13.5px}.trall small{color:#9aa6bc;font-size:12px}.trall.on{border-color:#ffd27a;background:linear-gradient(120deg,rgba(255,210,122,.16),rgba(255,210,122,.02))}.trall.on b{color:#ffd27a}.trcanvas .tr3c{display:block;border-radius:inherit;touch-action:none}#trNews{position:absolute;inset:0;z-index:50;background:rgba(4,8,14,.66);display:flex;align-items:center;justify-content:center;padding:18px}.trnb{background:#16222e;border:1px solid #ffd27a;border-radius:16px;padding:18px 16px;max-width:360px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.5)}.trni{font-size:34px;text-align:center}.trnb>b{display:block;text-align:center;font-size:17px;color:#ffd27a;margin:4px 0 6px}.trnb p{font-size:13px;line-height:1.55;color:#d8e2ec;margin:0 0 8px}.trnb p em{font-style:normal;color:#7ff0b0;font-weight:800}.trnb ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:5px;max-height:30vh;overflow:auto}.trnb li{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border-radius:9px;padding:6px 8px;font-size:13px;font-weight:700}.trnb li small{margin-left:auto;color:#7ff0b0;font-size:11px;font-weight:600}.trnf{display:block;color:#9aa6bc;font-size:11.5px}.trnbt{display:flex;gap:8px;margin-top:12px}.trnbt .ifbtn{flex:1;padding:10px 6px;font-size:13px}.trnbt [data-x="0"]{background:rgba(255,255,255,.08);color:#cfd8e8;border:1px solid rgba(255,255,255,.18)}.trnbt .pri{background:linear-gradient(180deg,#ffd27a,#e8a83a);color:#2a1a00}.tumemo{display:block!important}.tumemo .tmh{font-weight:800;font-size:13px;color:#ffd27a;text-align:left;letter-spacing:0}.tumemo p{margin:5px 0 8px;font-size:12.5px;line-height:1.5;color:#d8deea}.tumemo .tmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tumemo .tmg span{background:rgba(255,255,255,.05);border-radius:8px;padding:6px 8px;font-size:11px;color:#9aa6bc}.tumemo .tmg b{display:block;font-size:13px;color:#fff;margin-top:2px;white-space:nowrap}.tumemo .tmfx{margin-top:8px;font-size:12.5px;color:#cfe8d8}.tumemo .tmfx b{color:#7ff0b0}.tumemo .tmfx small{display:inline;color:#7a8aa0;margin-left:4px}.tumemo .tmlink{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tumemo .tmgo{margin-left:auto;padding:6px 10px;font-size:12px}.tu3 .tupan{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.42);color:#fff;font-size:15px;z-index:3;touch-action:none;-webkit-user-select:none;user-select:none}.tu3 .tupan.l{left:6px}.tu3 .tupan.r{right:6px}.tu3 .tupan:active{background:rgba(255,200,80,.5)}.tu3 .tus{position:absolute;left:8px;bottom:8px;max-width:56%;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.6);font-size:11.5px;font-weight:800;pointer-events:none}.tu3 .tut{position:absolute;right:8px;bottom:8px;max-width:40%;text-align:right;line-height:1.3;padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.45);font-size:10.5px;color:#cfd8e8;pointer-events:none;text-shadow:0 1px 2px #000}
+.tuhide{display:none!important}.trfx{display:block;margin-top:4px;color:#9fe8c0}.trall{padding:10px 14px}.trall b{display:block;font-size:13.5px}.trall small{color:#9aa6bc;font-size:12px}.trall.on{border-color:#ffd27a;background:linear-gradient(120deg,rgba(255,210,122,.16),rgba(255,210,122,.02))}.trall.on b{color:#ffd27a}.trcanvas .tr3c{display:block;border-radius:inherit;touch-action:none}#trNews{position:absolute;inset:0;z-index:50;background:rgba(4,8,14,.66);display:flex;align-items:center;justify-content:center;padding:18px}.trnb{background:#16222e;border:1px solid #ffd27a;border-radius:16px;padding:18px 16px;max-width:360px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.5)}.trni{font-size:34px;text-align:center}.trnb>b{display:block;text-align:center;font-size:17px;color:#ffd27a;margin:4px 0 6px}.trnb p{font-size:13px;line-height:1.55;color:#d8e2ec;margin:0 0 8px}.trnb p em{font-style:normal;color:#7ff0b0;font-weight:800}.trnb ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:5px;max-height:30vh;overflow:auto}.trnb li{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border-radius:9px;padding:6px 8px;font-size:13px;font-weight:700}.trnb li small{margin-left:auto;color:#7ff0b0;font-size:11px;font-weight:600}.trnf{display:block;color:#9aa6bc;font-size:11.5px}.trnbt{display:flex;gap:8px;margin-top:12px}.trnbt .ifbtn{flex:1;padding:10px 6px;font-size:13px}.trnbt [data-x="0"]{background:rgba(255,255,255,.08);color:#cfd8e8;border:1px solid rgba(255,255,255,.18)}.trnbt .pri{background:linear-gradient(180deg,#ffd27a,#e8a83a);color:#2a1a00}.trmapw{padding:0 8px}.trmapw svg{display:block;width:100%;height:auto;max-height:52vh;border-radius:12px}.trglow{animation:trglow 1s linear infinite}@keyframes trglow{to{stroke-dashoffset:-18}}
+#tuWin .trroads{max-height:none;overflow:visible;padding:8px 8px 10px;display:grid;gap:6px}#tuWin .trroads>div{display:grid;grid-template-columns:1fr 1fr;gap:5px}#tuWin .trroads h4{margin:2px 2px 0;font-size:11.5px;color:#9fb4c4}
+#tuWin .trroads button{min-height:36px;font-size:11.5px;padding:5px 7px}#tuWin .trroads button i{margin-left:auto;font-style:normal;font-size:11px;color:#7ff0b0}#tuWin .trroads button.wk{border-color:#ffd36a;box-shadow:0 0 0 1px #ffd36a inset,0 0 10px rgba(255,211,106,.35)}#tuWin .trroads button.op{border-color:#3e8a68}#tuWin .trroads button[aria-pressed=true]{background:#2a3e4a}
+.trfxb{width:38px;height:38px;border-radius:50%;border:1px solid #ffd27a;background:rgba(255,210,122,.12);font-size:18px;flex:none}
+.trline{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#cfdee3;font-weight:700}.trline>span{white-space:nowrap}.trlbar{position:relative;flex:1;height:12px;border-radius:7px;background:#253541}.trlbar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,var(--route),#fff3c0)}.trlbar em{position:absolute;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#2a3640;border:2px solid #8aa0b0;font-style:normal;font-size:12px;display:grid;place-items:center}.trlbar em.ok{border-color:#7ff0b0;color:#7ff0b0;background:#173a2c}
+.trlnum{font-size:12.5px;color:#aec2cd}.trlnum b{font-size:18px;color:#fff}.trst{float:right;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:9px;background:#263744}.trst.work{background:#3a3418;color:#ffd36a}.trst.open{background:#173a2c;color:#7ff0b0}.trst.gate,.trst.lack{background:#3e2620;color:#ffab8a}.trst.ready{background:#ffd36a;color:#2a1a00}
+.trmsg{font-size:12.5px;line-height:1.5;color:#d8e4ea}.trmats{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 10px;font-size:12px;color:#c8d6de}.trmats b{color:#fff}.trmats small{margin-left:auto}
+.trcrew2{padding:10px;display:grid;gap:7px}.trcrew2 h4{margin:0;font-size:13.5px}.trcrew2 h4 small{display:block;font-weight:600;margin-top:2px}.trcr{display:flex;align-items:center;gap:8px;background:#182733;border-radius:10px;padding:7px 8px}.trtier{width:10px;align-self:stretch;border-radius:5px}.trcn{flex:1;display:grid;gap:1px}.trcn b{font-size:13px}.trcn em{font-style:normal;color:#ffd36a}.trnx{color:#ffcf8a!important}.trcr .tract{min-width:86px}
+.trfxs{max-height:84vh;overflow:auto}.trfxs>b{display:block;font-size:16px;color:#ffd27a;text-align:center}.trfxs h5{margin:10px 0 4px;font-size:12px;color:#9fb4c4}.trfxs ul{max-height:none}.trfxs li{opacity:.62}.trfxs li.on{opacity:1;box-shadow:inset 2px 0 #7ff0b0}.trfxs li b{flex:1;font-size:12.5px}.trfxs li em{font-style:normal;color:#ffd36a}.trfxs li small{color:#9fe8c0;font-size:11px}.trfxs li i{font-style:normal;color:#7ff0b0;width:12px}.tumemo{display:block!important}.tumemo .tmh{font-weight:800;font-size:13px;color:#ffd27a;text-align:left;letter-spacing:0}.tumemo p{margin:5px 0 8px;font-size:12.5px;line-height:1.5;color:#d8deea}.tumemo .tmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tumemo .tmg span{background:rgba(255,255,255,.05);border-radius:8px;padding:6px 8px;font-size:11px;color:#9aa6bc}.tumemo .tmg b{display:block;font-size:13px;color:#fff;margin-top:2px;white-space:nowrap}.tumemo .tmfx{margin-top:8px;font-size:12.5px;color:#cfe8d8}.tumemo .tmfx b{color:#7ff0b0}.tumemo .tmfx small{display:inline;color:#7a8aa0;margin-left:4px}.tumemo .tmlink{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tumemo .tmgo{margin-left:auto;padding:6px 10px;font-size:12px}.tu3 .tupan{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.42);color:#fff;font-size:15px;z-index:3;touch-action:none;-webkit-user-select:none;user-select:none}.tu3 .tupan.l{left:6px}.tu3 .tupan.r{right:6px}.tu3 .tupan:active{background:rgba(255,200,80,.5)}.tu3 .tus{position:absolute;left:8px;bottom:8px;max-width:56%;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.6);font-size:11.5px;font-weight:800;pointer-events:none}.tu3 .tut{position:absolute;right:8px;bottom:8px;max-width:40%;text-align:right;line-height:1.3;padding:3px 8px;border-radius:10px;background:rgba(0,0,0,.45);font-size:10.5px;color:#cfd8e8;pointer-events:none;text-shadow:0 1px 2px #000}
 .tu3 .tuvw{position:absolute;right:8px;top:30px;z-index:3;padding:6px 11px;border-radius:999px;border:1px solid #8ac8ff;background:rgba(10,30,60,.85);color:#fff;font-weight:900;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.5)}.tu3 .tuvw:active{transform:scale(.95)}.tu3 .tunf{position:absolute;inset:0;display:grid;place-items:center;color:#8a9ab0;font-size:13px}
 .tusecs{display:flex;gap:3px;margin-top:6px}.tusecs i{flex:1;height:7px;border-radius:3px;background:#2a3040}.tusecs i.d{background:#7ae08a}.tusecs i.c{background:#3a8af0;animation:ifnt 1.2s infinite}
 .tumat{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}.tumat div{background:rgba(255,255,255,.05);border-radius:9px;padding:5px 7px;font-size:11px;color:#cfd8e8}.tumat b{display:block;font-size:13px}.tumat .ok b{color:#7ae08a}.tumat .no b{color:#ffb07a}
@@ -15387,7 +15322,7 @@ function tuPaint(hex,metal=.35,rough=.5){tuPaint.c=tuPaint.c||{};const k=hex+met
   const map=tuTex('pt'+hex,128,128,(g,w,h)=>{g.fillStyle=hex;g.fillRect(0,0,w,h);const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(.55,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(60,40,20,.38)');g.fillStyle=gr;g.fillRect(0,0,w,h);
     for(let i=0;i<260;i++){g.fillStyle=`rgba(${Math.random()<.5?40:90},${Math.random()<.5?30:70},20,${Math.random()*.14})`;g.fillRect(Math.random()*w,h*.4+Math.random()*h*.6,2+Math.random()*3,1+Math.random()*2);}
     g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=.6;for(let i=0;i<14;i++){g.beginPath();const x=Math.random()*w,y=Math.random()*h;g.moveTo(x,y);g.lineTo(x+Math.random()*16-8,y+Math.random()*6);g.stroke();}});
-  map.wrapS=map.wrapT=THREE.RepeatWrapping;return tuPaint.c[k]=new THREE.MeshStandardMaterial({map,metalness:metal,roughness:rough});}
+  map.wrapS=map.wrapT=THREE.RepeatWrapping;const mm=tuPaint.c[k]=new THREE.MeshStandardMaterial({map,metalness:metal,roughness:rough});mm.userData.pp=[hex,metal,rough];return mm;}
 const tuTire=()=>tuPaint.tire||(tuPaint.tire=new THREE.MeshStandardMaterial({map:(()=>{const t=tuTex('tire',128,32,(g,w,h)=>{g.fillStyle='#16161a';g.fillRect(0,0,w,h);g.fillStyle='#2a2a30';for(let x=0;x<w;x+=8){g.beginPath();g.moveTo(x,0);g.lineTo(x+5,h/2);g.lineTo(x,h);g.lineTo(x+3,h);g.lineTo(x+8,h/2);g.lineTo(x+3,0);g.fill();}});t.wrapS=THREE.RepeatWrapping;return t;})(),roughness:.95}));
 const tuHaz=()=>tuPaint.haz||(tuPaint.haz=new THREE.MeshStandardMaterial({map:tuTex('haz',64,16,(g,w,h)=>{g.fillStyle='#f2c11e';g.fillRect(0,0,w,h);g.fillStyle='#141414';for(let x=-16;x<w;x+=16){g.beginPath();g.moveTo(x,h);g.lineTo(x+8,h);g.lineTo(x+16,0);g.lineTo(x+8,0);g.fill();}}),roughness:.5}));
 const tuGlass=()=>tuPaint.gl||(tuPaint.gl=new THREE.MeshStandardMaterial({color:'#1a2a3c',metalness:.95,roughness:.06,transparent:true,opacity:.92}));
@@ -16734,7 +16669,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩 기록은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=407;
+const GVER=408;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
