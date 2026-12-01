@@ -3080,27 +3080,95 @@ function lmMogaoArt(u){
     <path d="M0,93 Q28,89 42,94 Q72,96 120,89 M2,98 Q39,95 60,98 Q97,99 119,95" fill="none" stroke="#aa8261" stroke-width=".47" opacity=".58"/>
     ${[[23,89,.75],[91,88,.59],[84,93,.75]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><circle cy="-3.87" r=".54" fill="#bc8767"/><path d="M-.56,-3.05 H.56 L.7,-1.5 H-.7Z" fill="#526273"/><path d="M-.32,-1.65 L-.38,0 M.35,-1.65 L.43,0" stroke="#4a4741" stroke-width=".48"/></g>`).join('')}`;
 }
+/* 강에서 바라본 붉은 절벽과 암벽에 새긴 좌불. */
 function lmLeshanArt(u){
-  const statue='M47,38 Q40,39 35,43 Q30,47 30,56 L26,73 Q26,80 34,83 L38,83 L34,89 Q35,93 50,92 L54,87 Q60,88 66,86 L71,92 Q87,93 88,88 L84,82 Q93,80 91,71 L87,48 Q84,41 73,38Z';
-  const cliff='M0,11 L14,10 24,15 34,12 45,16 55,13 65,14 77,12 88,15 99,9 120,10 V90H0Z';
-  return `<defs>${LG_(u+'cl',['#a35441','#c99171','#825645','#bd8062'],1,.62)}${LG_(u+'b',['#d1a082','#b7876d','#9b6853','#d6a989'],1,.45)}${LG_(u+'face',['#d4aa89','#b7856a','#997059'],1,.15)}${LG_(u+'r',['#6e9785','#345d58'])}<clipPath id="${u}lc"><path d="${cliff}"/></clipPath></defs>
-  ${lmSky(u,'#83a9bd','#d6dfd2')}<path d="${cliff}" fill="url(#${u}cl)"/>
-  <g clip-path="url(#${u}lc)">${lmRockLines(190,120,8,89,'#664634')}<path d="M22,88 L24,58 30,28 Q37,17 59,14 Q81,14 89,28 L95,56 100,89Z" fill="#69473a"/><path d="M28,88 L30,54 35,28 Q51,13 78,22 L87,33 91,66 93,90Z" fill="#95634d"/></g>
-  ${[4,11,21,28,38,49,66,78,89,99,108,118].map((x,i)=>lmPine(x,13+(i*7)%5,.49+(i%3)*.14,i%2?'#4e7050':'#365844')).join('')}
-  <path d="M11,83 L14,62 20,58 20,43 26,37 27,26 38,20" fill="none" stroke="#e0b48f" stroke-width="2"/>
-  <path d="M11,83 L14,62 20,58 20,43 26,37 27,26 38,20" fill="none" stroke="#754b3d" stroke-width=".45" stroke-dasharray="1.1 1"/>
-  <path d="${statue}" fill="url(#${u}b)" stroke="#745345" stroke-width=".65"/>
-  <path d="M46,42 Q48,48 62,54 Q70,51 75,43 M48,46 Q58,58 74,55 M44,46 Q44,66 38,74 M77,45 Q76,59 84,72 M41,67 Q54,65 61,69 Q70,64 82,67 M38,76 Q57,69 62,76 Q71,70 85,76 M40,81 Q61,78 80,82" fill="none" stroke="#805c4b" stroke-width=".78"/>
-  <path d="M37,47 Q32,50 32,61 L30,69 Q29,74 38,76 L43,76 Q46,75 45,70 L43,64 L45,52 M81,46 Q85,51 86,61 L88,71 Q89,76 81,76 L75,76 Q72,75 74,70 L76,63 74,52" fill="url(#${u}face)" stroke="#8a604b" stroke-width=".57"/>
-  <path d="M33,70 L33.6,74 M36,70 L36.7,75 M39,70 L39.9,75 M80,70 L80.3,75 M83,69.6 L83.2,74.8 M85.5,69.5 L85.6,74 M38,87 v3.4 M41,86.5 v4 M44.2,86 v4.8 M47.5,86.4 v4.4 M73,86.2 v4.8 M76.5,86.4 v4.5 M79.8,87 v3.6 M83,87.4 v2.7" fill="none" stroke="#825b49" stroke-width=".54"/>
-  <path d="M46,24 Q44,24 44,30 Q43,36 47,38 L49,35 M74,24 Q77,24 76,31 Q76,37 72,38 L71,34" fill="#b78b70" stroke="#906450" stroke-width=".56"/>
-  <path d="M46,25 Q45,15 54,13 Q60,10 68,14 Q75,17 74,26 Q73,35 70,39 Q60,46 50,39 Q46,33 46,25Z" fill="url(#${u}face)" stroke="#845c49" stroke-width=".51"/>
-  <path d="M46,23 Q45,14 53,12 Q60,9.3 68,12 Q75,15 74,23 Q60,19.6 46,23Z" fill="#997660"/>
-  ${Array.from({length:40},(_,i)=>{const x=48+(i%10)*2.67,y=14+Math.floor(i/10)*2.15+.015*(x-61)**2;return `<circle cx="${x}" cy="${y}" r="1.24" fill="${i%3?'#a37d64':'#896953'}" stroke="#795c4f" stroke-width=".19"/>`;}).join('')}
-  <path d="M49,25.6 Q53.2,23.9 57,26 M63,26 Q66.6,23.9 71,25.5 M49.8,27.8 Q53,29.4 56.9,27.7 M63.8,27.7 Q67,29.3 70.3,27.7 M59.6,26.7 Q58.4,30.9 58.1,32 Q60,33.2 62.1,32 M55.9,35.1 Q60,36.4 64,35 M57.2,37.3 Q60,38 63,37.2" fill="none" stroke="#714c40" stroke-width=".64" stroke-linecap="round"/>
-  <path d="M0,88 Q15,87 31,92 H89 Q102,90 120,89 V100H0Z" fill="url(#${u}r)"/>
-  <path d="M24,89 Q60,94 97,89 L98,91 Q60,97 24,91Z" fill="#c0a681"/>${lmRiverLines(34,94,100)}
-  <path d="M88,96.5H106l-3,2.1H92Z" fill="#f1e3c6"/><path d="M92,96.4 V94.8 H100 V96.4" fill="#a76049"/>`;
+  const cliff='M0,13 L9,12 16,13 24,10 34,15 43,12 52,14 64,13 73,10 86,12 96,8 110,10 120,7 V89 L111,91 96,90 84,92 56,93 24,92 12,88 0,89Z';
+  const slot='M24,87 L25,70 28,55 30,45 30,35 Q33,19 47,14 Q58,10 71,15 Q86,17 92,32 L93,47 96,58 98,76 100,88 L90,91 H32Z';
+  const bod='M50,38 Q42,39 37.5,43 Q33,47 33,55 L31.4,62 Q25.1,67 25.3,74 Q26,80 31.4,82.6 L31.5,86 Q29.8,88.5 32.2,90.55 Q37,92.4 47.2,90.1 Q50.2,88.5 48.8,85.8 L47.7,82.2 Q52.6,83.3 58.8,80.5 Q62.6,81.3 68.8,81.7 L68.4,86.5 Q67.7,90 72.2,91.0 Q83.4,92.1 87.2,88.7 L85.4,84.4 86.0,81.0 Q91.1,77.9 90.4,70.2 Q89.5,66.2 84.6,62.5 L85.0,53.4 Q83.5,43.2 72.5,39.2 L66.8,38Z';
+  const head='M45.8,22 Q44.9,16.4 50.8,14.1 Q56.0,11.3 62.4,11.6 Q70.3,11.9 73.3,17.2 Q75.4,21.7 73.5,28.2 L72.7,32.1 Q70.5,37.9 67,40.0 Q63,43 57.4,41.7 Q50.9,40.1 47.8,35.7 Q45.9,31.5 45.8,22Z';
+  const curls=[];
+  for(let row=0;row<5;row++){
+    const n=[6,9,11,11,10][row],at=[12.9,14.3,15.85,17.4,19.0][row];
+    for(let i=0;i<n;i++){
+      const x=60.1+(i-(n-1)/2)*2.21,y=at+.015*(x-59.5)**2;
+      curls.push(`<circle cx="${x}" cy="${y}" r="${1.01+(row+i)%3*.105}" fill="${['#9d7661','#b48b6e','#855f4c','#aa8064'][(row*5+i)%4]}"/><path d="M ${x-.46},${y-.56} q.5,-.57 1.04,-.13" fill="none" stroke="#caa180" stroke-width=".24" opacity=".65"/>`);
+    }
+  }
+  const leaves=Array.from({length:33},(_,i)=>{
+    const x=i*3.84-2,y=8.7+Math.sin(i*.55)*2.6+(i*11%5)*.61,r=2.7+(i*7%8)*.31;
+    return `<path d="M ${x-r},${y} q ${r*.36},-${r*.86} ${r*.9},-${r*.54} q ${r*.66},-${r*.4} ${r*1.18},${r*.42} q-${r*.11},${r*.72} -${r*1.05},${r*.80} q-${r*.83},0 -${r*1.03},-${r*.49}Z" fill="${['#365345','#4b6850','#658056','#76865b','#4a634b'][i%5]}" opacity=".94"/>`;
+  }).join('');
+  const stair=(x0,y0,x1,y1,n)=>{
+    const pieces=Array.from({length:n},(_,i)=>{
+      const t=i/n;
+      return `<path d="M ${x0+(x1-x0)*t-.66},${y0+(y1-y0)*t-.18} h1.35" stroke="#624739" stroke-width=".25"/>`;
+    }).join('');
+    return `<path d="M ${x0},${y0} L ${x1},${y1}" fill="none" stroke="#6e4938" stroke-width="1.98"/><path d="M ${x0-.35},${y0} L ${x1-.35},${y1}" fill="none" stroke="#c9a184" stroke-width="1.30"/>${pieces}`;
+  };
+  const stoneStrata=Array.from({length:50},(_,i)=>{
+    const y=16+i*1.42,x=(i*14.38)%53-18,w=39+(i*17)%82,alpha=.19+(i%5)*.047;
+    return `<path d="M ${x.toFixed(2)},${y.toFixed(2)} q${w*.18},-1.5 ${w*.35},-.8 t${w*.65},-1.9" fill="none" stroke="${i%3===0?'#dab094':i%3===1?'#5f4139':'#9b6050'}" stroke-width="${i%4===0?.68:.32}" opacity="${alpha}"/>`;
+  }).join('');
+  const stoneFlecks=Array.from({length:150},(_,i)=>{
+    const x=24+(i*13.287)%70,y=11+(i*17.376)%82;
+    return `<path d="M ${x.toFixed(1)},${y.toFixed(1)} l${.18+i%5*.13},${.23+i%3*.15}" stroke="${i%3?'#6b4e43':'#e7bd97'}" opacity=".24" stroke-width=".35"/>`;
+  }).join('');
+  const figure=(x,y,s,color)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy=".16" rx=".72" ry=".16" fill="#765646" opacity=".49"/><circle cy="-1.8" r=".31" fill="#a56e57"/><path d="M-.33,-1.4 H.28 L.38,-.64 H-.39Z" fill="${color}"/><path d="M-.2,-.67 L-.25,0 M.17,-.67 L.21,0" stroke="#413936" stroke-width=".16"/></g>`;
+  return `<defs>
+    ${LG_(u+'cl',['#a16c58','#c59473','#a56d58','#68483e'],.94,.77)}
+    ${LG_(u+'cut',['#6d4c42','#9a6b55','#a57960','#664b41'],1,.13)}
+    ${LG_(u+'robe',['#d4a582','#bb896d','#87624f','#9b6d57'],1,.58)}
+    ${LG_(u+'head',['#ddae8b','#c69a7d','#a77961','#8a604e'],.90,.44)}
+    ${LG_(u+'palm',['#ddb18b','#b9886d','#966a55'],.77,.76)}
+    ${LG_(u+'water',['#8faaa0','#6f928a','#426d69'],.24,1)}
+    <clipPath id="${u}cliff"><path d="${cliff}"/></clipPath>
+    <clipPath id="${u}buddha"><path d="${bod} ${head}"/></clipPath>
+  </defs>
+  ${lmSky(u,'#81a7b4','#c5cfc1','#d9d7bf')}
+  <path d="${cliff}" fill="url(#${u}cl)"/>
+  <g clip-path="url(#${u}cliff)">
+    <path d="M0,19 Q19,15 30,22 L25,46 22,60 18,77 12,88 H0Z" fill="#bc866b"/>
+    <path d="M14,14 L25,16 33,20 32,32 27,43 20,40 22,23Z M0,48 L24,42 24,47 4,57 0,59Z M0,75 L19,66 16,79 0,83Z" fill="#d4a382" opacity=".52"/>
+    <path d="M99,8 L116,12 113,25 102,32 111,49 107,64 120,60V89H91 L95,70 94,44 91,27Z" fill="#8d5e4c" opacity=".7"/>
+    <path d="M117,15 L113,32 111,44 120,41 M94,27 L105,36 101,57 104,76 M17,18 Q19,24 12,37 L14,47 6,67 M28,19 L26,31 29,35 19,56" fill="none" stroke="#674238" stroke-width="1.05" opacity=".52"/>
+    ${stoneStrata}
+    <path d="${slot}" fill="url(#${u}cut)"/>
+    <path d="M29,89 Q24,67 34,48 L35,31 Q39,21 48,17 L47,22 Q44,29 43,38 L42,50 Q35,60 34,71 L38,87Z" fill="#805747" opacity=".83"/>
+    <path d="M72,17 Q89,22 91,36 L90,49 94,62 96,82 90,89 88,70 82,58 78,44 76,31Z" fill="#614336" opacity=".88"/>
+  </g>
+  ${leaves}
+  <path d="M28,89 Q34,86.8 50,87.8 L90,86.6 101,89.6 96,93.6 H27 L14,91Z" fill="#957456"/>
+  <path d="M21,88.6 H38 L31,91.8 H18Z M84,87.8 Q95,87.7 104,89.9 L99,91.6 H83Z" fill="#c3a688"/>
+  ${stair(17.5,87.3,12.7,73.3,10)}${stair(12.7,73.3,17.6,60,11)}${stair(17.6,60,14.4,48.2,10)}${stair(14.4,48.2,23.5,33.1,12)}${stair(23.5,33.1,26.5,23.5,7)}
+  <path d="M26,23.4 L35,20.7 L41,19.2" fill="none" stroke="#c9a184" stroke-width="1.69"/>
+  <path d="${bod}" fill="url(#${u}robe)"/>
+  <path d="M49,39.1 Q43.5,42.1 42.5,45.4 Q47.6,54.2 58.7,55.8 Q65.8,52.6 73.7,46.1 L73,40.1 Q65,43 57.8,41.8Z" fill="#ccb08c" opacity=".51"/>
+  <path d="M48.7,41.9 Q54.9,49.8 65,52.4 Q69,49.6 73.1,45.7 M47.8,46.0 Q53.7,52.5 62.1,55.4 M42.1,47.7 Q46.7,61.7 39.5,66.3 M71.4,51.2 Q70.5,60.2 73.1,63.9 M45.8,62.5 Q54.8,67 61.4,65.8 Q68,64.3 75.8,66.4 M45.5,69.2 Q54.9,72.3 60.3,70.9 Q67.2,68.8 72.2,71.1" fill="none" stroke="#805c4b" stroke-width=".67" opacity=".80"/>
+  <path d="M42.2,48.6 Q47.3,62.3 40.2,66.3 M47.2,58.3 Q54.4,63.1 64,60.8 M49.3,73.8 Q55.9,75 61.2,74.4 Q69.2,73.3 75,74.4" fill="none" stroke="#dfb28e" stroke-width=".72" opacity=".59"/>
+  <path d="M31.5,65.1 Q40.0,63.5 45.8,69 Q50.7,74.9 48.4,82.6 Q39.6,86.1 31.4,82.6 Q25,79 25.5,73.5 Q25.5,68.9 31.5,65.1Z" fill="url(#${u}palm)"/>
+  <path d="M73.2,67.4 Q79.4,63 85.2,65.5 Q90,68.4 90.4,72.8 Q90.9,79.3 86,81.1 Q78.5,85.3 69.0,81.9 Q68.3,71.9 73.2,67.4Z" fill="url(#${u}palm)"/>
+  <path d="M32.2,80.9 Q36.9,82 45.9,81.2 M72.1,81.1 Q77.8,82.5 85.3,80.5" fill="none" stroke="#7e5845" stroke-width=".66" opacity=".77"/>
+  <path d="M37.2,45.3 Q32.7,51.4 31.9,59.6 L30.6,65.2 Q29.1,67.9 29.7,73.7 Q31.0,76.2 34.9,76.1 Q39.4,76.7 43.9,74.2 Q45.4,72.5 43,69.7 L40,65.6 L41.5,57.7 L43.2,49.5Z" fill="url(#${u}palm)" stroke="#986c54" stroke-width=".44"/>
+  <path d="M78.1,45.3 Q85.2,48.4 85.2,57.5 L86.2,64.9 Q87.9,66.3 87.2,70.7 Q86.1,74.6 81.8,74.3 Q76.4,75.3 73,72.3 Q72.2,70.4 74.0,67.4 L77.0,63.8 L76.6,55 L75.3,49.7Z" fill="url(#${u}palm)" stroke="#845d4a" stroke-width=".48"/>
+  <path d="M31.2,70.8 Q31.7,73.6 32.3,74.9 M34,70.3 L35.5,75.1 M36.8,70 L38.3,74.6 M39.4,69.9 L41,73.8 M75.2,67.9 L74.7,72.1 M78,68.6 L77.3,73.7 M80.8,68.8 L80.2,73.6 M83.4,68.7 L82.8,73.2" fill="none" stroke="#805b4b" stroke-width=".43" stroke-linecap="round"/>
+  <path d="M32.1,85.4 Q37.3,83.2 43.4,84.2 Q48.7,84.4 49,88.3 Q48.3,90.8 42.0,91.1 L35.6,91.2 Q31.1,91.1 30.9,88.1Z M69.2,85.2 Q73.4,83.3 79.3,84 Q85.2,84.2 86.5,87.2 Q87.3,89.6 81.8,90.6 Q74.6,92.0 70.4,90.1 Q68.0,88.6 69.2,85.2Z" fill="url(#${u}palm)"/>
+  <path d="M34,87.1 Q35.2,88.3 34.9,90 M37.1,86.9 L38.2,90.6 M40,86.6 L41.1,90.6 M43,86.7 L44.1,90.1 M73.4,86.4 L73.3,90.4 M76.6,86.2 L76.4,90.5 M79.6,86.3 L79.5,90.1 M82.2,86.4 L82.4,89.4" stroke="#875d4a" stroke-width=".44" fill="none" stroke-linecap="round"/>
+  <path d="M46.16,23.9 Q43.3,22.6 43.5,26.6 Q43.35,31.2 45.6,34.6 Q46.6,37.4 49.2,37.8 L50.0,35.4 L48.6,25.2Z M72.17,24.3 Q75.5,23.2 74.9,27.1 Q74.5,32.4 72.4,36.3 Q71.4,38.3 69.7,38.5 L68.7,35.1 L70.4,26.0Z" fill="url(#${u}head)" stroke="#936b57" stroke-width=".44"/>
+  <path d="M45.35,26.0 Q45.0,29.3 47.5,32.9 M73.1,26.6 Q73.3,29.0 71.4,33" fill="none" stroke="#87614e" stroke-width=".50"/>
+  <path d="${head}" fill="url(#${u}head)"/>
+  <path d="M45.65,21.7 Q44.9,16.4 50.8,13.5 Q56.0,10.8 62.4,11.1 Q70.3,11.4 73.3,16.7 Q75.4,20.1 74.1,22.1 Q66.6,20.5 60.6,21.0 Q52.9,20.6 45.65,22.4Z" fill="#98715c"/>
+  ${curls.join('')}
+  <path d="M48.5,26.3 Q51.8,24.5 56.9,25.4 M62.34,25.6 Q66.7,24.4 71.4,26.6" fill="none" stroke="#9a6b55" stroke-width=".98" stroke-linecap="round"/>
+  <path d="M49.7,27.7 Q53.6,26.7 56.9,28.4 Q53.6,29.4 50.6,28.4 M63,28.3 Q66.6,26.7 70.2,28.2 Q67.0,29.7 64.0,29.0" fill="#765448" stroke="#765448" stroke-width=".27"/>
+  <path d="M59.25,25.9 Q58.5,28.9 57.35,31.5 Q57.2,32.45 58.6,32.93 L61.29,32.4 Q62.1,32.2 62.0,31.5 L61.15,29.8" fill="#d3a988" stroke="#9b6d58" stroke-width=".47" stroke-linecap="round"/>
+  <path d="M55.6,35.65 Q59.5,34.82 63.6,35.7 Q59.1,36.92 55.6,35.65Z" fill="#8c6352"/><path d="M56.6,37.64 Q59.4,38.38 62.1,37.63" fill="none" stroke="#ddb493" stroke-width=".45" opacity=".66"/>
+  <g clip-path="url(#${u}buddha)" opacity=".46">${stoneFlecks}
+    <path d="M51,20 L51.6,23.1 M70.8,31.6 L70.1,35 M67,35.9 L66.57,38.2 M54.3,31.2 L54.65,32.6 M42,52 L42.34,54 L41.9,57 M72.7,58.1 L73.17,60.4 M78.2,77.3 L79.1,78.5" stroke="#704d3d" stroke-width=".34" fill="none"/>
+  </g>
+  ${figure(17.8,88.2,1.02,'#6f7b68')}${figure(25.7,90.9,.90,'#a14e42')}${figure(54.4,90.8,1.12,'#52676d')}${figure(92.7,89.9,1.01,'#a45e49')}${figure(95.6,90.4,.83,'#66594d')}
+  <path d="M0,90 Q10,91 22,94 Q43,95 65,93 Q92,92 110,91 L120,89 V100H0Z" fill="url(#${u}water)"/>
+  ${lmRiverLines(52,94.1,100,'#d4dfc7')}
+  <path d="M94,96.1 H108.5 L106,97.7 H97Z M97.3,95.1 H104 V96.1 H97.3Z" fill="#d8d5bb"/><path d="M99,95.1 H104" stroke="#a26a51" stroke-width=".32"/>`;
 }
 function lmTianmenArt(u){
   const rock='M9,91 L14,65 22,51 25,34 34,16 43,12 55,8 73,10 86,16 95,27 102,47 104,67 114,91 120,100 H0Z';
@@ -11902,6 +11970,130 @@ function lmCraneModel(){
   lmPeople(G,7,{z:3.27,x0:-2.5,x1:2.5,dz:.52,s:.54},'city',4);
   G.userData.bg='#a8c2d3';G.userData.cam={dist:12.65,y:2.52,yaw:.32,pitch:.235,fitWidth:5.55};return G;
 }
+/* 청기와 세 겹을 단청을 댄 원형 몸체와 백색 삼단 기단 위에 올린다. */
+function lmChinaTempleModel(){
+  const T=THREE,G=new T.Group(),box=lmChinaBox;
+  const marble=L3M('#e3ded1',{shininess:14}),edge=L3M('#eee8d9',{shininess:14}),joint=L3M('#bdb6a4',{shininess:7});
+  const red=L3M('#a04435',{shininess:17}),beam=L3M('#702e27'),gold=L3M('#c69748',{shininess:43,specular:'#7d632f'});
+  const teal=L3M('#3f7774',{shininess:17}),roofEdge=L3M('#203950',{shininess:16});
+  const tau=Math.PI*2;
+  l3Ground(G,5.3,L3TX.plaza(),'#d2c7b5',10);
+  const ring=(r,t,y,mat)=>{
+    const object=l3Add(G,new T.TorusGeometry(r,t,6,120),mat,0,y,0);object.rotation.x=-Math.PI/2;
+    return object;
+  };
+  const cylinder=(upper,lower,h,y,mat,sides=72)=>l3Add(G,new T.CylinderGeometry(upper,lower,h,sides),mat,0,y,0);
+  const rail=(radius,y,n,openAngle)=>{
+    const angles=Array.from({length:n},(_,i)=>tau*i/n).filter(a=>Math.abs(Math.sin(a))>=openAngle&&Math.abs(Math.cos(a))>=openAngle);
+    const geo=new T.BoxGeometry(.053,.19,.056),posts=new T.InstancedMesh(geo,edge,angles.length),o=new T.Object3D();
+    angles.forEach((angle,i)=>{
+      o.rotation.y=angle;o.position.set(Math.sin(angle)*radius,y+.094,Math.cos(angle)*radius);
+      o.updateMatrix();posts.setMatrixAt(i,o.matrix);
+    });
+    G.add(posts);
+    for(let j=0;j<4;j++){
+      const gap=Math.asin(openAngle),start=j*Math.PI/2+gap,sweep=Math.PI/2-2*gap;
+      for(const [h,t] of [[.033,.015],[.145,.025]]){
+        const part=l3Add(G,new T.TorusGeometry(radius,t,6,20,sweep),edge,0,y+h,0);
+        part.rotation.x=Math.PI/2;part.rotation.z=start;
+      }
+    }
+  };
+  for(let i=0;i<3;i++){
+    const r=2.82-i*.43,y=i*.258;
+    cylinder(r,r+.036,.252,y+.126,marble);
+    cylinder(r+.026,r+.034,.037,y+.017,joint);
+    cylinder(r+.026,r+.014,.044,y+.245,edge);
+    ring(r-.045,.014,y+.248,marble);
+    rail(r-.062,y+.272,72-i*8,.205+i*.018);
+  }
+  const stair=new T.Group();G.add(stair);
+  for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
+    const group=new T.Group();group.rotation.y=a;stair.add(group);
+    for(let flight=0;flight<3;flight++){
+      const r=2.82-flight*.43,y=flight*.258,front=r+.36,rear=r-.12,w=1.12-flight*.076;
+      for(let k=0;k<6;k++){
+        const h=(k+1)*.043,z=front+(rear-front)*k/5;
+        box(group,0,y+h*.5,z,w,h,.109,k%2?marble:edge);
+      }
+      for(const side of [-1,1]){
+        lmChinaCurve(group,[[side*(w/2+.025),y+.065,front+.048],[side*(w/2+.025),y+.180,r+.135],[side*(w/2+.025),y+.315,rear-.055]],.036,edge);
+        box(group,side*(w/2+.025),y+.068,front+.049,.067,.129,.082,edge);
+      }
+      if(a===0){
+        const slope=box(group,0,y+.146,r+.12,.235,.025,.54,joint);slope.rotation.x=.48;
+        lmChinaCurve(group,[[-.066,y+.205,front-.097],[.036,y+.226,front-.163],[-.016,y+.267,front-.243],[.055,y+.29,front-.29]],.013,edge);
+      }
+    }
+  }
+  const lattice=s3Tex('lmTempleLattice3',192,128,(g,w,h)=>{
+    g.fillStyle='#592d26';g.fillRect(0,0,w,h);
+    for(let i=0;i<4;i++){
+      const x=i*w/4;
+      g.fillStyle='#893c2e';g.fillRect(x+3,3,w/4-6,h-6);
+      g.fillStyle='#46332c';g.fillRect(x+7,11,w/4-14,h*.58);
+      g.strokeStyle='#b4814c';g.lineWidth=1.4;
+      for(let j=0;j<6;j++){
+        g.beginPath();g.moveTo(x+7,15+j*11);g.lineTo(x+w/4-7,15+j*11);g.stroke();
+      }
+      for(let j=0;j<4;j++){
+        g.beginPath();g.moveTo(x+10+j*8,11);g.lineTo(x+10+j*8,h*.67);g.stroke();
+      }
+      g.strokeStyle='#b77447';g.strokeRect(x+6,h*.74,w/4-12,h*.18);
+    }
+  });
+  lattice.wrapS=T.RepeatWrapping;
+  const decorated=L3M('#f3d6b0',{map:L3W(lattice,7,1),shininess:10});
+  const drum=(r,base,top,n,main=false)=>{
+    const h=top-base;
+    cylinder(r*.934,r*.96,h,(base+top)/2,main?decorated:red);
+    for(let i=0;i<n;i++){
+      const a=i/n*tau,z=Math.cos(a)*r,x=Math.sin(a)*r;
+      l3Add(G,new T.CylinderGeometry(main?.046:.031,main?.050:.032,h+.012,9),red,x,(base+top)/2,z);
+      if(main)l3Add(G,new T.CylinderGeometry(.058,.059,.044,10),edge,x,base+.021,z);
+      const bracket=box(G,x,top-.056,z,.072,.076,.142,i%2?teal:beam);bracket.rotation.y=a;
+    }
+    cylinder(r+.084,r+.085,.078,top-.014,beam);
+    cylinder(r+.097,r+.099,.035,top+.025,teal);
+    ring(r+.097,.012,top+.044,gold);
+  };
+  const roof=(eave,end,base,top)=>{
+    const profile=[];
+    for(let i=0;i<=24;i++){
+      const u=i/24,r=eave+(end-eave)*u,y=base+(top-base)*(.24*u+.76*u*u);
+      profile.push([r,y]);
+    }
+    const geo=l3Lathe(profile,168),pos=geo.attributes.position,colors=new Float32Array(pos.count*3);
+    const c=new T.Color();
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),z=pos.getZ(i),y=pos.getY(i),angle=Math.atan2(x,z)+tau;
+      const wave=Math.pow(.5+.5*Math.cos(angle*56),1.4),t=(y-base)/(top-base);
+      const weather=(Math.sin(y*125+angle*6)+Math.sin(angle*9+y*27))*.012;
+      const radius=Math.sqrt(x*x+z*z),ridge=.0035*wave*Math.min(1,radius*3);
+      pos.setXYZ(i,x*(1+ridge),y+ridge,z*(1+ridge));
+      c.setHSL(.595+weather*.12,.53,.235+.085*wave+.041*(1-t)+weather);
+      c.toArray(colors,i*3);
+    }
+    geo.computeVertexNormals();geo.setAttribute('color',new T.BufferAttribute(colors,3));
+    l3Add(G,geo,L3M('#fff',{vertexColors:true,shininess:38,specular:'#405d75',side:T.DoubleSide}));
+    cylinder(eave,eave-.026,.047,base-.017,roofEdge);
+    cylinder(eave-.118,eave-.081,.066,base-.054,beam);
+    ring(eave,.012,base+.005,gold);
+  };
+  drum(1.39,.781,1.68,28,true);roof(1.87,1.226,1.736,2.125);
+  drum(1.18,2.073,2.29,22);roof(1.55,.963,2.344,2.689);
+  drum(.906,2.641,2.826,18);roof(1.225,.069,2.878,3.672);
+  cylinder(.063,.15,.089,3.706,gold);
+  cylinder(.049,.064,.085,3.779,gold);
+  const finial=l3Add(G,new T.SphereGeometry(.105,30,18),gold,0,3.912,0);finial.scale.y=1.11;
+  cylinder(.008,.026,.070,4.048,gold,10);
+  for(const [x,z,k] of [[-3.65,-2.3,1.1],[3.7,-2.4,1.06],[-3.35,.36,.82],[3.32,.52,.78],[-1.95,-3.82,.9],[1.86,-3.85,.92]]){
+    lmTree(G,x,z,'cnpine',k);
+  }
+  lmPeople(G,6,{z:3.88,x0:-2.3,x1:2.3,dz:.28,s:.47},'city',9);
+  G.userData.bg='#a5c5dd';G.userData.cam={dist:12.45,y:1.78,yaw:.27,pitch:.24,lim:2.9,sway:.12,fitWidth:6.1};
+  return G;
+}
 Object.assign(LM3,{
  greatwall(){const T=THREE,G=new T.Group();l3Ground(G,3.4,L3TX.lawn(),'#ffffff',8);G.add(cnWall3(3.3));G.userData.cam={dist:10,y:1};return G;},
  forbidden(){const T=THREE,G=new T.Group();l3Ground(G,3.4,L3TX.plaza(),'#d8d0c0',8);const y0=cnTerr(G,4.2,2.8,3,.22);
@@ -11910,13 +12102,7 @@ Object.assign(LM3,{
   const r1=cnRoof(4.2,2.5,.5);r1.position.y=1.02;H.add(r1);l3Add(H,new T.BoxGeometry(2.4,.32,1.1),CNR(),0,1.45,0);l3Add(H,new T.BoxGeometry(2.5,.08,1.2),dan,0,1.62,0);const r2=cnRoof(3.6,2.0,.75,'#e8b030',{ridge:.42});r2.position.y=1.64;H.add(r2);
   l3Add(H,new T.BoxGeometry(.5,.2,.04),L3M('#1a3a6a'),0,1.4,.57);for(const s of[-1,1]){const m=l3Add(G,new T.BoxGeometry(.1,.1,.1),CNY(),s*.6,y0+.04,1.5);l3Add(G,new T.SphereGeometry(.09,10,8),L3M('#c8a050'),s*.6,y0+.16,1.5);}
   G.userData.cam={dist:11,y:1.5};return G;},
- temple(){const T=THREE,G=new T.Group();l3Ground(G,3.4,L3TX.plaza(),'#d8d0c0',8);const m=CNM();let y=0;
-  for(let i=0;i<3;i++){l3Add(G,new T.CylinderGeometry(2.3-i*.45,2.35-i*.45,.22,48),m,0,y+.11,0);const n=40-i*8;for(let j=0;j<n;j++){const a=j/n*Math.PI*2,r=2.3-i*.45-.04;l3Add(G,new T.BoxGeometry(.04,.14,.04),m,Math.cos(a)*r,y+.29,Math.sin(a)*r);}y+=.22;}
-  const bl=L3M('#2a5aa8',{shininess:80,specular:'#4466aa'}),rd=CNR(),gd=L3M('#e8b030',{shininess:90});
-  const tier=(r,h,ry,rr)=>{const c=l3Add(G,new T.CylinderGeometry(r,r,h,32,1,true),rd,0,y+h/2,0);for(let j=0;j<16;j++){const a=j/16*Math.PI*2;l3Add(G,new T.CylinderGeometry(.03,.03,h,6),gd,Math.cos(a)*(r+.01),y+h/2,Math.sin(a)*(r+.01));}y+=h;
-    const rf=l3Add(G,new T.CylinderGeometry(rr*.2,rr,ry,40),bl,0,y+ry/2,0);l3Add(G,new T.TorusGeometry(rr,.025,6,40),gd,0,y,0).rotation.x=Math.PI/2;y+=ry*.55;};
-  tier(.95,.5,.32,1.45);tier(.78,.34,.32,1.2);tier(.6,.3,.5,.95);l3Add(G,new T.CylinderGeometry(.04,.06,.3,10),gd,0,y+.1,0);l3Add(G,new T.SphereGeometry(.13,16,12),gd,0,y+.32,0);
-  G.userData.cam={dist:10,y:1.4};return G;},
+ temple:lmChinaTempleModel,
  terracotta(){const T=THREE,G=new T.Group();l3Ground(G,3.4,L3TX.plaza(),'#b8a888',8);
   l3Add(G,new T.BoxGeometry(5,.04,3.4),L3M('#8a6a4a'),0,.02,0);for(const z of[-.85,.15,1.15])l3Add(G,new T.BoxGeometry(4.6,.3,.18),L3M('#a8865e'),0,.15,z-.5);
   // v337 병마용 병사 다시: 비늘 갑옷 무늬 · 전포 · 각반·네모 신 · 어깨 갑편 · 목도리 · 얼굴(눈·눈썹·콧수염) · 오른쪽으로 묶은 상투 · 창(극)
@@ -12144,7 +12330,7 @@ function lmDress(G,id){const T=THREE,TX=L3TX;
   case 'seokgul':lmCandles(G,9,1.45,0,.25,Math.PI-.25);lmCandles(G,5,1.85,0,.5,Math.PI-.5);break;
   case 'greatwall':lmYard(G,{r:3.45,w:1.4,tex:TX.lawn(),tree:'cnpine',tn:16,ts:1.5,gap:.0});lmBirds(G,4,3.6,3.4);break;
   case 'forbidden':lmYard(G,{r:3.5,tex:TX.plaza(),col:'#d8d0c0',lamp:'red',tree:'cnpine',ppl:'city',pn:10,path:1,ts:1.4});lmBirds(G,4,3.8,3.6);break;
-  case 'temple':lmYard(G,{r:3.5,tex:TX.plaza(),col:'#d8d0c0',lamp:'red',tree:'cnpine',ppl:'city',pn:10,path:1,ts:1.5});lmBirds(G,5,3.8,3.6,'#f6f6f6');break;
+  case 'temple':break;
   case 'terracotta':case 'mogao':case 'leshan':case 'yellowcrane':case 'tianmen':case 'lijiang':case 'pearl':break;
   case 'tokyotower':{lmYard(G,{r:3.5,tex:TX.plaza(),col:'#c6c4be',lamp:'st',tree:'sakura',ppl:'city',pn:10,path:1});lmPetals(G,24,4.6,2.4);
     for(const y of[.6,1.2,1.8,2.4,3,3.6,4.2,4.8])lampFx(G,0,y,0,{c:'#ff9040',pool:.01,h:.55+(5-y)*.12,r:.01});lmBirds(G,4,4,3.4,'#7a7a84');break;}
