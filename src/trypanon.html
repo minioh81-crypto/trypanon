@@ -2626,7 +2626,7 @@ const tbFxTxt=f=>`${LMFX[f[0]]} +${+(f[1]*100*colK()).toFixed(1)}%`;
 const lmAdd=k=>LANDMARKS.reduce((a,l)=>a+(l.fx===k&&lmDone(l.id)?l.v*colK():0),0);
 const lmEff=l=>`${LMFX[l.fx]} +${+(l.v*100).toFixed(1)}%${l.fx==='extra'?'p':''}`;
 /* 출발점 또는 해저면에서 내려간 깊이. 해상 원정의 물 블록은 제외한다. */
-const LM_DEPTH=[150,400],LM_RATE={normal:[.024,.032],hard:[.016,.022]};
+const LM_DEPTH=[150,350],LM_RATE={normal:[.026,.036],hard:[.018,.025]};
 const lmRates=()=>LM_RATE[S.mode==='hard'?'hard':'normal'];
 const lmChance=depth=>depth<LM_DEPTH[0]?0:lmRates()[depth<LM_DEPTH[1]?0:1];
 const lmDepthText=r=>r.t==='sea'?`해저 아래 ${LM_DEPTH[0]}m 이상`:`출발점에서 ${LM_DEPTH[0]}m 이상`;
