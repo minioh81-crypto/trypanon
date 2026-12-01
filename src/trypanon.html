@@ -1183,6 +1183,26 @@ S.char=Object.assign({},DEFCHAR_,S.char||{});S.ex=Object.assign({active:null,dig
     if(refund)S.money=(S.money||0)+refund;
   }
 }
+/* 내 땅에서 삭제된 펫은 각 배치·보관 기록의 구매가를 한 번 돌려준다. */
+if(S.land){
+  const land=S.land,retired=new Map([['squirrel',2000],['hedgehog',2400],['sheep',2500],
+    ['fox',3000],['penguin',3000],['dragon',12000]]);
+  let refund=0;
+  for(const [tile,id] of Object.entries(land.tiles||{})){
+    if(!retired.has(id))continue;
+    refund+=retired.get(id);
+    delete land.tiles[tile];
+    if(land.rot)delete land.rot[tile];
+  }
+  const indoorKeys=new Set([...Object.keys(land.furn||{}),...Object.keys(land.pos||{}),...Object.keys(land.fl||{})]);
+  for(const key of indoorKeys){
+    const id=key.split('#')[0];
+    if(!retired.has(id))continue;
+    if(land.furn?.[key])refund+=retired.get(id);
+    for(const field of ['furn','pos','fl'])if(land[field])delete land[field][key];
+  }
+  if(refund)S.money=(S.money||0)+refund;
+}
 S.mode=S.mode||'normal';S.part=S.part||1;
 // 빠진 원정지(자오·반다이·아사마)에 걸린 저장 정리
 if(S.ex.active&&!REG.some(r=>r.id===S.ex.active))S.ex.active=null;if(S.evt&&!REG.some(r=>r.id===S.evt.rid))S.evt=null;
@@ -6408,8 +6428,6 @@ const charG=(c,o)=>isSG(c.sex)?sgSVG(c,o||{}):isCNH(c.sex)?cnGenSVG(c,o||{}):isJ
 if(window.__expose){window.__kimEvent=()=>kimEvent();window.__charG=charG;window.__OPT=OPT;setTimeout(()=>{try{window.__animal3=animal3;window.__animPose=animPose;window.__yiEvent=yiEvent;window.SND=SND;window.__grandY=grandYangban;window.__L3=L3;window.__boreDps=boreDps;window.__expDps=expDps;}catch(e){}},0);}
 const fig=(c,x,y,h,o={})=>{const s=h/172;return `<g transform="translate(${(x-50*s).toFixed(1)},${(y-172*s).toFixed(1)}) scale(${s.toFixed(3)})">${charG(c,o)}</g>`;};
 const ME=()=>Object.assign({},DEFCHAR,S.char||{});
-// animals open per mode: normal 5, hard 5 (the other 5 species are retired; owned ones keep working)
-const PETMODE={normal:['dog','cat','rabbit','chick','panda'],hard:['fox','penguin','bear','dragon','unicorn']};
 const petOpen=k=>true; // all pets are open for now (quality review)
 const sexVis=o=>true; // all heroes are open for now (quality review)
 const MOM={sex:'f',skin:0,hair:'noble',hcol:5,eyes:'smile',body:'normal',hat:'none',outfit:'apron',item:'envelope'};
@@ -7393,7 +7411,7 @@ const LITEM=[
  {id:'tree',n:'소나무',p:200},{id:'cherry',n:'벚나무',p:500},{id:'flower',n:'꽃밭',p:150},{id:'veg',n:'텃밭',p:300},
  {id:'pond',n:'연못',p:800},{id:'cairn',n:'오층 석탑',p:1500},{id:'bench',n:'벤치',p:250},{id:'lamp',n:'가로등',p:300},{id:'fountain',n:'분수',p:2500},{id:'dog',n:'강아지',p:1800},{id:'cat',n:'고양이',p:1800},
  {id:'bbq',n:'바비큐 그릴',p:3500},{id:'campfire',n:'캠프파이어',p:1200},{id:'campchair',n:'캠핑 의자',p:900},{id:'car',n:'스포츠카',p:80000},{id:'monument',n:'드릴 기념비',p:5000},{id:'museum',n:'유물 전시관',p:10000,get fx(){return '화석 발견 +'+MUSEUMP()+'%';}},
- {id:'chick',n:'병아리',p:1500},{id:'rabbit',n:'토끼',p:2200},{id:'squirrel',n:'다람쥐',p:2000},{id:'hedgehog',n:'고슴도치',p:2400},{id:'sheep',n:'양',p:2500},{id:'fox',n:'여우',p:3000},{id:'penguin',n:'펭귄',p:3000},{id:'bear',n:'곰',p:3500},{id:'panda',n:'판다',p:4000},{id:'dragon',n:'드래곤',p:12000},{id:'unicorn',n:'유니콘',p:15000}];
+ {id:'chick',n:'병아리',p:1500},{id:'rabbit',n:'토끼',p:2200},{id:'bear',n:'곰',p:3500},{id:'panda',n:'판다',p:4000},{id:'unicorn',n:'유니콘',p:15000}];
 // 일본 무대 전용 땅 아이템 (한국 집·박물관·석탑은 일본에서 숨김)
 const LITEM_JP=[{id:'house_mk',n:'민카 (초가 농가)',p:15000,house:1,off:1,jp:1},{id:'house_mc',n:'마치야 (상가)',p:60000,house:1,off:2,jp:1},{id:'house_bk',n:'사무라이 저택',p:150000,house:1,off:3,jp:1},{id:'house_ry',n:'료칸 (여관)',p:400000,house:1,off:4,jp:1},{id:'house_sr',n:'성 (시로)',p:900000,house:1,off:5,jp:1},
  {id:'jinja',n:'신사',p:10000,jp:1,get fx(){return '화석 발견 +'+MUSEUMP()+'% · 천재지변 피해 −30%';}},{id:'azuchi',n:'아즈치성',p:10000,jp:1,req:'sword:azuchi',fx:'육상 원정 재료 +5% · 옷장에서 아즈치성을 먼저 구매'},{id:'torii',n:'도리이',p:1200,jp:1},{id:'toro',n:'석등',p:600,jp:1}];
@@ -7410,7 +7428,7 @@ const litemVis=i=>isCN?!i.kr&&!i.jp:isJP?!i.kr&&!i.cn:!i.jp&&!i.cn;
 const isMus=v=>v==='museum'||v==='jinja'||v==='miao';
 const FURN=[
  {id:'rug',n:'러그',p:400},{id:'bed',n:'침대',p:800},{id:'desk',n:'책상',p:500},{id:'sofa',n:'소파',p:1200},{id:'tv',n:'TV',p:1500},
- {id:'shelf',n:'책장',p:700},{id:'plant',n:'화분',p:200},{id:'case',n:'유물 진열장',p:3000},{id:'frame',n:'화석 액자',p:2000},{id:'tank',n:'어항',p:2500},{id:'fridge',n:'냉장고',p:3000},{id:'kimchi',n:'김치냉장고',p:2800},{id:'styler',n:'스타일러',p:3500},{id:'aircon',n:'에어컨',p:3200},{id:'washer',n:'세탁기',p:2500},{id:'wardrobe',n:'옷장',p:2000},{id:'robot',n:'로봇청소기',p:2200},{id:'toilet',n:'비데 변기',p:1800},{id:'basin',n:'세면대',p:1400},{id:'shower',n:'샤워 부스',p:2600},{id:'sinkU',n:'ㄷ자 싱크대',p:4800},{id:'sinkL',n:'ㄴ자 싱크대',p:3800},{id:'island',n:'아일랜드 식탁',p:3000},{id:'table4',n:'4인 식탁',p:2400},{id:'shoe',n:'신발장',p:900},{id:'purifier',n:'공기청정기',p:1600},{id:'dryer',n:'건조기',p:2600},{id:'dog',n:'강아지',p:1800},{id:'cat',n:'고양이',p:1800},{id:'chick',n:'병아리',p:1500},{id:'rabbit',n:'토끼',p:2200},{id:'squirrel',n:'다람쥐',p:2000},{id:'hedgehog',n:'고슴도치',p:2400},{id:'sheep',n:'양',p:2500},{id:'fox',n:'여우',p:3000},{id:'penguin',n:'펭귄',p:3000},{id:'bear',n:'곰',p:3500},{id:'panda',n:'판다',p:4000},{id:'dragon',n:'드래곤',p:12000},{id:'unicorn',n:'유니콘',p:15000}];
+ {id:'shelf',n:'책장',p:700},{id:'plant',n:'화분',p:200},{id:'case',n:'유물 진열장',p:3000},{id:'frame',n:'화석 액자',p:2000},{id:'tank',n:'어항',p:2500},{id:'fridge',n:'냉장고',p:3000},{id:'kimchi',n:'김치냉장고',p:2800},{id:'styler',n:'스타일러',p:3500},{id:'aircon',n:'에어컨',p:3200},{id:'washer',n:'세탁기',p:2500},{id:'wardrobe',n:'옷장',p:2000},{id:'robot',n:'로봇청소기',p:2200},{id:'toilet',n:'비데 변기',p:1800},{id:'basin',n:'세면대',p:1400},{id:'shower',n:'샤워 부스',p:2600},{id:'sinkU',n:'ㄷ자 싱크대',p:4800},{id:'sinkL',n:'ㄴ자 싱크대',p:3800},{id:'island',n:'아일랜드 식탁',p:3000},{id:'table4',n:'4인 식탁',p:2400},{id:'shoe',n:'신발장',p:900},{id:'purifier',n:'공기청정기',p:1600},{id:'dryer',n:'건조기',p:2600},{id:'dog',n:'강아지',p:1800},{id:'cat',n:'고양이',p:1800},{id:'chick',n:'병아리',p:1500},{id:'rabbit',n:'토끼',p:2200},{id:'bear',n:'곰',p:3500},{id:'panda',n:'판다',p:4000},{id:'unicorn',n:'유니콘',p:15000}];
 const landOf=()=>{S.land=S.land||{lv:1,tiles:{},furn:{}};return S.land;};
 const landSize=()=>LAND_SIZE[landOf().lv-1];
 const BIG={house_sy:2,house_tl:2,house_sk:2,house_yl:3,house_gg:3,miao:3,greatwall:4,hwaseong:4,house_mk:2,house_mc:2,house_bk:2,house_ry:3,house_sr:3,jinja:3,azuchi:4,house_v:3,house_s:2,house_h:2,house_b:2,house_d:2,house_y:3,museum:3,pond:2,fountain:2},BIGS={house_sy:1.75,house_tl:1.75,house_sk:1.75,house_yl:2.5,house_gg:2.5,miao:2.5,greatwall:2.5,hwaseong:1,house_mk:1.75,house_mc:1.75,house_bk:1.75,house_ry:2.5,house_sr:2.5,jinja:2.5,azuchi:2.5,house_v:1,house_s:1.75,house_h:1.75,house_b:1.7,house_d:1.7,house_y:1,museum:1,pond:2,fountain:1.75},GRAND={house_y:1,museum:1,hwaseong:1};
@@ -7938,7 +7956,7 @@ const ANS={
  polar:{n:'북극곰',f:'#f7f5ef',l:'#ffffff',d:'#b8b4a8',ear:'round',acc:'scarfW',accC:'#d62a2a',nose:'#1c1c22',polar:1},
  capy:{n:'카피바라',f:'#a8703c',l:'#c08a56',d:'#5a3a1e',ear:'capy',capy:1,legC:'#6a4426',nose:'#3a2414'},
  capyb:{n:'카피바라 & 아기',f:'#a8703c',l:'#c08a56',d:'#5a3a1e',ear:'capy',capy:1,baby:1,legC:'#6a4426',nose:'#3a2414'}};
-const PETK=['dog','cat','rabbit','fox','panda','raccoon','bear','dragon','chick','penguin','unicorn','sheep','squirrel','hedgehog','turtle'];
+const PETK=['dog','cat','rabbit','panda','raccoon','bear','chick','unicorn','turtle'];
 const isPetId=id=>PETK.includes(id);
 
 // 3D chibi animal facing +z, feet at y=0, ~0.5 tall. Returns group with userData.legs/body/head for animation
@@ -12466,7 +12484,7 @@ function landClick(e){const L0=landOf();
 $('#landView').addEventListener('click',landClick);
 
 // ---------------- interior (grid placement) ----------------
-const FDEF={rug:{w:3,d:2,flat:1},bed:{w:2,d:3},sofa:{w:2,d:1},desk:{w:2,d:1},tv:{w:2,d:1},shelf:{w:1,d:1},plant:{w:1,d:1},case:{w:1,d:2},frame:{wall:1},tank:{w:2,d:1},fridge:{w:1,d:1},kimchi:{w:1,d:1},styler:{w:1,d:1},aircon:{w:1,d:1},washer:{w:1,d:1},wardrobe:{w:2,d:1},robot:{w:1,d:1},toilet:{w:1,d:1},basin:{w:1,d:1},shower:{w:1,d:1},sinkU:{w:3,d:2},sinkL:{w:3,d:2},island:{w:2,d:1},table4:{w:2,d:2},shoe:{w:1,d:1},purifier:{w:1,d:1},dryer:{w:1,d:1},dog:{w:1,d:1},cat:{w:1,d:1},chick:{w:1,d:1},rabbit:{w:1,d:1},turtle:{w:1,d:1},squirrel:{w:1,d:1},hedgehog:{w:1,d:1},sheep:{w:1,d:1},raccoon:{w:1,d:1},fox:{w:1,d:1},penguin:{w:1,d:1},bear:{w:1,d:1},panda:{w:1,d:1},dragon:{w:1,d:1},unicorn:{w:1,d:1}};
+const FDEF={rug:{w:3,d:2,flat:1},bed:{w:2,d:3},sofa:{w:2,d:1},desk:{w:2,d:1},tv:{w:2,d:1},shelf:{w:1,d:1},plant:{w:1,d:1},case:{w:1,d:2},frame:{wall:1},tank:{w:2,d:1},fridge:{w:1,d:1},kimchi:{w:1,d:1},styler:{w:1,d:1},aircon:{w:1,d:1},washer:{w:1,d:1},wardrobe:{w:2,d:1},robot:{w:1,d:1},toilet:{w:1,d:1},basin:{w:1,d:1},shower:{w:1,d:1},sinkU:{w:3,d:2},sinkL:{w:3,d:2},island:{w:2,d:1},table4:{w:2,d:2},shoe:{w:1,d:1},purifier:{w:1,d:1},dryer:{w:1,d:1},dog:{w:1,d:1},cat:{w:1,d:1},chick:{w:1,d:1},rabbit:{w:1,d:1},turtle:{w:1,d:1},raccoon:{w:1,d:1},bear:{w:1,d:1},panda:{w:1,d:1},unicorn:{w:1,d:1}};
 const bid=id=>String(id).split('#')[0],FD=id=>FDEF[bid(id)],FMAX=id=>id==='frame'?1:2,fCopies=id=>[id,id+'#2'].slice(0,FMAX(id));
 const FDEFPOS={rug:[2,2],bed:[0,3],sofa:[2,4],desk:[4,0],tv:[2,0],shelf:[5,2],plant:[1,0],case:[0,0],frame:[3.5,0]};
 let roomPick=null,roomFloor=0;
