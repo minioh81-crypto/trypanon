@@ -3318,7 +3318,7 @@ ChatGPT Codex가 작업하고 Claude가 확인·수정해 출시했다.
 
 ## 대기 — 일본·중국 랜드마크 10곳 보정 (Codex)
 
-- 삿포르 시계탑은 2D와 3D 지붕을 받치는 몸체와 처마를 연결했다. 구마모토성 2D 소천수에는 이어지는 석축을 만들고, 금각사 2D는 지붕·기단과 흐린 수면 반사를 다시 그렸다. [삿포르 관광](https://visit.sapporo.travel/discover/art-culture/sapporo-clock-tower/) · [구마모토성](https://castle.kumamoto-guide.jp/en/about/) · [교토 관광](https://kyoto.travel/en/destinations/kinkakuji-temple-the-golden-pavilion/)
+- 삿포르 시계탑은 2D와 3D 지붕을 받치는 몸체와 처마를 연결했다. 구마모토성 2D 소천수에는 이어지는 석축을 만들었다. 대천수 용마루의 장식도 지붕에 이어지게 배치했다. 금각사 2D는 지붕·기단과 흐린 수면 반사를 다시 그렸다. [삿포르 관광](https://visit.sapporo.travel/discover/art-culture/sapporo-clock-tower/) · [구마모토성](https://castle.kumamoto-guide.jp/en/about/) · [교토 관광](https://kyoto.travel/en/destinations/kinkakuji-temple-the-golden-pavilion/)
 - 천단 기년전 2D는 세 겹 짙은 청기와, 금 보주 받침과 둥근 삼단 기단을 그렸다. [유네스코 천단](https://whc.unesco.org/en/list/881)
 - 막고굴은 사암층과 굴 입구, 붉은 9층 누각을 2D와 3D로 다시 만들었다. 러산 대불은 붉은 암벽 안의 좌불과 무릎 위 손, 강가 계단을 다시 표현했다. [둔황연구원](https://www.dha.ac.cn/info/1425/3648.htm) · [유네스코 러산 대불](https://whc.unesco.org/en/list/779/)
 - 톈먼산은 절벽을 실제로 관통하는 암문과 가파른 계단, 구이린 리강은 양쪽의 비대칭 카르스트 봉우리와 대나무 뗏목, 수면 반사를 2D와 3D로 만들었다. [후난성 톈먼산](https://whhlyt.hunan.gov.cn/whhlyt/english/Tourism/5AScenicAreas/202206/t20220608_25435436.html) · [유네스코 구이린 카르스트](https://whc.unesco.org/en/list/1248/maps)
