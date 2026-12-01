@@ -3022,6 +3022,46 @@ function gwangalliArt(u){
   ${[[8,97.2,.85],[42,97.5,.83],[80,95.7,.79],[111,92.2,.75]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-11.5L2.5-12.3" fill="none" stroke="#495e6b" stroke-width=".53"/><path d="M1.4-11.9h3.1" stroke="#e8e2c9" stroke-width=".66"/></g>`).join('')}
   ${beachRow}`;
 }
+function lmKinkakuArt(u){
+  const level=(x,y,w,h,dark,cols)=>{
+    const k=dark?'#e0cdb4':`url(#${u}gold)`;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k}"/>
+      ${Array.from({length:cols},(_,i)=>{const a=x+1.3+i*(w-2.5)/cols,b=(w-2.8)/cols;return `<rect x="${a}" y="${y+.85}" width="${b*.73}" height="${h-1.6}" fill="${dark?'#6e564a':'#b5823a'}" stroke="${dark?'#9b7459':'#e9c572'}" stroke-width=".34"/>
+        <path d="M ${a+b*.36},${y+1} V ${y+h-.8} M ${a},${y+h*.48} h ${b*.73}" stroke="${dark?'#e6ccb1':'#e0b653'}" stroke-width=".29"/>`;}).join('')}
+      <path d="M ${x-.45},${y+h-.5} H ${x+w+.45}" stroke="${dark?'#7f5844':'#b78842'}" stroke-width=".85"/>`;
+  };
+  const roof=(x,y,w,r)=>{
+    const cy=y+r,b=x+w;
+    return `<path d="M ${x},${cy+.55} Q ${x+8},${cy+.1} ${x+w*.19},${y+1} Q60,${y-1} ${b-w*.19},${y+1} Q ${b-8},${cy+.1} ${b},${cy+.55} Q60,${cy+2.65} ${x},${cy+.55}Z" fill="url(#${u}roof)" stroke="#363b39" stroke-width=".57"/>
+      <path d="M ${x},${cy+.62} Q60,${cy+2.8} ${b},${cy+.62}" fill="none" stroke="#8f7758" stroke-width=".62"/>
+      ${Array.from({length:18},(_,i)=>{const t=i/17;return `<path d="M ${x+w*(.20+t*.60)},${y+1.3} L ${x+w*(.035+t*.93)},${cy+.68}" stroke="#ae9b80" stroke-width=".25" opacity=".45"/>`;}).join('')}`;
+  };
+  const pavilion=`<path d="M24,60 L30,56 H88 L97,60 93,63 H28Z" fill="#807263"/>
+    <path d="M30,58 H91 L94,60 H27Z" fill="#b29d7d"/>
+    ${level(31,45.8,57,12.4,true,10)}${roof(24,38.8,72,6.2)}
+    ${level(34.8,32.8,51.2,11.25,false,8)}${roof(28.8,26.4,63,5.6)}
+    ${level(42.2,21.8,35.3,9.25,false,5)}${roof(35,14.3,50,7)}
+    <path d="M58.8,15.4 V13.5 L61,12.7 61.2,11.7 63.6,11.3 62.7,10.55 61.2,10 60.8,8.6 59.9,9.7 58.2,9.7 56.3,8.3 56.5,10.25 58.8,12.3 58,13.2 57.9,15.4Z" fill="#d5a543" stroke="#a9823c" stroke-width=".35"/>`;
+  const water='M0,55 Q24,55 31,62 Q53,63 72,63 Q102,61 120,54 V100H0Z';
+  return `<defs>${LG_(u+'gold',['#ba8847','#efd18b','#c69344'],1,0)}${LG_(u+'roof',['#82776a','#565653','#333c3c'])}${LG_(u+'water',['#627d69','#597a72','#376a6e'])}
+    <clipPath id="${u}pond"><path d="${water}"/></clipPath>
+    <g id="${u}refl">${pavilion}</g></defs>
+    ${lmSky(u,'#7caece','#bfdbd4','#e2dfbd')}
+    <path d="M0,31 Q19,24 32,29 Q66,15 79,26 Q103,21 120,32 V65H0Z" fill="#779984"/>
+    <path d="M0,37 Q21,27 43,36 Q62,29 83,35 Q108,25 120,31 V69H0Z" fill="#52765e"/>
+    ${[[2,56,.85],[9,54,1.6],[18,56,1.31],[23,60,.78],[95,57,1.25],[105,55,1.46],[113,58,.97]].map(([x,y,s])=>lmPine(x,y,s,'#365e48')).join('')}
+    <path d="M0,54 Q19,54 31,61 Q58,55 83,58 Q103,59 120,52 V71H0Z" fill="#9a9975"/>
+    <path d="${water}" fill="url(#${u}water)"/>
+    <g clip-path="url(#${u}pond)">
+      ${[[64.3,3.2,-.8,.27],[68.9,2.6,.8,.25],[73.3,3.5,-1.4,.22],[78.5,3.1,1.15,.20],[83.1,3.1,-.8,.16],[88.6,2.8,1.3,.12],[93.3,2,-1.18,.075]].map(([y,h,x,alpha],i)=>`<svg x="0" y="${y}" width="120" height="${h}" viewBox="0 ${y} 120 ${h}" opacity="${alpha}" overflow="hidden"><use href="#${u}refl" transform="translate(${x},106) scale(1,-.70)"/></svg>`).join('')}
+    </g>
+    <path d="M0,63 Q60,59 120,68 M0,69 Q56,66 120,73 M0,77 Q65,73 120,81 M0,86 Q53,82 120,91 M0,94 Q54,90 120,97" fill="none" stroke="#55766a" stroke-width="1.45" opacity=".68"/>
+    ${lmRiverLines(65,65,100,'#e1eed4')}
+    <use href="#${u}refl"/>
+    <path d="M22,62.8 Q58,66 99,62.2" fill="none" stroke="#d1d4ab" stroke-width=".58"/>
+    <path d="M8,75 Q14,71 19,73 Q23,70 28,74 L24,77 Q13,78 8,75Z M93,82 Q100,78 108,80 L114,82 Q104,85 93,82Z" fill="#8e9478"/>
+    ${lmPine(16,75,.68,'#48684c')}${lmPine(105,82,.76,'#43664d')}`;
+}
 const LMART={
  // ===== 중국 랜드마크 2D (120×100) =====
  greatwall:u=>{const W=(pts)=>pts.map(([x,y],i)=>(i?'L':'M')+x+','+y).join('');const ridge=[[0,74],[14,64],[26,70],[40,52],[54,58],[66,44],[80,50],[94,36],[108,40],[120,30]];
@@ -3166,14 +3206,7 @@ const LMART={
   <defs>${LG_(u+'tr',['#ff6a3a','#e8381e','#b8200e'],1,0)}</defs>
   ${(()=>{const seg=(y0,y1,w0,w1,red)=>{const p=`M${60-w0},${y0} L${60-w1},${y1} H${60+w1} L${60+w0},${y0}Z`;let x='';for(let k=0;k<3;k++){const a=y0+(y1-y0)*k/3,b=y0+(y1-y0)*(k+1)/3,wa=w0+(w1-w0)*k/3,wb=w0+(w1-w0)*(k+1)/3;x+=`M${60-wa},${a} L${60+wb},${b} M${60+wa},${a} L${60-wb},${b}`;}return `<path d="${p}" fill="none" stroke="${red?'#e8381e':'#f4f4f0'}" stroke-width="1.3"/><path d="${x}" stroke="${red?'#d8301a':'#e8e8e4'}" stroke-width=".55"/>`;};
    return seg(96,88,26,20,1)+seg(88,80,20,15,0)+seg(80,72,15,11,1)+seg(72,64,11,8.4,0)+`<path d="M34,96 Q46,82 50,74 M86,96 Q74,82 70,74" stroke="#e8381e" stroke-width="2.6" fill="none"/><path d="M44,96 Q52,88 60,86 Q68,88 76,96" fill="#7a9ab8" opacity=".5"/>`+`<rect x="49" y="58" width="22" height="6" fill="#f6f4ee" stroke="#aaa" stroke-width=".3"/><rect x="49.5" y="59.6" width="21" height="2.2" fill="#3a6ab0"/>${[51,54,57,60,63,66].map(x=>`<rect x="${x}" y="60" width="1.6" height="1.4" fill="#cfe6ff"/>`).join('')}`+seg(58,48,8,6,1)+seg(48,38,6,4.4,0)+seg(38,30,4.4,3.4,1)+`<rect x="55.6" y="27" width="8.8" height="3.4" fill="#f6f4ee"/><rect x="56" y="28" width="8" height="1.2" fill="#3a6ab0"/>`+seg(27,18,2.6,1.6,0)+seg(18,9,1.6,1,1)+`<path d="M60,9 V2" stroke="#e8381e" stroke-width=".8"/><circle cx="60" cy="2" r=".8" fill="#ff4a2a"/>`;})()}`,
- kinkaku:u=>`${lmSky(u,'#8ac0ea','#d8ecf6')}${lmMt('0,40 Q24,22 50,30 Q74,18 98,28 Q110,24 120,32 V52 H0Z','#4a7a4a',.85)}${lmMt('0,48 Q30,38 60,44 Q90,36 120,46 V56 H0Z','#3a6a3a')}
-  ${[6,16,100,112].map(x=>lmPine(x,58,1.1,'#2a4a2a')).join('')}
-  <defs>${LG_(u+'g1',['#fff0a0','#f0c040','#c08a18'],1,0)}</defs>
-  <g id="${u}kk"><rect x="30" y="44" width="60" height="12" fill="#f4eee0"/>${kCols(31,89,44,12,9,'#5a4030')}<path d="M24,44 L32,39 H88 L96,44Z" fill="#3a3028"/><path d="M24,44 H96" stroke="#c8a050" stroke-width=".5"/>
-   <rect x="34" y="31" width="52" height="8" fill="url(#${u}g1)"/>${[35,43,51,59,67,75,83].map(x=>`<rect x="${x}" y="31" width="2" height="8" fill="#b8861a"/>`).join('')}<path d="M34,35 H86" stroke="#b8861a" stroke-width=".6"/><path d="M28,31 L36,27 H84 L92,31Z" fill="#3a3028"/>
-   <rect x="42" y="20" width="36" height="7" fill="url(#${u}g1)"/>${[44,52,60,68,75].map(x=>`<path d="M${x},20.5 q2,-1.4 4,0 v5 h-4Z" fill="#c8961a"/>`).join('')}<path d="M34,20 Q60,4 86,20 Q60,15 34,20Z" fill="#3a3028"/><path d="M58,10 Q60,6 62,10" fill="url(#${u}g1)"/><path d="M60,10 l-3,-5 q3,-2 6,0Z" fill="url(#${u}g1)"/></g>
-  <rect x="0" y="56" width="120" height="44" fill="#3a6a6a"/><g transform="translate(0,112) scale(1,-1)" opacity=".42"><use href="#${u}kk"/></g><rect x="0" y="56" width="120" height="44" fill="#2a5a7a" opacity=".35"/>${[60,66,72,80,88].map((y,i)=>`<path d="M${i*7},${y} ${Array.from({length:8},()=>'q4,-.8 8,0 t8,0').join(' ')}" stroke="#cfeaff" stroke-width=".4" fill="none" opacity=".5"/>`).join('')}
-  <ellipse cx="18" cy="70" rx="8" ry="2.4" fill="#5a7a4a"/>${lmPine(18,70,.7,'#2a4a2a')}<ellipse cx="102" cy="76" rx="9" ry="2.6" fill="#5a7a4a"/>${lmPine(102,76,.8,'#2a4a2a')}`,
+ kinkaku:lmKinkakuArt,
  osaka:u=>`${lmSky(u,'#5aa6e6','#c8e4f8','#eef6fa')}${lmCloud(18,14,1)}${lmCity(80,'#8aa0b8',.5,6)}
   <rect x="0" y="86" width="120" height="14" fill="#3f7aa0"/><path d="M0,90 H120 M0,95 H120" stroke="#a8d4ee" stroke-width=".4" opacity=".6"/>
   <path d="M8,87 L14,70 H106 L112,87Z" fill="#9a968c"/>${lmStone(14,70,92,17,'#a8a49a',3.4)}<rect x="14" y="68" width="92" height="2.4" fill="#d8d4ca"/>
@@ -3209,7 +3242,11 @@ const LMART={
   <rect x="36" y="36" width="48" height="8" fill="#1e1e22"/><path d="M36,38 H84" stroke="#f4f2ec" stroke-width="1.2"/>${jRoof(u,60,30,58,6,'#2a2a30',{edge:'#f4f2ec',gable:8})}${jRoof(u,44,32,14,4,'#2a2a30',{edge:'#f4f2ec',gable:4})}${jRoof(u,76,32,14,4,'#2a2a30',{edge:'#f4f2ec',gable:4})}
   <rect x="42" y="23" width="36" height="7" fill="#1e1e22"/><path d="M42,25 H78" stroke="#f4f2ec" stroke-width="1"/>${[48,56,64,72].map(x=>`<rect x="${x}" y="26" width="2" height="2.4" fill="#f4f2ec"/>`).join('')}${jRoof(u,60,15,48,8,'#2a2a30',{edge:'#f4f2ec',gable:6})}
   <path d="M38,17 q-2,-2 -1,-5 q2,1 2.4,3Z M82,17 q2,-2 1,-5 q-2,1 -2.4,3Z" fill="#c8a040"/>
-  <g transform="translate(100,46)"><rect x="-8" y="0" width="16" height="12" fill="#1e1e22"/><path d="M-8,3 H8" stroke="#f4f2ec" stroke-width="1"/>${jRoof(u,0,-5,20,5,'#2a2a30',{edge:'#f4f2ec',gable:4})}</g>`,
+  <defs><clipPath id="${u}ks"><path d="M81,88 Q91,85 94,73 Q96,66 95,58 H109 Q110,75 119,88Z"/></clipPath></defs>
+  <g clip-path="url(#${u}ks)">${lmStone(80,56,40,33,'#8b867a',2.85)}</g>
+  <path d="M81,88 Q91,85 94,73 Q96,66 95,58 H109 Q110,75 119,88" stroke="#706a5e" stroke-width=".63" fill="none"/>
+  <path d="M92,57.3 H112 V59 H92Z" fill="#b3ab9a"/>
+  <g transform="translate(102,46)"><rect x="-8" y="0" width="16" height="12" fill="#1e1e22"/><path d="M-8,3 H8" stroke="#f4f2ec" stroke-width="1"/>${jRoof(u,0,-5,20,5,'#2a2a30',{edge:'#f4f2ec',gable:4})}</g>`,
  shuri:u=>`${lmSky(u,'#4aa8e8','#b8e0f8','#f0f8fa')}${lmCloud(20,12,1)}${lmCloud(100,18,.8)}
   <rect x="0" y="80" width="120" height="20" fill="#d8c8a0"/>${Array.from({length:7},(_,i)=>`<rect x="${i*18}" y="80" width="9" height="20" fill="#c8aa80"/>`).join('')}<path d="M54,100 L56,80 H64 L66,100Z" fill="#e8dcc0"/>
   <path d="M12,80 L16,73 H104 L108,80Z" fill="#c8b48a"/><rect x="16" y="70" width="88" height="3.4" fill="#a8302a"/>
@@ -3224,7 +3261,7 @@ const LMART={
   <path d="M20,62 L60,46 L100,62Z" fill="#c8302a"/><path d="M20,62 L60,46 L100,62" stroke="#8a1a14" stroke-width=".6" fill="none"/>
   <rect x="47" y="40" width="26" height="10" fill="#fbfaf4"/>${[51,64].map(x=>`<rect x="${x}" y="42" width="5" height="6" fill="#4a5a6a"/>`).join('')}<path d="M57,46 l3,-3 l3,3 l-1,3 h-4Z" fill="#c8302a"/>
   <rect x="49" y="24" width="22" height="16" fill="#fbfaf4" stroke="#c8c4b4" stroke-width=".5"/><circle cx="60" cy="32" r="6.6" fill="#fff" stroke="#2a2a2a" stroke-width=".9"/>${Array.from({length:12},(_,i)=>`<path d="M${60+Math.cos(i/12*Math.PI*2)*5.4},${32+Math.sin(i/12*Math.PI*2)*5.4} L${60+Math.cos(i/12*Math.PI*2)*6},${32+Math.sin(i/12*Math.PI*2)*6}" stroke="#2a2a2a" stroke-width=".5"/>`).join('')}<path d="M60,32 V27.8 M60,32 L63,33.6" stroke="#2a2a2a" stroke-width=".8" stroke-linecap="round"/>
-  <path d="M46,24 L60,18 L74,24Z" fill="#c8302a"/><rect x="54" y="10" width="12" height="8" fill="#fbfaf4"/><path d="M56,12 h3 v5 h-3Z M61,12 h3 v5 h-3Z" fill="#4a5a6a"/><path d="M52,10 L60,3 L68,10Z" fill="#c8302a"/><path d="M60,3 V0" stroke="#2a2a2a" stroke-width=".6"/>`,
+  <path d="M46,24 L60,18 L74,24 L73,25.05 H47Z" fill="#b53730"/><rect x="54" y="9.6" width="12" height="10.2" fill="#fbfaf4" stroke="#c8c4b4" stroke-width=".42"/><path d="M53.3,18.8 H66.7 V19.6 H53.3Z" fill="#e5e1d1"/><path d="M56,12 h3 v5 h-3Z M61,12 h3 v5 h-3Z" fill="#4a5a6a"/><path d="M51.5,10.05 L60,3 L68.5,10.05 L67.7,11.2 H52.3Z" fill="#b83530"/><path d="M52,10.55 H68" stroke="#7e302d" stroke-width=".45"/><path d="M60,3 V0" stroke="#2a2a2a" stroke-width=".6"/>`,
  konjiki:u=>`<defs>${RG_(u+'hl',[[0,'#4a3a2a'],[1,'#120c08']],.5,.4,.8)}${LG_(u+'au',['#fff2a0','#f0c040','#b8861a','#7a5208'],1,.6)}${RG_(u+'gw',[[0,'#ffe68a',.6],[1,'#ffe68a',0]])}</defs><rect width="120" height="100" fill="url(#${u}hl)"/>
   <path d="M0,0 H120 V8 H0Z" fill="#2a1e14"/>${[10,30,50,70,90,110].map(x=>`<rect x="${x-2}" y="0" width="4" height="100" fill="#22180e"/>`).join('')}<ellipse cx="60" cy="56" rx="50" ry="40" fill="url(#${u}gw)"/>
   <rect x="0" y="92" width="120" height="8" fill="#3a2c1e"/>${lmStone(22,86,76,7,'#8a7a62',3.4)}
@@ -11213,17 +11250,17 @@ Object.assign(LM3,{
   const po=new T.Group();po.position.set(0,0,.8);G.add(po);for(const s of[-1,1])l3Add(po,new T.BoxGeometry(.06,.75,.06),wh,s*.35,.5,.35);l3Add(po,new T.BoxGeometry(.9,.06,.5),wh,0,.88,.2);for(let i=0;i<9;i++)l3Add(po,new T.BoxGeometry(.02,.16,.02),wh,-.4+i*.1,.99,.43);l3Add(po,new T.BoxGeometry(.9,.03,.03),wh,0,1.07,.43);
   l3Add(po,new T.BoxGeometry(.4,.6,.02),L3M('#5a3a2a'),0,.42,.01);l3Add(po,new T.BoxGeometry(.8,.1,.4),L3M('#a8a294'),0,.05,.3);
   // 시계탑: 몸통 · 4면 시계 · 종루 · 첨탑 · 풍향계
-  const tw=new T.Group();tw.position.set(0,2.02,0);G.add(tw);l3Add(tw,new T.BoxGeometry(.7,1.0,.7),wh,0,.5,0);for(let y=0;y<10;y++)l3Add(tw,new T.BoxGeometry(.712,.012,.712),L3M('#dcdad0'),0,.08+y*.09,0);
+  const tw=new T.Group();tw.position.set(0,2.02,0);G.add(tw);l3Add(tw,new T.BoxGeometry(.76,.18,.76),wh,0,.02,0);l3Add(tw,new T.BoxGeometry(.7,1.0,.7),wh,0,.5,0);for(let y=0;y<10;y++)l3Add(tw,new T.BoxGeometry(.712,.012,.712),L3M('#dcdad0'),0,.08+y*.09,0);
   const face=s3Tex('l3clk2',128,128,(g,w,h)=>{g.fillStyle='#fffdf4';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.strokeStyle='#1e2a3a';g.lineWidth=6;g.stroke();g.fillStyle='#1e2a3a';g.font='bold 15px serif';g.textAlign='center';g.textBaseline='middle';['XII','III','VI','IX'].forEach((t,i)=>{const a=i/4*Math.PI*2-Math.PI/2;g.fillText(t,64+Math.cos(a)*44,64+Math.sin(a)*44);});for(let i=0;i<12;i++){if(i%3==0)continue;const a=i/12*Math.PI*2;g.beginPath();g.arc(64+Math.cos(a)*46,64+Math.sin(a)*46,2.5,0,7);g.fill();}g.lineWidth=5;g.strokeStyle='#1e2a3a';g.beginPath();g.moveTo(64,64);g.lineTo(64,28);g.moveTo(64,64);g.lineTo(88,74);g.stroke();});
   for(let k=0;k<4;k++){const a=k*Math.PI/2,f=l3Add(tw,new T.CircleGeometry(.27,28),L3M('#fff',{map:face}),Math.sin(a)*.356,.55,Math.cos(a)*.356);f.rotation.y=a;const rg2=l3Add(tw,new T.TorusGeometry(.27,.02,5,28),L3M('#1e2a3a'),Math.sin(a)*.357,.55,Math.cos(a)*.357);rg2.rotation.y=a;}
-  const cn=new T.Mesh(new T.ConeGeometry(.56,.22,4,1,true),rr);cn.rotation.y=Math.PI/4;cn.position.y=1.1;tw.add(cn);
-  l3Add(tw,new T.BoxGeometry(.42,.42,.42),wh,0,1.4,0);for(let k=0;k<4;k++){const a=k*Math.PI/2;for(let j=0;j<5;j++){const lv=l3Add(tw,new T.BoxGeometry(.24,.02,.04),L3M('#4a5a5a'),Math.sin(a)*.21,1.3+j*.05,Math.cos(a)*.21);lv.rotation.y=a;}}
+  const cn=new T.Mesh(new T.ConeGeometry(.56,.24,4,1,false),rr);cn.rotation.y=Math.PI/4;cn.position.y=1.085;tw.add(cn);l3Add(tw,new T.BoxGeometry(.756,.062,.756),rr,0,.986,0);
+  l3Add(tw,new T.BoxGeometry(.42,.481,.42),wh,0,1.395,0);for(let k=0;k<4;k++){const a=k*Math.PI/2;for(let j=0;j<5;j++){const lv=l3Add(tw,new T.BoxGeometry(.24,.02,.04),L3M('#4a5a5a'),Math.sin(a)*.21,1.3+j*.05,Math.cos(a)*.21);lv.rotation.y=a;}}
   l3Add(tw,new T.SphereGeometry(.09,10,8),L3M('#c8a040',{shininess:120}),0,1.4,0);for(let i=0;i<4;i++){const a=i/4*Math.PI*2+Math.PI/4;l3Add(tw,new T.CylinderGeometry(.015,.015,.42,5),wh,Math.cos(a)*.28,1.4,Math.sin(a)*.28);}
-  const sp2=new T.Mesh(new T.ConeGeometry(.34,.5,4,1,true),rr);sp2.rotation.y=Math.PI/4;sp2.position.y=1.86;tw.add(sp2);l3Add(tw,new T.CylinderGeometry(.008,.008,.42,5),L3M('#2a2a2a'),0,2.3,0);l3Add(tw,new T.BoxGeometry(.18,.01,.01),L3M('#2a2a2a'),0,2.36,0);const vn=l3Add(tw,new T.ConeGeometry(.03,.12,3),L3M('#2a2a2a'),.08,2.42,0);vn.rotation.z=-Math.PI/2;
+  const sp2=new T.Mesh(new T.ConeGeometry(.36,.50,4,1,false),rr);sp2.rotation.y=Math.PI/4;sp2.position.y=1.833;tw.add(sp2);l3Add(tw,new T.BoxGeometry(.487,.056,.487),rr,0,1.592,0);l3Add(tw,new T.CylinderGeometry(.008,.008,.40,5),L3M('#2a2a2a'),0,2.26,0);l3Add(tw,new T.BoxGeometry(.18,.01,.01),L3M('#2a2a2a'),0,2.36,0);const vn=l3Add(tw,new T.ConeGeometry(.03,.12,3),L3M('#2a2a2a'),.08,2.42,0);vn.rotation.z=-Math.PI/2;
   const st=s3Tex('l3str',64,64,(g,w,h)=>{g.fillStyle='#c8302a';g.beginPath();for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,r=i%2?12:28;g.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r);}g.fill();});
   for(const s of[-1,1]){const f=l3Add(G,new T.PlaneGeometry(.3,.3),L3M('#fff',{map:st,transparent:true}),s*1.425,1.95,0);f.rotation.y=s*Math.PI/2;}
   for(const s of[-1,1])for(const z of[1.9,2.5]){l3Add(G,new T.BoxGeometry(.5,.04,.16),L3M('#8a5a3a'),s*1.4,.2,z);for(const k of[-1,1])l3Add(G,new T.BoxGeometry(.03,.2,.14),L3M('#3a3a3a'),s*1.4+k*.22,.1,z);}
-  G.userData.cam={dist:9,y:1.3};return G;},
+  G.userData.cam={dist:10.2,y:1.92};return G;},
  konjiki(){const T=THREE,G=new T.Group(),gold=L3M('#f0c040',{shininess:150,specular:'#fff6c0',emissive:'#6a4200'}),bk=L3M('#1a1210',{shininess:80});l3Add(G,new T.CylinderGeometry(3.4,3.4,.1,40),L3M('#3a2c1e'),0,-.05,0);
   const fl=l3Add(G,new T.CircleGeometry(2.6,36),L3M('#5a4632'),0,.004,0);fl.rotation.x=-Math.PI/2;
   // 덮개 건물(오이도) 기둥·보·유리
