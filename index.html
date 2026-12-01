@@ -913,7 +913,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩 기록은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v403 · 2026-12-01</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v404 · 2026-12-01</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -9884,7 +9884,7 @@ function cnWall3(R=3.3){const T=THREE,G=new T.Group(),f=R/3.3;
   const zc=x=>.55*Math.sin(x*.85/f+.4)*f,ry=x=>(1.05+.45*Math.sin(x*1.25/f+.6)+.22*Math.sin(x*2.9/f+1.1))*f,
     H=(x,z)=>{const r=Math.hypot(x,z),e=Math.max(0,Math.min(1,(R*.97-r)/(R*.35)));const d=(z-zc(x))/(1.15*f);let y=ry(x)*Math.exp(-d*d)+.18*f*Math.exp(-(((z+1.8*f)/(1*f))**2))*(1+Math.sin(x*2/f));y+=.05*f*Math.sin(x*7.3/f+z*5.1/f)+.04*f*Math.cos(x*4.1/f-z*6.7/f);return Math.max(0,y*e*e*(3-2*e));};
   const N=72,pg=new T.PlaneGeometry(R*2,R*2,N,N);pg.rotateX(-Math.PI/2);const pp=pg.attributes.position,cols=[];
-  for(let i=0;i<pp.count;i++){const x=pp.getX(i),z=pp.getZ(i),y=H(x,z);pp.setY(i,y+.025*f);const k=Math.min(1,y/(1.5*f)),c=new T.Color('#4f8a3e').lerp(new T.Color('#2f5e2c'),Math.max(0,.5-k)*.8).lerp(new T.Color('#8a8a70'),Math.max(0,k-.55)*1.1);cols.push(c.r,c.g,c.b);}
+  for(let i=0;i<pp.count;i++){let x=pp.getX(i),z=pp.getZ(i);const rr=Math.hypot(x,z);if(rr>R){x*=R/rr;z*=R/rr;pp.setX(i,x);pp.setZ(i,z);}/* v404 네모 땅 → 둥근 땅 */const y=H(x,z);pp.setY(i,y+.025*f);const k=Math.min(1,y/(1.5*f)),c=new T.Color('#4f8a3e').lerp(new T.Color('#2f5e2c'),Math.max(0,.5-k)*.8).lerp(new T.Color('#8a8a70'),Math.max(0,k-.55)*1.1);cols.push(c.r,c.g,c.b);}
   pg.setAttribute('color',new T.Float32BufferAttribute(cols,3));pg.computeVertexNormals();const gm=new T.Mesh(pg,new T.MeshLambertMaterial({vertexColors:true}));G.add(gm);
   const wm=(typeof L3TX!=='undefined')?L3M('#fff',{map:L3W(L3TX.courses(),2,1)}):L3M('#c8b088'),cm=L3M('#b49a70'),dk=L3M('#3a2a1a'),top=L3M('#a89070');
   const x0=-R*.92,x1=R*.92,n=56,pts=[];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,z=zc(x);pts.push([x,H(x,z),z]);}
@@ -11467,6 +11467,10 @@ function lmTree(G,x,z,kind,s){const T=THREE;
   if(kind==='palm'){l3Add(G,new T.CylinderGeometry(.035*s,.06*s,1*s,6),L3M('#8a6a44'),x,.5*s,z);for(let i=0;i<6;i++){const a=i/6*6.28,l=l3Add(G,new T.SphereGeometry(.3*s,8,4),L3M(i%2?'#3a8a3a':'#4aa04a'),x+Math.cos(a)*.2*s,1*s-.04,z+Math.sin(a)*.2*s);l.scale.set(1,.12,.35);l.rotation.y=-a;l.rotation.z=-.35;}return;}
   if(kind==='maple'){l3Tree(G,x,z,s,['#d8442a','#e8782a','#c8322a'][Math.abs(Math.round(x*7+z*3))%3]);return;}
   if(kind==='sakura'){l3Tree(G,x,z,s,'',{sakura:1});return;}
+  if(kind==='cnpine'){/* v404 중국 궁궐·성곽 소나무: 굽은 줄기 + 납작하게 층층이 퍼진 솔잎 구름 */s*=.8;const k=Math.abs(Math.round(x*7+z*5)),tr=L3M('#6a4a32'),lf=[L3M('#2e5a36'),L3M('#3c6c40'),L3M('#4a7a48')],lean=((k%5)-2)*.06;
+    const t=l3Add(G,new T.CylinderGeometry(.03*s,.055*s,.62*s,7),tr,x+lean*.3*s,.31*s,z);t.rotation.z=lean;
+    const br=[[.0,.66,0,.34,0],[.18,.5,.06,.26,1],[-.17,.42,-.05,.24,2],[.06,.78,-.04,.2,1]];for(const [bx,by,bz,r,c] of br){const X=x+(bx+lean*by)*s,Y=by*s,Z=z+bz*s;if(bx)l3Strut(G,new T.Vector3(x+lean*by*s*.6,Y-.06*s,z),new T.Vector3(X,Y-.02*s,Z),.014*s,tr);
+      for(let j=0;j<3;j++){const p=l3Add(G,new T.SphereGeometry(r*s*(1-j*.18),9,6),lf[(c+j)%3],X+(j-1)*r*.35*s,Y+j*.035*s,Z+((k+j)%3-1)*.05*s);p.scale.y=.32;}}return;}
   if(kind==='pine'){l3Tree(G,x,z,s,['#2f6a38','#3a7a40'][Math.abs(Math.round(x*5))%2],{pine:1});return;}
   l3Tree(G,x,z,s,['#3a8a3a','#4a9a40','#2f7a3a'][Math.abs(Math.round(x*5+z))%3]);}
 function lmLamp(G,x,z,kind,s=1){const T=THREE,st=L3M('#b4ae9e'),dk=L3M('#3a3a40');
@@ -11694,7 +11698,7 @@ function lmLeshanModel(){
     lmChinaFoliage(G,x,y-.08,z,s*1.57,Math.round((x+4)*3));
   }
   lmPeople(G,5,{z:.78,x0:-2.3,x1:2.3,dz:.07,s:.38},'city',5);
-  G.userData.bg='#a4bcc2';G.userData.cam={dist:11.3,y:1.94,yaw:.05,pitch:.21,fitWidth:5.9};return G;
+  G.userData.bg='#a4bcc2';G.userData.cam={dist:11.3,y:1.94,yaw:.05,pitch:.21,fitWidth:4.4}/* v404 대불이 화면을 더 채우게 */;return G;
 }
 function lmTianmenModel(){
   const T=THREE,G=new T.Group(),box=lmChinaBox;
@@ -12157,9 +12161,9 @@ function lmDress(G,id){const T=THREE,TX=L3TX;
     const F=['#f0d040','#e85a8a','#ffffff','#b46ad8','#f08a30'];for(let i=0;i<150;i++){const a=i*2.39,r=1.1+((i*37)%100)/100*1.9;if(Math.abs(Math.atan2(Math.sin(a-Math.PI/2),Math.cos(a-Math.PI/2)))<.35)continue;l3Add(G,new T.SphereGeometry(.035,5,4),L3M(F[i%5]),Math.cos(a)*r,.04,Math.sin(a)*r);}
     G.userData.cam={dist:8.5,y:1.3};break;}
   case 'seokgul':lmCandles(G,9,1.45,0,.25,Math.PI-.25);lmCandles(G,5,1.85,0,.5,Math.PI-.5);break;
-  case 'greatwall':lmBirds(G,4,3.6,3.4);break;
-  case 'forbidden':lmYard(G,{r:3.5,tex:TX.plaza(),col:'#d8d0c0',lamp:'red',tree:'pine',ppl:'city',pn:10,path:1,ts:1.4});lmBirds(G,4,3.8,3.6);break;
-  case 'temple':lmYard(G,{r:3.5,tex:TX.plaza(),col:'#d8d0c0',lamp:'red',tree:'pine',ppl:'city',pn:10,path:1,ts:1.5});lmBirds(G,5,3.8,3.6,'#f6f6f6');break;
+  case 'greatwall':lmYard(G,{r:3.45,w:1.4,tex:TX.lawn(),tree:'cnpine',tn:16,ts:1.5,gap:.0});lmBirds(G,4,3.6,3.4);break;
+  case 'forbidden':lmYard(G,{r:3.5,tex:TX.plaza(),col:'#d8d0c0',lamp:'red',tree:'cnpine',ppl:'city',pn:10,path:1,ts:1.4});lmBirds(G,4,3.8,3.6);break;
+  case 'temple':lmYard(G,{r:3.5,tex:TX.plaza(),col:'#d8d0c0',lamp:'red',tree:'cnpine',ppl:'city',pn:10,path:1,ts:1.5});lmBirds(G,5,3.8,3.6,'#f6f6f6');break;
   case 'terracotta':case 'mogao':case 'leshan':case 'yellowcrane':case 'tianmen':case 'lijiang':case 'pearl':break;
   case 'tokyotower':{lmYard(G,{r:3.5,tex:TX.plaza(),col:'#c6c4be',lamp:'st',tree:'sakura',ppl:'city',pn:10,path:1});lmPetals(G,24,4.6,2.4);
     for(const y of[.6,1.2,1.8,2.4,3,3.6,4.2,4.8])lampFx(G,0,y,0,{c:'#ff9040',pool:.01,h:.55+(5-y)*.12,r:.01});lmBirds(G,4,4,3.4,'#7a7a84');break;}
@@ -15877,7 +15881,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩 기록은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=403;
+const GVER=404;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
