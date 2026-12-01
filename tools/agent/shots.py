@@ -4,6 +4,7 @@
   python3 tools/agent/shots.py tour            # 세계 투어(타이틀)
   python3 tools/agent/shots.py inf             # 무한의 땅: 시추·강화·드론·지도 탭
   python3 tools/agent/shots.py tunnel          # 터널 브레이커: 굴진(가까이/멀리)·강화·자재·현장·개통식
+  python3 tools/agent/shots.py tunnel-road     # 도로 공사: 노선 지도·장비 조작·터널 대기·개통
   python3 tools/agent/shots.py tunnel-sea      # 해저 TBM 터널(통영) + 침매터널(가덕) 밖/안
   python3 tools/agent/shots.py tunnel-open     # 개통한 터널(차량)
   python3 tools/agent/shots.py mj              # 중국 사천성 마작 + 힌트
@@ -17,7 +18,9 @@ from playwright.async_api import async_playwright
 from _common import page,prep,GL,OUT
 HOOK=r"""window.__A={
  cer:k=>tuCeremony(k,0),cur:()=>TU.cur,
- tu:(c,o)=>{o=o||{};localStorage.setItem('tp-tunnel',JSON.stringify(Object.assign({money:5e4,cur:c,done:[],p:{cut:20,jack:0,conv:0,pump:0},prog:{[c]:300}},o)));tuTab='dig';tuOpenWin();},
+ tu:(c,o)=>{o=o||{};localStorage.setItem('tp-tunnel',JSON.stringify(Object.assign({money:5e4,cur:c,done:[],p:{cut:20,jack:0,conv:0,pump:0},prog:{[c]:300}},o)));tuTab='dig';tuOpenWin('tunnel');},
+ road:()=>{localStorage.removeItem('tp-tunnel');tuOpenWin();},
+ roadTime:dt=>{tuRun(dt);tuTick();},
  tab:k=>{tuTab=k;tuRender();},cam:(y,d,p,t)=>{tu3.yaw=y;tu3.dist=d;tu3.pitch=p;tu3.dbgT=t||null;},close:()=>tuClose(),cer:k=>tuCeremony(k,123456),
  inf:()=>{infOpenWin();SI.money=5e9;SI.p={bit:30,motor:30,cool:30,coll:30};SI.depth=61*300+120;SI.best=63*300;SI.sk=INF_SK.map(x=>x.k);SI.ws=INF_SK[0].k;SI.dr={mine:1,armil:1};infTab='bore';infRender();},itab:k=>{infTab=k;infRender();},
  mj:()=>{mjOpen();for(let k=0;k<5;k++){const P=mjPairs();if(!P.length)break;mjTap(P[0][0]);mjTap(P[0][1]);}document.getElementById('mjHint').click();}
@@ -52,6 +55,28 @@ async def run(what):
             for t in ['tbm','mat','site']:
                 await pg.evaluate(f"__A.tab('{t}')");await pg.wait_for_timeout(1500);await shot(pg,'tu_'+t)
             await pg.evaluate("__A.cer('namsan')");await pg.wait_for_timeout(3500);await shot(pg,'tu_ceremony');await pg.evaluate("__A.close()")
+        if what in('tunnel-road','all'):
+            await pg.evaluate("__A.road()");await pg.wait_for_selector('#trMap[open]')
+            await shot(pg,'tr_map')
+            await pg.locator('#trMap button[data-trroute=olympic]').click()
+            await pg.locator('[data-trwork=reinforced]').click()
+            await pg.evaluate("__A.roadTime(1)");await shot(pg,'tr_work')
+            await pg.evaluate("__A.roadTime(40)")
+            await pg.locator('[data-trwork=reinforced]').click()
+            await pg.evaluate("__A.roadTime(40)")
+            await pg.locator('[data-trinspect]').click()
+            await shot(pg,'tr_wait')
+            await pg.locator('[data-trtunnel]').click()
+            await pg.wait_for_selector('.tu3 canvas')
+            await pg.evaluate("__A.roadTime(120)")
+            await pg.locator('#tuCer [data-trback=olympic]').click()
+            for _ in range(2):
+                await pg.locator('[data-trwork=reinforced]').click()
+                await pg.evaluate("__A.roadTime(40)")
+            await pg.locator('[data-trinspect]').click()
+            await pg.locator('[data-trcommission]').click()
+            await pg.wait_for_timeout(300);await shot(pg,'tr_open')
+            await pg.evaluate("__A.close()")
         if what in('tunnel-sea','all'):
             await pg.evaluate("__A.tu('tongyeong',{done:['namsan']})");await pg.wait_for_timeout(2500);await shot(pg,'tu_sea');await pg.evaluate("__A.close()")
             for v in ['place','inside']:

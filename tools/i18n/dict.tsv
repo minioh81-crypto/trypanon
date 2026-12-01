@@ -2445,3 +2445,107 @@ H빔	H-beam	H形鋼
 시멘트+모래+자갈 → 콘크리트 2배로 자동 배합	Cement+sand+gravel → double concrete, auto-mixed	セメント+砂+砂利 → コンクリート2倍で自動配合
 🔧 함체 안 공사 중	🔧 Inside the tube	🔧 函体内で工事中
 🏗 현장 보너스: 모든 공장 생산 ×{} (뒤 현장일수록 자재가 많이 필요해서)	🏗 Site bonus: all factory output ×{} (later sites need more materials)	🏗 現場ボーナス：全工場の生産 ×{}（後の現場ほど資材が多く必要）
+가조터널	Gajo Tunnel	加祚トンネル
+증약터널	Jeungyak Tunnel	増若トンネル
+월문1터널	Wolmun Tunnel 1	月文第1トンネル
+울산 남산터널	Ulsan Namsan Tunnel	蔚山南山トンネル
+광주대구고속도로 · 대표 굴진 구간	Gwangju–Daegu Expressway · Sample excavation	光州大邱高速道路 · 掘進体験区間
+경부고속도로 · 대표 굴진 구간	Gyeongbu Expressway · Sample excavation	京釜高速道路 · 掘進体験区間
+서울춘천고속도로 · 대표 굴진 구간	Seoul–Chuncheon Expressway · Sample excavation	ソウル春川高速道路 · 掘進体験区間
+거가대로 · 침매함체 연결 체험	Geoga Link · Immersed tube assembly	巨加大路 · 沈埋函体の接続体験
+국도 7호선 · 옥동 대표 굴진 구간	Route 7 · Sample Ok-dong excavation	国道7号線 · 玉洞の掘進体験区間
+광주대구고속도로	Gwangju–Daegu Expressway	光州大邱高速道路
+광주대구 · 옛 88	Gwangju–Daegu · Former 88	光州大邱 · 旧88
+고속국도 · 옛 88올림픽선	Expressway · Former 88 Olympic	高速道路 · 旧88オリンピック線
+가조IC	Gajo IC	加祚IC
+해인사IC	Haeinsa IC	海印寺IC
+경부고속도로	Gyeongbu Expressway	京釜高速道路
+고속국도 · 대전–옥천	Expressway · Daejeon–Okcheon	高速道路 · 大田–沃川
+대전 쪽	Daejeon side	大田側
+옥천IC	Okcheon IC	沃川IC
+서울춘천고속도로	Seoul–Chuncheon Expressway	ソウル春川高速道路
+서울춘천 · 민자	Seoul–Chuncheon · Private	ソウル春川 · 民営
+민자고속도로 · 미사–화도	Private expressway · Misa–Hwado	民営高速道路 · 渼沙–和道
+미사대교	Misa Bridge	渼沙大橋
+화도IC	Hwado IC	和道IC
+거가대로	Geoga Link	巨加大路
+거가대로 · 해저	Geoga Link · Undersea	巨加大路 · 海底
+부산–거제 연결도로	Busan–Geoje Link	釜山–巨済連絡道路
+가덕도	Gadeokdo	加徳島
+거제 장목	Geoje Jangmok	巨済 長木
+국도 7호선	National Route 7	国道7号線
+일반국도 · 울산 옥동	National road · Ulsan Ok-dong	一般国道 · 蔚山 玉洞
+옥동	Ok-dong	玉洞
+산지 사면	Mountain slope	山地斜面
+보강하면 절개지와 배수 품질을 높일 수 있어요.	Reinforcement improves slope and drainage quality.	補強すると切土斜面と排水の品質が向上します。
+하천 인접	Riverside	河川沿い
+노반·배수에서 품질 점검이 중요해요.	Quality matters for the roadbed and drainage.	路盤と排水の品質管理が重要です。
+도심 교통	Urban traffic	都市交通
+작업 공간이 좁아 시공 시간이 더 걸려요.	Tight workspaces slow down construction.	作業空間が狭く、工事に時間がかかります。
+해풍·염해	Salt exposure	海風・塩害
+해상 구간의 품질을 높이면 개통 등급에 유리해요.	Higher quality on marine sections improves the opening grade.	海上区間の品質を高めると開通等級が上がりやすくなります。
+완만한 지형	Gentle terrain	緩やかな地形
+표준 시공으로 공사비를 아낄 수 있어요.	Standard work saves construction costs.	標準施工で費用を抑えられます。
+가조IC 접근로	Gajo IC approach	加祚ICへの進入路
+해인사IC 연결로	Haeinsa IC connector	海印寺ICへの連絡路
+대전 쪽 접근로	Daejeon approach	大田側の進入路
+옥천IC 연결로	Okcheon IC connector	沃川ICへの連絡路
+미사대교 쪽 접근로	Misa Bridge approach	渼沙大橋側の進入路
+화도IC 연결로	Hwado IC connector	和道ICへの連絡路
+가덕도 접근로	Gadeokdo approach	加徳島への進入路
+거가대교 연결부	Geoga Bridge connection	巨加大橋連結部
+거제 쪽 연결로	Geoje connector	巨済側の連絡路
+옥동 쪽 접근로	Ok-dong approach	玉洞側の進入路
+국도 7호선 연결로	Route 7 connector	国道7号線への連絡路
+굴착기·덤프트럭	Excavator & dump truck	ショベル・ダンプ
+포장기·롤러	Paver & roller	舗装機・ローラー
+교량 작업반	Bridge crew	橋梁作業班
+노반·배수	Roadbed & drainage	路盤・排水
+아스팔트 포장	Asphalt paving	アスファルト舗装
+교량 바닥판 연결	Bridge deck assembly	橋床版の接続
+품질 보수	Quality repairs	品質補修
+도로 공사	Road Works	道路工事
+터널 공사	Tunnel Works	トンネル工事
+도로 예산	Road budget	道路予算
+노선 지도	Route map	路線マップ
+실제 도로의 대표 구간을 짧게 재구성했어요.	Selected segments are condensed for play.	実際の道路の代表区間を短く再構成しています。
+다음 공정	Next step	次の工程
+개통 보상	Opening reward	開通報酬
+통행 수입	Traffic revenue	通行収入
+차량 통행 중	Traffic running	通行中
+노선 개통 완료	Route opened	路線開通済み
+통행 수입으로 다른 노선의 공사와 장비 강화를 할 수 있어요.	Use traffic revenue to fund new routes and equipment upgrades.	通行収入で他の路線工事や機材強化ができます。
+개통 준비 완료	Ready to open	開通準備完了
+전 구간 연결 완료	All segments connected	全区間接続完了
+개통하면 터널 자금과 도로 예산을 받고 차량 통행이 시작돼요.	Open the route to earn tunnel funds and road budget and let traffic through.	開通するとトンネル資金と道路予算を獲得し、車両の通行が始まります。
+노선 개통	Open route	路線を開通
+개통 대기	Awaiting opening	開通待ち
+터널이 완공되면 이어지는 도로 구간에 착공할 수 있어요.	Finish the tunnel to start the next road segment.	トンネルが完成すると、次の道路区間に着工できます。
+터널 현장으로	Go to tunnel site	トンネル現場へ
+구간 검수	Inspect segment	区間検査
+정밀 조작 성공 · 품질 향상	Perfect timing · Quality improved	精密操作成功 · 品質向上
+현장 지원 완료	Site assistance applied	現場支援完了
+표시가 초록 구간에 올 때 조작하면 품질이 올라요. 작업당 한 번만 조작할 수 있어요.	Operate when the marker enters the green zone to improve quality. Once per job.	マーカーが緑の範囲に来たら操作すると品質が上がります。作業ごとに1回です。
+장비 조작	Operate equipment	機材を操作
+다른 노선에 작업반이 투입돼 있어요. 터널 공사는 함께 진행할 수 있어요.	The crew is on another route. Tunnel work can run in parallel.	作業班は別の路線で作業中です。トンネル工事は並行できます。
+작업 중인 노선 보기	View active route	作業中の路線を見る
+품질이 높을수록 개통 보상과 통행 수입이 커져요.	Higher quality increases opening rewards and traffic revenue.	品質が高いほど開通報酬と通行収入が増えます。
+검수 완료	Approve segment	検査を完了
+표준 시공	Standard work	標準施工
+보강 시공	Reinforced work	補強施工
+공정 완료 후 기본 공사비가 정산돼요.	Basic costs are reimbursed when the job finishes.	工程が完了すると基本工事費が精算されます。
+지금 착공 가능	Available now	今すぐ着工可能
+장비 강화	Equipment upgrades	機材強化
+최고 레벨	Max level	最大レベル
+도로 공사로 돌아가기	Return to road works	道路工事へ戻る
+이어지는 도로 구간에 착공할 수 있어요.	You can start the next road segment.	次の道路区間に着工できます。
+🚘 개통 보상 지급 · 통행 수입이 시작됐어요!	🚘 Opening reward paid · Traffic revenue has started!	🚘 開通報酬を獲得 · 通行収入が始まりました！
+{}등급	Grade {}	{}等級
+{}점	{} pts	{}点
+{}초	{} s	{}秒
+{} · {}초 · {}점	{} · {} s · {} pts	{} · {}秒 · {}点
+/분	/min	/分
+공사 구간	Construction segments	工事区間
+기본 개통 보상	Base opening reward	基本開通報酬
+개통	Open	開通
+대기	Pending	待機
