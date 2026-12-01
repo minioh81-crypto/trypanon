@@ -894,7 +894,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩 기록은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v410 · 2026-12-01</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v411 · 2026-12-02</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2626,10 +2626,12 @@ const tbFxTxt=f=>`${LMFX[f[0]]} +${+(f[1]*100*colK()).toFixed(1)}%`;
 const lmAdd=k=>LANDMARKS.reduce((a,l)=>a+(l.fx===k&&lmDone(l.id)?l.v*colK():0),0);
 const lmEff=l=>`${LMFX[l.fx]} +${+(l.v*100).toFixed(1)}%${l.fx==='extra'?'p':''}`;
 /* 출발점 또는 해저면에서 내려간 깊이. 해상 원정의 물 블록은 제외한다. */
-const LM_DEPTH=[150,350],LM_RATE={normal:[.026,.036],hard:[.018,.025]};
+/* v411 랜드마크 조각: 유물 고려 시대 깊이부터 나오고, 삼국 시대 깊이부터 조금 더 잘 나온다. 완성 평균 보통 약 950m·하드 약 1,250m (철기 시대 근처) */
+const LM_D={normal:[260,570],hard:[320,700]},LM_RATE={normal:[.03,.04],hard:[.022,.03]};
+const LMD=()=>LM_D[S.mode==='hard'?'hard':'normal'];
 const lmRates=()=>LM_RATE[S.mode==='hard'?'hard':'normal'];
-const lmChance=depth=>depth<LM_DEPTH[0]?0:lmRates()[depth<LM_DEPTH[1]?0:1];
-const lmDepthText=r=>r.t==='sea'?`해저 아래 ${LM_DEPTH[0]}m 이상`:`출발점에서 ${LM_DEPTH[0]}m 이상`;
+const lmChance=depth=>depth<LMD()[0]?0:lmRates()[depth<LMD()[1]?0:1];
+const lmDepthText=r=>r.t==='sea'?`해저 아래 ${LMD()[0]}m 이상`:`출발점에서 ${LMD()[0]}m 이상`;
 function lmTry(reg,below,vis){
   const chance=lmChance(below*BLK);
   if(!chance)return;
@@ -4736,7 +4738,7 @@ function renderStore(){
   const lmCards=LANDMARKS.map(l=>{const n=lmGot(l.id).length,r=regById(l.rg);return `<div class="lmc ${n>=5?'done':''}" data-dx="lm:${l.id}"><img class="lmimg" src="${lmImg(l)}" alt="" loading="lazy"><b>${n>=5?l.n:l.n}</b><span>${r?r.n:''} 원정 · ${n}/5</span>${r?`<span>${lmDepthText(r)}</span>`:''}<em class="${n>=5?'on':''}">${lmEff(l)}</em>${n>=5?`<button type="button" class="ghost sm" data-gal="lm">${hasMuseum()?'🏯 3D 보기':'🔒 3D 보기'}</button>`:''}</div>`;}).join('');
   const fos=FOSSILS.map(f=>{const n=fosGot(f.id).length;return `<div class="fos ${n>=5?'done':''}" data-dx="fos:${f.id}">${fossilSVG(f)}<div class="fi"><div class="en">${f.n}</div><div class="ed">${f.where}</div><div class="fpn">${f.pn.map((x,i)=>`<span class="${fosGot(f.id).includes(i)?'on':''}">${x}</span>`).join('')}</div><div class="eb"><span class="${n>=5?'on':''}">복원 ${n}/5 · ${f.eff}</span></div></div></div>`;}).join('');
   $('#shopList').innerHTML=`<div class="galbtns ${hasMuseum()?'':'lock'}"><button class="primary" type="button" data-gal="fos">${hasMuseum()?'':'🔒 '}🦴 화석관</button><button class="ghost" type="button" data-gal="rel">${hasMuseum()?'':'🔒 '}🏺 유물관</button><button class="ghost" type="button" data-gal="lm">${hasMuseum()?'':'🔒 '}🏯 랜드마크관</button>${hasMuseum()?'':'<p class="sub" style="grid-column:1/-1;margin:0">내 땅에 유물 전시관을 지으면 열 수 있어요.</p>'}</div><h2 class="h3">화석 복원</h2><p class="sub">화석은 정해진 원정 지형의 정해진 깊이에서만 조각이 나와요(지도에서 지형을 누르면 보여요). 조각 5개를 모으면 복원되고 효과가 생겨요.</p><div class="foss">${fos}</div>
-   <h2 class="h3" style="margin-top:22px">랜드마크 조각</h2><p class="sub">${SN('한국','일본','중국')}의 명소 ${LANDMARKS.length}곳. 다 모은 랜드마크는 ${isJP?'신사':'유물 전시관'}의 랜드마크관에서 3D로 볼 수 있어요. 해당 원정지에서 ${LM_DEPTH[0]}m 이상 내려가면 조각이 나와요. 해상은 해저면부터 계산해요.</p><p class="sub">${S.mode==='hard'?'하드':'보통'} · 블록당 ${(lmRates()[0]*100).toFixed(1)}%, ${LM_DEPTH[1]}m부터 ${(lmRates()[1]*100).toFixed(1)}%. 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 ${LANDMARKS.filter(l=>lmDone(l.id)).length}/${LANDMARKS.length}${lmAll()?' · 🏆 전부 완성: 본공 굴착력·보상 +2%':' · 전부 모으면 본공 굴착력·보상 +2% 추가'}</p><div class="lmg">${lmCards}</div>
+   <h2 class="h3" style="margin-top:22px">랜드마크 조각</h2><p class="sub">${SN('한국','일본','중국')}의 명소 ${LANDMARKS.length}곳. 다 모은 랜드마크는 ${isJP?'신사':'유물 전시관'}의 랜드마크관에서 3D로 볼 수 있어요. 해당 원정지에서 ${LMD()[0]}m 이상 내려가면 조각이 나와요. 해상은 해저면부터 계산해요.</p><p class="sub">${S.mode==='hard'?'하드':'보통'} · 블록당 ${(lmRates()[0]*100).toFixed(1)}%, ${LMD()[1]}m부터 ${(lmRates()[1]*100).toFixed(1)}%. 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 ${LANDMARKS.filter(l=>lmDone(l.id)).length}/${LANDMARKS.length}${lmAll()?' · 🏆 전부 완성: 본공 굴착력·보상 +2%':' · 전부 모으면 본공 굴착력·보상 +2% 추가'}</p><div class="lmg">${lmCards}</div>
    <h2 class="h3" style="margin-top:22px">유물 도감</h2><p class="sub">원정에서 깊이 팔수록 더 오래된 시대가 나옵니다. 같은 시대 유물을 3개 모으면 드릴에 세트 효과가 붙어요. 더 높은 등급이 나오면 자동으로 바꾸고, 같거나 낮은 등급은 감정가에 팝니다. 발견 ${relicCount()}/${RELICS.length}</p>${eras}`+endArchive();}
 function endArchive(){const seen=S.ends||[],T={'TRUE END':'#ffd56a','HAPPY END':'#7bd88f','BAD END':'#ff8a8a','HARD END':'#ff9a7a','NORMAL END':'#9ad0ff','MID':'#7cf0ff'};
   const card=k=>{const E=ENDS[k],o=seen.includes(k);return `<button type="button" class="ecard ${o?'':'lock'}" data-rend="${k}" ${o?'':'disabled'}><div class="eth">${o?EART[E.sc[0][0]]():'<span>?</span>'}</div><b style="color:${T[E.tag]||'#fff'}">${E.tag}</b><span>${o?E.n:'???'}</span></button>`;};
@@ -16727,7 +16729,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩 기록은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=410;
+const GVER=411;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
