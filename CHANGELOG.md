@@ -3315,3 +3315,11 @@ ChatGPT Codex가 작업하고 Claude가 확인·수정해 출시했다.
 
 - 세 나라 옷장과 주인공 선택 목록에서 두더지, 카피바라(아기와 함께 나오는 버전 포함), 고슴도치, 드래곤, 호랑이, 다람쥐, 양, 사자 선택지를 제거했다.
 - 삭제된 캐릭터를 착용 중인 저장은 기본 주인공으로 바꾸고, 구매한 캐릭터의 값을 나라별 저장에서 한 번 돌려준다.
+
+## 대기 — 일본·중국 랜드마크 10곳 보정 (Codex)
+
+- 삿포르 시계탑은 2D와 3D 지붕을 받치는 몸체와 처마를 연결했다. 구마모토성 2D 소천수에는 이어지는 석축을 만들고, 금각사 2D는 지붕·기단과 흐린 수면 반사를 다시 그렸다. [삿포르 관광](https://visit.sapporo.travel/discover/art-culture/sapporo-clock-tower/) · [구마모토성](https://castle.kumamoto-guide.jp/en/about/) · [교토 관광](https://kyoto.travel/en/destinations/kinkakuji-temple-the-golden-pavilion/)
+- 천단 기년전 2D는 세 겹 짙은 청기와, 금 보주 받침과 둥근 삼단 기단을 그렸다. [유네스코 천단](https://whc.unesco.org/en/list/881)
+- 막고굴은 사암층과 굴 입구, 붉은 9층 누각을 2D와 3D로 다시 만들었다. 러산 대불은 붉은 암벽 안의 좌불과 무릎 위 손, 강가 계단을 다시 표현했다. [둔황연구원](https://www.dha.ac.cn/info/1425/3648.htm) · [유네스코 러산 대불](https://whc.unesco.org/en/list/779/)
+- 톈먼산은 절벽을 실제로 관통하는 암문과 가파른 계단, 구이린 리강은 양쪽의 비대칭 카르스트 봉우리와 대나무 뗏목, 수면 반사를 2D와 3D로 만들었다. [후난성 톈먼산](https://whhlyt.hunan.gov.cn/whhlyt/english/Tourism/5AScenicAreas/202206/t20220608_25435436.html) · [유네스코 구이린 카르스트](https://whc.unesco.org/en/list/1248/maps)
+- 동방명주는 두 큰 분홍 구체와 작은 상부 구체, 삼각 지지대, 황푸강과 루자쭈이 스카이라인을 구성했다. 황학루는 금빛 겹처마와 붉은 기둥, 석축 위의 5층 누각을 그렸다. [상하이시 동방명주](https://english.shanghai.gov.cn/en-ScenicSpots/20231205/19a5f5184eca45728fd57a4d4c8efc61.html) · [우한시 황학루](https://english.wuhan.gov.cn/travel/tourist4attractions4an4incomplete4list/202110/t20211026_1819226.shtml)
