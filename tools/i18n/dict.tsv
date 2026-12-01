@@ -1336,9 +1336,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 {} {}/5	{} {}/5	{} {}/5
 {} ✓	{} ✓	{} ✓
 이 지형에서 나오는 유물·화석·랜드마크	Relics, fossils & landmarks found here	この地形で出る遺物・化石・ランドマーク
-랜드마크 조각 · 깊이 상관없이 · {}	Landmark piece · any depth · {}	ランドマークのかけら · 深さ不問 · {}
-{}의 명소 {}곳. 정해진 원정 지형에서 깊이와 상관없이 블록을 깰 때 가끔 조각이 나와요({} 블록당 {}%). 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 {}/{} · 전부 모으면 본공 굴착력·보상 +2% 추가	{} famous sights: {}. Pieces sometimes drop when you break blocks at the set expedition site, at any depth ({}: {}% per block). Collect 5 pieces to complete one and gain its bonus. Completed {}/{} · Complete all for +2% main bore drill power & reward	{}の名所{}か所。決まった遠征地形で深さに関係なくブロックを壊すと、ときどきかけらが出ます({}・ブロックごとに{}%)。かけらを5個集めると完成して効果がつきます。完成 {}/{} · 全部集めると本坑の掘削力・報酬 +2%
-{}의 명소 {}곳. 정해진 원정 지형에서 깊이와 상관없이 블록을 깰 때 가끔 조각이 나와요({} 블록당 {}%). 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 {}/{} · 🏆 전부 완성: 본공 굴착력·보상 +2%	{} famous sights: {}. Pieces sometimes drop when you break blocks at the set expedition site, at any depth ({}: {}% per block). Collect 5 pieces to complete one and gain its bonus. Completed {}/{} · 🏆 All complete: +2% main bore drill power & reward	{}の名所{}か所。決まった遠征地形で深さに関係なくブロックを壊すと、ときどきかけらが出ます({}・ブロックごとに{}%)。かけらを5個集めると完成して効果がつきます。完成 {}/{} · 🏆 全部完成: 本坑の掘削力・報酬 +2%
 랜드마크 조각 · {}의 {}	Landmark piece · {}: {}	ランドマークのかけら · {}の{}
 랜드마크 완성! {}	Landmark complete! {}	ランドマーク完成! {}
 랜드마크 전부 완성! {}의 명소 {}곳	All landmarks complete! {} sights of {}	ランドマーク全部完成! {}の名所{}か所
@@ -1498,8 +1495,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 조각 {}/5 · 다 모으면 3D 모형이 열려요	Pieces {}/5 · complete it to unlock the 3D model	かけら {}/5 · 全部集めると3Dモデルが開きます
 {} · 3D 모형	{} · 3D model	{} · 3Dモデル
 {}의 명소 {}곳. 조각 5개를 다 모은 랜드마크는 3D 모형으로 360° 돌려 볼 수 있어요. 완성 {}/{}	{} famous sights: {}. Completed landmarks can be viewed as 3D models you can rotate 360°. Completed {}/{}	{}の名所{}か所。かけらを5個集めたランドマークは3Dモデルで360°回して見られます。完成 {}/{}
-{}의 명소 {}곳. 다 모은 랜드마크는 {}의 랜드마크관에서 3D로 볼 수 있어요. 정해진 원정 지형에서 깊이와 상관없이 블록을 깰 때 가끔 조각이 나와요({} 블록당 {}%). 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 {}/{} · 전부 모으면 본공 굴착력·보상 +2% 추가	{} famous sights: {}. Completed landmarks can be viewed in 3D at the Landmark Hall of your {}. Pieces sometimes drop when you break blocks at the set expedition site, at any depth ({}: {}% per block). Collect 5 pieces to complete one and gain its bonus. Completed {}/{} · Complete all for +2% main bore drill power & reward	{}の名所{}か所。完成したランドマークは{}のランドマーク館で3Dで見られます。決まった遠征地形で深さに関係なくブロックを壊すと、ときどきかけらが出ます({}・ブロックごとに{}%)。かけらを5個集めると完成して効果がつきます。完成 {}/{} · 全部集めると本坑の掘削力・報酬 +2%
-{}의 명소 {}곳. 다 모은 랜드마크는 {}의 랜드마크관에서 3D로 볼 수 있어요. 정해진 원정 지형에서 깊이와 상관없이 블록을 깰 때 가끔 조각이 나와요({} 블록당 {}%). 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 {}/{} · 🏆 전부 완성: 본공 굴착력·보상 +2%	{} famous sights: {}. Completed landmarks can be viewed in 3D at the Landmark Hall of your {}. Pieces sometimes drop when you break blocks at the set expedition site, at any depth ({}: {}% per block). Collect 5 pieces to complete one and gain its bonus. Completed {}/{} · 🏆 All complete: +2% main bore drill power & reward	{}の名所{}か所。完成したランドマークは{}のランドマーク館で3Dで見られます。決まった遠征地形で深さに関係なくブロックを壊すと、ときどきかけらが出ます({}・ブロックごとに{}%)。かけらを5個集めると完成して効果がつきます。完成 {}/{} · 🏆 全部完成: 本坑の掘削力・報酬 +2%
 🦴 화석관	🦴 Fossils	🦴 化石館
 🏺 유물관	🏺 Relics	🏺 遺物館
 🏯 랜드마크관	🏯 Landmarks	🏯 ランドマーク館
@@ -2549,3 +2544,10 @@ H빔	H-beam	H形鋼
 기본 개통 보상	Base opening reward	基本開通報酬
 개통	Open	開通
 대기	Pending	待機
+랜드마크 조각 · {} · {}	Landmark piece · {} · {}	ランドマークのかけら · {} · {}
+해저 아래 {}m 이상	{}m or more below the seabed	海底の下{}m以上
+출발점에서 {}m 이상	{}m or more below the starting point	出発地点から{}m以上
+유물·화석은 표시된 구간을 지나면 더 깊은 곳에서 낮은 확률로 나와요.	Relics and fossils are rarer past the listed depth range.	遺物と化石は表示区間より深くなると出現率が下がります。
+{}의 명소 {}곳. 다 모은 랜드마크는 {}의 랜드마크관에서 3D로 볼 수 있어요. 해당 원정지에서 {}m 이상 내려가면 조각이 나와요. 해상은 해저면부터 계산해요.	{} has {} landmarks. View completed landmarks in 3D in the landmark gallery at the {}. Pieces start dropping {}m below the expedition starting point or seabed.	{}の名所が{}か所あります。完成したランドマークは{}のランドマーク館で3D鑑賞できます。かけらは遠征の出発地点（海では海底）から{}m以上で出現します。
+{} · 블록당 {}%, {}m부터 {}%. 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 {}/{} · 전부 모으면 본공 굴착력·보상 +2% 추가	{} · {}% per block, rising at {}m to {}%. Collect 5 pieces to complete a landmark and activate its bonus. Completed {}/{} · Complete all for +2% main bore drill power and rewards	{} · ブロックごとに{}%、{}mから{}%。5個集めると完成し、効果が発動します。完成{}/{} · 全部集めると本坑の掘削力・報酬がさらに+2%
+{} · 블록당 {}%, {}m부터 {}%. 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 {}/{} · 🏆 전부 완성: 본공 굴착력·보상 +2%	{} · {}% per block; at {}m it rises to {}%. Collect 5 pieces to complete a landmark and activate its bonus. Completed {}/{} · 🏆 All complete: +2% main bore drill power and rewards	{} · ブロックごとに{}%、{}mから{}%。5個集めると完成し、効果が発動します。完成{}/{} · 🏆 全部完成：本坑の掘削力・報酬+2%
