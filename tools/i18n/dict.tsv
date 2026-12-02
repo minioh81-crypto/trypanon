@@ -2551,3 +2551,60 @@ H빔	H-beam	H形鋼
 {}의 명소 {}곳. 다 모은 랜드마크는 {}의 랜드마크관에서 3D로 볼 수 있어요. 해당 원정지에서 {}m 이상 내려가면 조각이 나와요. 해상은 해저면부터 계산해요.	{} has {} landmarks. View completed landmarks in 3D in the landmark gallery at the {}. Pieces start dropping {}m below the expedition starting point or seabed.	{}の名所が{}か所あります。完成したランドマークは{}のランドマーク館で3D鑑賞できます。かけらは遠征の出発地点（海では海底）から{}m以上で出現します。
 {} · 블록당 {}%, {}m부터 {}%. 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 {}/{} · 전부 모으면 본공 굴착력·보상 +2% 추가	{} · {}% per block, rising at {}m to {}%. Collect 5 pieces to complete a landmark and activate its bonus. Completed {}/{} · Complete all for +2% main bore drill power and rewards	{} · ブロックごとに{}%、{}mから{}%。5個集めると完成し、効果が発動します。完成{}/{} · 全部集めると本坑の掘削力・報酬がさらに+2%
 {} · 블록당 {}%, {}m부터 {}%. 조각 5개를 모으면 완성되고 효과가 생겨요. 완성 {}/{} · 🏆 전부 완성: 본공 굴착력·보상 +2%	{} · {}% per block; at {}m it rises to {}%. Collect 5 pieces to complete a landmark and activate its bonus. Completed {}/{} · 🏆 All complete: +2% main bore drill power and rewards	{} · ブロックごとに{}%、{}mから{}%。5個集めると完成し、効果が発動します。完成{}/{} · 🏆 全部完成：本坑の掘削力・報酬+2%
+주인공 경력 열기	Open driller career	掘削士の経歴を開く
+수습 시추사	Trainee Driller	見習い掘削士
+현장 시추사	Site Driller	現場掘削士
+시추 전문가	Drilling Specialist	掘削専門家
+지층 개척자	Strata Pioneer	地層開拓者
+대륙 관통의 명장	Continental Drilling Master	大陸横断の名工
+지층 관측	Strata Survey	地層観測
+본공에서 새 구간을 굴착해 지층을 조사합니다.	Bore a new section of the main shaft to survey its strata.	本坑の新しい区間を掘り、地層を調査します。
+표본 채취	Sample Collection	標本採取
+선택한 원정지에서 지층 블록을 캐서 표본을 조사합니다.	Dig through blocks at the selected expedition site to collect samples.	選んだ遠征地の地層ブロックを掘って標本を調べます。
+교차 조사	Combined Survey	合同調査
+본공 관측과 원정 표본 조사를 함께 진행합니다.	Survey the main shaft and collect samples on an expedition.	本坑の観測と遠征の標本調査を進めます。
+심층 시추사	Deep Driller	深層掘削士
+현장 탐사관	Field Explorer	現場探査員
+본공 굴착력 +4%	Main Bore Power +4%	本坑掘削力 +4%
+원정 굴착력 +4%	Expedition Power +4%	遠征掘削力 +4%
+주인공 레벨 상승 · Lv.{}	Character level up · Lv.{}	主人公レベルアップ · Lv.{}
+주인공 레벨	Character Level	主人公レベル
+시추사 수첩	Driller's Log	掘削士の手帳
+시추사 수첩 · Lv.{}	Driller's Log · Lv.{}	掘削士の手帳 · Lv.{}
+시추사 수첩 · 현장 계약	Driller's Log · Field Contracts	掘削士の手帳 · 現場契約
+본공 관측	Main Bore Survey	本坑観測
+원정 블록	Expedition blocks	遠征ブロック
+지층 블록	Strata blocks	地層ブロック
+굴착 지원	Drilling Support	掘削支援
+현장 계약	Field Contracts	現場契約
+본공으로	Go to main bore	本坑へ
+원정지로	Go to expedition site	遠征地へ
+계약 수락	Accept contract	契約を受ける
+계약 포기	Abandon contract	契約を放棄
+한 번 더 눌러 포기	Tap again to abandon	もう一度押して放棄
+계약 보상 받기	Collect contract reward	契約報酬を受け取る
+계약 원정지	Contract expedition site	契約の遠征地
+첫 10분, 이후 30분마다 충전됩니다. 오프라인에서 진행된 굴착도 계산합니다.	First charge after 10 minutes, then every 30 minutes. Offline drilling also counts.	初回は10分、その後は30分ごとに充填します。オフラインの掘削も対象です。
+다음 충전	Next charge	次の充填
+보관 한도 도달	Storage full	保管上限
+본공 지원 사용	Use main bore support	本坑支援を使う
+원정 지원 사용	Use expedition support	遠征支援を使う
+시추사 특기	Drilling specialty	掘削士の特技
+특기는 한 번 선택할 수 있습니다.	Choose your specialty once.	特技は一度だけ選べます。
+Lv.5에서 본공 또는 원정 특기를 선택할 수 있습니다.	Choose a main bore or expedition specialty at Lv.5.	Lv.5で本坑か遠征の特技を選べます。
+굴착 지원 {}/2	Drilling Support {}/2	掘削支援 {}/2
+다음 지원 {}	Next support {}	次の支援 {}
+다음 레벨까지 {} XP	{} XP to the next level	次のレベルまで {} XP
+보유 {}/2	Stored {}/2	保有 {}/2
+본공 굴착력 +10% · {} 남음	Main Bore Power +10% · {} remaining	本坑掘削力 +10% · 残り {}
+원정 굴착력 +10% · {} 남음	Expedition Power +10% · {} remaining	遠征掘削力 +10% · 残り {}
+본공 +10% · {}	Main bore +10% · {}	本坑 +10% · {}
+원정 +10% · {}	Expedition +10% · {}	遠征 +10% · {}
+한 현장에 굴착력 +10% · 작업 시간 15분	One site: +10% drilling power for 15 working minutes	1現場で掘削力+10% · 作業時間15分
+엔딩·시추사 경력은 남기고 초기화	Reset, keeping endings and driller career	エンディングと掘削士の経歴を残して初期化
+엔딩·완주 기록과 시추사 경력을 남겼어요. START를 눌러 처음부터 시작하세요	Endings, run records and driller career were kept. Press START to begin again.	エンディング、完走記録、掘削士の経歴を残しました。STARTを押して再開してください。
+한 번 더 누르면 엔딩·시추사 경력을 남기고 초기화합니다	Press again to reset while keeping endings and driller career.	もう一度押すとエンディングと掘削士の経歴を残して初期化します。
+굴착 지원 일시 정지 · {} 남음	Drilling support paused · {} remaining	掘削支援を一時停止 · 残り {}
+남은 지원을 본공으로	Move remaining support to the main bore	残りの支援を本坑へ
+남은 지원을 원정으로	Move remaining support to the expedition	残りの支援を遠征へ
+본공 관측 {}	Main bore survey {}	本坑観測 {}
