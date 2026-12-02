@@ -1448,6 +1448,8 @@ function careerAwaken(){if(careerJobT()!==4||careerLevel()<100||careerProf().awk
 const careerResetCost=()=>Math.max(10000,Math.floor((typeof incomePerSec==='function'?incomePerSec():0)*900*Math.max(1,careerJobT())));
 function careerReJob(){const c=careerResetCost();if(!careerJob()||S.money<c)return false;S.money-=c;const P=careerProf();P.job='';P.specialty='';P.awk=0;cpSave();save();toast('직업을 처음부터 다시 고를 수 있어요');return true;}
 const careerReady=q=>q&&q.boreDone>=q.bore&&q.expDone>=q.exp;
+/* 계약의 확정 블록 목표에서 보상을 계산해 저장된 기존 계약에도 적용한다. */
+const careerMaterialReward=blocks=>blocks>0?Math.max(5,Math.ceil(blocks*1.5)):0;
 function careerOffer(form,r){
   if(form.bore&&!careerBoreReady()||form.exp&&(!r||!isUnl(r)))return null;
   const last=GOAL()-S.depth;
@@ -1463,7 +1465,7 @@ function careerOffer(form,r){
   const dig=form.bore?Math.min(last,Math.max(1,Math.floor(boreDps()/boreHardness()*form.bore))):0;
   const gold=Math.max(100,Math.floor(incomePerSec()*25));
   return {id:form.id,rid:form.exp?r.id:'',bore:dig,exp,boreDone:0,expDone:0,
-    expFrom:form.exp?belowOf(r,i):0,gold,expReward:form.exp?3:0};
+    expFrom:form.exp?belowOf(r,i):0,gold};
 }
 function careerAccept(id,rid){
   const c=careerGet(),form=careerForm(id);
@@ -1477,7 +1479,7 @@ function careerClaim(){
   if(!form||!careerReady(q))return false;
   c.contract=null;c.completed++;S.money+=Math.floor(q.gold*careerGoldK());
   const r=q.rid&&regById(q.rid);
-  if(r)S.res[r.res]=(S.res[r.res]||0)+q.expReward;
+  if(r)S.res[r.res]=(S.res[r.res]||0)+careerMaterialReward(q.exp);
   careerGain(form.xp,false);save();return true;
 }
 function careerResetRun(){
@@ -17216,7 +17218,7 @@ function careerTargets(q){
   return (q.bore?row('bore','본공 관측'):'')+(q.exp?row('exp',r?.n||'원정'):'');
 }
 function careerQuote(q,f){
-  return `<small class="cr-pay"><b>+${f.xp} XP</b> · ${won(q.gold)}${q.rid?` · ${regById(q.rid).res} ×${q.expReward}`:''}</small>`;
+  return `<small class="cr-pay"><b>+${f.xp} XP</b> · ${won(q.gold)}${q.rid?` · ${regById(q.rid).res} ×${careerMaterialReward(q.exp)}`:''}</small>`;
 }
 function careerJobCard(){const j=careerJob(),nx=Object.keys(CJ).filter(careerCanPromote),aw=careerJobT()===4&&careerLevel()>=100&&!careerProf().awk;
   const nextLv=j?(Object.values(CJ).filter(x=>x.p===j).map(x=>x.lv)[0]||(careerJobT()===4&&!careerProf().awk?100:0)):5;
