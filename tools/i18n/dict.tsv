@@ -2666,3 +2666,7 @@ Lv.5에서 첫 직업을 고를 수 있어요	Pick your first class at Lv.5	Lv.5
 🗺 지도	🗺 Map	🗺 地図
 📋 노선	📋 Routes	📋 路線
 🔧 장비	🔧 Gear	🔧 装備
+보급 시공 중	Building with site supply	現場補給で施工中
+가동 중인 현장에 분당 20m 시공분을 보급해요. 추가 자재는 터널 공장과 공유해요.	Active sites receive enough material for 20 m per minute. They share extra materials with the tunnel factories.	稼働中の現場に毎分20m分を補給します。追加資材はトンネル工場と共有します。
+🌀 시멘트·모래·자갈을 섞어 다음 터널 구간에 필요한 콘크리트까지만 배합해요.	🌀 The mixer blends cement, sand and gravel until the next tunnel section has enough concrete.	🌀 セメント・砂・砂利を混ぜ、次のトンネル区間に必要な分だけコンクリートを作ります。
+실제 속도	Actual speed	実際の速度
