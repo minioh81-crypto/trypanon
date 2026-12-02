@@ -913,7 +913,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩 기록은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v411 · 2026-12-02</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v412 · 2026-12-02</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -1185,7 +1185,9 @@ S.char=Object.assign({},DEFCHAR_,S.char||{});S.ex=Object.assign({active:null,dig
 /* 삭제된 주인공을 기본 캐릭터로 바꾸고 옷장 구매가를 한 번만 돌려준다. */
 {
   const retired=new Map([['mole',0],['capy',6000],['capyb',9000],['hedgehog',4000],['dragon',20000],
-    ['tiger',8000],['squirrel',3500],['sheep',4000],['lion',8000]]);
+    ['tiger',8000],['squirrel',3500],['sheep',4000],['lion',8000],
+    /* v412 내 땅 펫에서 빠진 여우·펭귄은 옷장 캐릭터에서도 뺀다 */
+    ['fox',5000],['penguin',5000]]);
   const c=S.char;
   if(retired.has(c.sex))c.sex=c.lastSex==='f'?'f':'m';
   if(retired.has(c.lastSex))c.lastSex=c.sex==='f'?'f':'m';
@@ -4938,7 +4940,7 @@ const SKIN=['#f3d3b5','#e5b48a','#c58c5e','#8b5a3c'];
 const OPT={
  sex:[{v:'m',n:'남자 주인공',p:0},{v:'f',n:'여자 주인공',p:0},{v:'yi',n:'★ 이순신 장군',get p(){return S.mode==='hard'?10000000:5000000;},get d(){return `특수 캐릭터 · 보유 효과: 본공·원정 굴착력 +${S.mode==='hard'?5:8}% (다른 캐릭터로 바꿔도 유지) · 이순신 장군을 착용 중이면 가끔 지도에 출현해 「필사즉생 필생즉사」를 외치고 본공·원정 굴착량 +100% (보통 60초 / 하드 40초)`;}},{v:'yi2',n:'★★ 충무공 이순신',req:'sex:yi',get p(){return S.mode==='hard'?40000000:20000000;},get d(){return `이순신 장군 승급 · 삼도수군통제사 충무공 · 이순신 장군을 보유해야 구매 가능 · 보유 효과: 본공·원정 굴착력 +${S.mode==='hard'?12:20}% (장군 효과 대체) · 착용 시 출현 이벤트: 굴착량 +150%, 시간 ×1.5 (보통 90초 / 하드 60초), 출현 확률 ×1.25 · 거북선 세트면 굴착량 +200%`;}},{v:'yi3',n:'★★★ 성웅 이순신',req:'sex:yi2',get p(){return S.mode==='hard'?120000000:60000000;},get d(){return `충무공 이순신 승급 · 나라를 구한 성웅 · 충무공 이순신을 보유해야 구매 가능 · 보유 효과: 본공·원정 굴착력 +${S.mode==='hard'?20:32}% (충무공 효과 대체) · 착용 시 출현 이벤트: 굴착량 +200%, 시간 ×1.8, 출현 확률 ×1.5 · 거북선 세트면 굴착량 +250% · 세 단계 모두 보유하면 계승 2배`;}},{v:'kim',n:'★ 김유신 장군',get p(){return S.mode==='hard'?10000000:5000000;},get d(){const h=S.mode==='hard';return `신라의 명장 · 특수 캐릭터 · 보유 효과: 육상 원정 재료 +${pcF(KIM.mat[md_()][0])}%, 본공·원정 굴착력 +${KIM.pas[md_()][0]}% (다른 캐릭터로 바꿔도 유지) · 신라 군마와 함께 보유하면 세트 효과`;}},{v:'kim2',n:'★★ 명장 김유신',req:'sex:kim',get p(){return S.mode==='hard'?40000000:20000000;},get d(){const h=S.mode==='hard';return `김유신 장군 승급 · 삼국통일의 영웅 · 김유신 장군을 보유해야 구매 가능 · 보유 효과: 육상 원정 재료 +${pcF(KIM.mat[md_()][1])}%, 본공·원정 굴착력 +${KIM.pas[md_()][1]}% (장군 효과 대체) · 신라 군마 세트면 육상 재료가 더 늘어나요`;}},{v:'kim3',n:'★★★ 흥무대왕 김유신',req:'sex:kim2',get p(){return S.mode==='hard'?120000000:60000000;},get d(){return `명장 김유신 승급 · 죽은 뒤 왕(흥무대왕)으로 높여진 김유신 · 명장 김유신을 보유해야 구매 가능 · 보유 효과: 육상 원정 재료 +${pcF(KIM.mat[md_()][2])}%, 본공·원정 굴착력 +${KIM.pas[md_()][2]}% · 착용 시 출현 이벤트: 육상 재료 +200%, 시간 ×1.8, 출현 확률 ×1.5 · 세 단계 모두 보유하면 계승 2배`;}},
   {v:'chick',n:'병아리',p:2500},{v:'dog',n:'강아지',p:3000},{v:'cat',n:'고양이',p:3000},{v:'rabbit',n:'토끼',p:3000},{v:'panda',n:'판다',p:6000},
-  {v:'bear',n:'곰',p:4000},{v:'fox',n:'여우',p:5000},{v:'penguin',n:'펭귄',p:5000},{v:'unicorn',n:'유니콘',p:25000},
+  {v:'bear',n:'곰',p:4000},{v:'unicorn',n:'유니콘',p:25000},
   {v:'polar',n:'북극곰',p:7000}],
  hair:[{v:'none',n:'없음',p:0},{v:'short',n:'짧은 머리',p:0},{v:'tail',n:'묶은 머리',p:0},{v:'part',n:'가르마',p:150},{v:'buzz',n:'삭발 (반짝 대머리)',p:80},{v:'spiky',n:'애니 뾰족 머리',p:0},{v:'regent',n:'폭주족 리젠트',p:1500},{v:'sangtu',n:'양반 상투',p:2500},{v:'noble',n:'귀족 쪽머리',p:3000},{v:'king',n:'임금 상투',p:8000},{v:'queen',n:'왕비 큰머리',p:9000}],
  hcol:[{v:0,n:'검정',p:0,c:'#1f1814'},{v:1,n:'갈색',p:100,c:'#4a2f20'},{v:2,n:'밝은 갈색',p:150,c:'#8a5a2b'},{v:3,n:'금발',p:300,c:'#c9a15a'},{v:4,n:'남색',p:400,c:'#3b4a78'},{v:5,n:'회색',p:400,c:'#8a8e95'}],
@@ -16748,7 +16750,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩 기록은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=411;
+const GVER=412;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
