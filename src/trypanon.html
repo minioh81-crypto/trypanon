@@ -14907,18 +14907,25 @@ const trSteps=r=>[0,-1,...TR_ROUTE_SECTIONS[r.k].slice(1).map((_,i)=>i+1)];
 const trBlank=()=>({phase:0,grading:[],repair:0,score:0});
 const trFresh=()=>({selected:'olympic',view:'road',cash:60000,crew:{earth:1,pave:1,bridge:1},active:null,prog:{},open:{},supplied:{},boost:0});
 /* v408 도로 공사 단순화: 노선 길이(m)가 시간마다 쌓이는 방치형 · 가운데 터널은 개통해야 넘어감 · 재료는 터널 공장 자재(시멘트·모래·자갈 + 철도는 철근)를 같이 씀 */
-const TR_TIER=[{n:'기본 장비',lv:1,c:'#f2b51e'},{n:'고급 장비',lv:3,c:'#ff8a1a'},{n:'대형 장비',lv:5,c:'#e8e8ec'}];
-const trTier=lv=>lv>=5?2:lv>=3?1:0;
+const TR_TIER=[{n:'기본 장비',lv:1,c:'#f2b51e'},{n:'고급 장비',lv:3,c:'#ff8a1a'},{n:'대형 장비',lv:5,c:'#eef2f7'},{n:'중장비 작업조',lv:7,c:'#27bca9'},{n:'정밀 시공 장비',lv:10,c:'#5277d9'}];
+const TR_MAX=10,TR_TAP_GAIN=.25;
+const TR_EFFORT=[0,.12,.24,.34,.43,.51,.58,.64,.69,.73];
+const trTier=lv=>TR_TIER.findLastIndex(t=>lv>=t.lv);
+const trEconomy=lv=>lv>=7?[.08,.10,.12,.15][lv-7]:0;
+const trCrewGate=lv=>lv>=8?5:lv>=6?2:0;
 const trLen=r=>Math.round(r.reward/30);
-const trUse=r=>r.rail?{gravel:.06,sand:.02,cement:.02,rebar:.03}:{gravel:.06,sand:.04,cement:.03};
-const trSpeed=()=>.5*(1+.3*(TU.road.crew.earth-1))*(1+.3*(TU.road.crew.pave-1));
+const trUse=r=>{
+  const earth=1-trEconomy(TU.road.crew.earth),pave=1-trEconomy(TU.road.crew.pave);
+  return r.rail?{gravel:.06*earth,sand:.02*earth,cement:.02*pave,rebar:.03}:{gravel:.06*earth,sand:.04*earth,cement:.03*pave};
+};
+const trSpeed=()=>.5*(1+TR_EFFORT[TU.road.crew.earth-1]+TR_EFFORT[TU.road.crew.pave-1]);
 const trGate=r=>trLen(r)/2;
 function trLoad(raw){
   const f=trFresh(),r=raw&&typeof raw==='object'?raw:{};
   const finite=(v,base,min,max)=>typeof v==='number'&&Number.isFinite(v)?Math.max(min,Math.min(max,v)):base;
   f.selected=trRoute(r.selected)?.k||f.selected;f.view=r.view==='tunnel'?'tunnel':'road';
   f.cash=finite(r.cash,f.cash,0,Number.MAX_SAFE_INTEGER);
-  for(const k of Object.keys(TR_CREWS))f.crew[k]=Math.floor(finite(r.crew?.[k],1,1,6));
+  for(const k of Object.keys(TR_CREWS))f.crew[k]=Math.floor(finite(r.crew?.[k],1,1,k==='bridge'?6:TR_MAX));
   f.active=trRoute(r.active)?.k||null;f.prog={};
   for(const q of TR_ROUTES){
     const L=trLen(q);let p=finite(r.prog?.[q.k],-1,0,L);
@@ -14946,7 +14953,7 @@ function trPlan(dt){
   if(!r||tr.open[r.k])return null;
   const p=trProg(r),cap=trTunnelDone(r)?trLen(r):trGate(r);
   if(p>=cap)return null;
-  const target=Math.min(cap-p,trSpeed()*(dt+Math.min(dt,tr.boost)));
+  const target=Math.min(cap-p,trSpeed()*(dt+TR_TAP_GAIN*Math.min(dt,tr.boost)));
   return {r,p,target,supply:Math.min(target,TR_SUPPLY*dt),use:trUse(r)};
 }
 function trRun(dt,plan,produced,tunnelNeed){
@@ -14977,12 +14984,15 @@ function trCommission(r){
   tuSave();if(careerAward('road:'+r.k,65))save();return true;
 }
 function trUpgrade(k){
-  if(!Object.hasOwn(TR_CREWS,k))return false;
+  if(k!=='earth'&&k!=='pave')return false;
   const crew=TU.road.crew,lv=crew[k],price=trCrewCost(k);
-  if(lv>=6||TU.road.cash<price)return false;
+  if(lv>=TR_MAX||Object.keys(TU.road.open).length<trCrewGate(lv)||TU.road.cash<price)return false;
   TU.road.cash-=price;crew[k]++;tuSave();if(tr3)tr3.tierKey='';return true;
 }
-const trCrewCost=k=>Math.round(TR_CREWS[k].price*1.82**(TU.road.crew[k]-1));
+const trCrewCost=k=>{
+  const lv=TU.road.crew[k];
+  return Math.round(TR_CREWS[k].price*1.82**(Math.min(lv,5)-1)*1.28**Math.max(0,lv-5));
+};
 let tuMode='road',trArtFrame=0,trStationKey='';
 
 
@@ -15053,10 +15063,18 @@ function trRender(){
   else if(st==='ready'){msg='전 구간 연결 완료!';btn=trButton('data-trcommission',`${r.rail?'노선':'노선'} 개통`,`보상 ${won(Math.round(r.reward*1.2))} + 통행 수입`,true);}
   else if(st==='gate'){msg=trLocked(r)?`가운데 <b>${tunnel.n}</b>이 개통돼야 이어서 공사해요 · 터널은 순서대로 (지금 차례: ${tuActive()?.n||'-'})`:`가운데 <b>${tunnel.n}</b>이 개통돼야 이어서 공사해요`;btn=trLocked(r)?'':trButton('data-trtunnel',`${tunnel.n} 현장으로`,'터널 공사',true);}
   else if(st==='idle'){msg=act?`지금은 <b>${act.n}</b>을(를) 공사 중이에요`:'아직 착공 전이에요';btn=trButton('data-trstart',act?'이 노선으로 옮겨 공사':'이 노선 공사 시작','진행은 노선마다 저장돼요',true);}
-  else{const sp=trSpeed();msg=st==='lack'?`<b style="color:#ff9a7a">자재 부족: ${TU_M.find(m=>m.k===trRun.short)?.n||''}</b> · <span>실제 속도</span> <b id="trSupplySpeed">${trRun.speed.toFixed(1)}m/분</b>`:`🚧 공사 중 · <b>${sp.toFixed(1)}m/초</b>${TU.road.boost>0?' · <b style="color:#ffd36a">가속 ×2</b>':''} · 3D 화면을 톡톡 누르면 빨라져요`;}
+  else{
+    const speed=`<span>실제 속도</span> <b id="trSupplySpeed">${trRun.speed.toFixed(1)}m/분</b>`;
+    msg=st==='lack'?`<b style="color:#ff9a7a">자재 부족: ${TU_M.find(m=>m.k===trRun.short)?.n||''}</b> · ${speed}`:`🚧 공사 중 · ${speed}${TU.road.boost>0?' · <b style="color:#ffd36a">가속 +25%</b>':''} · 3D 화면을 톡톡 누르면 빨라져요`;
+  }
   const use=trUse(r);
   const trPSite=`<section class="trpanel trsite"><div class="trcanvas"><span>${st==='open'?(r.rail?'열차 운행 중':'차량 통행 중'):st==='work'||st==='lack'?(r.rail?'철도 공사':'도로 공사'):trStTxt[st]}</span></div>
-      <div class="trmats">${Object.keys(use).map(k=>{const m=TU_M.find(x=>x.k===k);return `<span>${m.ic} ${m.n} <b data-trm="${k}">${Math.floor(TU.m[k]||0).toLocaleString('ko-KR')}</b></span>`;}).join('')}<small>가동 중인 현장에 분당 20m 시공분을 보급해요. 추가 자재는 터널 공장과 공유해요.</small></div></section>`,trPMap=`<div id="trMap" class="trpanel trmapp" open><div class="trmapw">${trMap(r)}<div class="trleg"><span><i class="lg1"></i>개통</span><span><i class="lg2"></i>공사 중</span><span><i class="lg3"></i>계획</span><span>◉ 터널(초록=개통)</span><span style="margin-left:auto">✌ 두 손가락으로 확대</span></div></div></div>`,trPList=`<div class="trpanel trlistp"><div class="trroads">${[['🛣 도로',0],['🚄 철도',1]].map(([h,rl])=>`<h4>${h}</h4><div>${TR_ROUTES.filter(q=>!!q.rail===!!rl).map(chip).join('')}</div>`).join('')}</div></div>`,trPCrew=`<section class="trpanel trcrew2"><h4>🔧 장비 강화 <small>속도 ×${trSpeed().toFixed(2)} · 도로 예산 ${won(TU.road.cash)} · 통행 수입 ${won(trTraffic())}/분</small></h4>${Object.entries(TR_CREWS2).map(([k,c])=>{const lv=TU.road.crew[k],t=TR_TIER[trTier(lv)],nx=lv<6?TR_TIER[trTier(lv+1)]:null,price=trCrewCost(k);return `<div class="trcr"><span class="trtier" style="background:${t.c}"></span><span class="trcn"><b>${c.n} <em>Lv.${lv}</em></b><small>${t.n} · ${c.d}</small>${nx&&nx!==t?`<small class="trnx">Lv.${nx.lv}에 「${nx.n}」으로 모습이 바뀌어요</small>`:''}</span>${trButton(`data-trupgrade="${k}"`,lv===6?'최고':'강화',lv===6?'':won(price),false,lv===6?0:price,lv===6)}</div>`;}).join('')}</section>`;
+      <div class="trmats">${Object.keys(use).map(k=>{const m=TU_M.find(x=>x.k===k);return `<span>${m.ic} ${m.n} <b data-trm="${k}">${Math.floor(TU.m[k]||0).toLocaleString('ko-KR')}</b></span>`;}).join('')}<small>가동 중인 현장에 분당 20m 시공분을 보급해요. 추가 자재는 터널 공장과 공유해요.</small></div></section>`,trPMap=`<div id="trMap" class="trpanel trmapp" open><div class="trmapw">${trMap(r)}<div class="trleg"><span><i class="lg1"></i>개통</span><span><i class="lg2"></i>공사 중</span><span><i class="lg3"></i>계획</span><span>◉ 터널(초록=개통)</span><span style="margin-left:auto">✌ 두 손가락으로 확대</span></div></div></div>`,trPList=`<div class="trpanel trlistp"><div class="trroads">${[['🛣 도로',0],['🚄 철도',1]].map(([h,rl])=>`<h4>${h}</h4><div>${TR_ROUTES.filter(q=>!!q.rail===!!rl).map(chip).join('')}</div>`).join('')}</div></div>`,trPCrew=`<section class="trpanel trcrew2"><h4>🔧 장비 강화 <small>기본 속도 ${(trSpeed()*60).toFixed(1)}m/분 · 도로 예산 ${won(TU.road.cash)} · 통행 수입 ${won(trTraffic())}/분</small></h4>${Object.entries(TR_CREWS2).map(([k,c])=>{
+        const lv=TU.road.crew[k],t=TR_TIER[trTier(lv)],nx=TR_TIER[trTier(lv)+1],price=trCrewCost(k),max=lv===TR_MAX,gate=trCrewGate(lv),locked=!max&&opened<gate,savePct=Math.round(100*trEconomy(lv));
+        return `<div class="trcr"><span class="trtier" style="background:${t.c}"></span><span class="trcn"><b>${c.n} <em>Lv.${lv}</em></b><small>${t.n} · ${c.d}</small>
+          ${savePct?`<small>담당 자재 절약 ${savePct}%</small>`:''}${nx?`<small class="trnx">Lv.${nx.lv}에 「${nx.n}」으로 모습이 바뀌어요</small>`:''}</span>
+          ${trButton(`data-trupgrade="${k}"`,max?'최고':locked?'잠김':'강화',max?'':locked?`노선 ${gate}개 개통`:won(price),false,max||locked?0:price,max||locked)}</div>`;
+      }).join('')}</section>`;
   B.innerHTML=`<div class="trroad" style="--route:${r.c}">
     <section class="trpanel trproject"><div class="trtitle"><h3 tabindex="-1"><span class="trrouteicon">${r.sign}</span><span>${r.n}</span></h3><button type="button" class="trfxb" data-trfx aria-label="개통 보유 효과 보기">🏅</button></div>
       <small>${r.type}</small>
@@ -15204,6 +15222,51 @@ function tr3Train(){const T=THREE,G=new T.Group(),W=tuPaint('#f4f6f8',.4,.3),B=t
   const add=(g,m,x,y,z)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);G.add(o);return o;};
   for(let c=0;c<4;c++){const x=-c*2.35;add(tuRB(2.25,.6,.62,.14),W,x,.42,0);add(new T.BoxGeometry(2.2,.08,.63),B,x,.3,0);add(new T.BoxGeometry(2.0,.14,.635),gl,x,.55,0);for(const dx of [-.75,.75])add(new T.BoxGeometry(.5,.12,.5),K,x+dx,.08,0);}
   const nose=add(new T.SphereGeometry(.32,20,14),W,1.12,.42,0);nose.scale.set(2.2,.92,.96);add(new T.BoxGeometry(.4,.12,.4),gl,1.45,.55,0);G.scale.setScalar(.85);return G;}
+function tr3ReinforceLoader(exc,truck,tier){
+  const {T,add,Mt,K}=tuMk(),{boom,bucket,up}=exc.userData,{bed}=truck.userData;
+  const precision=tier===4,metal=tuPaint(precision?'#abbcd8':'#3c807c',.65,.4);
+  bucket.scale.z=precision?1.46:1.30;
+  for(const side of [-1,1]){
+    const brace=add(tuRB(.57,.07,.045,.015),metal,.36,.065,side*.077,boom);
+    brace.rotation.z=.08;
+    add(tuRB(.82,.13,.035,.012),metal,.5,.43,side*.315,bed);
+    add(new T.BoxGeometry(.87,.028,.05),Mt,.5,.49,side*.32,bed);
+    for(const x of [.13,.39,.65,.88])add(tuRB(.033,.12,.035,.008),K,x,.44,side*.344,bed);
+    if(precision)add(new T.BoxGeometry(.09,.04,.025),new T.MeshBasicMaterial({color:'#b8f6ff'}),.23,.23,side*.26,up);
+  }
+  if(precision)add(tuRB(.23,.11,.34,.03),metal,-.43,.25,0,up);
+}
+function tr3PavingKit(paver,roller,rail,tier){
+  const {T,add,cy,K}=tuMk(),precision=tier===4;
+  const metal=tuPaint(precision?'#aabeeb':'#83c5ba',.7,.4),wings=[];
+  if(rail){
+    for(const z of [-.82,.82])add(tuRB(.20,.19,.25,.03),metal,.22,1.57,z,paver);
+    if(precision)for(const z of [-.37,.37]){
+      const railBeam=tuRailBeam(1.8,metal);
+      railBeam.position.set(0,.53,z);paver.userData.hk.add(railBeam);
+    }
+    return wings;
+  }
+  for(const side of [-1,1]){
+    const wing=new T.Group();wing.position.set(-.89,.17,side*(precision?.89:1.12));paver.add(wing);
+    add(tuRB(.43,.21,precision?.77:.41,.03),metal,0,0,side*.22,wing);
+    add(new T.BoxGeometry(.4,.037,precision?.73:.38),tuHaz(),0,.12,side*.22,wing);
+    add(tuRB(.39,.08,precision?.75:.39,.015),K,0,-.09,side*.22,wing);
+    if(precision){wing.userData.side=side;wings.push(wing);}
+  }
+  for(const drum of roller.userData.drums){
+    drum.scale.y*=precision?1.28:1.12;
+    if(precision)for(const y of [-.31,.31])add(cy(.257,.257,.075,24),metal,0,y,0,drum);
+  }
+  return wings;
+}
+function tuRailBeam(len,metal){
+  const {T,add}=tuMk(),g=new T.Group();
+  add(new T.BoxGeometry(len,.035,.10),metal,0,0,0,g);
+  add(new T.BoxGeometry(len,.084,.038),metal,0,.047,0,g);
+  add(new T.BoxGeometry(len,.027,.075),metal,0,.095,0,g);
+  return g;
+}
 /* 도로 적재 사이클. 버킷 입구의 끝점을 굴착 위치 또는 트럭 적재함 로컬 좌표에 맞춘다. */
 function tr3Loader(sc,exc,truck,pile,offset=0){
   const T=THREE;
@@ -15323,8 +15386,11 @@ function tr3Scene(rail,tE=0,tP=0){const T=THREE,sc=new T.Scene();sc.background=n
   // 먼지 · 콘크리트 · 김
   const pts=(n,c,sz,op)=>{const g=new T.BufferGeometry(),a=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(a,3));sc.add(new T.Points(g,new T.PointsMaterial({color:c,size:sz,map:tuSoft(),transparent:true,opacity:op,depthWrite:false})));return {g,a,v:Array.from({length:n},()=>Math.random())};};
   const smoke=pts(40,'#3a3a40',.62,.62),dust=pts(30,'#c8a878',.5,.35),steam=pts(24,'#f0ece4',.4,.3),pour=pts(20,'#8e8c86',.12,.9);
-  /* v408 장비 단계 외형: 고급(Lv.3~) 주황 도장 + 덤프 1대 추가 · 대형(Lv.5~) 흰·파랑 도장, 크게, 굴착기·덤프 더 */
-  const tint=(g,t)=>{if(!t)return;const col=['','#ff7a14','#f2f4f8'][t];g.traverse(o=>{const pp=o.isMesh&&o.material&&o.material.userData&&o.material.userData.pp;if(pp&&pp[0]==='#f2b51e')o.material=tuPaint(col,pp[1],pp[2]);});if(t===2){g.scale.multiplyScalar(1.12);g.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHexString()==='1c1c20'){}});const st=new T.Mesh(new T.BoxGeometry(.6,.05,.02),M('#1f5fd0',.4));st.position.set(0,.62,.5);g.add(st);}};
+  const tint=(g,t)=>{
+    if(!t)return;
+    g.traverse(o=>{const pp=o.isMesh&&o.material?.userData?.pp;if(pp?.[0]==='#f2b51e')o.material=tuPaint(TR_TIER[t].c,pp[1],pp[2]);});
+    if(t>=2){g.scale.multiplyScalar(1.12);add(new T.BoxGeometry(.6,.05,.02),M(t>=3?'#f4eee2':'#1f5fd0',.4),0,.62,.5,g);}
+  };
   for(const g of [ex,dp,sr])tint(g,tE);for(const g of [mx,pv,rl])tint(g,tP);
   const extra=[],loaders=[tr3Loader(sc,ex,dp,new T.Vector3(8.31,.26,-.72))];
   if(tE>=1){
@@ -15335,9 +15401,12 @@ function tr3Scene(rail,tE=0,tP=0){const T=THREE,sc=new T.Scene();sc.background=n
       loaders.push(tr3Loader(sc,e2,d2,new T.Vector3(11.22,.26,1.83),2.4));
     }
   }
-  if(tP>=2&&!rail){const r2=tuRollerM();tint(r2,2);r2.position.set(-6.8,0,-2.7);sc.add(r2);extra.push(r2);}
+  if(tP>=2&&!rail){const r2=tuRollerM();tint(r2,tP);r2.position.set(-6.8,0,-2.7);sc.add(r2);extra.push(r2);}
+  const wingKits=[];
+  if(tE>=3)for(const {exc,truck} of loaders)tr3ReinforceLoader(exc,truck,tE);
+  if(tP>=3)wingKits.push(...tr3PavingKit(pv,rl,rail,tP));
   const work=[ex,dp,sr,mx,pv,rl,surveyor,flagger,...crew,...extra,...loaders.flatMap(l=>[l.pileMesh,l.grain,l.stream]),...sc.children.filter(o=>o.isGroup&&o.position.x>9.4&&o.position.z<-2)];
-  sc.userData={smoke,tE,tP,L,props,asphT:rail?railT:asphT,ex,dp,sr,crew,mx,pv,rl,car1,car2,dust,steam,pour,loaders,train,rail,work,steamOn:!rail};
+  sc.userData={smoke,tE,tP,L,props,asphT:rail?railT:asphT,ex,dp,sr,crew,mx,pv,rl,car1,car2,dust,steam,pour,loaders,train,rail,work,wingKits,steamOn:!rail};
   if(rail){car1.visible=car2.visible=false;}
   U2:{const ex=[];const TY=['suv','truck','compact','bus','ev'],CL=['#f2f2f2','#2a6ad8','#f2c21a','#3aa860','#1a1a1e'];for(let i=0;i<5;i++){const c=tuCar(TY[i],CL[i]);c.position.set(-24+i*10,0,i%2?-.75:.75);c.rotation.y=i%2?Math.PI:0;c.visible=false;c.userData.dir=i%2?-1:1;sc.add(c);ex.push(c);}sc.userData.extra=ex;}
   return sc;}
@@ -15346,7 +15415,7 @@ function tr3Mount(host,working,o={}){if(typeof THREE==='undefined')return false;
     const cam=new T.PerspectiveCamera(34,3,.1,90);tr3={ren,cam,sc:null,yaw:-.32,pitch:.3,dist:14,t:0,last:0,raf:0,auto:true,spd:0};
     const c=ren.domElement;c.className='tr3c';let dr=null;c.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,yaw:tr3.yaw,pitch:tr3.pitch};tr3.auto=false;});
     window.addEventListener('pointermove',e=>{if(!dr||!tr3)return;tr3.yaw=dr.yaw-(e.clientX-dr.x)*.008;tr3.pitch=Math.max(.12,Math.min(1.1,dr.pitch+(e.clientY-dr.y)*.005));});
-    window.addEventListener('pointerup',e=>{if(dr&&tr3&&Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6&&tr3.working!==undefined){/* v408 톡톡 = 가속 */trBoost();tr3.tap=.35;try{sfx('click');}catch(_){}}dr=null;});c.addEventListener('wheel',e=>{e.preventDefault();tr3.dist=Math.max(7,Math.min(26,tr3.dist*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
+    window.addEventListener('pointerup',e=>{if(dr&&tr3?.working&&Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6){/* v408 톡톡 = 가속 */trBoost();tr3.tap=.35;try{sfx('click');}catch(_){}}dr=null;});c.addEventListener('wheel',e=>{e.preventDefault();tr3.dist=Math.max(7,Math.min(26,tr3.dist*(1+Math.sign(e.deltaY)*.08)));},{passive:false});
     try{pinchZoom(c,()=>tr3.dist,v=>{tr3.dist=Math.max(7,Math.min(26,v));dr=null;});}catch(e){}c.addEventListener('dblclick',()=>{tr3.yaw=-.32;tr3.pitch=.3;tr3.dist=14;tr3.auto=true;});}catch(e){tr3=null;return false;}}
   {const tE=trTier(TU.road.crew.earth),tP=trTier(TU.road.crew.pave),key=[!!o.rail,tE,tP].join();if(tr3.tierKey!==key){tr3.tierKey=key;tr3.sc=tr3Scene(!!o.rail,tE,tP);}}
   /* v406 개통한 노선: 장비·인부·콘을 치우고 완성 도로(철도)를 끝까지 · 차(열차)가 달림 */{const U=tr3.sc.userData,d=!!o.done;U.done=d;for(const w of U.work)w.visible=!d;for(const p of U.props){if(p.userData.work)p.visible=!d;if(p.userData.pole)p.visible=!U.rail&&(d||p.position.x<-8.6);}for(const c of U.extra)c.visible=d&&!U.rail;
@@ -15365,7 +15434,13 @@ function tr3Tick(dt){const s=tr3,U=s.sc.userData;s.t+=dt;const t=s.t,W=s.working
   U.mx.userData.drum.rotation.x+=dt*(W?2.2:.6);U.pv.userData.bc.material.color.setHSL(.08,1,.45+.25*Math.sin(t*12));
   U.rl.position.x=-8.6+Math.sin(t*.7)*.6;U.rl.userData.drums.forEach(d=>d.rotation.y=-U.rl.position.x/.25);U.rl.userData.bc.material.color.setHSL(.08,1,.45+.25*Math.sin(t*12+2));
   {const P=U.dust,a=P.g.attributes.position.array;for(let i=0;i<30;i++){P.v[i]+=dt*.35;if(P.v[i]>1)P.v[i]-=1;const u=P.v[i],src=i%2?U.ex.position:U.sr.position;a[i*3]=src.x+Math.sin(i*1.7)*.6+u*.6;a[i*3+1]=U.done?-9:.1+u*1.2;a[i*3+2]=src.z+Math.cos(i*2.3)*.5;}P.g.attributes.position.needsUpdate=true;}
-  if(U.rl.userData.tines)U.rl.userData.tines.position.y=Math.abs(Math.sin(t*5))*.12;if(U.pv.userData.hk)U.pv.userData.hk.position.x=Math.sin(t*.5)*.4;
+  if(U.rl.userData.tines)U.rl.userData.tines.position.y=Math.abs(Math.sin(t*5))*.12;
+  const hk=U.pv.userData.hk;
+  if(hk){hk.position.x=Math.sin(t*.5)*.4;if(U.tP===4)hk.position.y=W?.08+.21*(1+Math.sin(t*1.7)):0;}
+  for(const wing of U.wingKits){
+    const out=W?tr3Smooth(.5+.6*Math.sin(t*.9)):0,side=wing.userData.side;
+    wing.position.z=side*(.89+.54*out);wing.rotation.x=side*.4*(1-out);
+  }
   {const P=U.steam,a=P.g.attributes.position.array;for(let i=0;i<24;i++){P.v[i]+=dt*.3;if(P.v[i]>1)P.v[i]-=1;const u=P.v[i];a[i*3]=-6.2-(i%6)*.4;a[i*3+1]=U.steamOn&&!U.done?.06+u*1.1:-9;a[i*3+2]=Math.sin(i*1.9)*1.2;}P.g.attributes.position.needsUpdate=true;}
   {const P=U.pour,a=P.g.attributes.position.array,ox=U.mx.position.x-1.42,oz=U.mx.position.z;for(let i=0;i<20;i++){P.v[i]+=dt*(W&&!U.rail?1.4:0);if(P.v[i]>1)P.v[i]-=1;const u=P.v[i];a[i*3]=ox-u*.18+Math.sin(i)*.03;a[i*3+1]=W&&!U.rail?.58-u*.18:-5;a[i*3+2]=oz+Math.sin(i*2.1)*.06;}P.g.attributes.position.needsUpdate=true;}
   /* v408 장비 배기 연기 */{const P=U.smoke,a=P.g.attributes.position.array,src=[[U.ex,.1,1.55,.35],[U.dp,.75,1.25,-.3],[U.sr,-.2,1.3,.3],[U.pv,.3,1.45,.3],[U.mx,.42,1.3,.0],[U.rl,-.2,1.0,0]].filter(x=>x[0].visible);for(let i=0;i<40;i++){P.v[i]+=dt*(.45+(i%5)*.08);if(P.v[i]>1)P.v[i]-=1;const u=P.v[i],q=src[i%src.length];if(!q||U.done){a[i*3+1]=-9;continue;}const g=q[0],sc2=g.scale.x;a[i*3]=g.position.x+q[1]*sc2*Math.cos(g.rotation.y)-u*.5;a[i*3+1]=g.position.y+q[2]*sc2+u*(W?1.3:.6);a[i*3+2]=g.position.z-q[1]*sc2*Math.sin(g.rotation.y)+q[3]+Math.sin(i*1.7+t)*u*.25;}P.g.attributes.position.needsUpdate=true;}
@@ -17492,6 +17567,7 @@ function careerRefresh(){
   if(q){
     write('bore',careerMeters(q));
     write('exp',`${q.expDone} / ${q.exp}`);
+    write('sample',careerSampleStatus(q));
     bar('bore',q.boreDone,q.bore);
     bar('exp',q.expDone,q.exp);
     const claim=dlg.querySelector('[data-crclaim]');if(claim)claim.disabled=!careerReady(q);
@@ -17567,7 +17643,6 @@ function frame(t){const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;
     careerWorkTick(dt);
   }
   popTick(dt);petTick(dt);{const dtE=Math.min(.5,Math.max(dt,raw));evtTick(dtE);dzTick(dtE);}/* v347 절전(초당 4장)에서도 지역 이벤트·천재지변 시계가 실제 시간대로 */mgTick(dt);endingTick();chestTick(dt);alertTick(dt);liveRefresh(dt);
-    write('sample',careerSampleStatus(q));
   if(PWR.saving){saveT-=dt;if(saveT<=0){saveT=3;save();}return;}
   const blocked=S.done||!!gateAt();
   if(titleOn){}
