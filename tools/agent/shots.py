@@ -57,9 +57,9 @@ async def run(what):
                 await pg.evaluate(f"__A.tab('{t}')");await pg.wait_for_timeout(1500);await shot(pg,'tu_'+t)
             await pg.evaluate("__A.cer('namsan')");await pg.wait_for_timeout(3500);await shot(pg,'tu_ceremony');await pg.evaluate("__A.close()")
         if what in('tunnel-road','all'):
-            await pg.evaluate("__A.road()");await pg.wait_for_selector('#trMap[open]')
+            await pg.evaluate("__A.road()");await pg.wait_for_selector('[data-trsub=map]');await pg.click('[data-trsub=map]');await pg.wait_for_timeout(600)
             await shot(pg,'tr_map')
-            await pg.locator('#trMap button[data-trroute=olympic]').click()
+            await pg.click('[data-trsub=list]');await pg.locator('.trlistp button[data-trroute=olympic]').click();await pg.click('[data-trsub=site]')
             await pg.evaluate("__A.roadMat()")
             await pg.locator('[data-trstart]').click();await pg.evaluate("__A.roadTime(30)");await pg.wait_for_timeout(1800);await shot(pg,'tr_work')
             await pg.evaluate("__A.roadTime(3000)");await pg.wait_for_timeout(800);await shot(pg,'tr_wait')
