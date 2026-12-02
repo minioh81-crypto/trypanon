@@ -1108,6 +1108,32 @@ const segTop=s=>s<=0?0:10*(Math.pow(1.03,s)-1)/.03;
 const segHP=s=>Math.round(6*Math.pow(1.045,s));
 const segReward=s=>Math.round(4*Math.pow(1.04,s));
 const layerAt=m=>LAY.find(l=>m<l.to)||LAY[LAY.length-1];
+/* 한국 본공은 1부 지표, 2부 지구 중심부터 9km까지 지층 저항을 낮춘다. */
+const BORE_OPEN_FULL=7000,BORE_OPEN_END=9000;
+const borePartStart=()=>S.part===2?CORE:0;
+function boreResistance(depth){
+  const dist=depth-borePartStart();
+  if(isJP||dist<0||dist>=BORE_OPEN_END)return 1;
+  const base=S.mode==='hard'?.60:S.part===2?.65:.70;
+  const taper=Math.max(0,dist-BORE_OPEN_FULL)/(BORE_OPEN_END-BORE_OPEN_FULL);
+  return base+(1-base)*taper;
+}
+const boreHardness=(l=layerAt(S.depth))=>l.H*boreResistance(S.depth);
+function boreSpanEnd(depth,end){
+  const start=borePartStart(),dist=depth-start;
+  if(isJP||dist<0||dist>=BORE_OPEN_END)return end;
+  return Math.min(end,start+(dist<BORE_OPEN_FULL?BORE_OPEN_FULL:BORE_OPEN_END));
+}
+const boreWork=(span,H,endH)=>span*(H+endH)/2;
+function boreLayerWork(l){
+  let depth=S.depth,work=0;
+  while(depth<l.to){
+    const end=boreSpanEnd(depth,l.to);
+    work+=boreWork(end-depth,l.H*boreResistance(depth),l.H*boreResistance(end));
+    depth=end;
+  }
+  return work;
+}
 function depthToAbs(d){let b=0;for(const l of LAY){if(d<l.to)return b+(d-l.from)/l.u;b+=(l.to-l.from)/l.u;}return b;}
 function absToDepth(a){let b=0;for(const l of LAY){const n=(l.to-l.from)/l.u;if(a<b+n)return l.from+(a-b)*l.u;b+=n;}return 2*CORE;}
 const RIC={
@@ -3550,7 +3576,7 @@ $('#alert').addEventListener('click',e=>{const b=e.target.closest('[data-al]');i
 let chest=null,chestT=40+Math.random()*40;
 const CHEST={cash:{c:'#8a5a3a',lid:'#6a4128',n:'현금 뭉치'},coin:{c:'#7a6a4a',lid:'#5a4a30',n:'엽전 항아리'},gold:{c:'#d9a63a',lid:'#a87a1e',n:'금괴 상자'},supply:{c:'#9aa3a8',lid:'#6b7a83',n:'보급 상자'}};
 function chestSVG(t){const C=CHEST[t];return `<svg viewBox="0 0 40 34" aria-hidden="true"><rect x="3" y="14" width="34" height="18" rx="2" fill="${C.c}" stroke="#2b211c" stroke-width="2"/><path d="M3,15 Q3,4 20,4 Q37,4 37,15Z" fill="${C.lid}" stroke="#2b211c" stroke-width="2"/><rect x="17" y="13" width="6" height="7" rx="1" fill="#f2c14e" stroke="#2b211c" stroke-width="1.4"/><path d="M8,20 V30 M32,20 V30" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg>`;}
-function incomePerSec(){const l=layerAt(S.depth);return gateAt()?0:boreDps()/l.H*l.v*ttlK('inc')*(1+PK('tuber',.2))*(1+.01*rp('priv'))*(1+.15*setPow('joseon'))*(fosM('kano',1.1))*lmM('inc')*skM('inc')*swInc()*jpInc()*jyInc();}
+function incomePerSec(){const l=layerAt(S.depth);return gateAt()?0:boreDps()/boreHardness(l)*l.v*ttlK('inc')*(1+PK('tuber',.2))*(1+.01*rp('priv'))*(1+.15*setPow('joseon'))*(fosM('kano',1.1))*lmM('inc')*skM('inc')*swInc()*jpInc()*jyInc();}
 function spawnChest(){const d=S.depth,r=Math.random();
   const t=d<15000?(r<.55?'cash':r<.75?'coin':r<.95?'supply':'gold'):d<35000?(r<.45?'coin':r<.9?'supply':'gold'):(r<.88?'supply':'gold');
   chest={t,until:30};const b=$('#chest');b.innerHTML=chestSVG(t)+`<span class="cbar"><i id="cbarI"></i></span>`;
@@ -3596,9 +3622,16 @@ function updateGauge(){const P=PLAY(),i=Math.max(0,P.indexOf(layerAt(Math.min(S.
 let bgPop=0,bMoneyAcc=0;
 function boreAdvance(d,fx){const a0=depthToAbs(S.depth);let gain=0,n=0;
   while(d>0&&!S.done&&n++<20){const l=layerAt(S.depth);
-    const need=(l.to-S.depth)*l.H;
-    if(d<need){const m=d/l.H;S.depth+=m;gain+=m*l.v;d=0;}
-    else{gain+=(l.to-S.depth)*l.v;S.depth=l.to;d-=need;
+    const end=boreSpanEnd(S.depth,l.to),span=end-S.depth;
+    const H=boreHardness(l),endH=l.H*boreResistance(end);
+    const need=boreWork(span,H,endH);
+    if(d<need){
+      /* 저항이 선형으로 높아지는 완화 구간도 한 번의 오프라인 계산으로 정확히 통과한다. */
+      const m=endH===H?d/H:2*d/(H+Math.sqrt(H*H+2*(endH-H)*d/span));
+      S.depth+=m;gain+=m*l.v;d=0;
+    }
+    else{gain+=(end-S.depth)*l.v;S.depth=end;d-=need;
+      if(end<l.to)continue;
       if(isJP&&S.part!==2&&S.depth>=CORE){S.depth=CORE;S.part=2;applyMode();buildGauge();save();if(!S.jstab)setTimeout(()=>{if($('#ending').hidden)playStab();},400);else toast(isCN?'🇨🇳 지구 중심 도달 · 지맥 안정 장치 설치! 그대로 반대편 아르헨티나까지 뚫어요':'🗾 지구 중심 도달 · 맨틀 안정 장치 설치! 그대로 반대편 남대서양까지 뚫어요',5000);}
       else if(S.depth>=GOAL()){S.depth=GOAL();S.done=true;toast(S.part===2?'지구 관통 성공! 반대편 바다에 도착!':'지구 중심 도달!');}
       else{const nl=layerAt(S.depth);if(nl.req>S.dl)toast(nl.gate+' 통과 · 숙련이 낮아 지층이 단단해요 (속도 ×'+lvK().toFixed(2)+')');}}}
@@ -13896,7 +13929,7 @@ function openStats(){renderStats();$('#statDlg').hidden=false;mapAnim(false);}
 function renderStats(){const c=ME(),l=layerAt(Math.min(S.depth,GOAL()-1)),pc=v=>(v>=0?'+':'')+(Math.round(v*1000)/10)+'%',pp=v=>(v>=0?'+':'')+(Math.round(v*1000)/10)+'%p',w=homeWx();
   const rid=S.ex.active,er=rid?regById(rid):null,yf=(MD().yf||3)*(S.part===2?MD().y2||1:1);
   const cards=[['드릴',`Lv.${S.dl} · ${dlName(S.dl)}`],['본공 배수',`×${fmtN(dlMul(S.dl))}`],['기본 굴착력',fmtN(dps())+'/초'],['본공 굴착력',fmtN(boreDps())+'/초'],
-    ['본공 속도',(gateAt()?'관문에서 정지':(v=>v<10?v.toFixed(2)+'m/초':fmtD(v)+'/초')(boreDps()/l.H))],['본공 수입',won(incomePerSec())+'/초'],['원정 굴착력',er?fmtN(expDps(rid))+'/초 · '+er.n:'원정 없음'],['원정 칸당 재료',yf.toFixed(1)+'개 + 추가 '+Math.round(extraP()*100)+'%'],
+    ['본공 속도',(gateAt()?'관문에서 정지':(v=>v<10?v.toFixed(2)+'m/초':fmtD(v)+'/초')(boreDps()/boreHardness(l)))],['본공 수입',won(incomePerSec())+'/초'],['원정 굴착력',er?fmtN(expDps(rid))+'/초 · '+er.n:'원정 없음'],['원정 칸당 재료',yf.toFixed(1)+'개 + 추가 '+Math.round(extraP()*100)+'%'],
     ['강타 확률',Math.round(critP()*1000)/10+'%'],['강타 피해',`×${critMul().toFixed(1)}`],['유물 발견',Math.round(relicP()*1000)/10+'%/칸'],['오프라인',`${(offCap()/3600).toFixed(1)}시간 · 50%`],
     ['부스터',boostM()>1?`×${boostM()} 작동 중`:'꺼짐'],[SN('날씨(양구)','날씨(후지)','날씨(태산)'),`${w.ic} ${w.n} · 굴착 ${Math.round((boreWxK(.7)-1)*100)}%`]];
   const row=(n,v,on=true)=>`<div class="st-r ${on?'':'off'}"><span>${n}</span><em>${v}</em></div>`;
@@ -16188,7 +16221,7 @@ const MSN_DEF={
  dt:{n:'드릴 타이밍으로 지층 {}개 뚫기',ic:'⛏️',t:()=>3},
  blk:{n:'원정 블록 {}개 깨기',ic:'🧱',t:()=>100},
  part:{n:'부품 {}번 강화하기',ic:'🔧',t:()=>1,ok:()=>PARTS.some(p=>L(p.id)<MAXLV)},
- dep:{n:'본공 {} 더 파기',ic:'🕳️',t:()=>{const l=layerAt(S.depth),v=boreDps()/(l.H||1)*900;return Math.max(10,Math.min(Math.max(10,GOAL()-S.depth),Math.round(v/10)*10));},ok:()=>!gateAt()&&boreDps()>0,fmt:v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'km':Math.round(v)+'m'}};
+ dep:{n:'본공 {} 더 파기',ic:'🕳️',t:()=>{const l=layerAt(S.depth),v=boreDps()/boreHardness(l)*900;return Math.max(10,Math.min(Math.max(10,GOAL()-S.depth),Math.round(v/10)*10));},ok:()=>!gateAt()&&boreDps()>0,fmt:v=>v>=1000?(v/1000).toFixed(v>=10000?0:1)+'km':Math.round(v)+'m'}};
 const MSN_W=5;
 function msnWk(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function msnS(){let m=S.msn;const dk=dayKey(),wk=msnWk();
@@ -16823,7 +16856,7 @@ function hud(){
   if(view==='map'){const ex_=S.ex.active?regById(S.ex.active):null;
     const k=`<span class="mchip"><b>본공</b> ${fmtD(S.depth)} · ${tierName()}${lvGap()?` · <em>숙련 부족 ×${lvK().toFixed(2)}</em>`:''}</span>`+(ex_?(()=>{const w=wxOf(ex_.id),y=Math.round(wxY(w));return `<span class="mchip cool" title="원정지 날씨: ${wxFx(w)}"><b>● ${ex_.n}</b> ${altText(ex_,digOf(ex_.id).i)}${rbOn()?`<span class="wxs good">🌈 무지개 +${RBY()}%</span>`:`<span class="wxs ${y>0?'good':y<0?'bad':''}">${w.ic} ${w.n}${y?` ${y>0?'+':''}${y}%`:''}</span>`}</span>`;})():'<span class="mchip dim">진행 중인 원정 없음</span>')+(rbOn()?`<span class="mchip rbc"><b>🌈 무지개</b> ${rbFx()}</span>`:'')+(isJP?`<span class="mchip bdz">${isCN?'🏔️ 지각 경보':'🗾 열도 침강 경보'} ${dzLv()}단계 <i>${[1,2,3,4,5].map(i=>`<s class="${i<=dzLv()?'on':''}"></s>`).join('')}</i>${S.part===2?' · 안정 장치 작동':''}</span>`:'');
     if(k!==mapInfoKey){mapInfoKey=k;$('#mapInfo').innerHTML=k;}}
-  if(view==='bore'&&!exp){const m=S.depth,bm=boostM(),l=layerAt(m),sp=boreDps()/l.H;
+  if(view==='bore'&&!exp){const m=S.depth,bm=boostM(),l=layerAt(m),sp=boreDps()/boreHardness(l);
     $('#bDepth').textContent=fmtD(m);updateGauge();
     $('#bLayer').textContent=l.n+' · '+(S.part===2?'지구 반대편까지 ':'지구 중심까지 ')+fmtD(GOAL()-m);
     $('#bSeg').style.width=(Math.min(1,(m-l.from)/(l.to-l.from))*100).toFixed(1)+'%';
@@ -16832,7 +16865,7 @@ function hud(){
     $('#bTier').textContent=tierName()+' · 본공 ×'+fmtN(dlMul(S.dl));
     const g=gateAt(),gt=$('#bGate');if(!lvGap())gt.dataset.h='';
     if(S.done){gt.hidden=false;gt.className='gate win';gt.textContent=isCN?'아르헨티나 팜파스 돌파! 여기를 누르면 중국편 엔딩을 볼 수 있어요.':isJP?'남대서양 해저 돌파! 여기를 누르면 일본편 엔딩을 볼 수 있어요.':S.part===2?'지구 관통 완료! 여기를 누르면 엔딩과 새 회차를 볼 수 있어요.':'지구 중심 도달! 여기를 누르면 1부 엔딩과 2부 시작을 볼 수 있어요.';gt.onclick=()=>{if(!S.endDone){openEnding();return;}if(endCur==null||endLive!==endCur)endCur=(S.ends||[]).filter(k=>ENDS[k]&&ENDS[k].part===(isJP?'jp':S.part===2?2:1)).pop()||endPick();endLive=endCur;endI=99;$('#ending').hidden=false;endI=ENDS[endCur].sc.length;endScene();};}
-    else if(lvGap()){const l=layerAt(S.depth),dps=boreDps(),sec=dps>0?(l.to-S.depth)*l.H/dps:0,k=lvK();gt.hidden=false;gt.className='gate soft go';const h=`⚠ 숙련 부족 · 속도 ×${k.toFixed(2)} · 권장 Lv.${l.req} <b>드릴 강화 ›</b><small>다음 지층까지 약 ${etaT(sec)} · Lv.${l.req}이면 약 ${etaT(sec*k)}</small>`;if(gt.dataset.h!==h){gt.dataset.h=h;gt.innerHTML=h;}}
+    else if(lvGap()){const l=layerAt(S.depth),dps=boreDps(),sec=dps>0?boreLayerWork(l)/dps:0,k=lvK();gt.hidden=false;gt.className='gate soft go';const h=`⚠ 숙련 부족 · 속도 ×${k.toFixed(2)} · 권장 Lv.${l.req} <b>드릴 강화 ›</b><small>다음 지층까지 약 ${etaT(sec)} · Lv.${l.req}이면 약 ${etaT(sec*k)}</small>`;if(gt.dataset.h!==h){gt.dataset.h=h;gt.innerHTML=h;}}
     else gt.hidden=true;
     if(isJP){const el=$('#bDz'),lv=dzLv(),k=lv+(S.part===2?'s':'');if(el&&el.dataset.k!==k){el.dataset.k=k;el.hidden=true;el.innerHTML=`${isCN?'🏔️ 지각 경보':'🗾 열도 침강 경보'} ${lv}단계 <i>${[1,2,3,4,5].map(i=>`<s class="${i<=lv?'on':''}"></s>`).join('')}</i>${S.part===2?' · 안정 장치 작동':''}`;}}
     {const w=homeWx(),g=Math.round(Math.min(0,wxG(w))*.7),el=$('#bWx'),k=w.id+g;if(el&&el.dataset.k!==k){el.dataset.k=k;el.innerHTML=`<svg class="bwxi" viewBox="-11 -11 22 22" width="22" height="22" aria-hidden="true"><circle r="10.5" fill="rgba(14,19,21,.8)" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>${wxIcon(w.id)}</svg><span>${SN('양구','후지','태산')} ${w.n} · ${g?`굴착 ${g}% · 강타 ${Math.round(Math.min(0,wxG(w))*1.5)}%`:'굴착·강타 영향 없음'}</span>`;}}
