@@ -2608,3 +2608,14 @@ Lv.5에서 본공 또는 원정 특기를 선택할 수 있습니다.	Choose a m
 남은 지원을 본공으로	Move remaining support to the main bore	残りの支援を本坑へ
 남은 지원을 원정으로	Move remaining support to the expedition	残りの支援を遠征へ
 본공 관측 {}	Main bore survey {}	本坑観測 {}
+심부 탐사 대장	Deep Survey Chief	深部探査隊長
+지각의 지배자	Master of the Crust	地殻の支配者
+맨틀 항해사	Mantle Navigator	マントル航海士
+전설의 코어 버스터	Legendary Core Buster	伝説のコアバスター
+🎁 보상	🎁 Reward	🎁 報酬
+⚡ 지원	⚡ Boost	⚡ 支援
+레벨 효과 · 본공·원정 굴착력 +{}%	Level bonus · Bore & expedition power +{}%	レベル効果 · 本坑・遠征の掘削力 +{}%
+다음 레벨 +{}% · 금화 선물	Next level +{}% · Gold gift	次のレベル +{}% · 金貨ギフト
+주인공 레벨 상승 · Lv.{} · 굴착력 +{}% · 선물 {}	Level up · Lv.{} · Power +{}% · Gift {}	レベルアップ · Lv.{} · 掘削力 +{}% · ギフト {}
+계약 완료 · +{} XP	Contract done · +{} XP	契約完了 · +{} XP
+굴착 지원 · {} 굴착력 +10% · 15분	Boost · {} power +10% · 15 min	掘削支援 · {} 掘削力 +10% · 15分
