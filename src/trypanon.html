@@ -916,7 +916,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v418 · 2026-12-02</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v419 · 2026-12-02</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -14467,10 +14467,12 @@ const infLeft=x=>{const s=Math.max(0,Math.ceil((x.s+x.m*60000-Date.now())/1000))
 // 내 드릴 로봇(지금 나라에서 쓰는 스킨) 그림
 // 내 드릴 로봇(지금 나라 스킨) 그림 + 실제 그림이 있는 영역(투명 여백 빼고) — 스킨마다 여백이 달라 크기가 들쭉날쭉하던 것을 맞춤
 // 내 드릴 로봇을 본공처럼 '살아 있는' 그림으로: 매 틱 작은 캔버스에 drawDrill(팬·부스터·센서·비트 회전)로 그려 씀 · 투명 여백은 첫 그림에서 재서 잘라 냄
-function infRobot(){const k=infSkin()+'|'+Math.max(20,S.dl||20),T=performance.now()/1000;let R=infRobot.r;
+/* v419 본편 드릴 단계(Lv.95 등)가 높으면 오라 고리가 커져 무한의 땅 그림이 확대된 듯 커지고 드론이 밖으로 밀렸다 → 무한의 땅 그림은 20~30단계 모습으로 고정 */
+const infDl=()=>Math.min(30,Math.max(20,S.dl||20));
+function infRobot(){const k=infSkin()+'|'+infDl(),T=performance.now()/1000;let R=infRobot.r;
   if(!R||R.k!==k){const cv=document.createElement('canvas');cv.width=200;cv.height=240;R=infRobot.r={k,cv,c:cv.getContext('2d'),box:[40,60,120,180],spin:0,last:T};}
   // 팬 날개가 프레임마다 너무 많이 돌면 멈춘 듯 보여서(마차 바퀴 착시) 회전 속도를 낮추고 더 자주 그림
-  const c=R.c;R.spin+=Math.min(.2,T-R.last)*4;R.last=T;const PP={bit:5,housing:5,bearing:4,shock:3,sensor:4,heat:3,press:3,insul:3,cool:4,cable:3},OO={t:T,spin:R.spin,dl:Math.max(20,S.dl||20),skin:infSkin()};
+  const c=R.c;R.spin+=Math.min(.2,T-R.last)*4;R.last=T;const PP={bit:5,housing:5,bearing:4,shock:3,sensor:4,heat:3,press:3,insul:3,cool:4,cable:3},OO={t:T,spin:R.spin,dl:infDl(),skin:infSkin()};
   if(!R.meas){c.clearRect(0,0,200,240);try{drawDrill(c,100,236,1.15,PP,Object.assign({rodTop:999},OO));}catch(e){}}
   if(!R.meas){R.meas=1;try{const d=c.getImageData(0,0,200,240).data;let x0=200,y0=240,x1=0,y1=0;for(let y=0;y<240;y++)for(let x=0;x<200;x++)if(d[(y*200+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}if(x1>x0){const hw=Math.max(100-x0,x1-100)+3;R.box=[100-hw,Math.max(0,y0-2),hw*2,y1-y0+5];
     // 몸통(가장 넓은 줄의 70% 이상인 줄들) 위치 — 스킨마다 몸통 높이가 달라 장식을 여기에 붙임
@@ -16989,7 +16991,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=418;
+const GVER=419;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
