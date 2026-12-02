@@ -2670,3 +2670,13 @@ Lv.5에서 첫 직업을 고를 수 있어요	Pick your first class at Lv.5	Lv.5
 가동 중인 현장에 분당 20m 시공분을 보급해요. 추가 자재는 터널 공장과 공유해요.	Active sites receive enough material for 20 m per minute. They share extra materials with the tunnel factories.	稼働中の現場に毎分20m分を補給します。追加資材はトンネル工場と共有します。
 🌀 시멘트·모래·자갈을 섞어 다음 터널 구간에 필요한 콘크리트까지만 배합해요.	🌀 The mixer blends cement, sand and gravel until the next tunnel section has enough concrete.	🌀 セメント・砂・砂利を混ぜ、次のトンネル区間に必要な分だけコンクリートを作ります。
 실제 속도	Actual speed	実際の速度
+계약 원정 시추	Start contract drilling	契約の遠征掘削を開始
+{} 원정 시추를 시작하면 집계해요.	Start drilling at {} to collect samples.	{}で遠征掘削を始めると集計されます。
+해저 지층까지 수중 {}칸 · 해저 블록부터 집계	{} water tiles to the seabed · Only seabed blocks count	海底まで水中{}マス · 海底ブロックから集計
+표본 채취 중 · 지층 블록을 깨면 1개씩 집계	Collecting samples · One per broken rock block	試料採取中 · 地層ブロック1個につき1試料
+중장비 작업조	Heavy equipment crew	重機作業班
+정밀 시공 장비	Precision construction equipment	精密施工機材
+담당 자재 절약 {}%	{}% less assigned material	担当材料を{}%節約
+노선 {}개 개통	Open {} routes	{}路線を開通
+기본 속도	Base speed	基本速度
+가속 +25%	Boost +25%	加速 +25%
