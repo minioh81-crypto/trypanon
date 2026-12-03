@@ -858,7 +858,33 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
     </div>
   </div>
 </section>
-<style>html.autost #title{visibility:hidden}html.autost body{background:#0b0d12}</style><script>try{var t=+localStorage.getItem('tp-auto')||0;if((t&&Date.now()-t<60000)||sessionStorage.getItem('tp-auto'))document.documentElement.classList.add('autost');}catch(e){}</script>
+<style>html.autost #title{visibility:hidden}html.autost body{background:#0b0d12}</style><style>/* v426 지옥의 균열 */
+#hlOrb{position:absolute;right:6px;top:46%;z-index:7;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;background:none;border:0;pointer-events:auto;filter:drop-shadow(0 0 12px rgba(190,90,255,.45))}#hlOrb svg{display:block;animation:hlbob 3s ease-in-out infinite}#hlOrb.open svg{animation:hlbob 1.2s ease-in-out infinite;filter:drop-shadow(0 0 14px #ff8a3a)}
+.hlol{font-size:11px;color:#e8d0ff;background:rgba(10,4,18,.85);border:1px solid #8a4ad8;border-radius:999px;padding:3px 9px;white-space:nowrap}.hlol b{font-family:var(--f-num);color:#fff}#hlOrb.open .hlol{background:#5a1a8a;color:#fff;border-color:#ffb05a}.hlt{font-style:normal;font-size:10px;color:#9fe0b0;border:1px dashed #6a9a7a;border-radius:6px;padding:1px 5px;margin-top:2px}
+@keyframes hlbob{50%{transform:scale(1.05) rotate(-2deg)}}
+#bStage.hlwarp canvas{animation:hlwarp 1.1s ease-in-out infinite}@keyframes hlwarp{0%,100%{transform:none;filter:none}50%{transform:skewX(-2deg) scale(1.015);filter:hue-rotate(-25deg) saturate(1.3)}}
+#app.hlsuck{animation:hlsuck 1.6s cubic-bezier(.6,0,.9,.4) forwards}@keyframes hlsuck{0%{transform:none;filter:none}30%{transform:rotate(-30deg) scale(.9) skewX(-6deg);filter:hue-rotate(-30deg)}100%{transform:rotate(-540deg) scale(.02);filter:blur(6px) brightness(.3)}}
+#hell{position:fixed;inset:0;z-index:85;max-width:560px;margin:0 auto;background:#120606;color:#f2e4da;display:flex;flex-direction:column;font-family:var(--f-body);overflow:hidden}#hell[hidden]{display:none}
+.hlhd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;border-bottom:1px solid #4a1a14;background:#1a0808}.hlhd>b{font-family:var(--f-kr);font-weight:400;font-size:20px;color:#ff7a4a}
+.hlbtn{font-size:13px;color:#e8c8b8;border:1px solid #5a2a20;border-radius:10px;padding:7px 11px;background:#1e0c0a}.hltm{font-family:var(--f-num);font-size:18px;color:#fff;background:#3a1410;border:1.5px solid #ff7a4a;border-radius:10px;padding:3px 9px}
+.hlst{position:relative;flex:1;min-height:240px}.hlst canvas{position:absolute;inset:0;width:100%;height:100%}
+.hldep{position:absolute;left:10px;top:10px;display:grid;gap:3px;padding:7px 10px;border-radius:10px;background:rgba(18,4,4,.8)}.hldep b{font-family:var(--f-num);font-size:22px;line-height:1}.hldep small{font-size:11px;color:#e0a890}
+.hlnx{position:absolute;right:8px;top:10px;display:grid;justify-items:center;gap:2px;padding:6px;border-radius:12px;background:rgba(18,4,4,.85);border:1.5px solid #c8502a;width:86px;text-align:center}.hlnx span{font-size:11px;color:#ffcfb0}.hlnx small{font-size:10px;color:#ff9a6a}.hlnx:empty{display:none}
+.hlpn{display:grid;gap:7px;padding:9px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}.hlti{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.hlti div{padding:6px 8px;border-radius:10px;background:#241010;font-size:11px;color:#d8b0a0}.hlti b{display:block;font-size:15px;color:#fff;font-family:var(--f-num)}
+.hlcd{padding:8px 11px;border-radius:12px;background:#1e0c0a;border:1px solid #5a2418;font-size:12px;line-height:1.5;color:#e8cfc4}.hlcd small{color:#b89a8a;font-size:11px}.hlrow{display:flex;justify-content:space-between;gap:6px}.hlbar{height:6px;border-radius:3px;background:#3a1410;margin:4px 0}.hlbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c8321e,#ffb05a)}
+.hlnote{background:#1a0a08;border-color:#3a1810;font-size:11.5px;color:#d8b8a8}.hlcx{width:100%;padding:11px;font-weight:800;color:#ffb090;border-color:#c8502a}
+.hlintro{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 50% 35%,#000 0,#000 60px,#2a0a3a 110px,#120606 70%);display:flex;align-items:flex-end;padding:18px}.hlintro>div{width:100%;display:grid;gap:12px;padding:14px;border-radius:14px;background:rgba(8,4,12,.9);border:1.5px solid #8a4ad8}.hlintro small{color:#d8b8ff}.hlintro p{margin:0;font-size:15px;line-height:1.65}
+.hlgo{height:50px;border-radius:13px;background:linear-gradient(#ff7a3a,#c8321e);color:#fff;font-family:var(--f-kr);font-size:18px;width:100%}.hlgo.gold{background:linear-gradient(#ffd257,#e0a020);color:#2a1a00}
+.hlpop{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(10,2,2,.55);animation:hlpopin .3s ease-out}.hlpop>div{display:grid;justify-items:center;gap:5px;padding:16px 20px;border-radius:16px;background:#1e0c0a;border:2px solid #ffd25a;box-shadow:0 0 30px rgba(255,180,80,.4);text-align:center;max-width:290px}.hlpop small{color:#ff9a6a}.hlpop b{font-size:19px}.hlpop span{font-size:12.5px;color:#e8cfc4}.hlpop .hlgo{height:42px;font-size:16px;margin-top:4px}@keyframes hlpopin{from{transform:scale(.7);opacity:0}}
+.hlend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:radial-gradient(circle at 50% 28%,#3a1408,#120606 70%)}.hlend>b{font-family:var(--f-kr);font-weight:400;font-size:26px;color:#ff9a6a}.hlres{width:100%;box-sizing:border-box;display:grid;gap:6px;font-size:13.5px}.hlres p{margin:0;display:flex;justify-content:space-between;gap:8px}.hlres p b{text-align:right}.hlend .hlnote,.hlend .hlgo{width:100%;box-sizing:border-box}
+#hlCodex{position:fixed;inset:0;z-index:90;background:rgba(4,1,1,.75);display:flex;align-items:center;justify-content:center;padding:10px}#hlCodex[hidden]{display:none}
+.hlcx-b{width:100%;max-width:440px;max-height:calc(100dvh - 20px);overflow:auto;background:#120606;border:1.5px solid #c8502a;border-radius:16px;padding:12px;display:grid;gap:8px;color:#f2e4da}.hlcx-t{display:flex;align-items:center;gap:8px}.hlcx-t b{font-family:var(--f-kr);font-weight:400;font-size:19px;color:#ff7a4a;flex:1}.hlcx-t span{font-family:var(--f-num);color:#ffb05a}.hlcx-t button{width:32px;height:32px;border-radius:50%;border:1px solid #5a2a20;background:#1e0c0a;color:#fff}
+.hlcx-tier{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:10.5px;text-align:center}.hlcx-tier span{padding:4px 2px;border-radius:8px;background:#2a1410}.hlcx-tier b{color:#fff}
+.hlcx-g{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.hlcx-g button{position:relative;aspect-ratio:1/1.15;border-radius:7px;border:1.5px solid #3a1e18;background:#1a0c0a;padding:0;display:grid;place-items:center;overflow:hidden}.hlcx-g button svg{position:absolute;inset:0;margin:auto;width:92%;height:auto}.hlcx-g button i{position:absolute;right:2px;bottom:1px;font:700 9px var(--f-num);font-style:normal;color:#7a5a50}.hlcx-g button.g{background:linear-gradient(#4a2a1a,#2a1410);border-color:#ffb05a}.hlcx-g button.g i{color:#ffe0b0}.hlcx-g button.nx{border-color:#ff5a2a;background:#3a1410}.hlcx-g button.on{outline:2px solid #fff;outline-offset:-1px}
+.hlcx-d{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#1e0c0a;border:1.5px solid #c8502a}.hlcx-d div{display:grid;gap:2px;min-width:0}.hlcx-d small{font-size:11px;color:#ff9a6a}.hlcx-d b{font-size:17px}.hlcx-d span{font-size:12px;color:#e8cfc4}.hlcx-n{margin:0;font-size:11.5px;color:#d8b8a8;line-height:1.5}
+.hlfin{flex:1;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 30%,#1a2a44,#0a1020 60%,#1a1410);overflow:auto}.hlfinsvg{width:100%;max-width:420px;flex:0 0 auto;aspect-ratio:1}.hlfint{display:grid;gap:10px;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;animation:hlfin 1s ease-out 6.5s both}.hlfint>b{font-family:var(--f-kr);font-weight:400;font-size:30px;color:#ffd25a}.hlfint p{margin:0;font-size:14px;line-height:1.7}.hlfint .hlcd{background:rgba(10,14,20,.8);border-color:#ffd25a;display:grid}@keyframes hlfin{from{opacity:0;transform:translateY(16px)}}
+</style>
+<script>try{var t=+localStorage.getItem('tp-auto')||0;if((t&&Date.now()-t<60000)||sessionStorage.getItem('tp-auto'))document.documentElement.classList.add('autost');}catch(e){}</script>
 <section id="title">
   <canvas id="tCv"></canvas>
   <div class="ttop">
@@ -926,7 +952,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v425 · 2026-12-03</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v426 · 2026-12-03</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -1412,7 +1438,7 @@ const careerGoldK=()=>careerSkill()==='a'?(careerAwk()?2:1.5):1;
 const careerSeaDur=()=>careerSkill()==='s'?(careerAwk()?1500:1200):CAREER_SUPPORT.duration;
 function careerPower(kind,rid){
   const c=careerGet(),r=rid&&regById(rid);
-  return (1+careerLvK(careerLevel()))*(1+careerFx(kind))*(kind==='exp'&&r&&r.t==='sea'?1+careerFx('sea'):1)*(c.effect?.kind===kind?careerSupPow():1);
+  return (1+careerLvK(careerLevel()))*(1+careerFx(kind))*(1+hlFxB())*(kind==='exp'&&r&&r.t==='sea'?1+careerFx('sea'):1)*(c.effect?.kind===kind?careerSupPow():1);
 }
 function careerCharge(dt){
   const c=careerGet(),lim=CAREER_SUPPORT.limit;
@@ -17364,7 +17390,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=425;
+const GVER=426;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -17566,6 +17592,144 @@ function careerTreeRender(){const o=$('#crTree');if(!o||o.hidden)return;const cu
     <p>${careerFxText(sel)}${sj.t>=3?`<br>고유 기술 · ${CJ_SK[sj.ln][0]}`:''}</p>
     ${ss==='can'?`<button type="button" class="cr-btn cr-primary" data-ctgo="${sel}">🎖 ${sj.n}(으)로 진급</button>`:ss==='got'?'<p class="ct-ok">✔ 이미 거친 직업이에요</p>':ss==='lock'?`<p class="cr-note">🔒 주인공 Lv.${sj.lv}부터</p>`:'<p class="cr-note">다른 갈래예요 · 다시 고르기로 바꿀 수 있어요</p>'}</div>
    ${cur?`<button type="button" class="cr-btn cr-del ct-re" data-ctre ${S.money>=careerResetCost()?'':'disabled'}>↺ 직업 다시 고르기 · ${won(careerResetCost())}</button>`:''}</div>`;}
+/* v426 지옥의 균열(테스트판): 게임을 켜둔 시간 30분 → 본공 화면의 블랙홀이 자라 열림 → 10분 동안 지옥을 판다(지금 본공 드릴 그대로)
+   지옥 층마다 저항이 커지고, 내 보유 효과가 많을수록 '층 저항'도 커져 늘 버겁다 · 숙련(lvK)·주인공 레벨이 낮으면 굴착 효율이 낮다
+   6층마다 72악마 조각상(72→1) · 효과: 지옥 그대로, 본공·원정 절반(하드·일본·중국 ×0.6) · 다 모으면 균열이 봉인(엔딩) · 세 나라 공통(tp-hell) */
+function hlFxB(){try{return hlFx('bore');}catch(_){return 0;}}
+const HL_CHARGE=1800,HL_SESSION=600,HL_GAP=6;
+const HL_NAMES=['바알','아가레스','바사고','사미기나','마르바스','발레포르','아몬','바르바토스','파이몬','부에르','구시온','시트리','벨레트','레라예','엘리고스','제파르','보티스','바틴','살로스','푸르손','마락스','이포스','아임','나베리우스','글라시아 라볼라스','부네','로노베','베리트','아스타로트','포르네우스','포라스','아스모데우스','가프','푸르푸르','마르코시아스','스톨라스','페넥스','할파스','말파스','라움','포칼로르','베파르','사브낙','샥스','비네','비프론스','부알','하겐티','크로켈','푸르카스','발람','알로케스','카임','무르무르','오로바스','그레모리','오세','아미','오리아스','바풀라','자간','발락','안드라스','하우레스','안드레알푸스','키마리스','암두시아스','벨리알','데카라비아','세에레','단탈리온','안드로말리우스'];
+let HL=null;
+function hlLoad(){if(HL)return HL;try{HL=JSON.parse(localStorage.getItem('tp-hell')||'null');}catch(_){HL=null;}
+  if(!HL||typeof HL!=='object')HL={charge:0,open:0,inn:0,left:0,depth:0,got:[],intro:0,done:0,ember:0,runs:0};HL.got=HL.got||[];return HL;}
+const hlSave=()=>{try{localStorage.setItem('tp-hell',JSON.stringify(HL));}catch(_){}};
+addEventListener('storage',e=>{if(e.key==='tp-hell')HL=null;});
+const hlTier=n=>n>=55?0:n>=37?1:n>=19?2:3;
+const HL_TN=['하급','중급','상급','왕'],HL_TP=[.005,.01,.02,.04],HL_TC=['#c89a7a','#8ac0ff','#d88aff','#ffd25a'];
+const hlName=n=>HL_NAMES[n-1]||'?';
+const hlSum=()=>hlLoad().got.reduce((a,n)=>a+HL_TP[hlTier(n)],0);
+/* 조각상 효과: 지옥은 그대로, 본공·원정은 절반 · 하드·일본·중국 ×0.6 */
+const hlFx=where=>hlSum()*(where==='hell'?1:.5)*(S.mode==='hard'?.6:1);
+const hlNext=()=>{const g=hlLoad().got;for(let n=72;n>=1;n--)if(!g.includes(n))return n;return 0;};
+const hlNextFloor=()=>{const k=73-hlNext();return k*HL_GAP;};
+/* 보유 효과 배수(엔딩·영웅·직업·장비 등) → 지옥 층 저항 */
+const hlBonus=()=>{let raw=1;try{raw=Math.max(1e-9,dps()*dlMul(S.dl)*lvK());}catch(_){}return Math.max(1,boreDps()/raw);};
+const hlResist=()=>Math.pow(hlBonus(),.88);
+/* 굴착 효율: 숙련(lvK)과 주인공 레벨 */
+const hlEff=()=>{let k=1;try{k=lvK();}catch(_){}const lv=typeof careerLevel==='function'?careerLevel():1;return Math.max(.12,Math.min(1,k*(.55+.45*Math.min(1,lv/60))));};
+const hlSpeed=()=>{const H=hlLoad();return (1/20)*hlEff()*Math.pow(hlBonus(),.12)*(1+hlFx('hell'))/Math.pow(1.006,H.depth);};
+function hlTick(){if(typeof S==='undefined'||!S)return;const H=hlLoad();if(H.done)return;
+  if(H.inn&&(!$('#hell')||$('#hell').hidden)&&!titleOn)hlOpenWin();
+  if(H.inn){H.left=Math.max(0,H.left-1);const f0=Math.floor(H.depth);H.depth+=hlSpeed();H.ember+=Math.round(3+H.depth/10);
+    while(Math.floor(H.depth)>=hlNextFloor()&&hlNext()){const n=hlNext();H.got.push(n);H.found=(H.found||[]).concat(n);hlFound(n);if(H.got.length>=72)break;}
+    if(H.got.length>=72){H.inn=0;H.done=1;hlSave();hlEnding();return;}
+    if(H.left<=0){H.inn=0;H.open=0;H.charge=0;hlSave();hlExit(true);return;}
+    if(Math.floor(H.depth)!==f0)hlSave();return;}
+  if(!H.open&&!document.hidden&&!titleOn){H.charge=Math.min(HL_CHARGE,H.charge+1);if(H.charge>=HL_CHARGE){H.open=1;hlSave();if(view==='bore'&&!evBlock())setTimeout(hlSuck,300);}else if(H.charge%15===0)hlSave();}
+  hlOrb();}
+setInterval(hlTick,1000);
+/* 블랙홀 SVG: 검은 그림자 + 빛나는 광자 고리 + 앞을 가로지르는 강착 원반 + 위로 휘어 보이는 원반(중력 렌즈) · 한쪽이 더 밝다 */
+function hlHoleSVG(sz,spin){const id='bh'+Math.random().toString(36).slice(2,6);
+  return `<svg width="${sz}" height="${sz}" viewBox="-100 -100 200 200" aria-hidden="true"><defs>
+  <radialGradient id="${id}g"><stop offset=".3" stop-color="#ff9a3a" stop-opacity=".0"/><stop offset=".42" stop-color="#ffb24a" stop-opacity=".55"/><stop offset=".62" stop-color="#ff5a1a" stop-opacity=".22"/><stop offset="1" stop-color="#6a1a8a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}d" x1="0" x2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset=".35" stop-color="#ffb24a"/><stop offset=".7" stop-color="#c2400e"/><stop offset="1" stop-color="#5a1408"/></linearGradient>
+  <linearGradient id="${id}a" x1="0" x2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".95"/><stop offset=".6" stop-color="#ff8a2a" stop-opacity=".7"/><stop offset="1" stop-color="#8a2a0a" stop-opacity=".35"/></linearGradient></defs>
+  <circle r="98" fill="url(#${id}g)"/>
+  <path d="M-96 0 A96 30 0 0 1 96 0" fill="none" stroke="url(#${id}d)" stroke-width="7" opacity=".45">${spin?'<animate attributeName="opacity" values=".3;.6;.3" dur="2.4s" repeatCount="indefinite"/>':''}</path>
+  <path d="M-62 -4 C-62 -66 62 -66 62 -4" fill="none" stroke="url(#${id}a)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M-50 2 C-50 -48 50 -48 50 2" fill="none" stroke="#fff3c8" stroke-width="2.5" opacity=".7"/>
+  <circle r="38" fill="#000"/><circle r="40" fill="none" stroke="#ffd890" stroke-width="2.6" opacity=".95"/><circle r="43.5" fill="none" stroke="#ff8a2a" stroke-width="1.4" opacity=".6"/>
+  <path d="M-92 4 A92 24 0 0 0 92 4" fill="none" stroke="url(#${id}d)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M-80 8 A80 18 0 0 0 80 8" fill="none" stroke="#fff6d8" stroke-width="2" opacity=".75"/></svg>`;}
+function hlOrb(){const st=$('#bStage');if(!st)return;const H=hlLoad();let o=$('#hlOrb');
+  if(H.done||H.inn){if(o)o.hidden=true;st.classList.remove('hlwarp');return;}
+  if(!o){o=document.createElement('button');o.id='hlOrb';o.type='button';o.setAttribute('aria-label','지옥의 균열');st.appendChild(o);o.addEventListener('click',e=>{e.stopPropagation();const h=hlLoad();if(h.open)hlSuck();else toast(`게임을 켜둔 시간이 ${Math.ceil((HL_CHARGE-h.charge)/60)}분 더 쌓이면 균열이 열려요`);});}
+  o.hidden=view!=='bore';const f=H.charge/HL_CHARGE,sz=Math.round(54+f*96),key=sz+'|'+H.open+'|'+Math.floor((HL_CHARGE-H.charge)/1);
+  st.classList.toggle('hlwarp',!H.open&&HL_CHARGE-H.charge<=60);
+  if(o.dataset.k===key)return;o.dataset.k=key;const rem=HL_CHARGE-H.charge,mm=String(Math.floor(rem/60)).padStart(2,'0'),ss=String(rem%60).padStart(2,'0');
+  o.className=H.open?'open':'';o.innerHTML=`${hlHoleSVG(sz,1)}<span class="hlol">${H.open?'균열 열림 · 누르면 입장':`지옥의 균열 <b>${mm}:${ss}</b>`}</span>${localStorage.getItem('tp-jptest')==='1'&&!H.open?'<i class="hlt" data-hltest>테스트: 바로 열기</i>':''}`;
+  const t=o.querySelector('[data-hltest]');if(t)t.addEventListener('click',e=>{e.stopPropagation();const h=hlLoad();h.charge=HL_CHARGE-3;hlSave();toast('3초 뒤 균열이 열려요 (테스트)');});}
+/* 빨려 들어감: 앱 화면이 블랙홀 쪽으로 소용돌이치며 작아짐 → 지옥 */
+function hlSuck(){const H=hlLoad();if(H.inn||H.done)return;const o=$('#hlOrb'),app=$('#app');const r=o?o.getBoundingClientRect():{left:innerWidth*.7,top:innerHeight*.6,width:80,height:80},ar=app.getBoundingClientRect();
+  app.style.transformOrigin=`${r.left-ar.left+r.width/2}px ${r.top-ar.top+r.height/2}px`;app.classList.add('hlsuck');try{sfx('levelup');}catch(_){}if(navigator.vibrate)navigator.vibrate([20,60,40,80,120]);
+  setTimeout(()=>{app.classList.remove('hlsuck');app.style.transformOrigin='';hlEnter();},1600);}
+function hlEnter(){const H=hlLoad();H.inn=1;H.left=HL_SESSION;H.from=Math.floor(H.depth);H.found=[];H.runs=(H.runs||0)+1;hlSave();hlOpenWin();}
+let hlRaf=0,hlT0=0;
+function hlWin(){let w=$('#hell');if(!w){w=document.createElement('section');w.id='hell';document.body.appendChild(w);
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-hl]');if(!b)return;e.stopPropagation();const a=b.dataset.hl;
+    if(a==='exit'){if(b.dataset.armed){const H=hlLoad();H.inn=0;H.open=0;H.charge=0;hlSave();hlExit(false);}else{b.dataset.armed=1;b.textContent='한 번 더: 균열 닫고 나가기';}}
+    else if(a==='codex')hlCodex();else if(a==='intro'){hlLoad().intro=1;hlSave();$('#hlIntro')?.remove();}
+    else if(a==='close'){w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();}else if(a==='pop')b.closest('.hlpop')?.remove();});}
+  w.hidden=false;return w;}
+function hlOpenWin(){const w=hlWin(),H=hlLoad();
+  w.innerHTML=`<div class="hlhd"><button type="button" class="hlbtn" data-hl="exit">← 나가기</button><b>지옥 시추</b><span class="hltm" id="hlTm">10:00</span></div>
+   <div class="hlst"><canvas id="hlCv"></canvas><div class="hldep"><b id="hlDep"></b><small id="hlLay"></small></div><div class="hlnx" id="hlNx"></div></div>
+   <div class="hlpn"><div class="hlti"><div>지옥 굴착<b id="hlPw"></b></div><div>층 저항<b id="hlRs" style="color:#ff9a6a"></b></div><div>조각상<b id="hlGot" style="color:#ffd25a"></b></div></div>
+    <div class="hlcd"><div class="hlrow"><span>굴착 효율 <b id="hlEf"></b></span><small id="hlEfs"></small></div><div class="hlbar"><i id="hlEb"></i></div><small id="hlEfn"></small></div>
+    <div class="hlcd hlnote">층 저항은 내 보유 효과(엔딩·영웅·직업·조각상 등)가 많을수록 높아져요. 강해져도 지옥은 늘 버거워요.</div>
+    <button type="button" class="hlbtn hlcx" data-hl="codex">72악마 조각상 도감</button></div>
+   ${H.intro?'':`<div class="hlintro" id="hlIntro"><div><small>균열 속 목소리</small><p>「지구의 심장을 두드리는 자여… 너의 드릴이 우리의 문을 깨웠다. 아래로 와라. 일흔둘의 이름을 모두 되찾는다면 이 문은 다시 닫힐 것이다.」</p><button type="button" class="hlgo" data-hl="intro">지옥으로 내려가기</button></div></div>`}`;
+  hlT0=performance.now();cancelAnimationFrame(hlRaf);const loop=()=>{hlDraw();hlUi();hlRaf=requestAnimationFrame(loop);};loop();}
+function hlUi(){const H=hlLoad(),q=s=>document.getElementById(s);if(!q('hlTm'))return;
+  const m=Math.floor(H.left/60),s=H.left%60;q('hlTm').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  q('hlDep').textContent=`지옥 B${Math.floor(H.depth)+1}층`;q('hlLay').textContent=['유황 지층','용암 지층','뼈의 지층','흑요석 지층','심연 지층'][Math.floor(H.depth/40)%5]+' · 끝없이 이어짐';
+  q('hlPw').textContent=fmtN(boreDps()*hlEff());q('hlRs').textContent='×'+hlResist().toFixed(1);q('hlGot').textContent=H.got.length+'/72';
+  const e=hlEff();q('hlEf').textContent=Math.round(e*100)+'%';q('hlEb').style.width=Math.round(e*100)+'%';q('hlEfs').textContent='본공 드릴 '+fmtN(boreDps())+'/초 기준';
+  q('hlEfn').textContent=`숙련 ×${(typeof lvK==='function'?lvK():1).toFixed(2)} · 주인공 Lv.${careerLevel()} → 둘 다 올릴수록 효율이 올라가요`;
+  const n=hlNext(),nx=q('hlNx'),k=n+'|'+Math.max(0,hlNextFloor()-Math.floor(H.depth));if(nx&&nx.dataset.k!==k){nx.dataset.k=k;nx.innerHTML=n?`${hlStatue(n,0,46)}<span>다음 조각상<br>No.${n}</span><small>B${hlNextFloor()}층 · ${Math.max(0,hlNextFloor()-Math.floor(H.depth))}층 남음</small>`:'';}}
+function hlDraw(){const cv=$('#hlCv');if(!cv)return;const st=cv.parentElement,W=st.clientWidth,Hh=st.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(Hh*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);}
+  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);const H=hlLoad(),t=(performance.now()-hlT0)/1000,d=H.depth;
+  const g=c.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#1a0404');g.addColorStop(.45,'#4a1208');g.addColorStop(.8,'#6a1a0a');g.addColorStop(1,'#2a0806');c.fillStyle=g;c.fillRect(0,0,W,Hh);
+  const top=Hh*.56,off=(d%1)*120;
+  for(let i=-1;i<6;i++){const y=top+i*120-off;c.fillStyle=['#3a0c06','#4a1008','#2e0a06'][((i+Math.floor(d))%3+3)%3];c.fillRect(0,y,W,120);
+    c.strokeStyle='rgba(255,90,26,.55)';c.lineWidth=2.5;c.beginPath();for(let x=0;x<=W;x+=12)c.lineTo(x,y+Math.sin(x/38+i+t*.6)*4);c.stroke();
+    c.fillStyle='rgba(255,200,120,.12)';for(let k=0;k<7;k++){const x=(k*97+i*53)%W;c.beginPath();c.arc(x,y+30+(k*29)%70,2+k%3,0,7);c.fill();}}
+  c.fillStyle='#1a0404';c.beginPath();c.moveTo(0,0);for(let x=0;x<=W;x+=W/10)c.lineTo(x,30+((x/(W/10))%2?-14:12));c.lineTo(W,0);c.fill();
+  for(let k=0;k<14;k++){const x=(k*71+t*14*(k%3+1))%W,y=Hh-((t*40*(1+k%4)+k*53)%Hh);c.fillStyle=`rgba(255,${150+k*6},60,${.35+.3*Math.sin(t*3+k)})`;c.beginPath();c.arc(x,y,1.5+(k%3)*.6,0,7);c.fill();}
+  let k=Math.max(1,Math.min(1.75,Hh/430,W/230));const P=levels();try{const D0=drillDims(P,k),hi=D0.cl+D0.bh+D0.rh+D0.bw*.95,wi=(D0.bw+2*D0.pw)*1.7,f=Math.min(1,(top+16*k-70)/hi,W*.9/wi);k*=Math.max(.45,f);}catch(_){}
+  const jit=H.inn?Math.sin(t*40)*1.2:0;try{drawDrill(c,W/2+jit,top+16*k,k,P,{t,spin:t*14});}catch(_){}
+  c.fillStyle='rgba(255,180,90,.35)';for(let k2=0;k2<10;k2++){const a=t*9+k2;c.beginPath();c.arc(W/2+Math.cos(a)*30*k,top+16*k+Math.abs(Math.sin(a))*-18,2,0,7);c.fill();}}
+function hlFound(n){const w=$('#hell');try{sfx('levelup');}catch(_){}if(!w||w.hidden){toast(`조각상 No.${n} ${hlName(n)} 획득`);return;}
+  const p=document.createElement('div');p.className='hlpop';p.innerHTML=`<div>${hlStatue(n,1,110)}<small>No.${n} · ${HL_TN[hlTier(n)]}</small><b>${hlName(n)} 조각상</b><span>지옥 굴착력 +${+(HL_TP[hlTier(n)]*100).toFixed(1)}% · 본공·원정 +${+(HL_TP[hlTier(n)]*50).toFixed(2)}%</span><button type="button" class="hlgo" data-hl="pop">확인</button></div>`;w.appendChild(p);setTimeout(()=>p.remove(),4200);}
+function hlExit(timeUp){const w=$('#hell');const H=hlLoad();cancelAnimationFrame(hlRaf);if(!w)return;
+  const f=H.found||[];w.innerHTML=`<div class="hlend"><div class="hlendh">${hlHoleSVG(120,0)}</div><b>${timeUp?'균열이 닫혔어요':'균열에서 나왔어요'}</b>
+   <div class="hlcd hlres"><small>이번 탐험</small><p><span>판 깊이</span><b>B${(H.from||0)+1} → B${Math.floor(H.depth)+1}층</b></p><p><span>찾은 조각상</span><b style="color:#ffd25a">${f.length?f.map(n=>'No.'+n+' '+hlName(n)).join(', '):'없음'}</b></p><p><span>다음 균열</span><b>게임을 30분 켜두면</b></p></div>
+   <div class="hlcd hlnote">판 깊이는 저장돼요. 다음에 들어가면 B${Math.floor(H.depth)+1}층부터 이어서 파요.</div><button type="button" class="hlgo gold" data-hl="close">본공으로 돌아가기</button></div>`;}
+/* 72악마 조각상: 등급(하급·중급·상급·왕)마다 모양이 다르고, 번호마다 뿔·얼굴·자세가 조금씩 다르게 직접 그린 돌 조각상 */
+function hlStatue(n,got,sz){const t=hlTier(n),s=(n*37)%7,c=got?['#9a8070','#7a8aa0','#9a7aa8','#c8a050'][t]:'#2a1410',hi=got?['#d8c0a8','#b8d0f0','#e0c0ff','#ffe8a0'][t]:'#3a1e18',dk=got?['#5a4436','#3a4a60','#4a3a5a','#7a5a20'][t]:'#140806',ey=got?['#ff5a2a','#6ad8ff','#ff6ae0','#fff6a0'][t]:'#2a1410';
+  const horn=[`M-9 -30 Q-20 -44 -14 -52 Q-12 -42 -5 -34Z M9 -30 Q20 -44 14 -52 Q12 -42 5 -34Z`,`M-8 -31 Q-24 -36 -26 -48 Q-16 -42 -5 -35Z M8 -31 Q24 -36 26 -48 Q16 -42 5 -35Z`,`M-6 -33 L-10 -50 L-2 -36Z M6 -33 L10 -50 L2 -36Z`,`M-9 -30 Q-22 -30 -24 -40 Q-26 -50 -18 -54 Q-20 -44 -6 -34Z M9 -30 Q22 -30 24 -40 Q26 -50 18 -54 Q20 -44 6 -34Z`][s%4];
+  const wing=t>=1?`<path d="M-14 -14 Q-40 -34 -44 -6 Q-36 -12 -34 2 Q-26 -6 -20 4Z M14 -14 Q40 -34 44 -6 Q36 -12 34 2 Q26 -6 20 4Z" fill="${dk}" stroke="${hi}" stroke-width=".8" opacity="${t>=2?1:.85}"/>`:'';
+  const crown=t>=3?`<path d="M-10 -38 L-7 -46 L-3 -40 L0 -48 L3 -40 L7 -46 L10 -38Z" fill="#ffd25a" stroke="#fff3c0" stroke-width=".6"/>`:'';
+  const body=s%3===0?`<path d="M-15 -14 Q-18 6 -14 26 L14 26 Q18 6 15 -14 Q8 -20 0 -20 Q-8 -20 -15 -14Z" fill="${c}"/><path d="M0 -18 L0 26" stroke="${dk}" stroke-width="1.2" opacity=".6"/>`:s%3===1?`<path d="M-17 -12 Q-22 10 -18 26 L18 26 Q22 10 17 -12 Q0 -22 -17 -12Z" fill="${c}"/><path d="M-12 0 Q0 8 12 0" stroke="${dk}" stroke-width="1.4" fill="none"/>`:`<path d="M-13 -14 L-19 26 L19 26 L13 -14 Q0 -20 -13 -14Z" fill="${c}"/><path d="M-19 26 L-24 12 M19 26 L24 12" stroke="${c}" stroke-width="4"/>`;
+  const face=`<ellipse cx="0" cy="-26" rx="${9+s%2}" ry="10" fill="${c}"/><path d="M-7 -30 Q0 -26 7 -30" stroke="${dk}" stroke-width="1.2" fill="none"/>${s%2?'<path d="M-3 -18 L0 -14 L3 -18" fill="'+dk+'"/>':''}<circle cx="-3.5" cy="-27" r="1.6" fill="${ey}"/><circle cx="3.5" cy="-27" r="1.6" fill="${ey}"/>`;
+  const glow=got&&t>=2?`<ellipse cx="0" cy="-6" rx="30" ry="40" fill="${HL_TC[t]}" opacity=".18"/>`:'';
+  const wpn=got&&t>=2?(s%2?`<path d="M24 -36 L24 26" stroke="${hi}" stroke-width="2"/><path d="M18 -36 L24 -46 L30 -36 M24 -46 L24 -34" stroke="${hi}" stroke-width="2" fill="none"/>`:`<path d="M-25 -30 L-25 26" stroke="${hi}" stroke-width="2"/><circle cx="-25" cy="-33" r="4" fill="${ey}" opacity=".9"/>`):'',tail=got&&s%3===1?`<path d="M14 20 Q32 22 30 6 Q34 2 36 8" stroke="${c}" stroke-width="3" fill="none"/>`:'',sh=`<path d="M2 -18 Q14 -14 15 4 L16 26 L4 26Z" fill="#000" opacity=".18"/>`;
+  return `<svg width="${sz}" height="${Math.round(sz*1.2)}" viewBox="-48 -60 96 116" role="img" aria-label="${got?hlName(n)+' 조각상':'봉인된 조각상'}">${glow}${wing}${tail}${body}${sh}${wpn}<path d="M-15 -14 Q-24 -2 -22 12 M15 -14 Q24 -2 22 12" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"/>${face}<path d="${horn}" fill="${hi}" opacity=".95"/>${crown}<path d="M-6 -16 L6 -16" stroke="${hi}" stroke-width=".8" opacity=".6"/>
+   <rect x="-26" y="26" width="52" height="10" rx="2" fill="${got?'#5a4030':'#1e0c08'}"/><rect x="-30" y="35" width="60" height="9" rx="2" fill="${got?'#3a2a20':'#160806'}"/><text x="0" y="42.5" text-anchor="middle" font-size="7" font-weight="800" fill="${got?'#ffe0b0':'#5a3a30'}">${n}</text></svg>`;}
+function hlCodex(){let o=$('#hlCodex');if(!o){o=document.createElement('div');o.id='hlCodex';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-hlx]')){o.hidden=true;return;}const b=e.target.closest('[data-hln]');if(b){o.dataset.sel=b.dataset.hln;hlCodexR();}});}
+  o.hidden=false;o.dataset.sel=o.dataset.sel||String(hlLoad().got.slice(-1)[0]||72);hlCodexR();}
+function hlCodexR(){const o=$('#hlCodex'),H=hlLoad(),sel=+o.dataset.sel,got=H.got.includes(sel),nx=hlNext();
+  o.innerHTML=`<div class="hlcx-b"><div class="hlcx-t"><b>72악마 조각상</b><span>${H.got.length}/72</span><button type="button" data-hlx aria-label="닫기">✕</button></div>
+   <div class="hlcx-tier">${HL_TN.map((x,i)=>`<span style="color:${HL_TC[i]}">${['72~55','54~37','36~19','18~1'][i]} ${x}<br><b>+${HL_TP[i]*100}%</b></span>`).join('')}</div>
+   <div class="hlcx-g">${Array.from({length:72},(_,i)=>{const n=72-i,g=H.got.includes(n);return `<button type="button" data-hln="${n}" class="${g?'g':''}${n===nx?' nx':''}${n===sel?' on':''}">${g?hlStatue(n,1,30):''}<i>${n}</i></button>`;}).join('')}</div>
+   <div class="hlcx-d">${hlStatue(sel,got,74)}<div><small>No.${sel} · ${HL_TN[hlTier(sel)]}</small><b>${got||sel===nx?hlName(sel):'봉인된 조각상'}</b><span>지옥 굴착력 +${+(HL_TP[hlTier(sel)]*100).toFixed(1)}% · 본공·원정 +${+(HL_TP[hlTier(sel)]*50).toFixed(2)}%</span><small>${got?'모음 · 효과 적용 중':sel===nx?`다음 조각상 · B${hlNextFloor()}층`:'아직 못 찾음'}</small></div></div>
+   <p class="hlcx-n">지금 효과: 지옥 +${(hlFx('hell')*100).toFixed(1)}% · 본공·원정 +${(hlFx('bore')*100).toFixed(1)}%${S.mode==='hard'?' (하드 60%)':''} · 다 모으면 지옥 +135% · 본공·원정 +67.5%</p></div>`;}
+/* 엔딩: 72개 조각상이 원을 이뤄 블랙홀을 봉인 */
+function hlEnding(){cancelAnimationFrame(hlRaf);const w=hlWin();
+  const ring=Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2-Math.PI/2,x=Math.cos(a)*150,y=Math.sin(a)*150,n=72-i*3;return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${(.2+i*.12).toFixed(2)}s" dur=".4s" fill="freeze"/><g transform="translate(-14,-20)">${hlStatue(n,1,28)}</g></g>`;}).join('');
+  w.innerHTML=`<div class="hlfin"><svg viewBox="-200 -200 400 400" class="hlfinsvg" role="img" aria-label="72개의 조각상이 원을 이뤄 블랙홀을 봉인한다">
+   <defs><radialGradient id="hfg"><stop offset="0" stop-color="#fff6d0" stop-opacity=".9"/><stop offset=".3" stop-color="#ffd25a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd25a" stop-opacity="0"/></radialGradient></defs>
+   ${Array.from({length:40},(_,i)=>`<circle cx="${(i*83)%400-200}" cy="${(i*47)%400-200}" r="${i%3?.8:1.4}" fill="#fff" opacity=".7"/>`).join('')}
+   <circle r="150" fill="none" stroke="#ffd25a" stroke-width="1.6" stroke-dasharray="3 7" opacity="0"><animate attributeName="opacity" from="0" to=".8" begin="3s" dur="1s" fill="freeze"/><animateTransform attributeName="transform" type="rotate" values="0;360" dur="30s" repeatCount="indefinite"/></circle>
+   ${ring}
+   <g><animateTransform attributeName="transform" type="scale" values="1;1;.02" keyTimes="0;.55;1" dur="7s" fill="freeze"/>${hlHoleSVG(200,1).replace('<svg width="200" height="200" viewBox="-100 -100 200 200"','<svg x="-100" y="-100" width="200" height="200" viewBox="-100 -100 200 200"')}</g>
+   <circle r="90" fill="url(#hfg)" opacity="0"><animate attributeName="opacity" values="0;0;1;.4" keyTimes="0;.6;.75;1" dur="8s" fill="freeze"/></circle>
+   ${Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return `<line x1="0" y1="0" x2="${(Math.cos(a)*190).toFixed(0)}" y2="${(Math.sin(a)*190).toFixed(0)}" stroke="#fff3c0" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;.8;0" keyTimes="0;.62;.7;1" dur="8s" fill="freeze"/></line>`;}).join('')}</svg>
+   <div class="hlfint"><b>봉인 완료</b><p>일흔둘의 조각상이 원을 이루자, 마지막 1번 바알이 말했다.<br>「드릴을 멈추지 않는 자여, 이 문은 너의 것이다.」<br>균열은 작은 빛이 되어 사라지고, 드릴은 다시 지구로 돌아왔다.</p>
+   <div class="hlcd"><small>영원히 남는 것</small><span>72악마 조각상 효과 · 지옥 +135% · 본공·원정 +67.5%${S.mode==='hard'?' (하드 60%)':''}</span></div>
+   <button type="button" class="hlgo gold" data-hl="close">지상으로 돌아가기</button></div></div>`;
+  try{sfx('levelup');}catch(_){}}
+
 function careerRender(){
   const panel=$('#careerBody'),c=careerGet(),lv=careerLevel(),q=c.contract,rank=careerRank(),job=careerJob(),awk=careerAwk();
   const work=REG.filter(isUnl);
