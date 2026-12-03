@@ -926,7 +926,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v423 · 2026-12-03</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v424 · 2026-12-03</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -15080,7 +15080,7 @@ function trRender(){
       }).join('')}</section>`;
   B.innerHTML=`<div class="trroad" style="--route:${r.c}">
     <div class="trsubt" role="tablist">${[['site','🏗 현장'],['map','🗺 지도'],['list','📋 노선']].map(([k,t])=>`<button type="button" role="tab" data-trsub="${k}" aria-selected="${trSub===k}">${t}</button>`).join('')}</div>
-    ${trSub==='list'?trPList:trSub==='map'?trPProj+trPMap:'<div class="ifstick">'+trPSite3+trPProj+'</div>'+trPStat+trPMats+trPCrew}
+    ${trSub==='list'?trPList:trSub==='map'?trPProj+trPMap:trPProj+trPSite3+trPMats+trPCrew}
   </div>`;
   trStationKey=trStateKey();
   {const host=B.querySelector('.trcanvas');if(host&&!tr3Mount(host,st==='work',{rail:!!r.rail,done:st==='open'}))host.insertAdjacentHTML('beforeend','<canvas id="trArt" width="800" height="260"></canvas>');}
@@ -15776,14 +15776,14 @@ function tuBuild(){if($('#tuWin'))return;infBuild();document.head.insertAdjacent
 .trlnum{font-size:12.5px;color:#aec2cd}.trlnum b{font-size:18px;color:#fff}.trst{float:right;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:9px;background:#263744}.trst.work{background:#3a3418;color:#ffd36a}.trst.open{background:#173a2c;color:#7ff0b0}.trst.gate,.trst.lack{background:#3e2620;color:#ffab8a}.trst.ready{background:#ffd36a;color:#2a1a00}
 .trmsg{font-size:12.5px;line-height:1.5;color:#d8e4ea}.trmats{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 10px;font-size:12px;color:#c8d6de}.trmats b{color:#fff}.trmats small{margin-left:auto}
 .trcrew2{padding:10px;display:grid;gap:7px}.trcrew2 h4{margin:0;font-size:13.5px}.trcrew2 h4 small{display:block;font-weight:600;margin-top:2px}.trcr{display:flex;align-items:center;gap:8px;background:#182733;border-radius:10px;padding:7px 8px}.trtier{width:10px;align-self:stretch;border-radius:5px}.trcn{flex:1;display:grid;gap:1px}.trcn b{font-size:13px}.trcn em{font-style:normal;color:#ffd36a}.trnx{color:#ffcf8a!important}.trcr .tract{min-width:86px}
-.trfxs{max-height:84vh;overflow:auto}.trfxs>b{display:block;font-size:16px;color:#ffd27a;text-align:center}.trfxs h5{margin:10px 0 4px;font-size:12px;color:#9fb4c4}.trfxs ul{max-height:none}.trfxs li{opacity:.62}.trfxs li.on{opacity:1;box-shadow:inset 2px 0 #7ff0b0}.trfxs li b{flex:1;font-size:12.5px}.trfxs li em{font-style:normal;color:#ffd36a}.trfxs li small{color:#9fe8c0;font-size:11px}.trfxs li i{font-style:normal;color:#7ff0b0;width:12px}.trsubt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 8px}.trsubt button{border-radius:10px;padding:8px 0;font-weight:800;font-size:12.5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cfd8e8}.trsubt button[aria-selected=true]{background:linear-gradient(#3a8af0,#1a5ac0);color:#fff;border-color:#8ac8ff}
+.trfxs{max-height:84vh;overflow:auto}.trfxs>b{display:block;font-size:16px;color:#ffd27a;text-align:center}.trfxs h5{margin:10px 0 4px;font-size:12px;color:#9fb4c4}.trfxs ul{max-height:none}.trfxs li{opacity:.62}.trfxs li.on{opacity:1;box-shadow:inset 2px 0 #7ff0b0}.trfxs li b{flex:1;font-size:12.5px}.trfxs li em{font-style:normal;color:#ffd36a}.trfxs li small{color:#9fe8c0;font-size:11px}.trfxs li i{font-style:normal;color:#7ff0b0;width:12px}.trsubt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 -2px 0;padding:0 2px 8px;position:sticky;top:0;z-index:6;background:#0b1016}/* v424 현장·지도·노선 탭 고정 */.trsubt button{border-radius:10px;padding:8px 0;font-weight:800;font-size:12.5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#cfd8e8}.trsubt button[aria-selected=true]{background:linear-gradient(#3a8af0,#1a5ac0);color:#fff;border-color:#8ac8ff}
 /* v423 도로 공사 화면을 터널 공사와 같은 틀로: 파란 탭 · 흰 반투명 카드 · 노란 버튼 */
 #tuWin .trmodes button.on{background:#9ad0fa;color:#1a2328;border-color:#c2e2ff}
 #tuWin .trroad .trpanel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px}
-#tuWin .trroad .trproject{background:rgba(255,255,255,.06);margin:8px 0 0}
-#tuWin .trroad .trsite{overflow:hidden}
+#tuWin .trroad .trproject{background:rgba(255,255,255,.06);margin:0 0 8px}
+#tuWin .trroad .trsite{overflow:hidden}#tuWin .trroad{gap:6px!important}#tuWin .trroad .trcrew2 h4{padding:2px 2px 0;margin:0}#tuWin .trroad .trcr{margin-top:6px;padding:8px 10px}
 #tuWin .trroad .trlbar i{background:linear-gradient(90deg,#3a8af0,#8ac8ff)}
-#tuWin .trroad .trmatc .trmats{padding:6px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#tuWin .trroad .trmatc .trmats span{background:rgba(255,255,255,.05);border-radius:9px;padding:5px 7px;font-size:11px;color:#cfd8e8;display:flex;flex-direction:column}#tuWin .trroad .trmatc .trmats b{font-size:14px}#tuWin .trroad .trmatc .trmats small{grid-column:1/-1;margin:0;font-size:11px;color:#a8b8d0}
+#tuWin .trroad .trmatc .trmats{padding:6px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#tuWin .trroad .trmatc .trmats span{background:rgba(255,255,255,.05);border-radius:9px;padding:5px 7px;font-size:11px;color:#cfd8e8;display:flex;flex-direction:column}#tuWin .trroad .trmatc .trmats b{font-size:14px}#tuWin .trroad .trmatc .trmats small{display:none}#tuWin .trroad .trmatc{padding:6px 8px;margin:6px 0 0;display:flex!important;align-items:center;gap:8px}#tuWin .trroad .trmatc>b{font-size:12px;white-space:nowrap}#tuWin .trroad .trmatc .trmats{flex:1;padding:0}#tuWin .trroad .trmatc .trmats span{flex-direction:row;gap:4px;align-items:center;padding:4px 6px}#tuWin .trroad .trmatc .trmats b{font-size:12.5px;margin-left:auto}
 #tuWin .trroad .trcrew2{background:none;border:0;padding:0;gap:0}#tuWin .trroad .trcrew2 h4{padding:4px 2px}
 #tuWin .trroad .trcr{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px;margin:8px 0 0;border-left-width:1px!important}
 #tuWin .trroad .tract,#tuWin .trroad .trcr button{border:0;border-radius:10px;padding:8px 10px;font-weight:900;background:linear-gradient(#ffd257,#e0a020);color:#2a1a00;min-width:86px;line-height:1.25}#tuWin .trroad .tract:disabled,#tuWin .trroad .trcr button:disabled{filter:grayscale(.8) brightness(.6)}
@@ -17364,7 +17364,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=423;
+const GVER=424;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
