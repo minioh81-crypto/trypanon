@@ -8,6 +8,7 @@
   python3 tools/agent/shots.py tunnel-sea      # 해저 TBM 터널(통영) + 침매터널(가덕) 밖/안
   python3 tools/agent/shots.py tunnel-open     # 개통한 터널(차량)
   python3 tools/agent/shots.py mj              # 중국 사천성 마작 + 힌트
+  python3 tools/agent/shots.py hell            # 지옥 시추: 첫 보스·최종 보스
   python3 tools/agent/shots.py all
 
 3D는 tools/vendor/three.min.js(오프라인)로 그림. 그림을 바꿨으면 꼭 찍어서 눈으로 확인할 것.
@@ -20,6 +21,7 @@ HOOK=r"""window.__A={
  cer:k=>tuCeremony(k,0),cur:()=>TU.cur,
  tu:(c,o)=>{o=o||{};localStorage.setItem('tp-tunnel',JSON.stringify(Object.assign({money:5e4,cur:c,done:[],p:{cut:20,jack:0,conv:0,pump:0},prog:{[c]:300}},o)));tuTab='dig';tuOpenWin('tunnel');},
  road:()=>{localStorage.removeItem('tp-tunnel');tuOpenWin();},
+ hell:n=>{closeTitle();const h=hlLoad(),now=Date.now();Object.assign(h,{intro:1,done:0,inn:1,left:600,end:now+600000,lt:now,depth:(73-n)*6,got:Array.from({length:72-n},(_,i)=>72-i),boss:{n,hp:hlBossHP(n)*.66,elapsed:n===1?4.1:3.4,strike:-1},taps:42});hlOpenWin();},
  roadTime:dt=>{tuRun(dt);tuTick();},
  roadMat:()=>{for(const k of ['cement','sand','gravel','rebar'])TU.m[k]=500;tuSave();},roadDone:k=>{TU.done.push(k);tuSave();},
  tab:k=>{tuTab=k;tuRender();},cam:(y,d,p,t)=>{tu3.yaw=y;tu3.dist=d;tu3.pitch=p;tu3.dbgT=t||null;},close:()=>tuClose(),cer:k=>tuCeremony(k,123456),
@@ -74,6 +76,11 @@ async def run(what):
             await pg.evaluate("__A.cer('namsan')");await pg.wait_for_timeout(3500);await shot(pg,'tu_cer');await pg.evaluate("document.querySelector('[data-tucx]').click()")
             r=await pg.evaluate("(()=>{document.querySelector('[data-tt=site]').click();document.querySelector('[data-tt=dig]').click();return __A.cur()})()");print('굴진 탭 뒤 현장:',r)
             await pg.wait_for_timeout(1500);await shot(pg,'tu_back');await pg.evaluate("__A.close()")
+        if what=='hell':
+            for n in (72,1):
+                await pg.evaluate(f"__A.hell({n})")
+                await pg.wait_for_selector('#hlBossHud')
+                await shot(pg,f'hell_boss_{n}')
         if what in('mj','all'):
             save={'money':9e5,'depth':2000,'dl':5,'story':True,'jstory':1,'mode':'normal','own':[],'leg':[]}
             await pg.evaluate("localStorage.setItem('tp-stage','cn');localStorage.setItem('trypanon-save-cn',%s)"%json.dumps(json.dumps(save)))
