@@ -971,7 +971,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v426 · 2026-12-03</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v427 · 2026-12-03</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -4644,7 +4644,7 @@ function sndInit(){if(SND.ctx)return SND.ctx;const AC=window.AudioContext||windo
   const len=c.sampleRate*1.6,ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);}
   SND.rev=c.createConvolver();SND.rev.buffer=ir;SND.revG=c.createGain();SND.revG.gain.value=.22;SND.rev.connect(SND.revG);SND.revG.connect(SND.bgmG);
   const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;SND.noise=nb;sndApply();return c;}
-function sndApply(){if(!SND.ctx)return;const p=sndPref(),t=SND.ctx.currentTime;SND.master.gain.setTargetAtTime(p.vol,t,.05);SND.bgmG.gain.setTargetAtTime(p.bgm&&!(typeof ENDMUS!=='undefined'&&ENDMUS.on)&&(window.__infOn||window.__tuOn||!(view==='bore'||(typeof exp!=='undefined'&&exp)))?.75:0,t,.3);SND.sfxG.gain.setTargetAtTime(p.sfx?1.3:0,t,.05);if(SND.blastMix)SND.blastMix.gain.setTargetAtTime(p.sfx?Math.min(1,p.vol*1.25):0,t,.05);
+function sndApply(){if(!SND.ctx)return;const p=sndPref(),t=SND.ctx.currentTime;SND.master.gain.setTargetAtTime(p.vol,t,.05);SND.bgmG.gain.setTargetAtTime(p.bgm&&!(typeof ENDMUS!=='undefined'&&ENDMUS.on)&&(window.__infOn||window.__tuOn||(document.getElementById('hell')&&!document.getElementById('hell').hidden)||!(view==='bore'||(typeof exp!=='undefined'&&exp)))?.75:0,t,.3);SND.sfxG.gain.setTargetAtTime(p.sfx?1.3:0,t,.05);if(SND.blastMix)SND.blastMix.gain.setTargetAtTime(p.sfx?Math.min(1,p.vol*1.25):0,t,.05);
   if(p.bgm)bgmStart();else bgmStop();}
 // unlock on the first user gesture (browser autoplay rules)
 try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
@@ -4803,11 +4803,13 @@ const SONGS={
  cdeep:{bpm:62,root:57,flute:1,prog:[[0,7,12],[9,16,21],[5,12,17],[7,14,19]],mel:[9,null,12,14,12,null,9,7, 4,null,7,9,7,null,4,2, 0,2,4,null,7,null,4,2, 0,null,null,null,null,null,null,null]},
  // 무한의 땅: 느리고 무거운 프리지아 단조 — 낮은 드론 + 어두운 합창 패드 + 금관 선율 + 큰북·모루·종
  tun:{bpm:104,root:40,prog:[[0,3,7],[8,12,15],[5,8,12],[7,11,14]],mel:[12,null,15,null,14,null,12,null, 10,null,12,null,null,null,7,null, 8,null,10,null,12,null,15,null, 14,null,null,null,11,null,null,null]},
+ /* v427 지옥: 느린 6/8 느낌 · 로크리안(단2도·증4도) · 파이프 오르간 + 낮은 합창 + 지옥불 드론 + 큰 북·쇠사슬·조종(弔鐘) */
+ hell:{bpm:84,root:38,prog:[[0,3,6],[1,4,8],[0,3,6],[6,10,13]],mel:[12,null,13,null,12,null,null,null, 15,null,13,null,12,null,6,null, 7,null,null,8,7,null,6,null, 3,null,null,null,null,null,null,null]},
  inf:{bpm:78,root:45,prog:[[0,3,7],[1,5,8],[8,12,15],[7,11,14]],mel:[12,null,null,null,13,null,12,null, 10,null,null,null,8,null,7,null, 8,null,null,10,12,null,null,null, 11,null,null,null,null,null,null,null]},
  deep:{bpm:76,root:57,prog:[[0,3,7],[8,12,15],[5,8,12],[7,10,14]],mel:[12,null,15,14,12,null,10,null, 12,null,15,17,15,null,14,null, 8,null,12,10,8,null,7,null, 7,10,12,null,10,null,null,null],lead:'sine'}};
 function bgmStart(){if(SND.timer||!SND.ctx)return;SND.next=SND.ctx.currentTime+.1;SND.step=0;SND.timer=setInterval(bgmSched,90);}
 function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null;}}
-function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const want=window.__tuOn?'tun':window.__infOn?'inf':(isCN?'c':isJP?'j':'')+((view==='bore'||(typeof exp!=='undefined'&&exp))?'deep':'field');if(want!==SND.song&&SND.step%32===0)SND.song=want;
+function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const hlw=document.getElementById('hell'),want=hlw&&!hlw.hidden?'hell':window.__tuOn?'tun':window.__infOn?'inf':(isCN?'c':isJP?'j':'')+((view==='bore'||(typeof exp!=='undefined'&&exp))?'deep':'field');if(want!==SND.song&&SND.step%32===0)SND.song=want;
   const sg=SONGS[SND.song],spb=60/sg.bpm/2;
   while(SND.next<c.currentTime+.35){const st=SND.step%32,bar=Math.floor(st/8),ch=sg.prog[bar],t=SND.next,B=SND.bgmG;
     if(SND.song==='tun'){const r=sg.root;// v366 터널 현장 음악: 공장 비트(킥 4박) + 쇠 모루 스네어 + 유압 쉭 + 톱니 베이스 + 신스 스탭 + 금관 리프
@@ -4819,6 +4821,24 @@ function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const want
       if(st%8===0||st%8===3)ch.forEach((q,i)=>tone({f:NOTE(r+q+12),t:t+i*.008,d:spb*.7,type:'square',v:.016,a:.004,lp:1700,bus:B,rev:1}));
       if(st%8===0)tone({f:NOTE(r+ch[0]),t,d:spb*8,type:'sawtooth',v:.02,a:.8,lp:600,bus:B,rev:1});
       const m=sg.mel[st];if(m!=null){const f=NOTE(r+m+12);tone({f:f*.97,f2:f,glide:.05,t,d:spb*1.6,type:'sawtooth',v:.04,a:.02,lp:1600,bus:B,rev:1});tone({f,t,d:spb*1.5,type:'square',v:.016,a:.01,lp:2400,bus:B});tone({f:f/2,t,d:spb*1.4,type:'triangle',v:.03,bus:B});}
+      SND.next+=spb;SND.step++;continue;}
+    if(SND.song==='hell'){const B=SND.bgmG,r=sg.root;
+      /* 지옥불 드론: 아주 낮은 사인 + 거친 톱니 두 겹(살짝 어긋나 으르렁) + 증4도 */
+      if(st%8===0){tone({f:NOTE(r+ch[0]-12),t,d:spb*8.5,type:'sine',v:.08,a:.6,bus:B});tone({f:NOTE(r+ch[0]),t,d:spb*8.3,type:'sawtooth',v:.032,a:.8,lp:380,bus:B});tone({f:NOTE(r+ch[0])*1.012,t,d:spb*8.3,type:'sawtooth',v:.026,a:.9,lp:300,bus:B,det:12});tone({f:NOTE(r+ch[0]+6),t,d:spb*8,type:'triangle',v:.018,a:1.2,bus:B});
+        /* 파이프 오르간: 화음을 옥타브 겹으로 길게 */
+        ch.forEach((q,i)=>{const f=NOTE(r+q+12);tone({f,t:t+i*.03,d:spb*8,type:'square',v:.014,a:.5,lp:1500,bus:B,rev:1});tone({f:f*2,t:t+i*.03,d:spb*8,type:'sine',v:.012,a:.6,bus:B,rev:1});tone({f:f/2,t,d:spb*8,type:'triangle',v:.02,a:.4,bus:B});});
+        /* 낮은 합창(아—): 톱니 두 겹을 낮은 필터로 */
+        ch.forEach((q,i)=>{tone({f:NOTE(r+q+24),t:t+.1+i*.06,d:spb*7.8,type:'sawtooth',v:.012,a:1.4,lp:900,bus:B,rev:1});tone({f:NOTE(r+q+24)*1.007,t:t+.1+i*.06,d:spb*7.8,type:'sawtooth',v:.01,a:1.6,lp:650,bus:B,det:8,rev:1});});}
+      /* 선율: 오르간 위로 느린 단2도·증4도 */
+      const m=sg.mel[st];if(m!=null){const f=NOTE(r+m+12);tone({f:f*.985,f2:f,glide:.25,t,d:spb*3.4,type:'sawtooth',v:.04,a:.12,lp:1500,bus:B,rev:1});tone({f:f*2,t,d:spb*3,type:'square',v:.012,a:.1,lp:2200,bus:B,rev:1});tone({f:f/2,t,d:spb*3,type:'sine',v:.03,a:.15,bus:B});}
+      /* 큰 북: 6/8 느낌으로 둥—둥 둥 · 마지막 마디 몰아치기 */
+      const boom=v=>{tone({f:68,f2:30,t,d:1.3,v,bus:B,rev:1});tone({f:150,f2:70,t,d:.5,v:v*.55,bus:B});noise({f:260,q:.6,t,d:.28,v:v*.65,bus:B});};
+      if(st%8===0)boom(st%16===0?.36:.28);if(st%8===3)boom(.18);if(st%8===5)boom(.14);if(st>=28)boom(.12+(st-28)*.04);
+      /* 쇠사슬 · 지옥불 타닥거림 */
+      if(st%8===6){[0,.04,.09,.15].forEach((k,i)=>noise({f:4200+i*500,q:6,t:t+k,d:.04,v:.035-i*.006,bus:B}));}
+      if(st%2===1)noise({f:1800+((st*37)%9)*300,q:2.5,t,d:.025,v:.012,bus:B});
+      /* 조종(弔鐘): 두 바퀴에 한 번 낮게 */
+      if(st===0&&(SND.hlN=(SND.hlN||0)+1)%2===1){[1,2.4,3.9,5.6].forEach((k,i)=>tone({f:NOTE(r+12)*k,t,d:5-i,type:'sine',v:[.06,.025,.012,.006][i],a:.004,bus:B,rev:1}));}
       SND.next+=spb;SND.step++;continue;}
     if(SND.song==='inf'){const B=SND.bgmG,r=sg.root;
       // 드론: 아주 낮은 사인 + 거친 톱니(저역 필터)
@@ -17409,7 +17429,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=426;
+const GVER=427;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -17677,9 +17697,9 @@ function hlWin(){let w=$('#hell');if(!w){w=document.createElement('section');w.i
   w.addEventListener('click',e=>{const b=e.target.closest('[data-hl]');if(!b)return;e.stopPropagation();const a=b.dataset.hl;
     if(a==='exit'){if(b.dataset.armed){const H=hlLoad();H.inn=0;H.open=0;H.charge=0;hlSave();hlExit(false);}else{b.dataset.armed=1;b.textContent='한 번 더: 균열 닫고 나가기';}}
     else if(a==='codex')hlCodex();else if(a==='intro'){hlLoad().intro=1;hlSave();$('#hlIntro')?.remove();}
-    else if(a==='close'){w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();}else if(a==='pop')b.closest('.hlpop')?.remove();});}
+    else if(a==='close'){w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();try{sndApply();}catch(_){}}else if(a==='pop')b.closest('.hlpop')?.remove();});}
   w.hidden=false;return w;}
-function hlOpenWin(){const w=hlWin(),H=hlLoad();
+function hlOpenWin(){const w=hlWin(),H=hlLoad();try{sndApply();}catch(_){}
   w.innerHTML=`<div class="hlhd"><button type="button" class="hlbtn" data-hl="exit">← 나가기</button><b>지옥 시추</b><span class="hltm" id="hlTm">10:00</span></div>
    <div class="hlst"><canvas id="hlCv"></canvas><div class="hldep"><b id="hlDep"></b><small id="hlLay"></small></div><div class="hlnx" id="hlNx"></div></div>
    <div class="hlpn"><div class="hlti"><div>지옥 굴착<b id="hlPw"></b></div><div>층 저항<b id="hlRs" style="color:#ff9a6a"></b></div><div>조각상<b id="hlGot" style="color:#ffd25a"></b></div></div>
