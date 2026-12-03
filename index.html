@@ -971,7 +971,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v427 · 2026-12-03</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v428 · 2026-12-03</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17429,7 +17429,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=427;
+const GVER=428;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -17658,14 +17658,17 @@ const hlEff=()=>{let k=1;try{k=lvK();}catch(_){}const lv=typeof careerLevel==='f
 const hlSpeed=()=>{const H=hlLoad();return (1/20)*hlEff()*Math.pow(hlBonus(),.12)*(1+hlFx('hell'))/Math.pow(1.006,H.depth);};
 function hlTick(){if(typeof S==='undefined'||!S)return;const H=hlLoad();if(H.done)return;
   if(H.inn&&(!$('#hell')||$('#hell').hidden)&&!titleOn)hlOpenWin();
-  if(H.inn){H.left=Math.max(0,H.left-1);const f0=Math.floor(H.depth);H.depth+=hlSpeed();H.ember+=Math.round(3+H.depth/10);
-    while(Math.floor(H.depth)>=hlNextFloor()&&hlNext()){const n=hlNext();H.got.push(n);H.found=(H.found||[]).concat(n);hlFound(n);if(H.got.length>=72)break;}
+  if(H.inn){/* v428 10분은 실제 시간: 절전·화면 꺼짐·앱 종료 중에도 흘러가고, 그동안 판 만큼 다시 열 때 한꺼번에 반영 */
+    const now=Date.now();if(!H.end)H.end=now+H.left*1000;if(!H.lt)H.lt=now;
+    let dt=Math.max(0,Math.min((Math.min(now,H.end)-H.lt)/1000,HL_SESSION));H.lt=Math.min(now,H.end);H.left=Math.max(0,Math.ceil((H.end-now)/1000));const f0=Math.floor(H.depth);
+    for(;dt>=1||(dt>0&&H.left<=0);dt--){const st=Math.min(1,dt);H.depth+=hlSpeed()*st;H.ember+=Math.round((3+H.depth/10)*st);
+      while(Math.floor(H.depth)>=hlNextFloor()&&hlNext()){const n=hlNext();H.got.push(n);H.found=(H.found||[]).concat(n);hlFound(n);if(H.got.length>=72)break;}if(H.got.length>=72||st<1)break;}
     if(H.got.length>=72){H.inn=0;H.done=1;hlSave();hlEnding();return;}
-    if(H.left<=0){H.inn=0;H.open=0;H.charge=0;hlSave();hlExit(true);return;}
-    if(Math.floor(H.depth)!==f0)hlSave();return;}
+    if(H.left<=0){H.inn=0;H.open=0;H.charge=0;H.end=0;H.lt=0;hlSave();hlExit(true);return;}
+    hlSave();return;}
   if(!H.open&&!document.hidden&&!titleOn){H.charge=Math.min(HL_CHARGE,H.charge+1);if(H.charge>=HL_CHARGE){H.open=1;hlSave();if(view==='bore'&&!evBlock())setTimeout(hlSuck,300);}else if(H.charge%15===0)hlSave();}
   hlOrb();}
-setInterval(hlTick,1000);
+setInterval(hlTick,1000);addEventListener('visibilitychange',()=>{if(!document.hidden)try{hlTick();}catch(_){}});
 /* 블랙홀 SVG: 검은 그림자 + 빛나는 광자 고리 + 앞을 가로지르는 강착 원반 + 위로 휘어 보이는 원반(중력 렌즈) · 한쪽이 더 밝다 */
 function hlHoleSVG(sz,spin){const id='bh'+Math.random().toString(36).slice(2,6);
   return `<svg width="${sz}" height="${sz}" viewBox="-100 -100 200 200" aria-hidden="true"><defs>
@@ -17691,11 +17694,11 @@ function hlOrb(){const st=$('#bStage');if(!st)return;const H=hlLoad();let o=$('#
 function hlSuck(){const H=hlLoad();if(H.inn||H.done)return;const o=$('#hlOrb'),app=$('#app');const r=o?o.getBoundingClientRect():{left:innerWidth*.7,top:innerHeight*.6,width:80,height:80},ar=app.getBoundingClientRect();
   app.style.transformOrigin=`${r.left-ar.left+r.width/2}px ${r.top-ar.top+r.height/2}px`;app.classList.add('hlsuck');try{sfx('levelup');}catch(_){}if(navigator.vibrate)navigator.vibrate([20,60,40,80,120]);
   setTimeout(()=>{app.classList.remove('hlsuck');app.style.transformOrigin='';hlEnter();},1600);}
-function hlEnter(){const H=hlLoad();H.inn=1;H.left=HL_SESSION;H.from=Math.floor(H.depth);H.found=[];H.runs=(H.runs||0)+1;hlSave();hlOpenWin();}
+function hlEnter(){const H=hlLoad();H.inn=1;H.left=HL_SESSION;H.end=Date.now()+HL_SESSION*1000;H.lt=Date.now();H.from=Math.floor(H.depth);H.found=[];H.runs=(H.runs||0)+1;hlSave();hlOpenWin();}
 let hlRaf=0,hlT0=0;
 function hlWin(){let w=$('#hell');if(!w){w=document.createElement('section');w.id='hell';document.body.appendChild(w);
   w.addEventListener('click',e=>{const b=e.target.closest('[data-hl]');if(!b)return;e.stopPropagation();const a=b.dataset.hl;
-    if(a==='exit'){if(b.dataset.armed){const H=hlLoad();H.inn=0;H.open=0;H.charge=0;hlSave();hlExit(false);}else{b.dataset.armed=1;b.textContent='한 번 더: 균열 닫고 나가기';}}
+    if(a==='exit'){if(b.dataset.armed){const H=hlLoad();H.inn=0;H.open=0;H.charge=0;H.end=0;H.lt=0;hlSave();hlExit(false);}else{b.dataset.armed=1;b.textContent='한 번 더: 균열 닫고 나가기';}}
     else if(a==='codex')hlCodex();else if(a==='intro'){hlLoad().intro=1;hlSave();$('#hlIntro')?.remove();}
     else if(a==='close'){w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();try{sndApply();}catch(_){}}else if(a==='pop')b.closest('.hlpop')?.remove();});}
   w.hidden=false;return w;}
