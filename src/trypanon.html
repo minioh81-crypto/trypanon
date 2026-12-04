@@ -862,6 +862,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 .estcard[aria-pressed=true]{border:2px solid #ffd27a;background:linear-gradient(#6a4a1c,#3a2810);box-shadow:0 0 10px #ffc85a66}
 .estcard[data-open] small{color:#8dff9a}.estcard[data-active] small{color:#ffb347}
 .estcard[data-locked]{opacity:.5}
+/* v434 내 땅: 한 화면 배치(지도+탭, 탭은 따라다니지 않음), 상세 팝업, 3D 주민 캔버스 */
+#estWorld{max-width:min(560px,calc((100dvh - 372px)*.667))}
+.esthead{margin-bottom:6px}.esthead h2{font-size:18px}
+.estcard{width:68px;min-height:58px;padding:4px 3px;gap:1px}.estcard i{font-size:17px}.estcard b{font-size:10.5px}
+.esttabs{padding:6px 6px 6px}.estcat button{min-height:28px}
+.esttabs .estqueue span#estBuildClock[data-idle]{display:none}
+.esttabs{position:static;margin:8px 0 4px}
+.esttabs .estqueue{margin:6px 0 0}
+#estPpl{position:absolute;z-index:5;pointer-events:none;border-radius:12px}
+.est-actor{display:none}
+.estpop{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.estpop[hidden]{display:none}
+.estpopbg{position:absolute;inset:0;border:0;padding:0;background:#000a;backdrop-filter:blur(2px)}
+.estpopc{position:relative;width:min(100%,440px);max-height:78dvh;overflow:auto;padding:10px 10px calc(10px + env(safe-area-inset-bottom));animation:estPopIn .22s ease-out}
+@keyframes estPopIn{from{transform:translateY(40px);opacity:0}}
+.estx{position:absolute;right:16px;top:-6px;z-index:2;width:34px;height:34px;border-radius:50%;border:1.5px solid #f2c66d;background:linear-gradient(#5a3e1c,#2c1e0d);color:#ffe9b8;font-size:20px;line-height:1;box-shadow:0 3px 8px #000c}
+.estpopc .estdetail{margin-top:10px}
+/* v434 꾹 눌러도 그림 저장 메뉴가 뜨지 않게 */
+#app img,#app svg,#app canvas{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.est-city,.est-city *{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.est-city img{pointer-events:none}
 </style>
 
 <div id="app">
@@ -1083,7 +1104,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v434 · 2026-12-05</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v435 · 2026-12-05</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -7784,7 +7805,7 @@ let hudCache='';
 function show(v){const prevV=view;view=v;if(v!=='map')rpBack=null;if(v==='shop'&&typeof dexBadge==='function'){S.dexSeen=dexCount();dexBadge();}if(v==='map')setTimeout(mapLonFit,40);for(const [sel,on] of [['#mapSvg','map'],['#lgWrap svg','land']]){const sv=$(sel);if(sv&&sv.pauseAnimations){if(v===on)sv.unpauseAnimations();else sv.pauseAnimations();}}
   for(const id of ['map','bore','craft','store','shop','invest','land'])$('#v-'+id).hidden=id!==v;
   document.querySelectorAll('nav.tabs button').forEach(b=>{if(b.dataset.tab===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  if(v==='map')updateMap();if(v==='craft')renderCraft();if(v==='store')renderShop();if(v==='invest')renderInvest();if(v==='shop')renderDex();if(v==='land')renderLand();if(v==='bore'){hudCache='';}
+  if(v==='map')updateMap();if(v==='craft')renderCraft();if(v==='store')renderShop();if(v==='invest')renderInvest();if(v==='shop')renderDex();if(v==='land'){if(prevV!=='land')try{estPopOpen=false;}catch(_){}renderLand();}if(v==='bore'){hudCache='';}
   if(prevV!==v){const sc=$('#v-'+v+' .scroll');if(sc)sc.scrollTop=0;document.querySelectorAll('#v-'+v+' .lscr').forEach(x=>x.scrollTop=0);const sl=document.querySelector('#v-'+v+' .scroll, #v-'+v);if(sl&&sl.scrollTop)sl.scrollTop=0;}}
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
   if(b.dataset.tab!=='exp'&&exp){exp=null;$('#exp').hidden=true;}
@@ -12984,12 +13005,97 @@ function estateCityPins(){
   }
   estateTabsSync();
 }
+/* v434 내 땅 3D 주민: 지도 위 투명 캔버스(three.js 정사영)에 농부·소·아이·심부름꾼·병사를 입체로 그려 걷게 한다 */
+const est3d=(()=>{
+  let R3=null,scene,cam,cv,list=[],acts=[],raf=0,last=0;
+  const nat=()=>STAGE;
+  function mat(c,r=.75){return new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.05});}
+  function mk(g,m,x,y,z,p){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o;}
+  const PAL={kr:{farm:[0xf1ece0,0xe8e1cf,0xc9a46a],run:[0x3d6fb8,0xe9e2d0,0x222222],kid:[0xe8546a,0xf2d24b],guard:[0x8a1f1f,0x2a2a2a]},
+    jp:{farm:[0x34507a,0x2b3550,0xd8b878],run:[0x6a3a8a,0x2b2b3a,0x222222],kid:[0xe86a9a,0x7ac0e8],guard:[0x2a2a3a,0x8a1f1f]},
+    cn:{farm:[0x4a6fa0,0x2f3f5a,0xd8c08a],run:[0x9a3a2a,0x3a3a3a,0x222222],kid:[0xe85a3a,0xf2c24b],guard:[0x7a1a1a,0xc8a040]}};
+  function person(type){
+    const P=PAL[nat()]||PAL.kr,G=new THREE.Group(),skin=mat(0xf0c8a0,.6),hair=mat(0x1e1712,.6);
+    const kid=type==='child',guard=type==='guard',farmer=type==='farmer';
+    const [c1,c2,c3]=guard?[P.guard[0],0x3a3a3a,P.guard[1]]:kid?[P.kid[0],0x4a4a5a,P.kid[1]]:farmer?P.farm:P.run;
+    const shirt=mat(c1),pants=mat(c2),acc=mat(c3);
+    const body=new THREE.Group();G.add(body);
+    const legL=new THREE.Group(),legR=new THREE.Group();legL.position.set(-.09,.46,0);legR.position.set(.09,.46,0);body.add(legL,legR);
+    for(const L of[legL,legR]){mk(new THREE.CylinderGeometry(.065,.06,.42,8),pants,0,-.21,0,L);mk(new THREE.BoxGeometry(.11,.07,.18),mat(0x2a2018),0,-.44,.03,L);}
+    mk(new THREE.CylinderGeometry(.16,.2,.46,10),shirt,0,.7,0,body);
+    if(!guard)mk(new THREE.CylinderGeometry(.205,.205,.06,10),acc,0,.56,0,body);
+    else{mk(new THREE.BoxGeometry(.38,.3,.26),mat(0x3a3a40,.4),0,.74,0,body);mk(new THREE.CylinderGeometry(.21,.24,.14,10),shirt,0,.5,0,body);}
+    const armL=new THREE.Group(),armR=new THREE.Group();armL.position.set(-.21,.88,0);armR.position.set(.21,.88,0);body.add(armL,armR);
+    for(const A of[armL,armR]){mk(new THREE.CylinderGeometry(.05,.045,.38,8),shirt,0,-.19,0,A);mk(new THREE.SphereGeometry(.05,8,6),skin,0,-.4,0,A);}
+    mk(new THREE.CylinderGeometry(.05,.06,.08,8),skin,0,.97,0,body);
+    const head=mk(new THREE.SphereGeometry(.15,14,10),skin,0,1.1,0,body);
+    mk(new THREE.SphereGeometry(.152,14,10,0,Math.PI*2,0,Math.PI*.55),hair,0,1.12,-.01,body);
+    for(const x of[-.05,.05])mk(new THREE.SphereGeometry(.018,6,4),mat(0x111111,.4),x,1.12,.135,body);
+    if(farmer){const hat=mk(new THREE.ConeGeometry(.3,.16,14),mat(0xd8b46a,.9),0,1.3,0,body);mk(new THREE.CylinderGeometry(.012,.012,.7,5),mat(0x6a4a2a),0,-.15,.1,armR).rotation.x=.4;}
+    if(type==='runner'){mk(new THREE.TorusGeometry(.15,.025,6,14),acc,0,1.16,0,body).rotation.x=Math.PI/2;mk(new THREE.BoxGeometry(.24,.24,.12),mat(0x8a6a3a,.9),0,.75,-.2,body);}
+    if(guard){mk(new THREE.ConeGeometry(.19,.22,12),mat(0x3a3a40,.35),0,1.3,0,body);mk(new THREE.SphereGeometry(.03,6,4),acc,0,1.42,0,body);
+      const sp=mk(new THREE.CylinderGeometry(.014,.014,1.2,5),mat(0x6a4a2a),0,-.1,.06,armR);mk(new THREE.ConeGeometry(.035,.12,6),mat(0xd0d0d8,.3),0,.66,0,sp);}
+    if(kid){body.scale.setScalar(.72);mk(new THREE.SphereGeometry(.06,8,6),hair,0,1.27,-.04,body);}
+    const sh=mk(new THREE.CircleGeometry(.28,16),new THREE.MeshBasicMaterial({color:0x1a1408,transparent:true,opacity:.5,depthWrite:false}),0,.005,0,G);sh.rotation.x=-Math.PI/2;
+    G.userData={body,legL,legR,armL,armR,kid,guard};return G;
+  }
+  function ox(){
+    const G=new THREE.Group(),body=new THREE.Group();G.add(body);const hide=mat(0x7a4a28,.85),dark=mat(0x3a2414,.8);
+    const torso=mk(new THREE.SphereGeometry(.4,14,10),hide,0,.62,0,body);torso.scale.set(1,.8,1.7);
+    const legs=[];for(const[x,z]of[[-.2,.45],[.2,.45],[-.2,-.45],[.2,-.45]]){const L=new THREE.Group();L.position.set(x,.45,z);body.add(L);mk(new THREE.CylinderGeometry(.07,.06,.45,8),hide,0,-.22,0,L);mk(new THREE.CylinderGeometry(.07,.07,.06,8),dark,0,-.45,0,L);legs.push(L);}
+    const head=mk(new THREE.SphereGeometry(.2,12,8),hide,0,.78,.78,body);head.scale.set(1,.95,1.2);
+    mk(new THREE.SphereGeometry(.12,10,6),mat(0xc89a78,.7),0,.72,.98,body);
+    for(const x of[-.18,.18]){const h=mk(new THREE.ConeGeometry(.035,.22,6),mat(0xeee4cc,.5),x,.95,.75,body);h.rotation.z=x>0?-1:1;}
+    mk(new THREE.CylinderGeometry(.02,.01,.4,5),hide,0,.62,-.75,body).rotation.x=.5;
+    const sh=mk(new THREE.CircleGeometry(.6,16),new THREE.MeshBasicMaterial({color:0x1a1408,transparent:true,opacity:.3,depthWrite:false}),0,.005,0,G);sh.rotation.x=-Math.PI/2;sh.scale.set(.8,1.4,1);
+    G.userData={body,legs,ox:true};return G;
+  }
+  function init(){
+    if(R3||typeof THREE==='undefined')return !!R3;
+    try{R3=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});}catch(_){R3=null;return false;}
+    R3.setPixelRatio(Math.min(2,devicePixelRatio||1));scene=new THREE.Scene();
+    cam=new THREE.OrthographicCamera(0,1,0,-1,-5000,5000);cam.position.z=1000;
+    scene.add(new THREE.HemisphereLight(0xfff2dc,0x6a5434,.95));const d=new THREE.DirectionalLight(0xffffff,.85);d.position.set(-.6,1,.9);scene.add(d);
+    cv=R3.domElement;cv.id='estPpl';cv.setAttribute('aria-hidden','true');return true;
+  }
+  function set(a){acts=a;if(!init())return;const host=$('#estWorld');if(!host)return;host.parentElement.appendChild(cv);
+    for(const o of list)scene.remove(o.g);list=acts.map(a=>{const g=a.type==='ox'?ox():person(a.type),tilt=new THREE.Group();tilt.add(g);tilt.rotation.x=.62;scene.add(tilt);return{a,g:tilt,m:g,ph:Math.random()*6};});
+    if(!raf)raf=requestAnimationFrame(loop);}
+  function ease(u){return u<.5?2*u*u:1-2*(1-u)*(1-u);}
+  function loop(now){
+    raf=0;const host=$('#estWorld');if(!host||!cv.isConnected||view!=='land'){return;}
+    raf=requestAnimationFrame(loop);if(document.hidden||now-last<33)return;last=now;
+    const city=host.firstElementChild,W=host.clientWidth,H=host.clientHeight;if(!city||!W)return;
+    if(cv.dataset.sz!==W+'x'+H){cv.dataset.sz=W+'x'+H;R3.setSize(W,H,false);cam.right=W;cam.bottom=-H;cam.updateProjectionMatrix();}
+    const ox_=host.offsetLeft+host.clientLeft,oy=host.offsetTop+host.clientTop;
+    if(cv.style.left!==ox_+'px'){cv.style.left=ox_+'px';cv.style.top=oy+'px';}cv.style.width=W+'px';cv.style.height=H+'px';
+    const cw=city.offsetWidth,ch=city.offsetHeight,t=now/1000,sl=host.scrollLeft,st=host.scrollTop;
+    for(const o of list){const a=o.a,u=(((t-a.delay)%a.time)+a.time)%a.time/a.time;
+      let k,dir=1;if(u<.44)k=ease(u/.44);else if(u<.51)k=1;else if(u<.94){k=1-ease((u-.51)/.43);dir=-1;}else{k=0;}
+      const moving=(u<.44||(u>.51&&u<.94))&&(Math.abs(a.dx)+Math.abs(a.dy)>.6);
+      const px=a.x/100*cw+a.dx/100*cw*k-sl,py=a.y/100*ch+a.dy/100*cw*k-st;
+      const sc=a.size/100*cw*(a.type==='ox'?.62:a.type==='child'?1.15:1.25);
+      o.g.position.set(px,-py,py*.05);o.g.scale.setScalar(sc);
+      const vx=a.dx*dir,vy=a.dy*dir;o.m.rotation.y=moving?Math.atan2(vx,vy*1.6):(a.face>0?.5:-.5);
+      const U=o.m.userData,w=moving?t*9+o.ph:0,sw=Math.sin(w);
+      if(U.ox){U.legs.forEach((L,i)=>L.rotation.x=sw*(i%3?-.45:.45)*(moving?1:0));U.body.position.y=moving?Math.abs(Math.cos(w))*.02:0;continue;}
+      U.legL.rotation.x=sw*.6;U.legR.rotation.x=-sw*.6;U.armL.rotation.x=-sw*.5;U.armR.rotation.x=sw*.5;U.body.position.y=moving?Math.abs(Math.cos(w))*.05:0;
+      if(a.role==='play'){U.body.position.y=Math.abs(Math.sin(t*6+o.ph))*.18;}
+      if(a.role==='spar'){const f=Math.sin(t*7+o.ph);U.armR.rotation.x=-1.2+f*.5;U.body.rotation.y=f*.15;}
+      if(a.role==='farm'&&!moving){U.armR.rotation.x=-1+Math.sin(t*5)*.8;}
+      if(a.role==='watch'){U.armR.rotation.x=-.15;U.body.rotation.z=Math.sin(t*1.3+o.ph)*.03;}
+    }
+    R3.render(scene,cam);
+  }
+  return{set,kick(){if(R3&&list.length&&!raf)raf=requestAnimationFrame(loop);}};
+})();
 function estateCityActivity(){
   const people=$('#estPeople'),plots=estatePlots();
   const signature=['farm','forge','stable','market','guards','lab','care'].map(k=>estateLv(k)>0).join(',')+','+(estateLv('base')>=3);
   if(people.dataset.activities===signature)return;
   people.dataset.activities=signature;
-  const figure=(type,role,x,y,size,walkX,walkY,time,delay,face=1)=>`<span class="est-actor" data-role="${role}" style="--x:${x};--y:${y};--size:${size}%;--dx:${walkX}cqw;--dy:${walkY}cqw;--time:${time}s;--delay:${delay}s;--face:${face}"><img src="${EST_ART_DIR}actor-${type}.webp" alt=""></span>`;
+  /* v434 종이 인형(평면 그림) 대신 3D 주민: 자리·걷는 길만 모아 est3d가 그린다 */
+  const acts=[];const figure=(type,role,x,y,size,walkX,walkY,time,delay,face=1)=>{acts.push({type,role,x,y,size,dx:walkX,dy:walkY,time,delay,face});return '';};
   const fx=(type,x,y,delay=0)=>`<span class="est-particle est-${type}" style="--x:${x};--y:${y};animation-delay:${delay}s"></span>`;
   const out=[fx('water',96,83),fx('water',90,91,-1.1),fx('water',7,96,-2.2),fx('water',68,98,-.6)];
   if(estateLv('farm')){
@@ -13020,6 +13126,7 @@ function estateCityActivity(){
   if(estateLv('care')&&!isJP){const [x,y]=plots.care;out.push(fx('arm',x+1,y-8));}
   if(estateLv('lab')){const [x,y]=plots.lab;out.push(fx('light',x,y-5,-.6));}
   people.innerHTML=out.join('');
+  est3d.set(acts);
 }
 function estateCityRoads(){
   const roads=$('#estRoads'),lv=estateLv('base'),tier=lv>=10?3:lv>=8?2:lv>=5?1:0;
@@ -13151,7 +13258,7 @@ function estateRefresh(){
   const e=estateState(),now=Date.now(),q=e.build,r=e.study;
   function write(sel,t){const el=$(sel);if(el&&el.textContent!==t)el.textContent=t;}
   write('#estCityLevel',SN('한국','일본','중국')+' · 본성 Lv.'+estateLv('base'));
-  write('#estBuildClock',q?`${estateName(q.k)} 공사 중 · ${estateClock(q.end-now)}`:'공사 가능');
+  write('#estBuildClock',q?`${estateName(q.k)} 공사 중 · ${estateClock(q.end-now)}`:'공사 가능');$('#estBuildClock')?.toggleAttribute('data-idle',!q);
   write('#estStudyClock',r?`${EST_LABEL[r.k]} 중 · ${estateClock(r.end-now)}`:'');
   const total=Object.values(e.stock).reduce((sum,n)=>sum+Math.floor(n),0);
   const collect=$('#estCollect');collect.disabled=!total;write('#estCollect',total?`재료 받기 · ${total}개`:'재료 받기');
@@ -13164,25 +13271,29 @@ function estateRefresh(){
     write('#estDetail [data-est-support]',used?(e.support.end>now?`지원 중 · ${estateClock(e.support.end-now)}`:'오늘 지원 완료'):'10분 채집 지원');
   }
 }
+/* v434 시설 상세는 팝업 창으로: 지도 부지나 아래 탭을 누르면 열림 */
+let estPopOpen=false;
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#app')&&e.target.closest('img,svg,canvas,.est-city'))e.preventDefault();});
+function estatePop(on){const p=$('#estPop');estPopOpen=!!on;if(p)p.hidden=!on;}
 function estateSelect(k,focus=false){
   if(!EST_SITE[k]||!estateWorks(k))return;
   estatePick=k;estCat=estCatOf(k);estateCityPins();estatePanel();estateRefresh();
-  if(focus)$('#estDetail').scrollIntoView({block:'nearest',behavior:reduceMotion?'instant':'smooth'});
+  if(focus)estatePop(true);
 }
 function renderLand(){
   estateState();if(estateTick())save();
   const el=$('#landView'),top=el.scrollTop;
   el.innerHTML=`<div class="esthead"><div><h2>내 땅</h2><small id="estCityLevel"></small></div><button class="ghost sm" id="estCollect" type="button" data-est-collect>재료 받기</button></div>
     <div class="estmapw"><div id="estWorld" aria-label="영지 지도"></div><small class="esthint">두 손가락으로 확대 · 끌어서 이동</small></div>
-    <nav class="esttabs" aria-label="시설 선택"><div class="estcat" role="tablist">${EST_CATS.map(([c,n])=>`<button type="button" role="tab" data-est-cat="${c}" aria-selected="${estCat===c}">${n}</button>`).join('')}</div><div class="estcards" id="estCards"></div></nav>
-    <div class="estqueue" role="status"><span id="estBuildClock"></span><span id="estStudyClock"></span></div>
-    <section id="estDetail" class="estdetail"></section>`;
-  estateCityMount();estatePanel();estateRefresh();el.scrollTop=top;
+    <nav class="esttabs" aria-label="시설 선택"><div class="estcat" role="tablist">${EST_CATS.map(([c,n])=>`<button type="button" role="tab" data-est-cat="${c}" aria-selected="${estCat===c}">${n}</button>`).join('')}</div><div class="estcards" id="estCards"></div><div class="estqueue" role="status"><span id="estBuildClock"></span><span id="estStudyClock"></span></div></nav>
+    <div id="estPop" class="estpop" hidden><button type="button" class="estpopbg" data-est-close aria-label="닫기"></button><div class="estpopc" role="dialog" aria-modal="true"><button class="estx" type="button" data-est-close aria-label="닫기">×</button><section id="estDetail" class="estdetail"></section></div></div>`;
+  estateCityMount();estatePanel();estateRefresh();el.scrollTop=top;if(estPopOpen)estatePop(true);
 }
 function estateClick(e){
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
   if(d.estPick){estateSelect(d.estPick,true);return;}
+  if('estClose' in d){estatePop(false);return;}
   if(d.estCat){estCat=d.estCat;const f=Object.keys(estatePlots()).find(k=>estCatOf(k)===estCat&&estateWorks(k));if(f)estateSelect(f,false);else estateTabsSync();return;}
   if('estGallery' in d){openGal();return;}
   const plot=estateState().build?.k,settled=estateTick();
@@ -17831,7 +17942,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=434;
+const GVER=435;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
