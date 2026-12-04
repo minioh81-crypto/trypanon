@@ -893,6 +893,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 #hlBossArt svg{width:min(96%,510px);height:100%;overflow:visible;filter:drop-shadow(0 8px 12px #070306)}
 #hlBossArt .hl-demon{transform-box:fill-box;transform-origin:50% 85%;animation:hl-breathe 2.3s ease-in-out infinite}
 #hlBossArt[data-phase="warn"] .hl-demon{animation:hl-threat .55s ease-in-out infinite alternate}
+#hlBossArt[data-phase="dead"]>svg{animation:hl-crumble 1.1s ease-in forwards}@keyframes hl-crumble{0%{transform:scale(1.04);filter:brightness(1.6)}35%{transform:translateX(-4px);filter:none}50%{transform:translateX(4px)}100%{transform:translateY(40px) scale(.9,.6);opacity:0;filter:blur(2px)}}
 #hlBossArt[data-phase="weak"] .hl-demon{transform:rotate(-6deg);animation:none}
 #hlBossArt[data-pattern="coil"][data-phase="warn"] .hl-demon{animation:hl-coil .65s ease-in-out infinite alternate}
 #hlBossArt[data-pattern="dash"][data-phase="warn"] .hl-demon{animation:hl-dash .64s ease-in infinite}
@@ -1006,7 +1007,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v429 · 2026-12-04</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v430 · 2026-12-04</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17464,7 +17465,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=429;
+const GVER=430;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -17699,22 +17700,44 @@ function hlBossArt(n,stone=false){
   const wing=mirror(path('M153 121 C118 60 51 26 20 55 Q49 69 54 101 L29 100 Q68 130 57 161 Q87 147 101 164 L91 189 Q139 179 161 151Z',shadow,mid,3)+path('M151 134 52 65 97 126 66 110 107 151 139 134','none',lit,2));
   const facets=(x,y,w,h)=>poly(`${x},${y} ${x+w*.78},${y-h*.18} ${x+w},${y+h*.48} ${x+w*.54},${y+h} ${x+w*.08},${y+h*.64}`,armor,edge,2)
     +path(`M${x+3} ${y+2}l${w*.68} ${-h*.12} -${w*.26} ${h*.60}z`,mid,lit,1);
-  const head=(animal=false)=>poly(animal?'111,72 99,47 127,56 148,44 182,49 195,68 225,81 217,104 183,107 157,120 130,105':'130,53 150,43 175,44 193,58 190,96 173,116 149,115 126,94',armor)
-    +poly(animal?'151,69 179,64 193,76 173,80':'135,71 154,75 158,83 140,80',lit,edge,2)
-    +(animal?path('M163 98 200 96 217 87 M174 98l5 8 5-9','none',edge,3):poly('166,83 173,75 187,70 185,79',lit,edge,2))
-    +path(animal?'M126 61 152 53 171 58 M143 105 162 108':'M145 59 159 52 177 58 M143 93 159 101 175 94','none',lit,2);
-  const horns=mirror(path('M139 59Q107 47 110 15Q115 37 151 47Z',armor,lit,2));
-  const crown=poly('129,65 119,34 140,46 147,22 161,45 179,24 181,47 202,33 191,67',armor,lit,2)+circle(161,54,5,glow);
-  const coat=path('M143 101 112 113 86 144 104 158 124 143 113 211 90 229 119 239 162 220 206 241 229 229 208 200 194 139 221 158 237 145 204 113 177 100Z',shadow)
-    +mirror(poly('144,107 117,109 99,129 125,141 145,127',armor)+poly('122,143 107,154 110,172 128,161',armor)+path('M130 165 110 226 145 208','none',lit,2))
-    +poly('140,111 162,122 182,110 186,156 161,179 138,155',armor)
-    +poly('160,121 172,139 159,154 148,139',lit,edge,2)
-    +path('M132 178 160 188 188 177 M149 205 160 214 172 204','none',lit,3);
-  const feet=mirror(poly('146,183 133,197 118,225 91,233 90,244 134,244 154,208',armor));
-  const quadruped=path('M74 159Q76 125 125 120 L194 125 222 157 216 188 234 226 208 241 195 222 180 184 142 186 112 212 104 239 74 239 83 214 87 184 58 187 45 170 60 155Z',shadow)
-    +[84,107,131,155,179].map((x,i)=>facets(x,137+i%2*9,38,32)).join('')
-    +poly('181,123 214,112 238,139 228,164 200,174 179,153',armor)
-    +path('M68 154Q35 152 27 182Q46 177 54 189 L74 173','none',lit,5);
+  /* v430 다시 그린 몸 부품: 사람형(갑옷·망토)·로브·짐승 머리·네발 짐승 — 근육·주름·발톱·송곳니까지 */
+  const head=(animal=false)=>animal?
+     path('M108 76 C104 58 118 44 140 46 C152 38 176 38 190 48 C206 52 222 66 228 82 C222 96 206 104 190 106 C178 118 156 122 140 112 C124 108 110 94 108 76Z',armor)
+    +path('M188 84 C200 86 214 84 226 80 C222 92 212 100 196 102Z',dark,edge,2)
+    +[192,200,208,216].map(x=>poly(`${x},${88} ${x+3},${96} ${x+6},${87}`,'#f4e6c8',edge,1)).join('')+[196,204,212].map(x=>poly(`${x},${101} ${x+3},${94} ${x+6},${101}`,'#f4e6c8',edge,1)).join('')
+    +poly('150,64 170,60 178,70 160,74',stone?dark:glow,edge,1.5)+path('M146 58 Q164 50 182 58','none',edge,3)
+    +path('M118 80 Q132 70 150 74 M124 94 Q140 100 160 98 M150 106 Q168 110 184 104','none',lit,1.6)
+    +path('M114 70 C100 60 98 44 108 34 C110 48 118 56 128 60Z',armor,lit,1.5)
+   :path('M132 62 C132 42 146 32 160 32 C174 32 188 42 188 62 L190 88 C184 104 172 114 160 116 C148 114 136 104 130 88Z',armor)
+    +path('M136 66 L156 72 L156 78 L138 76Z',stone?dark:glow,edge,1.5)+path('M184 66 L164 72 L164 78 L182 76Z',stone?dark:glow,edge,1.5)
+    +path('M160 40 L160 70','none',lit,2)+path('M142 92 Q160 100 178 92 L174 104 Q160 110 146 104Z',dark,edge,2)
+    +[146,152,158,164,170].map((x,i)=>poly(`${x},${94+i%2} ${x+3},${101} ${x+6},${94+i%2}`,'#f4e6c8',edge,.8)).join('')
+    +path('M134 56 Q146 46 160 44 Q174 46 186 56','none',lit,1.6);
+  const horns=mirror(path('M140 52 C116 44 104 22 112 0 C118 20 130 32 152 40Z',armor,lit,2)+path('M126 30 L118 26 M132 38 L122 36','none',edge,1.5));
+  const crown=poly('130,46 122,16 140,30 148,6 160,28 172,6 180,30 198,16 190,46',armor,lit,2)+circle(160,36,5,glow)+circle(140,40,3,lit,edge,1)+circle(180,40,3,lit,edge,1);
+  const robe=shape==='mage'||shape==='bird';
+  const cape=path('M120 100 C92 146 74 196 62 248 L84 238 L98 254 L118 240 L138 255 L160 242 L182 255 L202 240 L222 254 L236 238 L258 248 C246 196 228 146 200 100Z',shadow,edge,3)
+    +path('M110 140 Q96 196 86 236 M140 150 Q132 204 128 244 M180 150 Q188 204 192 244 M210 140 Q224 196 234 236','none',mid,2);
+  const coat=cape+(robe?
+     path('M128 104 Q160 92 192 104 C206 150 220 200 232 244 L88 244 C100 200 114 150 128 104Z',armor)
+    +path('M160 104 L160 244 M142 120 Q130 180 118 240 M178 120 Q190 180 202 240','none',edge,2)+path('M150 110 Q146 170 138 240 M170 110 Q174 170 182 240','none',lit,1.4)
+    +path('M124 150 L196 150 L198 160 L122 160Z',gold,edge,2)+circle(160,155,7,stone?lit:glow,edge,2)
+    +mirror(path('M128 104 C108 104 96 120 94 144 C92 164 96 184 104 196 L118 192 C114 170 116 146 132 128Z',shadow)+path('M96 190 C90 198 92 210 102 212 L116 206 L118 192Z',armor)+path('M100 212 L96 222 M106 212 L104 224 M112 210 L114 222','none',edge,2.5))
+    +path('M132 60 C132 30 188 30 188 60 L196 96 Q160 84 124 96Z',shadow,edge,3)
+   :path('M126 100 Q160 88 194 100 L200 150 Q160 172 120 150Z',armor)
+    +path('M140 112 Q160 106 180 112 M136 126 Q160 120 184 126 M138 140 Q160 136 182 140','none',edge,2)+path('M160 102 L160 158','none',lit,1.5)
+    +path('M122 150 L198 150 L198 164 L122 164Z',gold,edge,2)+poly('152,152 168,152 164,166 156,166','#fff2b0',edge,1.5)
+    +path('M122 162 L110 210 L134 202 L146 218 L160 204 L174 218 L186 202 L210 210 L198 162Z',shadow)+path('M134 166 L128 204 M160 166 L160 202 M186 166 L192 204','none',lit,1.6)
+    +mirror(path('M128 96 C108 84 88 92 84 116 C98 110 112 114 124 126Z',armor)+poly('100,92 92,70 108,88',lit,edge,1.5)+poly('114,88 112,66 122,86',lit,edge,1.5)
+      +path('M100 118 C94 132 92 148 96 162 L110 160 C108 146 110 132 116 122Z',shadow)+path('M92 160 L114 158 L118 186 L106 194 L92 186Z',armor)+path('M94 188 L88 200 M102 192 L100 206 M110 190 L114 204','none',edge,3)
+      +poly('140,200 130,240 108,252 154,252 160,206',armor)+path('M134 214 L150 216 M130 230 L152 232','none',lit,1.5)));
+  const feet=robe?'':mirror(poly('108,250 154,250 154,256 104,256',dark,edge,2));
+  const quadruped=path('M60 150 C62 124 92 112 124 116 C148 106 186 110 206 122 C226 134 234 156 226 176 L232 206 C236 222 240 236 232 244 L212 244 L210 226 L200 196 C188 186 166 186 148 190 L130 210 L120 244 L96 244 L100 222 L96 196 C84 196 70 190 62 176Z',shadow)
+    +path('M70 158 C84 148 112 146 130 156 C150 144 178 144 200 154','none',lit,2)+path('M80 176 C104 184 140 182 170 176','none',edge,2)
+    +[[90,128],[116,122],[142,120],[168,122],[192,130]].map(([x,y],i)=>poly(`${x},${y} ${x+10},${y-16-i%2*5} ${x+20},${y}`,armor,edge,2)).join('')
+    +path('M100 196 C104 208 104 222 100 236 M206 196 C210 210 214 226 222 238','none',lit,2)
+    +[[96,244],[120,244],[212,244],[232,244]].map(([x,y])=>path(`M${x-8} ${y}l-4 6 M${x-2} ${y}l0 7 M${x+4} ${y}l4 6`,'none','#f4e6c8',2.5)).join('')
+    +path('M62 160 C40 154 26 166 22 186 C34 178 44 180 50 190 C46 176 52 168 66 170Z',armor,lit,2);
   let body='';
   if(shape==='serpent'){
     body=path('M88 199 C33 209 53 240 133 242 C236 245 280 222 255 196 C239 181 197 182 167 188 C111 202 89 216 124 219 C177 225 240 201 221 166 C206 138 135 151 117 126 C93 104 110 66 141 60', 'none',edge,49)
@@ -17769,11 +17792,24 @@ function hlBossArt(n,stone=false){
   if(mark==='mask'||mark==='mane')adorn=path('M133 76 114 91 129 120 149 130 181 121 198 90 173 79','none',lit,4);
   const aura=stone?'':`<ellipse cx="160" cy="144" rx="128" ry="110" fill="url(#${id}g)"/><path d="M51 218q109-77 218 0M84 224q76-115 154-7" stroke="${lit}" fill="none" opacity=".26" stroke-width="2"/>`;
   const plateau=stone?poly('71,249 85,232 232,232 250,249 235,260 86,260',armor,lit,3):'';
+  /* v430 보스 그림 퀄리티: 같은 몸을 세 번 겹쳐 그림 — ①몸 ②재질 무늬(비늘·갑옷판·옷감·깃털·털) ③빛(왼쪽 위 밝게·오른쪽 아래 어둡게) + 테두리 빛 */
+  const tex={serpent:'sc',drake:'sc',leviathan:'sc',knight:'pl',king:'pl',wheel:'pl',star:'pl',mage:'cl',bird:'fe',beast:'fu',steed:'fu',rider:'fu'}[shape]||'sc';
+  const only=(h,f)=>h.replace(/fill="(?!none)[^"]*"/g,`fill="${f}"`).replace(/stroke="[^"]*"/g,'stroke="none"');
+  const full=body+adorn,texL=only(full,`url(#${id}t)`),litL=only(full,`url(#${id}l)`),rimL=full.replace(/fill="[^"]*"/g,'fill="none"').replace(/stroke="[^"]*"/g,`stroke="${stone?'#fff6e0':lit}"`).replace(/stroke-width="[^"]*"/g,'stroke-width="7"');
+  const crack=stone?`<g stroke="#2a2622" stroke-width="1.6" fill="none" opacity=".75"><path d="M120 70l14 22-6 18 12 20"/><path d="M200 110l-10 26 8 14-6 30"/><path d="M90 190l24-6 10 16 22-4"/><path d="M170 60l-6 16 10 8"/></g>`:'';
+  const texDef=tex==='sc'?`<path d="M0 10Q7 0 14 10" fill="none" stroke="#000" stroke-opacity=".42" stroke-width="1.3"/><path d="M2 9Q7 3 12 9" fill="none" stroke="#fff" stroke-opacity=".22"/>`
+    :tex==='pl'?`<path d="M0 0H18V12H0Z" fill="none" stroke="#000" stroke-opacity=".35"/><circle cx="3" cy="3" r="1.1" fill="#fff" fill-opacity=".45"/><circle cx="15" cy="3" r="1.1" fill="#fff" fill-opacity=".45"/><path d="M1 11H17" stroke="#fff" stroke-opacity=".2"/>`
+    :tex==='cl'?`<path d="M0 18L18 0M-4 4L4 -4M14 22L22 14" stroke="#000" stroke-opacity=".28" stroke-width="1.1"/><path d="M0 9L9 0" stroke="#fff" stroke-opacity=".12"/>`
+    :tex==='fe'?`<path d="M0 12L7 2L14 12" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1.2"/><path d="M7 3V12" stroke="#fff" stroke-opacity=".22"/>`
+    :`<path d="M2 12q2-6 0-10M7 13q3-7 0-11M12 12q2-6 0-10" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.1"/><path d="M4 11q2-5 0-8" fill="none" stroke="#fff" stroke-opacity=".2"/>`;
+  const tsz=tex==='pl'?'18" height="12':tex==='cl'?'18" height="18':'14" height="12';
   return `<svg viewBox="0 0 320 265" focusable="false" aria-hidden="true"><defs>
+    <pattern id="${id}t" width="${tsz}" patternUnits="userSpaceOnUse" patternTransform="rotate(${tex==='sc'?-8:0})">${texDef}</pattern>
+    <linearGradient id="${id}l" gradientUnits="userSpaceOnUse" x1="70" y1="30" x2="250" y2="250"><stop stop-color="#fff" stop-opacity="${stone?.4:.34}"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
     <linearGradient id="${id}a" x2=".81" y2="1"><stop stop-color="${lit}"/><stop offset=".48" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
     <linearGradient id="${id}s" x2=".9" y2="1"><stop stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
     <radialGradient id="${id}g"><stop stop-color="${lit}" stop-opacity=".34"/><stop offset="1" stop-color="${lit}" stop-opacity="0"/></radialGradient>
-    </defs>${aura}${plateau}<g class="hl-demon">${body}${adorn}
+    </defs>${aura}${plateau}<ellipse cx="160" cy="246" rx="118" ry="14" fill="#000" opacity=".45"/><g class="hl-demon"><g opacity="${stone?.25:.32}">${rimL}</g>${body}${adorn}<g opacity=".6">${texL}</g><g>${litL}</g>${crack}
     ${stone?'':`<path class="hl-weakmark" d="M199 151l-9 8 6 6-11 9 2 12" fill="none" stroke="${glow}" stroke-width="4" stroke-linecap="round"/>`}</g></svg>`;
 }
 /* v426 지옥의 균열(테스트판): 게임을 켜둔 시간 30분 → 본공 화면의 블랙홀이 자라 열림 → 10분 동안 지옥을 판다(지금 본공 드릴 그대로)
@@ -17879,8 +17915,8 @@ function hlTap(){
     const cycle=Math.floor(b.elapsed/period);
     strong=hlPhase(b)==='weak'&&b.strike!==cycle;
     if(strong)b.strike=cycle;
-    const won=[];hlBossDamage(H,b,(strong?14:.48)*mul,won);
-    hlImpact={at:clock,strong};
+    const won=[],dm=(strong?14:.48)*mul;hlBossDamage(H,b,dm,won);
+    hlImpact={at:clock,strong};try{hlFxHit(strong,dm,won.length>0);HLFX.hp=null;}catch(_){}
     if(H.done){hlSave();hlEnding();return;}
     for(const n of won)hlFound(n);
   }else{
@@ -17955,7 +17991,9 @@ function hlUi(){const H=hlLoad(),q=s=>document.getElementById(s);if(!q('hlTm'))r
   const e=hlEff();q('hlEf').textContent=Math.round(e*100)+'%';q('hlEb').style.width=Math.round(e*100)+'%';q('hlEfs').textContent='본공 드릴 '+fmtN(boreDps())+'/초 기준';
   q('hlEfn').textContent=`숙련 ×${(typeof lvK==='function'?lvK():1).toFixed(2)} · 주인공 Lv.${careerLevel()} → 둘 다 올릴수록 효율이 올라가요`;
   const art=q('hlBossArt'),hud=q('hlBossHud'),phase=b?hlPhase(b):'';
-  hud.hidden=!b;art.hidden=!b;q('hlNx').hidden=!!b;
+  const dead=HLFX.dead&&performance.now()-HLFX.dead.at<1100;
+  hud.hidden=!b;art.hidden=!b&&!dead;q('hlNx').hidden=!!b;
+  if(!b&&dead&&art.dataset.n!=='d'+HLFX.dead.n){art.dataset.n='d'+HLFX.dead.n;art.dataset.phase='dead';art.innerHTML=hlBossArt(HLFX.dead.n,true);}
   if(b){
     if(art.dataset.n!==String(b.n)){art.dataset.n=b.n;art.innerHTML=hlBossArt(b.n);}
     art.dataset.phase=phase;art.dataset.pattern=hlPattern(b.n);hud.dataset.phase=phase;
@@ -18024,9 +18062,34 @@ function hlDraw(){const cv=$('#hlCv');if(!cv)return;const st=cv.parentElement,W=
     const a=t*9+i*2.399,reach=(i%5+3)*(2+hit*6);
     dc.beginPath();dc.arc(x+Math.cos(a)*reach,y+Math.sin(a)*reach*.66,hit?2.2:1.3,0,7);dc.fill();
   }
+  HLFX.tip=[x,y];hlFxDraw(dc,W,Hh,battle,weak);
 }
-function hlFound(n){const w=$('#hell');try{sfx('levelup');}catch(_){}if(!w||w.hidden){toast(`조각상 No.${n} ${hlName(n)} 획득`);return;}
-  const p=document.createElement('div');p.className='hlpop';p.innerHTML=`<div><div class="hl-relic">${hlBossArt(n,true)}</div><small>No.${n} · ${HL_TN[hlTier(n)]}</small><b>${hlName(n)} 조각상</b><span>지옥 굴착력 +${+(HL_TP[hlTier(n)]*100).toFixed(1)}% · 본공·원정 +${+(HL_TP[hlTier(n)]*50).toFixed(2)}%</span><button type="button" class="hlgo" data-hl="pop">확인</button></div>`;w.appendChild(p);setTimeout(()=>p.remove(),4200);}
+/* v430 전투 연출: 맞을 때 불꽃·돌 파편·충격파·데미지 숫자·화면 흔들림 · 약점 강타는 크게 · 예고 땐 붉은 테두리 · 격파 땐 돌이 터지며 석화 */
+const HLFX_L=(()=>{try{const L=localStorage.getItem('tp-lang')||'ko';return L==='en'?['BREAK!','WEAK ']:L==='ja'?['撃破!','弱点 ']:['격파!','약점 '];}catch(_){return['격파!','약점 '];}})();
+const HLFX={p:[],shake:0,flash:0,warn:0,last:0,tip:[0,0],hp:null,acc:0,auto:0};
+function hlFxHit(strong,dmg,kill){const [x,y]=HLFX.tip,P=HLFX.p,R=Math.random;
+  for(let i=0;i<(kill?70:strong?38:9);i++){const a=-Math.PI/2+(R()-.5)*(kill?6.2:2.6),v=(kill?260:strong?240:120)*(.4+R());P.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.35+R()*.45,t:0,c:kill?(i%3?'#ffd25a':'#fff6d0'):strong?(i%3?'#8fffe4':'#ffffff'):(i%2?'#ffb24a':'#ffe08a')});}
+  for(let i=0;i<(kill?26:strong?10:2);i++){const a=-Math.PI/2+(R()-.5)*3.4,v=(kill?220:150)*(.3+R());P.push({k:'r',x:x+(R()-.5)*30,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,life:.9+R()*.5,t:0,r:R()*6,vr:(R()-.5)*12,sz:(kill?7:4)+R()*(kill?9:5),c:kill?['#8a8276','#6a645c','#b8b0a0'][i%3]:['#5a2a1a','#7a3a22','#3a1a12'][i%3]});}
+  P.push({k:'w',x,y,life:kill?.7:strong?.45:.22,t:0,m:kill?200:strong?110:38,c:kill?'#ffe8a0':strong?'#8fffe4':'#ffb24a'});
+  if(dmg!=null)P.push({k:'n',x:x+(kill?0:70)+(R()-.5)*20,y:y-40,vy:-70,life:1.1,t:0,txt:kill?HLFX_L[0]:(strong?HLFX_L[1]:'')+'-'+(dmg>=10?Math.round(dmg):dmg.toFixed(1)),c:kill?'#ffd25a':strong?'#8fffe4':'#ffe0b0',sz:kill?34:strong?28:15});
+  HLFX.shake=Math.max(HLFX.shake,kill?16:strong?10:2.5);HLFX.flash=Math.max(HLFX.flash,kill?1:strong?.55:0);if(P.length>260)P.splice(0,P.length-260);}
+function hlFxDraw(dc,W,Hh,battle,weak){const now=performance.now(),dt=Math.min(.05,(now-(HLFX.last||now))/1000);HLFX.last=now;const H=hlLoad(),b=H.boss;
+  /* 자동 공격: 체력이 줄어든 만큼 작은 불꽃과 숫자 */
+  if(battle&&b){if(HLFX.hp!=null&&HLFX.hpN===b.n&&b.hp<HLFX.hp){HLFX.acc+=HLFX.hp-b.hp;HLFX.auto+=dt;if(HLFX.auto>.55){HLFX.auto=0;const R=Math.random,[x,y]=HLFX.tip;for(let i=0;i<6;i++){const a=-Math.PI/2+(R()-.5)*2.4,v=90*(.4+R());HLFX.p.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.3+R()*.3,t:0,c:i%2?'#ffb24a':'#ffe08a'});}if(HLFX.acc>=1){HLFX.p.push({k:'n',x:x+(R()-.5)*50,y:y-10,vy:-55,life:.9,t:0,txt:'-'+HLFX.acc.toFixed(1),c:'#ffcf9a',sz:13});HLFX.acc=0;}}}HLFX.hp=b.hp;HLFX.hpN=b.n;}else{HLFX.hp=null;}
+  const P=HLFX.p;dc.save();
+  for(let i=P.length-1;i>=0;i--){const q=P[i];q.t+=dt;if(q.t>=q.life){P.splice(i,1);continue;}const f=1-q.t/q.life;
+    if(q.k==='s'){q.vy+=380*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;dc.strokeStyle=q.c;dc.globalAlpha=f;dc.lineWidth=2;dc.beginPath();dc.moveTo(q.x,q.y);dc.lineTo(q.x-q.vx*.03,q.y-q.vy*.03);dc.stroke();}
+    else if(q.k==='r'){q.vy+=520*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=q.vr*dt;dc.globalAlpha=Math.min(1,f*2);dc.fillStyle=q.c;dc.save();dc.translate(q.x,q.y);dc.rotate(q.r);dc.beginPath();dc.moveTo(-q.sz,-q.sz*.4);dc.lineTo(-q.sz*.2,-q.sz);dc.lineTo(q.sz,-q.sz*.2);dc.lineTo(q.sz*.5,q.sz);dc.lineTo(-q.sz*.7,q.sz*.6);dc.closePath();dc.fill();dc.restore();}
+    else if(q.k==='w'){const r=q.m*(1-f*f);dc.globalAlpha=f*.8;dc.strokeStyle=q.c;dc.lineWidth=4*f+1;dc.beginPath();dc.ellipse(q.x,q.y,r,r*.55,0,0,7);dc.stroke();}
+    else if(q.k==='n'){q.y+=q.vy*dt;q.vy*=.96;dc.globalAlpha=Math.min(1,f*1.6);dc.font=`900 ${q.sz}px ${getComputedStyle(document.body).getPropertyValue('--f-num')||'sans-serif'}`;dc.textAlign='center';dc.lineWidth=4;dc.strokeStyle='#1a0404';dc.strokeText(q.txt,q.x,q.y);dc.fillStyle=q.c;dc.fillText(q.txt,q.x,q.y);}}
+  dc.globalAlpha=1;
+  if(HLFX.flash>0){dc.fillStyle=`rgba(255,250,230,${HLFX.flash*.45})`;dc.fillRect(0,0,W,Hh);HLFX.flash=Math.max(0,HLFX.flash-dt*3.2);}
+  const ph=battle&&b?hlPhase(b):'';if(ph==='warn'){const a=.25+.2*Math.sin(now/90);const g=dc.createRadialGradient(W/2,Hh/2,Math.min(W,Hh)*.35,W/2,Hh/2,Math.max(W,Hh)*.75);g.addColorStop(0,'rgba(255,0,0,0)');g.addColorStop(1,`rgba(255,30,10,${a})`);dc.fillStyle=g;dc.fillRect(0,0,W,Hh);}
+  dc.restore();
+  const sh=HLFX.shake;HLFX.shake=Math.max(0,sh-dt*40);const ox=sh?(Math.random()-.5)*sh:0,oy=sh?(Math.random()-.5)*sh*.6:0,tr=sh?`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px)`:'';
+  for(const id of['hlBossArt','hlCv']){const e=document.getElementById(id);if(e&&e.style.transform!==tr)e.style.transform=tr;}}
+function hlFound(n){const w=$('#hell');try{sfx('levelup');}catch(_){}try{HLFX.dead={n,at:performance.now()};if(w&&!w.hidden&&!HLFX.p.some(q=>q.txt===HLFX_L[0]))hlFxHit(false,null,true),HLFX.p.push({k:'n',x:HLFX.tip[0],y:HLFX.tip[1]-30,vy:-60,life:1.2,t:0,txt:HLFX_L[0],c:'#ffd25a',sz:34});}catch(_){}if(!w||w.hidden){toast(`조각상 No.${n} ${hlName(n)} 획득`);return;}
+  const p=document.createElement('div');p.className='hlpop';p.innerHTML=`<div><div class="hl-relic">${hlBossArt(n,true)}</div><small>No.${n} · ${HL_TN[hlTier(n)]}</small><b>${hlName(n)} 조각상</b><span>지옥 굴착력 +${+(HL_TP[hlTier(n)]*100).toFixed(1)}% · 본공·원정 +${+(HL_TP[hlTier(n)]*50).toFixed(2)}%</span><button type="button" class="hlgo" data-hl="pop">확인</button></div>`;setTimeout(()=>{w.appendChild(p);setTimeout(()=>p.remove(),4200);},700);}
 function hlExit(timeUp){const w=$('#hell');const H=hlLoad();cancelAnimationFrame(hlRaf);if(!w)return;
   const f=H.found||[];w.innerHTML=`<div class="hlend"><div class="hlendh">${hlHoleSVG(120,0)}</div><b>${timeUp?'균열이 닫혔어요':'균열에서 나왔어요'}</b>
    <div class="hlcd hlres"><small>이번 탐험</small><p><span>판 깊이</span><b>B${(H.from||0)+1} → B${H.boss?hlNextFloor():Math.floor(H.depth)+1}층</b></p><p><span>찾은 조각상</span><b style="color:#ffd25a">${f.length?f.map(n=>'No.'+n+' '+hlName(n)).join(', '):'없음'}</b></p><p><span>다음 균열</span><b>게임을 30분 켜두면</b></p></div>
