@@ -2695,3 +2695,71 @@ Lv.5에서 첫 직업을 고를 수 있어요	Pick your first class at Lv.5	Lv.5
 판 깊이와 보스 체력은 저장돼요.	Depth and boss HP are saved.	深度とボスHPは保存されます。
 삼고초려 방문 {}/3 · 하루 한 번 초가집을 찾아가세요.	Three Visits {}/3 · Visit the cottage once a day.	三顧の礼 {}/3 · 一日に一度、草庵を訪ねよう。
 한국·일본 영웅의 힘은 여기선 30%만 닿는다. 중국엔 이곳을 지키는 네 영웅, 진시황·제갈량·정화·장형이 있다.	Only 30% of the Korean and Japanese heroes’ power reaches here. China has four guardians of its own: Qin Shi Huang, Zhuge Liang, Zheng He, and Zhang Heng.	韓国と日本の英雄の力はここでは30%だけ届く。中国には始皇帝、諸葛亮、鄭和、張衡の四人がいる。
+영지 지도	Estate map	領地マップ
+3D 영지 · 끌어서 돌리기	3D estate · Drag to rotate	3D領地 · ドラッグで回転
+널판 오두막	Plank hut	板張りの小屋
+흙벽 오두막	Earthen cottage	土壁の小屋
+초가 민가	Thatched home	茅葺き民家
+기와 한옥	Tiled hanok	瓦屋根の韓屋
+한옥 저택	Hanok manor	韓屋の邸宅
+관아	Government hall	官衙
+산성 관아	Fortified government hall	山城の官衙
+궁성	Palace fortress	宮城
+왕실 내전	Inner royal court	王室の内殿
+조선 왕궁	Joseon royal palace	朝鮮王宮
+판자 오두막	Board hut	板小屋
+초가 민카	Thatched minka	茅葺き民家
+목조 민가	Timber house	木造民家
+마치야	Machiya townhouse	町家
+무사 저택	Samurai estate	武家屋敷
+영주 관저	Lord’s residence	領主の御殿
+석축 성채	Stone fortress	石垣の城塞
+천수각 성곽	Castle with keep	天守のある城郭
+영주 고텐	Lord’s palace	領主の御殿
+천수각과 영주 저택	Keep and lord’s residence	天守と領主の御殿
+진흙집	Mud-walled home	泥壁の家
+회벽돌 민가	Gray-brick home	灰色れんがの民家
+사합원	Courtyard house	四合院
+성벽 저택	Walled manor	城壁付きの屋敷
+성곽 관아	Walled government hall	城郭の官衙
+황성	Imperial fortress	皇城
+황궁 내전	Inner imperial court	皇宮の内殿
+자금성풍 황궁	Forbidden City-style palace	紫禁城風の皇宮
+남한산성	Namhansanseong	南漢山城
+장영실 관측소	Jang Yeong-sil Observatory	張英実の観測所
+신사 방재소	Shrine shelter	神社の防災所
+불탑 방재소	Pagoda shelter	仏塔の防災所
+논밭	Fields	田畑
+농경지	Farmland	農地
+대장간	Forge	鍛冶場
+장터	Market	市場
+마구간	Stables	厩舎
+병영	Barracks	兵舎
+연구소	Research lab	研究所
+본공 굴착 연구	Main-bore research	本坑掘削研究
+원정 채집 연구	Expedition gathering research	遠征採集研究
+시설	Buildings	施設
+채집	Extraction	採集
+특별 부지	Special sites	特別区画
+내 땅 · 본성	My Land · Main hall	マイ領地 · 本城
+본성 Lv.{} 필요	Requires main hall Lv.{}	本城 Lv.{}が必要
+수원 화성 조각 완성 필요	Complete the Hwaseong fragments	水原華城のかけらを完成させよう
+옷장에서 관련 성곽을 먼저 구매하세요	Buy the fortress in the wardrobe first	衣装室で先に城郭を購入
+연결 원정지 해금 필요	Unlock the linked expedition site	関連する遠征先の解放が必要
+공사 가능	Ready to build	建設可能
+건설 가능	Ready to build	建設可能
+빈 부지	Empty site	空き区画
+다음 단계	Next level	次の段階
+유물관 입장	Enter relic museum	遺物館に入る
+유물관을 먼저 지어 주세요	Build the relic museum first	先に遺物館を建設してください
+관측 원정지	Forecast site	観測する遠征先
+10분 채집 지원	10-minute gathering boost	10分の採集支援
+오늘 지원 완료	Support used today	本日の支援は終了
+채집 지원 +{}% · 10분	Gathering support +{}% · 10 min	採集支援 +{}% · 10分
+{} 공사 중 · {}	Building {} · {}	{}を工事中 · {}
+재료 받기	Collect materials	材料を受け取る
+재료 받기 · {}개	Collect materials · {}	材料を受け取る · {}個
+채집소 보관량 +{}%	Extraction storage +{}%	採集所の保管量 +{}%
+영지 건설 시간 −{}%	Estate build time −{}%	領地の建設時間 −{}%
+굴착·채집 연구 Lv.{}까지	Unlocks drilling and gathering research up to Lv.{}	掘削・採集研究 Lv.{}まで
+시간당 {}개	{} per hour	毎時{}個

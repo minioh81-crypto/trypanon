@@ -9,6 +9,7 @@
   python3 tools/agent/shots.py tunnel-open     # 개통한 터널(차량)
   python3 tools/agent/shots.py mj              # 중국 사천성 마작 + 힌트
   python3 tools/agent/shots.py hell            # 지옥 시추: 첫 보스·최종 보스
+  python3 tools/agent/shots.py estate          # 내 땅 Lv.10 영지
   python3 tools/agent/shots.py all
 
 3D는 tools/vendor/three.min.js(오프라인)로 그림. 그림을 바꿨으면 꼭 찍어서 눈으로 확인할 것.
@@ -21,6 +22,7 @@ HOOK=r"""window.__A={
  cer:k=>tuCeremony(k,0),cur:()=>TU.cur,
  tu:(c,o)=>{o=o||{};localStorage.setItem('tp-tunnel',JSON.stringify(Object.assign({money:5e4,cur:c,done:[],p:{cut:20,jack:0,conv:0,pump:0},prog:{[c]:300}},o)));tuTab='dig';tuOpenWin('tunnel');},
  road:()=>{localStorage.removeItem('tp-tunnel');tuOpenWin();},
+ estate:()=>{closeTitle();const e=estateState();for(const k of EST_ZONE)if(estateWorks(k))e.lv[k]=EST_SITE[k][0];S.unl=REG.map(r=>r.id);show('land');},
  hell:n=>{closeTitle();const h=hlLoad(),now=Date.now();Object.assign(h,{intro:1,done:0,inn:1,left:600,end:now+600000,lt:now,depth:(73-n)*6,got:Array.from({length:72-n},(_,i)=>72-i),boss:{n,hp:hlBossHP(n)*.66,elapsed:n===1?4.1:3.4,strike:-1},taps:42});hlOpenWin();},
  roadTime:dt=>{tuRun(dt);tuTick();},
  roadMat:()=>{for(const k of ['cement','sand','gravel','rebar'])TU.m[k]=500;tuSave();},roadDone:k=>{TU.done.push(k);tuSave();},
@@ -81,6 +83,14 @@ async def run(what):
                 await pg.evaluate(f"__A.hell({n})")
                 await pg.wait_for_selector('#hlBossHud')
                 await shot(pg,f'hell_boss_{n}')
+        if what=='estate':
+            for country in ('kr','jp','cn'):
+                await pg.evaluate("c=>localStorage.setItem('tp-stage',c)",country)
+                await pg.goto(url)
+                await pg.evaluate("__A.estate()")
+                await pg.wait_for_timeout(950)
+                await shot(pg,'estate_'+country)
+            await pg.evaluate("localStorage.setItem('tp-stage','kr')")
         if what in('mj','all'):
             save={'money':9e5,'depth':2000,'dl':5,'story':True,'jstory':1,'mode':'normal','own':[],'leg':[]}
             await pg.evaluate("localStorage.setItem('tp-stage','cn');localStorage.setItem('trypanon-save-cn',%s)"%json.dumps(json.dumps(save)))
