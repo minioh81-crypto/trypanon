@@ -9,7 +9,7 @@
   python3 tools/agent/shots.py tunnel-open     # 개통한 터널(차량)
   python3 tools/agent/shots.py mj              # 중국 사천성 마작 + 힌트
   python3 tools/agent/shots.py hell            # 지옥 시추: 첫 보스·최종 보스
-  python3 tools/agent/shots.py estate          # 내 땅 본성 외형·완성 영지·3D 지도
+  python3 tools/agent/shots.py estate          # 같은 내 땅 지도의 초반·중반·후반
   python3 tools/agent/shots.py all
 
 3D는 tools/vendor/three.min.js(오프라인)로 그림. 그림을 바꿨으면 꼭 찍어서 눈으로 확인할 것.
@@ -22,7 +22,10 @@ HOOK=r"""window.__A={
  cer:k=>tuCeremony(k,0),cur:()=>TU.cur,
  tu:(c,o)=>{o=o||{};localStorage.setItem('tp-tunnel',JSON.stringify(Object.assign({money:5e4,cur:c,done:[],p:{cut:20,jack:0,conv:0,pump:0},prog:{[c]:300}},o)));tuTab='dig';tuOpenWin('tunnel');},
  road:()=>{localStorage.removeItem('tp-tunnel');tuOpenWin();},
-  estate:(level=10)=>{closeTitle();const e=estateState();for(const k of EST_ZONE)if(estateWorks(k))e.lv[k]=EST_SITE[k][0];e.lv.base=level;S.unl=REG.map(r=>r.id);show('land');},
+ estate:(level=10)=>{closeTitle();const e=estateState();e.lv={base:level,farm:Math.min(level,4)};
+   if(level>=6)Object.assign(e.lv,{forge:2,stable:2,market:1,lab:2,guards:1,g2:2,care:1});
+   if(level===10)for(const k of EST_ZONE)if(estateWorks(k))e.lv[k]=EST_SITE[k][0];
+   S.unl=REG.map(r=>r.id);show('land');},
  hell:n=>{closeTitle();const h=hlLoad(),now=Date.now();Object.assign(h,{intro:1,done:0,inn:1,left:600,end:now+600000,lt:now,depth:(73-n)*6,got:Array.from({length:72-n},(_,i)=>72-i),boss:{n,hp:hlBossHP(n)*.66,elapsed:n===1?4.1:3.4,strike:-1},taps:42});hlOpenWin();},
  roadTime:dt=>{tuRun(dt);tuTick();},
  roadMat:()=>{for(const k of ['cement','sand','gravel','rebar'])TU.m[k]=500;tuSave();},roadDone:k=>{TU.done.push(k);tuSave();},
@@ -87,23 +90,14 @@ async def run(what):
             for country in ('kr','jp','cn'):
                 await pg.evaluate("c=>localStorage.setItem('tp-stage',c)",country)
                 await pg.goto(url)
-                await pg.evaluate("__A.estate(1)")
-                levels=range(1,11) if country=='kr' else (1,2,4,6,8,10)
-                for level in levels:
-                    await pg.locator(f'#estWorld img[src$="/{country}-{level}.webp"]').evaluate('img=>img.decode()')
-                    await shot(pg,f'estate_{country}_{level:02d}')
-                    if level<10:await pg.click('[data-est-art=next]')
-                assert 'Lv.1' in await pg.locator('.esthead small').inner_text()
-                await pg.click('[data-est-art=current]')
-                await pg.locator(f'#estWorld img[src$="/{country}-1.webp"]').evaluate('img=>img.decode()')
-                await pg.click('[data-est-mode=world]')
-                await pg.locator(f'#estWorld img[src$="/{country}-world.webp"]').evaluate('img=>img.decode()')
-                await shot(pg,'estate_world_'+country)
-                await pg.evaluate("__A.estate()")
-                await pg.click('[data-est-mode=scene]')
-                await pg.wait_for_selector('#estWorld canvas')
-                await pg.wait_for_timeout(500)
-                await shot(pg,'estate_scene_'+country)
+                for level in (1,6,10):
+                    await pg.evaluate("lv=>__A.estate(lv)",level)
+                    assert f'Lv.{level}' in await pg.locator('#estCityLevel').inner_text()
+                    for img in await pg.locator('#estWorld img[src]').all():
+                        await img.evaluate('img=>img.decode()')
+                    await shot(pg,f'estate_city_{country}_{level:02d}')
+                    if level==10:
+                        await pg.locator('#estWorld').screenshot(path=str(OUT/f'shot_estate_city_map_{country}.png'))
             await pg.evaluate("localStorage.setItem('tp-stage','kr')")
         if what in('mj','all'):
             save={'money':9e5,'depth':2000,'dl':5,'story':True,'jstory':1,'mode':'normal','own':[],'leg':[]}
