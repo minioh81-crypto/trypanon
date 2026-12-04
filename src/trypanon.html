@@ -61,7 +61,7 @@ body.dzshake #app,body.dzshake .mapwrap svg#mapSvg{animation:dzsh .09s linear in
 .mapwrap svg{display:block;width:100%;height:100%}
 .grat{stroke:#5ab8ea;stroke-width:.4;opacity:.5}
 .plab{font:800 5.4px var(--f-body);fill:#fff6dc;text-anchor:middle}.plab.sm{font-size:5.4px;fill:#fff;paint-order:stroke;stroke:#14609e;stroke-width:1.6px}
-.mapwrap{position:relative}.mapwrap svg{overflow:visible}.mapwrap .mlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#mapSvg{position:relative;z-index:1}
+.mapwrap{position:relative;isolation:isolate}.mapwrap svg{overflow:visible}.mapwrap .mlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#mapSvg{position:relative;z-index:1}
 .mtide{opacity:0;animation:tide 16s ease-in-out infinite}#map.frozen *{animation-play-state:paused!important}@keyframes tide{0%,30%{opacity:0}50%,80%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.mtide{animation:none}}
 .gl{fill:#bfe6ff;opacity:.7;font:500 7px var(--f-num)}
@@ -440,7 +440,7 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:0;
 .segs button[aria-pressed="true"]{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:600}
 
 #v-map{position:relative}
-.mapinfo{position:absolute;top:10px;left:max(10px,env(safe-area-inset-left,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 60px);display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.mapinfo{position:absolute;z-index:2;top:10px;left:max(10px,env(safe-area-inset-left,0px));right:calc(max(10px,env(safe-area-inset-right,0px)) + 60px);display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
 .mchip{font-size:12px;padding:5px 9px;white-space:nowrap;border-radius:999px;background:rgba(14,19,21,.82);border:1px solid var(--line);font-family:var(--f-body);font-variant-numeric:tabular-nums;font-variant-numeric:tabular-nums}
 .mchip b{font-family:var(--f-body);color:var(--amber2);font-weight:600;margin-right:2px}.mchip.cool b{color:var(--cool)}.mchip.dim{color:var(--mute)}
 .mchip em{font-style:normal;color:var(--hot)}
