@@ -8,7 +8,7 @@ def page(expose='',name='page.html'):
     """Write a standalone test page; `expose` is JS injected inside the game closure (e.g. window.__K={show})."""
     html=SRC.read_text()
     if expose:html=html.replace("\n})();\n</script>","\n"+expose+"\n})();\n</script>")
-    p=OUT/name;p.write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+html+'</body></html>')
+    p=OUT/name;p.write_text('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+ROOT.as_uri()+'/"></head><body>'+html+'</body></html>')
     return 'file://'+str(p)
 async def prep(pg,save=None):
     await pg.route('**/fonts.googleapis.com/**',lambda r:r.abort())
