@@ -1129,7 +1129,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v438 · 2026-12-05</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v439 · 2026-12-05</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -5217,7 +5217,7 @@ function drawPreview(dt){const r=pcv.getBoundingClientRect();if(!r.width)return;
   if(flash>0){flash=Math.max(0,flash-dt*.8);pc.fillStyle=`rgba(246,199,106,${flash*.35})`;pc.beginPath();pc.arc(W/2,tip-80,60+(1-flash)*120,0,7);pc.fill();
     if(Math.random()<flash)for(let i=0;i<3;i++)pParts.push({x:W/2+(Math.random()-.5)*80,y:tip-60-Math.random()*80,vx:(Math.random()-.5)*120,vy:-Math.random()*80,l:.8});}
   /* v416 강화가 높으면 드릴이 커져 위 글씨(무한 5 · Lv.95, 굴착력)를 덮고 머리가 잘렸다 → 글씨 아래(위 64px)와 폭 안에 맞춘다 */
-  let pk=Math.min(1.55,(H-30)/195,W/170);{const D0=drillDims(Q,pk),hi=D0.cl+D0.bh+D0.rh+D0.bw*1.05,wi=(D0.bw+2*D0.pw)*1.9,f=Math.min(1,(tip-64)/hi,W*.9/wi);pk*=Math.max(.4,f);}
+  let pk=Math.min(1.55,(H-30)/195,W/170);{const D0=drillDims(Q,pk),hi=D0.cl+D0.bh+D0.rh+D0.bw*1.05,wi=(D0.bw+2*D0.pw)*1.9,hb=D0.bh+D0.rh+D0.bw*1.05,f=Math.min(1,(tip-12)/hi,(tip-72)/hb,W*.9/wi);pk*=Math.max(.4,f);} /* v439 위 기둥(가운데 얇은 부분)은 글씨 사이로 올라가도 되게: 몸통만 글씨 아래 → 드릴이 다시 커짐 */
   drawDrill(pc,W/2,tip,pk,Q,{t,spin:pSpin,rodTop:22,hl:p?.id});
   for(const q of pParts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt;}pParts=pParts.filter(q=>q.l>0);
   for(const q of pParts){pc.globalAlpha=q.l;pc.fillStyle='#f6c76a';pc.fillRect(q.x-1.5,q.y-1.5,3,3);}pc.globalAlpha=1;}
@@ -17991,7 +17991,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=438;
+const GVER=439;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
