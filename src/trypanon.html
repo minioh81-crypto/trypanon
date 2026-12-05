@@ -919,6 +919,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 #estPpl{border-radius:0}
 #landView .esttabs{flex:none;max-width:none;margin:0;border-radius:14px 14px 0 0;border-bottom:0;box-shadow:0 -6px 14px #000a}
 .estpopc{padding-top:26px}.estx{top:4px}
+/* v441 균열 구체 소용돌이 · 위치를 위로, 시간 표시는 구체 위 */
+#hlOrb{top:24%!important}
+
 </style>
 
 <div id="app">
@@ -1140,7 +1143,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v440 · 2026-12-05</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v441 · 2026-12-05</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -4944,7 +4947,7 @@ const SONGS={
  deep:{bpm:76,root:57,prog:[[0,3,7],[8,12,15],[5,8,12],[7,10,14]],mel:[12,null,15,14,12,null,10,null, 12,null,15,17,15,null,14,null, 8,null,12,10,8,null,7,null, 7,10,12,null,10,null,null,null],lead:'sine'}};
 function bgmStart(){if(SND.timer||!SND.ctx)return;SND.next=SND.ctx.currentTime+.1;SND.step=0;SND.timer=setInterval(bgmSched,90);}
 function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null;}}
-function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const hlw=document.getElementById('hell'),want=hlw&&!hlw.hidden?'hell':window.__tuOn?'tun':window.__infOn?'inf':(isCN?'c':isJP?'j':'')+((view==='bore'||(typeof exp!=='undefined'&&exp))?'deep':'field');if(want!==SND.song&&SND.step%32===0)SND.song=want;
+function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const hlw=document.getElementById('hell'),want=hlw&&!hlw.hidden?'hell':window.__tuOn?'tun':window.__infOn?'inf':(isCN?'c':isJP?'j':'')+((view==='bore'||(typeof exp!=='undefined'&&exp))?'deep':'field');if(want!==SND.song&&(SND.step%32===0||want==='hell'||SND.song==='hell')){SND.song=want;SND.step=0;} /* v441 지옥 들어가고 나올 땐 마디를 기다리지 않고 바로 음악 전환 */
   const sg=SONGS[SND.song],spb=60/sg.bpm/2;
   while(SND.next<c.currentTime+.35){const st=SND.step%32,bar=Math.floor(st/8),ch=sg.prog[bar],t=SND.next,B=SND.bgmG;
     if(SND.song==='tun'){const r=sg.root;// v366 터널 현장 음악: 공장 비트(킥 4박) + 쇠 모루 스네어 + 유압 쉭 + 톱니 베이스 + 신스 스탭 + 금관 리프
@@ -18003,7 +18006,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=440;
+const GVER=441;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18354,7 +18357,7 @@ function hlBossArt(n,stone=false){
    지옥 층마다 저항이 커지고, 내 보유 효과가 많을수록 '층 저항'도 커져 늘 버겁다 · 숙련(lvK)·주인공 레벨이 낮으면 굴착 효율이 낮다
    6층마다 72악마 조각상(72→1) · 효과: 지옥 그대로, 본공·원정 절반(하드·일본·중국 ×0.6) · 다 모으면 균열이 봉인(엔딩) · 세 나라 공통(tp-hell) */
 function hlFxB(){try{return hlFx('bore');}catch(_){return 0;}}
-const HL_CHARGE=1800,HL_SESSION=600,HL_GAP=6;
+const HL_CHARGE=600,HL_SESSION=300,HL_GAP=6; /* v441 균열 30분→10분, 지옥 시추 10분→5분 */
 const HL_NAMES=['바알','아가레스','바사고','사미기나','마르바스','발레포르','아몬','바르바토스','파이몬','부에르','구시온','시트리','벨레트','레라예','엘리고스','제파르','보티스','바틴','살로스','푸르손','마락스','이포스','아임','나베리우스','글라시아 라볼라스','부네','로노베','베리트','아스타로트','포르네우스','포라스','아스모데우스','가프','푸르푸르','마르코시아스','스톨라스','페넥스','할파스','말파스','라움','포칼로르','베파르','사브낙','샥스','비네','비프론스','부알','하겐티','크로켈','푸르카스','발람','알로케스','카임','무르무르','오로바스','그레모리','오세','아미','오리아스','바풀라','자간','발락','안드라스','하우레스','안드레알푸스','키마리스','암두시아스','벨리알','데카라비아','세에레','단탈리온','안드로말리우스'];
 let HL=null;
 function hlLoad(){if(HL)return HL;try{HL=JSON.parse(localStorage.getItem('tp-hell')||'null');}catch(_){HL=null;}
@@ -18481,6 +18484,24 @@ function hlTick(){
 setInterval(hlTick,1000);
 addEventListener('visibilitychange',()=>{hlLive=false;if(!document.hidden)try{hlTick();}catch(_){}});
 /* 블랙홀 SVG: 검은 그림자 + 빛나는 광자 고리 + 앞을 가로지르는 강착 원반 + 위로 휘어 보이는 원반(중력 렌즈) · 한쪽이 더 밝다 */
+/* v441 본공 화면의 균열: 소용돌이가 빙글빙글 도는 구체 */
+function hlVortexSVG(fast){const rot=(d,rev)=>`<animateTransform attributeName="transform" type="rotate" from="0" to="${rev?360:-360}" dur="${d}s" repeatCount="indefinite"/>`,pul=d=>`<animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur="${d}s" repeatCount="indefinite"/>`;const id='vx'+Math.random().toString(36).slice(2,6);
+  const arm=(a0,r0,r1,k)=>{let d='';for(let i=0;i<=40;i++){const r=r0+(r1-r0)*i/40,th=a0+Math.log(r/r0)*k;d+=(i?'L':'M')+(Math.cos(th)*r).toFixed(1)+' '+(Math.sin(th)*r).toFixed(1);}return d;};
+  const arms=(n,r0,r1,k,sw,col,op)=>Array.from({length:n},(_,i)=>`<path d="${arm(i*2*Math.PI/n,r0,r1,k)}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`).join('');
+  const dust=Array.from({length:14},(_,i)=>{const a=i*2.4,r=60+(i*37%30);return `<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${1.2+i%3*.7}" fill="${i%2?'#ffd890':'#e0a8ff'}"/>`;}).join('');
+  return `<svg class="hlvx" width="150" height="150" viewBox="-100 -100 200 200" aria-hidden="true"><defs>
+  <radialGradient id="${id}h"><stop offset=".55" stop-color="#b04aff" stop-opacity=".55"/><stop offset=".8" stop-color="#ff6a2a" stop-opacity=".18"/><stop offset="1" stop-color="#6a1a8a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${id}s" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#7a3ab8"/><stop offset=".45" stop-color="#3a1260"/><stop offset=".8" stop-color="#14051f"/><stop offset="1" stop-color="#05010a"/></radialGradient>
+  <radialGradient id="${id}c"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000"/><stop offset=".7" stop-color="#ff9a3a"/><stop offset=".85" stop-color="#ff5a1a" stop-opacity=".5"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${id}l" cx=".32" cy=".26" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle r="98" fill="url(#${id}h)">${pul(3)}</circle>
+  <g>${dust}${rot(7,1)}</g>
+  <circle r="70" fill="url(#${id}s)"/>
+  <g class="hlvx-a">${arms(4,6,66,2.1,9,'#c46aff',.35)}${arms(4,6,66,2.1,3.2,'#ffb86a',.75)}${rot(fast?1.1:2.6)}</g>
+  <g>${arms(3,4,56,2.8,2,'#fff0d0',.55)}${rot(fast?.7:1.5)}</g>
+  <circle r="22" fill="url(#${id}c)">${pul(1.6)}</circle>
+  <circle r="70" fill="url(#${id}l)"/><circle r="70" fill="none" stroke="#e0a8ff" stroke-width="1.6" opacity=".7"/></svg>`;}
 function hlHoleSVG(sz,spin){const id='bh'+Math.random().toString(36).slice(2,6);
   return `<svg width="${sz}" height="${sz}" viewBox="-100 -100 200 200" aria-hidden="true"><defs>
   <radialGradient id="${id}g"><stop offset=".3" stop-color="#ff9a3a" stop-opacity=".0"/><stop offset=".42" stop-color="#ffb24a" stop-opacity=".55"/><stop offset=".62" stop-color="#ff5a1a" stop-opacity=".22"/><stop offset="1" stop-color="#6a1a8a" stop-opacity="0"/></radialGradient>
@@ -18499,7 +18520,9 @@ function hlOrb(){const st=$('#bStage');if(!st)return;const H=hlLoad();let o=$('#
   o.hidden=view!=='bore';const f=H.charge/HL_CHARGE,sz=Math.round(54+f*96),key=sz+'|'+H.open+'|'+Math.floor((HL_CHARGE-H.charge)/1);
   st.classList.toggle('hlwarp',!H.open&&HL_CHARGE-H.charge<=60);
   if(o.dataset.k===key)return;o.dataset.k=key;const rem=HL_CHARGE-H.charge,mm=String(Math.floor(rem/60)).padStart(2,'0'),ss=String(rem%60).padStart(2,'0');
-  o.className=H.open?'open':'';o.innerHTML=`${hlHoleSVG(sz,1)}<span class="hlol">${H.open?'균열 열림 · 누르면 입장':`지옥의 균열 <b>${mm}:${ss}</b>`}</span>${localStorage.getItem('tp-jptest')==='1'&&!H.open?'<i class="hlt" data-hltest>테스트: 바로 열기</i>':''}`;
+  o.className=H.open?'open':'';const lab=H.open?'균열 열림 · 누르면 입장':`지옥의 균열 <b>${mm}:${ss}</b>`,tst=localStorage.getItem('tp-jptest')==='1'&&!H.open;
+  if(!o.querySelector('.hlvx')||o.dataset.t!==tst+'|'+H.open){o.dataset.t=tst+'|'+H.open;o.innerHTML=`<span class="hlol"></span>${hlVortexSVG(H.open)}${tst?'<i class="hlt" data-hltest>테스트: 바로 열기</i>':''}`;}
+  {const v=o.querySelector('.hlvx');v.setAttribute('width',sz);v.setAttribute('height',sz);o.querySelector('.hlol').innerHTML=lab;}
   const t=o.querySelector('[data-hltest]');if(t)t.addEventListener('click',e=>{e.stopPropagation();const h=hlLoad();h.charge=HL_CHARGE-3;hlSave();toast('3초 뒤 균열이 열려요 (테스트)');});}
 /* 빨려 들어감: 앱 화면이 블랙홀 쪽으로 소용돌이치며 작아짐 → 지옥 */
 function hlSuck(){const H=hlLoad();if(H.inn||H.done)return;const o=$('#hlOrb'),app=$('#app');const r=o?o.getBoundingClientRect():{left:innerWidth*.7,top:innerHeight*.6,width:80,height:80},ar=app.getBoundingClientRect();
