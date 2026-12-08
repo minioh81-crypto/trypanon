@@ -1189,7 +1189,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v444 · 2026-12-07</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v445 · 2026-12-08</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -13072,7 +13072,7 @@ function fosLive(el,id){if(typeof THREE==='undefined')return false;const w=el.cl
 
 
 
-let estatePick='base',estateLighting='auto',estateZoom=1,estateViewport=null;
+let estatePick='base',estateLighting='auto',estateZoom=1,estateViewport=null;const estatePan={x:0,y:0};
 const EST_ICON={base:'🏙️',front:'🎡',rear:'🗼',side:'🌉',farm:'🌳',forge:'⚒',market:'🏬',stable:'📦',guards:'⚑',lab:'🔬',museum:'🏺',ridge:'▥',heritage:'▥',care:'◉',g0:'⛏',g1:'◈',g2:'◆',g3:'⚓'};
 const estateClock=ms=>{const n=Math.max(0,Math.ceil(ms/1000));return n>=60?`${Math.floor(n/60)}분 ${n%60}초`:`${n}초`;};
 const EST_CITY_PLOTS={
@@ -13113,11 +13113,19 @@ function estateCityMount(){
   const host=$('#estWorld');estateViewport?.dispose();estateViewport=null;
   host.innerHTML=Object.keys(estatePlots()).filter(estateWorks).map(k=>`<button type="button" class="est-pin${EST_HERO_PLOTS.includes(k)?' est-pin-main':''}" data-est-pick="${k}"><span></span></button>`).join('')+
     EST_EXTRACT.map(k=>`<button type="button" class="est-bub" data-est-collect="${k}" aria-label="재료 받기" hidden><i></i><b></b></button>`).join('');
-  let pinch=null;
+  /* v445 손가락으로: 두 손가락 벌리기·오므리기(확대 최대 3배) · 한 손가락 끌기로 이동 · 끌고 놓으면 버튼이 눌리지 않음 · PC는 휠·끌기 */
+  let pinch=null,drag=null,moved=0;
   function distance(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
-  host.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch={d:distance(e.touches),z:estateZoom};},{passive:true});
-  host.addEventListener('touchmove',e=>{if(!pinch||e.touches.length!==2||!pinch.d)return;e.preventDefault();estateCityZoom(pinch.z*distance(e.touches)/pinch.d);},{passive:false});
-  for(const k of ['touchend','touchcancel'])host.addEventListener(k,()=>{pinch=null;},{passive:true});
+  const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
+  host.addEventListener('touchstart',e=>{moved=0;if(e.touches.length===2){pinch={d:distance(e.touches),z:estateZoom,m:mid(e.touches)};drag=null;}else if(e.touches.length===1)drag=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});
+  host.addEventListener('touchmove',e=>{
+    if(pinch&&e.touches.length===2&&pinch.d){e.preventDefault();const m=mid(e.touches);estateViewport?.pan(m[0]-pinch.m[0],m[1]-pinch.m[1]);pinch.m=m;estateCityZoom(pinch.z*distance(e.touches)/pinch.d);moved=99;return;}
+    if(drag&&e.touches.length===1){const x=e.touches[0].clientX,y=e.touches[0].clientY,dx=x-drag[0],dy=y-drag[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){e.preventDefault();estateViewport?.pan(dx,dy);}drag=[x,y];}
+  },{passive:false});
+  for(const k of ['touchend','touchcancel'])host.addEventListener(k,e=>{if(e.touches.length<2)pinch=null;if(!e.touches.length)drag=null;},{passive:true});
+  host.addEventListener('mousedown',e=>{moved=0;drag=[e.clientX,e.clientY];const mv=ev=>{const dx=ev.clientX-drag[0],dy=ev.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)estateViewport?.pan(dx,dy);drag=[ev.clientX,ev.clientY];},up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);drag=null;};addEventListener('mousemove',mv);addEventListener('mouseup',up);});
+  host.addEventListener('wheel',e=>{e.preventDefault();estateCityZoom(estateZoom*Math.exp(-e.deltaY*.0018));},{passive:false});
+  host.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();moved=0;}},true);
   estateCityFallback(host);
   try{if(typeof THREE!=='undefined')estateViewport=estateCapital3D(host);}catch(e){console.warn('Capital map:',e);}
   estateCityPins();
@@ -13131,7 +13139,7 @@ function estateSetLight(mode){
   estateViewport?.refresh();
 }
 function estateCityZoom(next){
-  estateZoom=Math.max(.92,Math.min(1.95,next));estateViewport?.refresh();
+  estateZoom=Math.max(.92,Math.min(3,next));estateViewport?.refresh();
 }
 function estateCapital3D(host){
  const T=THREE,city=STAGE;
@@ -13154,10 +13162,53 @@ function estateCapital3D(host){
  const cyl=(p,a,b,h,c,x,y,z,n=14,e=false)=>mesh(p,new T.CylinderGeometry(a,b,h,n),c,x,y,z,e);
  function beam(p,A,B,r,c,e=false){const a=new T.Vector3(...A),v=new T.Vector3(...B).sub(a),o=cyl(p,r,r,v.length(),c,...a.addScaledVector(v,.5).toArray(),6,e);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());return o;}
  function rand(n){const k=Math.sin(12.9898*n+6.231)*43758.5453;return k-Math.floor(k);}
+ /* v445 진짜 건물처럼: 캔버스로 그린 외벽(유리·사무·주거) + 밤에 켜지는 창문 무늬. 상자마다 창문 크기가 같게 UV를 맞춤 */
+ const FAC={},facMats=new Map(),facTex=[];
+ function facade(kind){
+   if(FAC[kind])return FAC[kind];
+   const S2=256,c=document.createElement('canvas'),e=document.createElement('canvas');c.width=e.width=S2;c.height=e.height=S2;
+   const g=c.getContext('2d'),h=e.getContext('2d'),C=8,Rr=10,mw=S2/C,mh=(S2-16)/Rr;
+   const base={glass:'#9fb6c6',office:'#c9c4ba',res:'#e2d6c2'}[kind];
+   g.fillStyle=base;g.fillRect(0,0,S2,S2);h.fillStyle='#000';h.fillRect(0,0,S2,S2);
+   for(let r=0;r<Rr;r++)for(let k=0;k<C;k++){
+     const x=k*mw,y=r*mh,rv=rand(r*31+k*7+kind.length*97);
+     if(kind==='glass'){const gr=g.createLinearGradient(x,y,x+mw,y+mh);gr.addColorStop(0,'#5d7f98');gr.addColorStop(.5,rv>.5?'#86a9c0':'#6e90a8');gr.addColorStop(1,'#3e5a70');g.fillStyle=gr;g.fillRect(x+1,y+1,mw-2,mh-3);g.fillStyle='#dfe9ef';g.fillRect(x,y+mh-2,mw,2);}
+     else if(kind==='office'){g.fillStyle='#43525d';g.fillRect(x+4,y+5,mw-8,mh-11);g.fillStyle='#6c8291';g.fillRect(x+4,y+5,mw-8,3);g.fillStyle='#a9a398';g.fillRect(x,y+mh-4,mw,4);}
+     else{g.fillStyle='#4e5560';g.fillRect(x+6,y+4,mw-12,mh-12);g.fillStyle='#b9ab95';g.fillRect(x+3,y+mh-7,mw-6,3);g.fillStyle='#8e8676';g.fillRect(x+3,y+mh-5,mw-6,1);}
+     const lit=rv<(kind==='res'?.42:.34);
+     if(lit){h.fillStyle=rv<.08?'#bfe2ff':rv<.2?'#ffe2b0':'#ffc983';const ix=kind==='glass'?1:kind==='office'?4:6,iy=kind==='glass'?1:kind==='office'?5:4;h.fillRect(x+ix,y+iy,mw-ix*2,mh-iy-(kind==='glass'?3:kind==='office'?6:8));}
+   }
+   g.fillStyle=kind==='glass'?'#7e8f99':'#9c968c';g.fillRect(0,S2-16,S2,16);
+   const mk=cv=>{const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;facTex.push(t);return t;};
+   return FAC[kind]={map:mk(c),em:mk(e)};
+ }
+ function facMat(kind,col){const key=kind+col;if(!facMats.has(key)){const f=facade(kind);facMats.set(key,new T.MeshStandardMaterial({color:col,map:f.map,emissiveMap:f.em,emissive:'#ffffff',emissiveIntensity:0,roughness:kind==='glass'?.32:.82,metalness:kind==='glass'?.35:.04}));}return facMats.get(key);}
+ /* 외벽 상자: 옆면은 창문 한 칸이 .16×.135 크기로, 지붕은 띠 색으로 */
+ function fbox(p,w,h,d,kind,col,x,y,z,seed=0){
+   const geo=new T.BoxGeometry(w,h,d),uv=geo.attributes.uv,su=.16*8,sv=.135*10/(1-16/256);
+   const ou=Math.floor(rand(seed)*8)/8,ov=Math.floor(rand(seed+5)*10)/10;
+   for(let f=0;f<6;f++)for(let i=0;i<4;i++){const j=f*4+i;
+     if(f===2||f===3){uv.setXY(j,.5,.03);continue;}
+     const W=f<2?d:w;uv.setXY(j,ou+uv.getX(j)*W/su,ov+uv.getY(j)*h/sv);}
+   const o=new T.Mesh(geo,facMat(kind,col));o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;
+ }
+ /* 옥상 설비: 실외기·물탱크·안테나(밤엔 빨간 불) */
+ function roofKit(g,x,y,z,w,d,seed){
+   const r=rand(seed);box(g,w*.92,.035,d*.92,'#8d9092',x,y+.017,z);
+   for(let i=0;i<2+Math.floor(r*3);i++)box(g,.09,.06,.07,'#b9bcbc',x+(rand(seed+i)-.5)*w*.6,y+.065,z+(rand(seed+i+9)-.5)*d*.6);
+   if(r>.45)cyl(g,.07,.07,.13,'#a8a296',x-w*.25,y+.1,z+d*.2,10);
+   if(r>.72){beam(g,[x+w*.2,y,z-d*.2],[x+w*.2,y+.42,z-d*.2],.008,'#9aa0a6');ball(g,.022,'#ff3a2a',x+w*.2,y+.43,z-d*.2);}
+ }
+ function carLights(g,x,z,long,len,seed){
+   const n=Math.floor(len/1.6);for(let i=0;i<n;i++){const q=(i-(n-1)/2)*1.6+(rand(seed+i)-.5)*.6,lane=(i%2?1:-1)*.07,cx=x+(long?lane:q),cz=z+(long?q:lane);
+     const cg=group(g,cx,.05,cz);if(!long)cg.rotation.y=Math.PI/2;
+     box(cg,.075,.045,.15,['#d8d8d8','#3a4a6a','#a82a2a','#2a2a2a','#e8d8a0'][Math.floor(rand(seed+i*3)*5)],0,0,0);box(cg,.06,.03,.07,'#26323c',0,.035,0);
+     const fwd=i%2?1:-1;box(cg,.06,.015,.01,'#fff4d0',0,.005,fwd*.078,true);box(cg,.06,.015,.01,'#ff3a2a',0,.005,-fwd*.078,true);}
+ }
 const dayColors={
- kr:{day:'#8baecb',night:'#142943',light:'#72d0ff',water:'#3b769b',park:'#6a995a'},
- jp:{day:'#a9adc9',night:'#282344',light:'#ed8fd4',water:'#5385a8',park:'#789b63'},
- cn:{day:'#b3a28e',night:'#2a2940',light:'#ffc681',water:'#587c9d',park:'#829857'}
+ kr:{day:'#8baecb',night:'#0b1628',light:'#72d0ff',water:'#3b769b',park:'#6a995a'},
+ jp:{day:'#a9adc9',night:'#17132c',light:'#ed8fd4',water:'#5385a8',park:'#789b63'},
+ cn:{day:'#b3a28e',night:'#19182a',light:'#ffc681',water:'#587c9d',park:'#829857'}
 };
 function stretched(p,sx,sz,top,bottom,height,c,y,e=false){
  const a=cyl(p,top,bottom,height,c,0,y,0,40,e);a.scale.set(sx,1,sz);return a;
@@ -13416,7 +13467,9 @@ function research(g,lv){
  if(lv===5)flare(g,'#7db8ff',0,.64,.38,.82);
 }
 
-function prism(p,r0,r1,ht,y,c,n=8){const o=cyl(p,r1,r0,ht,c,0,y,0,n);o.rotation.y=Math.PI/8;return o;}
+function prism(p,r0,r1,ht,y,c,n=8){const o=cyl(p,r1,r0,ht,c,0,y,0,n);o.rotation.y=Math.PI/8;
+ if(c===cities[city].color&&n===8){const uv=o.geometry.attributes.uv,circ=2*Math.PI*Math.max(r0,r1);for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*circ/(.16*8),(y+uv.getY(i)*ht)/(.135*10/(1-16/256)));o.material=facMat('glass','#cfe0ec');} /* v445 랜드마크 몸통도 유리 외벽 무늬 + 밤 창문 */
+ return o;}
 function tower(g,lv){
  if(lv<=0)return;
  box(g,1.68,.096,1.39,'#b3aaa0',0,.082,0);box(g,1.48,.104,1.28,'#718894',0,.149,0);
@@ -13482,23 +13535,41 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
      cityRoad(g,-.12,-4.60,.34,2.60);cityRoad(g,.09,4.54,.43,1.16);
      for(const x of [-4.9,4.9])for(let z=-5.2;z<5.15;z+=.82){box(g,.045,.238,.043,'#69746e',x,.177,z);ball(g,.035,'#f8cc86',x+.04,.301,z);}
    }
-   for(let row=0;row<5;row++)for(let col=0;col<15;col++){
+   /* v445 뒤쪽 도시: 외벽 무늬 건물 · 높은 건 층을 줄여 올림 · 1층 상가 불빛 · 옥상 설비 · 멀어질수록 높게(안개 속 스카이라인) */
+   const kinds=['glass','office','res'];
+   const bld=(x,z,w,d,h,seed)=>{
+     const kind=h>1.6?(rand(seed+2)>.35?'glass':'office'):kinds[Math.floor(rand(seed+3)*3)],col=kind==='glass'?(city==='cn'?'#d8c6b0':city==='jp'?'#c8c8dc':'#c4d6e2'):colors[seed%3];
+     box(g,w+.14,.060,d+.12,'#8b9588',x,.055,z);
+     box(g,w+.02,.14,d+.02,'#5a5550',x,.155,z);box(g,w*.9,.05,.012,'#ffcf88',x,.14,z+d/2+.016,true);
+     let base=.225;
+     if(h>1.7){const h1=h*.62;fbox(g,w,h1,d,kind,col,x,base+h1/2,z,seed);base+=h1;box(g,w+.04,.04,d+.04,'#9aa3a6',x,base+.02,z);const w2=w*.72,d2=d*.74,h2=h-h1;fbox(g,w2,h2,d2,kind,col,x,base+.04+h2/2,z,seed+11);roofKit(g,x,base+.04+h2,z,w2,d2,seed);}
+     else{fbox(g,w,h,d,kind,col,x,base+h/2,z,seed);roofKit(g,x,base+h,z,w,d,seed);}
+   };
+   for(let row=0;row<7;row++)for(let col=0;col<15;col++){
      const x=(col-7)*1.40,z=-7.03-row*2.25;
      if(Math.abs(x)<1.0||Math.abs(Math.abs(x)-5.37)<.5||Math.abs(Math.abs(x)-9.4)<.56)continue;
-     const v=rand(row*54+col+128),h=.48+v*(row<2?1.54:2.1),w=.79+v*.31,d=.73+rand(col+17)*.48;
-     box(g,w+.14,.060,d+.12,'#8b9588',x,.055,z);
-     box(g,w,h,d,colors[(row+col)%3],x,.095+h/2,z);
-     box(g,w*.70,.060,d*.68,'#82949b',x,h+.106,z);
-     for(let i=0;i<Math.floor(h*6);i++){
-       for(let j=0;j<4;j++)if((j+i+col)%3!==0)box(g,.090,.066,.016,(i+j)%4===0?'#c69b66':'#94a8a9',x+(j-1.5)*w*.193,.22+i*.125,z+d/2+.011,true);
-     }
+     const v=rand(row*54+col+128),h=.55+v*(row<2?1.5:2.2+row*.35)+(Math.abs(x)<4&&row>2?.8:0),w=.79+v*.31,d=.73+rand(col+17)*.48;
+     bld(x,z,w,d,h,row*15+col+1);
    }
    for(let i=0;i<12;i++){
-     const side=i%2?1:-1,z=-4.7+Math.floor(i/2)*1.67,x=side*(6.35+(i%3)*.34),h=.46+rand(i+312)*1.13;
-     box(g,1.06,.07,1.03,'#93988a',x,.054,z);
-     box(g,.82,h,.78,colors[i%3],x,h/2+.08,z);
-     for(let j=0;j<5;j++)box(g,.46,.029,.013,'#91a6a4',x,.17+j*h*.145,z+.405,true);
+     const side=i%2?1:-1,z=-4.7+Math.floor(i/2)*1.67,x=side*(6.35+(i%3)*.34),h=.5+rand(i+312)*1.13;
+     bld(x,z,.82,.78,h,200+i);
    }
+   /* v445 앞쪽 강변(한강·스미다강·북해 호수 느낌): 물·돌 둑·강변 산책로·다리 → 화면 아래 빈 땅을 채움 */
+   {const wc=dayColors[city].water;box(g,76,.05,7,wc,0,.0,12.9);box(g,76,.16,.22,'#a49c8c',0,.06,9.45);box(g,76,.03,.5,'#c9b996',0,.14,9.1);
+    for(let i=0;i<16;i++){parkTree(g,-14+i*1.86,8.75,.5,i+900);if(i%2===0)lamp(g,-13.1+i*1.86,9.02);}
+    for(const bx of [-6.2,6.4]){box(g,.9,.08,7.4,'#b8b2a4',bx,.32,12.9);for(let j=0;j<5;j++)box(g,.22,.34,.22,'#8e8a80',bx,.12,10.2+j*1.4);
+      for(const sd of [-1,1])box(g,.04,.08,7.4,'#e8d8a0',bx+sd*.43,.4,12.9,true);
+      if(city==='kr'){for(let j=0;j<4;j++){const z0=10.1+j*1.7;beam(g,[bx-.4,.36,z0],[bx-.4,.82,z0+.85],.02,'#c8d2d8');beam(g,[bx-.4,.82,z0+.85],[bx-.4,.36,z0+1.7],.02,'#c8d2d8');beam(g,[bx+.4,.36,z0],[bx+.4,.82,z0+.85],.02,'#c8d2d8');beam(g,[bx+.4,.82,z0+.85],[bx+.4,.36,z0+1.7],.02,'#c8d2d8');}}
+      carLights(g,bx,12.9,true,7,Math.round(bx*31));}
+    if(city==='jp')for(let i=0;i<3;i++){const bt=group(g,-2+i*2.6,.06,11.6+i*.9);box(bt,.35,.08,.9,'#e8e4dc',0,0,0);box(bt,.25,.12,.4,'#7a8aa0',0,.1,-.1);}
+    if(city==='cn')for(let i=0;i<2;i++){const bt=group(g,-1.5+i*3.4,.06,12.2);box(bt,.4,.07,1,'#a8402a',0,0,0);box(bt,.3,.16,.5,'#d8b060',0,.11,0);}}
+   /* 먼 산 실루엣(안개에 묻힘) */
+   const mcol=city==='cn'?'#8a8070':city==='jp'?'#7c8098':'#6f8a86';
+   for(let i=0;i<9;i++){const x=(i-4)*8+(rand(i+700)-.5)*4,hh=4+rand(i+710)*5;cone(g,5+rand(i+720)*3,hh,mcol,x,hh/2-.2,-34-rand(i+730)*6);}
+   if(city==='jp'){cone(g,9,8,'#6e7690',4,3.8,-42);cone(g,2.6,2.3,'#f2f4f8',4,6.85,-42);}
+   for(const z of [-5.98,5.22,7.9,-8.5,-12.4])carLights(g,0,z,false,30,Math.round(z*100));
+   for(const x of [-9.4,-5.37,5.37,9.4])carLights(g,x,-5,true,26,Math.round(x*100));
    if(lv>=2){
      park(g,-3.46,-1.45,1.34,.93,lv);park(g,3.61,.18,1.32,.87,lv);
      park(g,-.95,3.63,1.33,.69,lv);park(g,3.73,3.47,1.85,1.50,lv);
@@ -13519,9 +13590,9 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    box(g,1.08,.07,1.03,'#a7ad9e',0,.09,0);
    for(let i=0;i<n;i++){
      const y=.21+i*.16,w=.81-i*.055;
-     box(g,w,.17,.77,c,0,y,0);box(g,w+.04,.036,.802,'#a7b5ae',0,y+.08,0);
-     for(let j=0;j<3;j++)box(g,.092,.060,.019,industrial?'#d7ad73':'#9cd5db',(j-1)*.18,y,.39,i>0);
+     fbox(g,w,.17,.77,industrial?'office':key==='market'?'res':'glass',c,0,y,0,i+key.length*13);box(g,w+.04,.036,.802,'#a7b5ae',0,y+.08,0);
    }
+   roofKit(g,0,.21+n*.16-.08+.02,0,.6,.6,key.length*7);
    if(industrial){box(g,.38,.142,.017,'#4f626b',0,.171,.407);ball(g,.038,'#fcca88',.32,.28,.41);}
  }
  const keys=Object.keys(EST_CITY_PLOTS).filter(estateWorks),anchor=EST_CITY_PLOTS;
@@ -13541,21 +13612,22 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    root.traverse(o=>{
      if(!o.isMesh)return;
      let b=bins.get(o.material);
-     if(!b){b={p:[],n:[],shadow:o.castShadow};bins.set(o.material,b);}
-     const geo=o.geometry,position=geo.attributes.position,normal=geo.attributes.normal,idx=geo.index;
+     if(!b){b={p:[],n:[],u:o.material.map?[]:null,shadow:o.castShadow};bins.set(o.material,b);}
+     const geo=o.geometry,position=geo.attributes.position,normal=geo.attributes.normal,idx=geo.index,uva=geo.attributes.uv;
      normalMatrix.getNormalMatrix(o.matrixWorld);
      for(let i=0,len=idx?idx.count:position.count;i<len;i++){
        const j=idx?idx.getX(i):i;
        v.fromBufferAttribute(position,j).applyMatrix4(o.matrixWorld);b.p.push(v.x,v.y,v.z);
        if(normal)n.fromBufferAttribute(normal,j).applyMatrix3(normalMatrix).normalize();else n.set(0,1,0);
        b.n.push(n.x,n.y,n.z);
+       if(b.u){if(uva)b.u.push(uva.getX(j),uva.getY(j));else b.u.push(.5,.03);}
      }
      meshes.push(o);
    });
    for(const o of meshes){o.geometry.dispose();o.parent.remove(o);}
    for(const [mat,b] of bins){
      const geo=new T.BufferGeometry();
-     geo.setAttribute('position',new T.Float32BufferAttribute(b.p,3));geo.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));
+     geo.setAttribute('position',new T.Float32BufferAttribute(b.p,3));geo.setAttribute('normal',new T.Float32BufferAttribute(b.n,3));if(b.u)geo.setAttribute('uv',new T.Float32BufferAttribute(b.u,2));
      const m=new T.Mesh(geo,mat);m.castShadow=b.shadow;m.receiveShadow=b.shadow;root.add(m);
    }
  }
@@ -13601,6 +13673,8 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
      sun.color.set(nightness>.55?'#a9c8fa':'#fff0d3');
      ren.toneMappingExposure=1.02+.18*nightness;
      for(const mat of emitters)mat.emissiveIntensity=.026+nightness*2.65;
+     for(const mat of facMats.values())mat.emissiveIntensity=nightness*1.55;
+     sky.color.set(nightness>.5?'#8aa0d8':'#eef6ff');
    }
    for(const o of glows)o.material.opacity=nightness*(.48+.065*Math.sin(t/930+o.position.x));
  }
@@ -13608,7 +13682,8 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
    if(w!==sizeW||h!==sizeH){sizeW=w;sizeH=h;ren.setSize(w,h,false);}
    const a=w/h,half=Math.max(5.05,6.05/a)/estateZoom;
-   cam.left=-half*a;cam.right=half*a;cam.top=half;cam.bottom=-half;
+   const mx=half*a*(estateZoom-.92)*1.1,my=half*(estateZoom-.92)*1.1;estatePan.x=Math.max(-mx,Math.min(mx,estatePan.x));estatePan.y=Math.max(-my,Math.min(my,estatePan.y));
+   cam.left=-half*a+estatePan.x;cam.right=half*a+estatePan.x;cam.top=half+estatePan.y;cam.bottom=-half+estatePan.y;
    cam.position.set(7.7,13.2,20.0);cam.lookAt(0,.90,-2.4);cam.updateProjectionMatrix();cam.updateMatrixWorld();
  }
  function update(){
@@ -13650,7 +13725,7 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    closed=true;cancelAnimationFrame(frame);obs?.disconnect();disposeLayer(district);disposeLayer(crane);
    for(const d of dust){d.geometry.dispose();d.material.dispose();}
    for(const mat of materials.values())mat.dispose();
-   glowTexture?.dispose();ren.dispose();
+   glowTexture?.dispose();for(const t of facTex)t.dispose();for(const m of facMats.values())m.dispose();ren.dispose();
    if(!contextLost)ren.forceContextLoss();
  }
  function animate(t){
@@ -13670,7 +13745,7 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    e.preventDefault();dispose(true);ren.domElement.remove();host.querySelector('.est-capital-floor')?.remove();estateCityFallback(host);
  },{once:true});
  obs=new ResizeObserver(update);obs.observe(host);makeCrane();update();frame=requestAnimationFrame(animate);
- return {refresh:update,dispose};
+ return {refresh:update,dispose,pan(dx,dy){const w=host.clientWidth||1;const k=(cam.right-cam.left)/w;estatePan.x-=dx*k;estatePan.y+=dy*k;resize();dirty=true;}};
 }
 
 const EST_CATS=[['fac','시설'],['res','채집'],['sp','특별 부지']];let estCat='fac';
@@ -13759,8 +13834,8 @@ function estateSelect(k,focus=false){
 function renderLand(){
   estateState();if(estateTick())save();
   const el=$('#landView'),top=el.scrollTop;
-  el.innerHTML=`<div class="esthead est-capital-head"><div><h2>내 땅</h2><small id="estCityLevel"></small></div><button class="ghost sm" id="estCollect" type="button" data-est-collect>재료 받기</button></div>
-    <div class="estmapw est-capital-map"><div id="estWorld" aria-label="수도 개발 지도"></div><div class="est-capital-controls"><div aria-label="조명 선택">${[['day','낮'],['night','밤'],['auto','자동']].map(([id,name])=>`<button type="button" data-est-light="${id}" aria-pressed="${estateLighting===id}">${name}</button>`).join('')}</div><div><button type="button" data-est-zoom="out" aria-label="축소">−</button><button type="button" data-est-zoom="in" aria-label="확대">+</button></div></div></div>
+  el.innerHTML=`<div class="esthead est-capital-head"><div><h2>내 땅</h2><small id="estCityLevel"></small></div></div>
+    <div class="estmapw est-capital-map"><div id="estWorld" aria-label="수도 개발 지도"></div><div class="est-capital-controls"><div aria-label="조명 선택">${[['day','낮'],['night','밤'],['auto','자동']].map(([id,name])=>`<button type="button" data-est-light="${id}" aria-pressed="${estateLighting===id}">${name}</button>`).join('')}</div></div></div>
     <nav class="esttabs" aria-label="시설 선택"><div class="estcat" role="tablist">${EST_CATS.map(([c,n])=>`<button type="button" role="tab" data-est-cat="${c}" aria-selected="${estCat===c}">${n}</button>`).join('')}</div><div class="estcards" id="estCards"></div><div class="estqueue" role="status"><span id="estBuildClock"></span><span id="estStudyClock"></span></div></nav>
 `;
   estatePopEl();estateCityMount();estatePanel();estateRefresh();el.scrollTop=top;if(estPopOpen)estatePop(true);
@@ -18420,7 +18495,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=444;
+const GVER=445;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
