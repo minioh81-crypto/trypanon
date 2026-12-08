@@ -93,11 +93,14 @@ async def run(what):
                 for level in (1,6,10):
                     await pg.evaluate("lv=>__A.estate(lv)",level)
                     assert f'Lv.{level}' in await pg.locator('#estCityLevel').inner_text()
-                    for img in await pg.locator('#estWorld img[src]').all():
-                        await img.evaluate('img=>img.decode()')
+                    await pg.wait_for_selector('#estWorld[data-city-renderer=three] canvas[data-ready=true]')
+                    await pg.locator('[data-est-light=day]').click()
+                    await pg.wait_for_selector('#estWorld[data-city-light=day]')
                     await shot(pg,f'estate_city_{country}_{level:02d}')
                     if level==10:
-                        await pg.locator('#estWorld').screenshot(path=str(OUT/f'shot_estate_city_map_{country}.png'))
+                        await pg.locator('[data-est-light=night]').click()
+                        await pg.wait_for_selector('#estWorld[data-city-light=night]')
+                        await shot(pg,f'estate_city_{country}_night')
             await pg.evaluate("localStorage.setItem('tp-stage','kr')")
         if what in('mj','all'):
             save={'money':9e5,'depth':2000,'dl':5,'story':True,'jstory':1,'mode':'normal','own':[],'leg':[]}
