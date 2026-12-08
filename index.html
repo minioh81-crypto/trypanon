@@ -1208,7 +1208,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v445 · 2026-12-08</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v446 · 2026-12-08</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2379,7 +2379,7 @@ const DSK={yi:{p:0,fx:{bore:.05}},oda:{p:0,fx:{inc:.05}},sk_qin:{p:0,fx:{mat:.05
 const DSKN={bore:'본공 굴착력',exp:'원정 굴착력',inc:'금화(본공 수입)',mat:'원정 재료'};
 const dskDef=()=>isCN?'sk_zheng':isJP?'samurai':'tiger',dskOwn=id=>id==='base'||id===dskDef()||(HEROSK.has(id)?heroOwn(id):S.own.includes('dsk:'+id));
 const dskFx=id=>{const f=(DSK[id]||{}).fx;return f?Object.entries(f).map(([k,v])=>DSKN[k]+' +'+(+(v*100*pm()).toFixed(1))+'%').join(' · '):'';};
-const skM=k=>{let m=(k==='exp'||k==='inc')&&!isJP&&estateLv('heritage')>0?1.05:1;for(const x of(isCN?CNSKIN:isJP?JPSKIN:KRSKIN)){const f=(DSK[x.id]||{}).fx;if(f&&f[k]&&dskOwn(x.id))m*=1+f[k]*pm();}
+const skM=k=>{let m=(k==='exp'||k==='inc')&&!isJP&&estateLv('heritage')>0?1.045+.005*estateLv('heritage'):1;for(const x of(isCN?CNSKIN:isJP?JPSKIN:KRSKIN)){const f=(DSK[x.id]||{}).fx;if(f&&f[k]&&dskOwn(x.id))m*=1+f[k]*pm();}
   // v326 무한의 땅에서 완성한 영웅 드릴은 본편(한·일·중 어디서나)에서도 보유 효과
   if(typeof HEROL!=='undefined')for(const x of HEROL){const f=(DSK[x.id]||{}).fx;if(f&&f[k]&&heroOwn(x.id))m*=1+f[k]*pm();}return m;};
 const KRSK=new Set([...KRSKIN.map(x=>x.id),'yi']);
@@ -7969,7 +7969,7 @@ const EST_SITE={
  base:[10,0,0,0,0,-2.65],farm:[10,1,250,5,-4.1,3.15],forge:[10,2,650,12,-3.65,-.25],
  market:[10,2,800,14,-4.25,1.35],stable:[10,3,1900,20,3.45,-.05],guards:[10,4,6800,32,3.50,1.35],
  lab:[15,4,8500,35,-2.85,1.42],museum:[5,5,14500,55,3.92,-2.44],care:[5,6,26500,70,4.20,-4.85],
- ridge:[5,7,55000,90,-4.33,-4.85],heritage:[1,7,150000,90,-3.95,-2.48],
+ ridge:[5,7,55000,90,-4.33,-4.85],heritage:[5,7,150000,90,-3.95,-2.48], /* v446 수원 화성 전시관 Lv.5까지 */
  g0:[15,2,1000,15,.2,2.65],g1:[15,3,2200,22,1.86,3.35],g2:[15,5,8600,33,3.53,3.48],g3:[15,7,27000,52,4.68,2.52],
  front:[3,2,3800,24],rear:[3,4,11000,38],side:[3,6,23500,56]
 };
@@ -13096,9 +13096,9 @@ const EST_ICON={base:'🏙️',front:'🎡',rear:'🗼',side:'🌉',farm:'🌳',
 const estateClock=ms=>{const n=Math.max(0,Math.ceil(ms/1000));return n>=60?`${Math.floor(n/60)}분 ${n%60}초`:`${n}초`;};
 const EST_CITY_PLOTS={
  base:{x:0,z:-.65},front:{x:.34,z:2.92},rear:{x:-2.80,z:-3.11},side:{x:3.00,z:-2.42},
- stable:{x:-2.5,z:1.05},lab:{x:2.48,z:1.10},farm:{x:3.7,z:3.30},forge:{x:-4.35,z:-1.04},
- market:{x:4.22,z:-.75},guards:{x:4.45,z:2.0},museum:{x:-3.65,z:4.35},care:{x:4.42,z:-4.57},ridge:{x:-4.45,z:-5.23},
- heritage:{x:2.24,z:-5.48},g0:{x:-4.4,z:2.70},g1:{x:-2.7,z:3.05},g2:{x:-1.31,z:4.42},g3:{x:2.17,z:4.50}
+ stable:{x:-2.5,z:1.05},lab:{x:2.48,z:1.10},farm:{x:3.7,z:3.30},forge:{x:-4.05,z:-1.04},
+ market:{x:4.05,z:-.75},guards:{x:4.15,z:2.0},museum:{x:-3.55,z:4.15},care:{x:4.15,z:-4.55},ridge:{x:-4.1,z:-4.85},
+ heritage:{x:1.75,z:-4.75},g0:{x:-4.1,z:2.70},g1:{x:-2.6,z:3.15},g2:{x:-1.25,z:4.25},g3:{x:2.05,z:4.3} /* v446 도로에 걸치지 않게 안쪽으로 */
 };
 const EST_HERO_PLOTS=['base','front','rear','side','stable','lab'];
 const estatePlots=()=>EST_CITY_PLOTS;
@@ -13173,7 +13173,7 @@ function estateCapital3D(host){
  scene.add(sky,sun);scene.background=new T.Color('#9ab4c8');scene.fog=new T.Fog('#9ab4c8',24,56);
  const materials=new Map(),emitters=new Set();
  function material(c,e=false){
-   const key=c+e;if(!materials.has(key)){const m=new T.MeshStandardMaterial({color:c,roughness:.76,metalness:.1,emissive:e?c:0,emissiveIntensity:0});materials.set(key,m);if(e)emitters.add(m);}return materials.get(key);
+   const key=c+e;if(!materials.has(key)){const [bc,gc]=String(c).split('|');const m=new T.MeshStandardMaterial({color:bc,roughness:.76,metalness:.1,emissive:e?(gc||bc):0,emissiveIntensity:0}); /* v446 '낮색|밤빛' 형식: 낮엔 흰색, 밤엔 다른 색으로 빛남 */materials.set(key,m);if(e)emitters.add(m);}return materials.get(key);
  }
  function group(p,x=0,y=0,z=0){const g=new T.Group();g.position.set(x,y,z);p.add(g);return g;}
  function mesh(p,geo,c,x,y,z,e=false){const o=new T.Mesh(geo,material(c,e));o.position.set(x,y,z);o.castShadow=!e;o.receiveShadow=!e;p.add(o);return o;}
@@ -13516,22 +13516,47 @@ function tower(g,lv){
    for(const s of [-1,1])beam(g,[s*.17,5.11,0],[s*.16,5.83,0],.055,'#a1def4',true);
   }else if(lv===10){prism(g,.32,.39,.13,5.48,'#f0be72');}
  }else{
-  const total=Math.round(count*.52),section=.224;
-  const radius=i=>.69-.50*i/26;
+  /* v446 도쿄 스카이트리를 실물처럼: 흰 격자 몸통(아래는 세 다리 삼각형 → 위로 둥글게), 가운데 기둥, 350m 전망대(3층 원통 유리)·450m 갤러리아(유리 고리), 꼭대기 게인 타워·안테나.
+     밤에는 격자 안쪽 '이키'(하늘색)·'미야비'(보라) 조명이 층마다 번갈아 켜지고 전망대 유리가 빛난다 */
+  const total=Math.round(count*.52),section=.224,W='#eef3f6';
+  const radius=i=>.74-.53*Math.pow(i/26,.85);
+  cyl(g,.26,.34,.3,'#d8dde2',0,.32,0,3);
+  for(let k=0;k<3;k++){const a=k*Math.PI*2/3+Math.PI/6;beam(g,[Math.cos(a)*.86,.18,Math.sin(a)*.86],[Math.cos(a)*.52,1.5,Math.sin(a)*.52],.06,W);}
+  const top=.18+total*section;cyl(g,.10,.2,top-.2,'#dfe8ee|#1a5a9a',0,.18+(top-.2)/2,0,12,true);
   for(let i=0;i<total;i++){
-   const y=.18+i*section,r=radius(i),up=radius(i+1);
-   for(let j=0;j<6;j++){
-    const a=j*Math.PI/3,b=a+Math.PI/3;
-    const A=[Math.cos(a)*r,y,Math.sin(a)*r],B=[Math.cos(a)*up,y+section,Math.sin(a)*up];
-    beam(g,A,B,.025,'#c4d2d7');
-    beam(g,A,[Math.cos(b)*up,y+section,Math.sin(b)*up],.014,i%3?'#b2c1d0':d.lamp,i%3===0);
+   const y=.18+i*section,r=radius(i),up=radius(i+1),n=i<5?9:12;
+   for(let j=0;j<n;j++){
+    const a=j*Math.PI*2/n,b=a+Math.PI*2/n;
+    beam(g,[Math.cos(a)*r,y,Math.sin(a)*r],[Math.cos(a)*up,y+section,Math.sin(a)*up],.026,'#eef3f6|#0a3c78',true);
+    beam(g,[Math.cos(a)*r,y,Math.sin(a)*r],[Math.cos(b)*up,y+section,Math.sin(b)*up],.013,i%4<2?'#e4ecf2|#0a3c78':'#e4ecf2|#3c0a78',true);
+    if(j%2===0)beam(g,[Math.cos(a)*r*.86,y,Math.sin(a)*r*.86],[Math.cos(a)*up*.86,y+section,Math.sin(a)*up*.86],.02,i%4<2?'#8fdcff':'#c79bff',true);
    }
-   if(i%4===0)cyl(g,r,r,.028,'#6b7f8e',0,y,0,12);
+   if(i%3===0)cyl(g,r,r,.03,'#d9e2e8',0,y,0,n);
   }
-  if(lv>=7){cyl(g,.55,.44,.24,'#a8a8bd',0,2.94,0,24);cyl(g,.554,.554,.034,d.lamp,0,3.08,0,24,true);}
-  if(lv>=9){cyl(g,.36,.29,.17,'#aabbd0',0,4.06,0,20);cyl(g,.36,.36,.029,d.lamp,0,4.17,0,20,true);}
-  if(lv===10){for(let j=0;j<7;j++){const y=.44+j*.65;flare(g,j%2?'#b58bff':'#f7a5c9',0,y,.19,.52);}cyl(g,.024,.054,.86,'#d5d9e1',0,5.88,0,10);ball(g,.035,'#e8a3c8',0,6.34,0);}
+  if(lv>=7){const y0=2.9;for(let k=0;k<3;k++)cyl(g,.62-k*.03,.6-k*.03,.12,'#e8eef2',0,y0+k*.13,0,28);
+    const gl=cyl(g,.635,.635,.3,'#9fd8ff',0,y0+.13,0,28,true);gl.scale.set(1,1,1);cyl(g,.66,.66,.03,'#ffffff',0,y0+.3,0,28);cyl(g,.5,.62,.1,'#dfe6ea',0,y0-.12,0,28);}
+  if(lv>=9){const y1=4.0;cyl(g,.42,.42,.18,'#c8f0ff',0,y1,0,24,true);cyl(g,.45,.45,.03,'#ffffff',0,y1+.1,0,24);cyl(g,.45,.45,.03,'#ffffff',0,y1-.1,0,24);
+    for(let k=0;k<12;k++){const a=k*Math.PI/6;beam(g,[Math.cos(a)*.44,y1-.09,Math.sin(a)*.44],[Math.cos(a+.5)*.44,y1+.09,Math.sin(a+.5)*.44],.012,'#ffffff');}}
+  if(lv===10){
+   for(let i=0;i<6;i++){const y=top+i*.16,r=.16-i*.016;for(let j=0;j<6;j++){const a=j*Math.PI/3;beam(g,[Math.cos(a)*r,y,Math.sin(a)*r],[Math.cos(a)*(r-.016),y+.16,Math.sin(a)*(r-.016)],.014,W);}}
+   cyl(g,.035,.06,1.1,'#e8eef2',0,top+.96+.55,0,10);ball(g,.04,'#ff3a2a',0,top+2.08,0);ball(g,.03,'#ff3a2a',0,top+1.4,0);
+   for(let j=0;j<6;j++){const y=.6+j*.72;flare(g,j%2?'#b58bff':'#7fd6ff',0,y,.12,.7);}flare(g,'#9fe0ff',0,2.98,0,1.4);flare(g,'#d8f4ff',0,4.0,0,1.0);
+  }
  }
+}
+/* v446 수원 화성 전시관: 팔달문 모양 성문(돌 기단·홍예문·기와 누각) → 단계마다 성벽·2층 누각·공심돈·유리 전시관이 높아짐 */
+function hanRoof(g,w,d,y,c='#3c3f46'){const r=cyl(g,w*.12,w*.72,w*.24,c,0,y,0,4);r.rotation.y=Math.PI/4;r.scale.set(1,1,d/w);cyl(g,w*.07,w*.07,w*.05,'#d0c8b4',0,y+w*.12,0,8);return r;}
+function heritageHall(g,lv){
+ box(g,1.15,.06,1.0,'#b8ad98',0,.06,0);
+ box(g,.92,.30,.46,'#a89c86',0,.24,0);box(g,.30,.22,.48,'#3a2a20',0,.2,0);
+ for(let i=0;i<6;i++)box(g,.92,.006,.462,'#8c8270',0,.12+i*.045,0);
+ box(g,.78,.035,.4,'#6a3a28',0,.41,0);for(const x of [-.34,-.17,0,.17,.34])box(g,.03,.14,.03,'#8a2a20',x,.49,.17);
+ hanRoof(g,.95,.62,.62);
+ if(lv>=2)for(const s of [-1,1]){box(g,.6,.24,.22,'#a89c86',s*.78,.2,.05);for(let i=0;i<6;i++)box(g,.07,.06,.22,'#9a8e78',s*(.52+i*.1),.35,.05);}
+ if(lv>=3){box(g,.66,.03,.34,'#6a3a28',0,.74,0);for(const x of [-.26,0,.26])box(g,.025,.12,.025,'#8a2a20',x,.81,.14);hanRoof(g,.72,.48,.93);}
+ if(lv>=4)for(const s of [-1,1]){const tw=group(g,s*1.05,0,.05);cyl(tw,.15,.18,.55,'#b0a48c',0,.33,0,10);box(tw,.26,.03,.26,'#6a3a28',0,.62,0);hanRoof(tw,.34,.34,.72);}
+ if(lv>=5){fbox(g,.9,.55,.42,'glass','#d8e4ec',0,.37,-.62,77);box(g,.96,.04,.48,'#c8c0b0',0,.67,-.62);box(g,.8,.04,.012,'#ffd890',0,.2,-.4,true);flare(g,'#ffd890',0,.9,0,.8);}
+ if(lv>=2){ball(g,.03,'#ffcf7a',-.3,.5,.26);ball(g,.03,'#ffcf7a',.3,.5,.26);}
 }
 function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,true);}
  function cityRoad(parent,x,z,w,d){
@@ -13552,7 +13577,7 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    for(const z of [-16.2,-12.4,-8.5,-5.98,5.22,7.9])cityRoad(g,0,z,33,.54);
    if(lv>=2){
      cityRoad(g,-.12,-4.60,.34,2.60);cityRoad(g,.09,4.54,.43,1.16);
-     for(const x of [-4.9,4.9])for(let z=-5.2;z<5.15;z+=.82){box(g,.045,.238,.043,'#69746e',x,.177,z);ball(g,.035,'#f8cc86',x+.04,.301,z);}
+     for(const x of [-4.98,4.98])for(let z=-5.2;z<5.15;z+=.82){box(g,.045,.238,.043,'#69746e',x,.177,z);ball(g,.035,'#f8cc86',x+.04,.301,z);}
    }
    /* v445 뒤쪽 도시: 외벽 무늬 건물 · 높은 건 층을 줄여 올림 · 1층 상가 불빛 · 옥상 설비 · 멀어질수록 높게(안개 속 스카이라인) */
    const kinds=['glass','office','res'];
@@ -13660,6 +13685,8 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
      if(!lv){
        for(const x of [-width*.44,width*.44])for(const z of [-.42,.42])box(g,.036,.122,.039,'#a48a61',x,.075,z);
      }
+     if(k==='base'||k==='front'||k==='rear'||k==='side'){const sc=k==='base'?1.32:1.18;g.scale.set(sc,sc,sc);} /* v446 랜드마크를 더 크고 웅장하게 */
+     if(k==='heritage'&&lv){heritageHall(g,lv);continue;}
      if(k==='base'){
        tower(g,lv);
        if(lv===10)flare(g,cities[city].lamp,0,city==='jp'?6.3:5.6,.08,.62);
@@ -13700,10 +13727,10 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
  function resize(){
    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
    if(w!==sizeW||h!==sizeH){sizeW=w;sizeH=h;ren.setSize(w,h,false);}
-   const a=w/h,half=Math.max(5.05,6.05/a)/estateZoom;
+   const a=w/h,half=Math.max(5.5,7.0/a)/estateZoom; /* v446 왼쪽·앞이 잘리지 않게 조금 넓게 */
    const mx=half*a*(estateZoom-.92)*1.1,my=half*(estateZoom-.92)*1.1;estatePan.x=Math.max(-mx,Math.min(mx,estatePan.x));estatePan.y=Math.max(-my,Math.min(my,estatePan.y));
    cam.left=-half*a+estatePan.x;cam.right=half*a+estatePan.x;cam.top=half+estatePan.y;cam.bottom=-half+estatePan.y;
-   cam.position.set(7.7,13.2,20.0);cam.lookAt(0,.90,-2.4);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+   cam.position.set(5.6,13.6,20.0);cam.lookAt(0,.90,-1.1); /* v446 정면에 가깝게 · 도시를 화면 가운데로 */cam.updateProjectionMatrix();cam.updateMatrixWorld();
  }
  function update(){
    if(closed)return;
@@ -13796,7 +13823,7 @@ function estateCurrent(k,n){
   if(k==='lab')return `굴착·채집 연구 Lv.${n}까지`;
   if(k==='museum')return `화석 발견 +${Math.round((30+4*(n-1))*estateLum())}%`;
   if(k==='ridge')return isJP?`육상 원정 재료 +${4+n}%`:`원정 굴착력 +${estPercent(.008*n*estateLum())}`;
-  if(k==='heritage')return '원정 굴착력 +5% · 본공 수입 +5%';
+  if(k==='heritage'){const v=+(4.5+.5*n).toFixed(1);return `원정 굴착력 +${v}% · 본공 수입 +${v}%`;}
   if(k==='care')return isJP?`천재지변 피해 −${estPercent(.30+.025*(n-1))}`:`채집 지원 +${estPercent((.10+.02*n)*estateLum())} · 10분`;
   return `시간당 ${+(estateYield(k,n).toFixed(1))}개`;
 }
@@ -18514,7 +18541,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=445;
+const GVER=446;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
