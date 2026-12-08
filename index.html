@@ -1246,7 +1246,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v454 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v455 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -18600,7 +18600,7 @@ function renderShop(){const list=[...new Set(REG.map(r=>r.res))],QB=[10,100,1000
     ${shopMode==='swap'?`<div class="shdeal swp"><b>🔄 재료 교환 · ${swapRate()}:1</b><label>내는 재료 <select id="shGive">${unl.map(k=>`<option value="${k}" ${k===shopGive?'selected':''}>${k} (${have(k).toLocaleString('ko-KR')}개)</option>`).join('')}</select></label><small>남는 재료로 필요한 재료를 받아요 · 내 땅 장터 레벨이 오를수록 비율이 좋아져요(Lv.10이면 2:1)</small></div>`:''}
     <div class="sect">육상 자원</div><div class="shlist">${sect('land')}</div><div class="sect">해상 자원</div><div class="shlist">${sect('sea')}</div>
     <button class="reset" type="button" id="reset">진행 상황 초기화</button>`;}
-$('#storeList').addEventListener('change',e=>{if(e.target.id==='shGive'){shopGive=e.target.value;renderShop();}});
+$('#storeList').addEventListener('change',e=>{if(e.target.id==='shGive'){shopGive=e.target.value;e.target.blur();renderShop();}});
 $('#storeList').addEventListener('click',e=>{const m=e.target.closest('[data-sm]');if(m){shopMode=m.dataset.sm;renderShop();return;}
   const w=e.target.closest('[data-sw]');if(w&&!w.disabled){const k=w.dataset.sw,q=+w.dataset.q,c=Math.ceil(q*swapRate());if(have(shopGive)<c)return;S.res[shopGive]-=c;S.res[k]=(S.res[k]||0)+q;toast(`${shopGive} ${c}개 → ${k} ${q}개`);save();renderShop();return;}
   const b=e.target.closest('[data-sh]');if(!b||b.disabled)return;const k=b.dataset.sh,q=+b.dataset.q;
@@ -18620,7 +18620,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=454;
+const GVER=455;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18697,7 +18697,7 @@ $('#tReset').addEventListener('click',e=>armReset(e.currentTarget));$('#tReset2'
 let mapInfoKey='',liveKey='',liveT=0,pressing=false;
 addEventListener('pointerdown',()=>pressing=true,true);addEventListener('pointerup',()=>setTimeout(()=>pressing=false,60),true);addEventListener('pointercancel',()=>pressing=false,true);
 function liveRefresh(dt){liveT-=dt;if(liveT>0||pressing||Date.now()-userScrollT<900)return;liveT=.4;
-  if(view==='store'){const k='store'+Math.floor(S.money)+JSON.stringify(S.res)+S.dl;if(k!==liveKey){liveKey=k;renderShop();liveT=1.5;}return;}
+  if(view==='store'){if(document.activeElement&&document.activeElement.id==='shGive')return; /* v455 교환 재료 고르는 중엔 다시 그리지 않음(목록이 바로 닫히던 문제) */const k='store'+Math.floor(S.money)+JSON.stringify(S.res)+S.dl;if(k!==liveKey){liveKey=k;renderShop();liveT=1.5;}return;}
   if(view==='shop'){const k='dex'+(S.ends||[]).join()+relicCount()+JSON.stringify(S.relic)+JSON.stringify(S.fos||{})+hasMuseum();if(k!==liveKey){liveKey=k;renderDex();}return;}
   if(view!=='craft'&&view!=='land')return;
   const key=view+JSON.stringify(S.res)+Math.floor(S.money/(view==='store'?1:10))+JSON.stringify(S.parts)+S.dl+relicCount();if(key===liveKey)return;liveKey=key;
