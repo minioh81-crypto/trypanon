@@ -344,7 +344,7 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:0;
 .lp .hoff{display:block;font-size:10px;color:#9fd6ff;font-weight:700;line-height:1.2}.hoffm{display:block;margin-top:4px;color:#9fd6ff}.hoffm small{color:#8fb3c4;font-size:11.5px}.hoffm b{color:#cfeaff}
 .wopt.wship{grid-column:1/-1}.wopt.wship svg,.wopt.wship img{width:100%;height:auto;max-height:170px;object-fit:contain}.wopt.wship img{border-radius:12px;background:radial-gradient(ellipse at 50% 78%,#3a9be8 0%,#1d69b8 45%,#0f3e74 100%)}
 .wshipcyc{grid-column:1/-1;display:grid;gap:6px;font-size:12px;color:var(--mute);padding:2px 2px 4px}.wshipcyc>span{font-weight:700;color:var(--fg)}.wshipcyc .segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.wshipcyc .segs button{padding:7px 0;font-size:12px}.wshipcyc small{font-size:11.5px}
-#wStage .s3wrap{width:100%;height:100%;min-height:200px}#wStage .ttimg{display:block;width:100%;height:100%;max-height:260px;object-fit:contain;cursor:grab;touch-action:pan-y;user-select:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}#wStage .s3wrap canvas{display:block;width:100%!important;height:100%!important;cursor:grab}#wStage{position:relative}#wStage .s3hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:#cfe3ec;background:rgba(0,0,0,.4);border-radius:999px;padding:3px 9px;pointer-events:none}
+#wStage .s3wrap{width:100%;height:100%;min-height:200px}#wStage .ttimg{display:block;width:100%;height:100%;max-height:280px;object-fit:contain;cursor:grab;touch-action:pan-y;user-select:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}#wStage .s3wrap canvas{display:block;width:100%!important;height:100%!important;cursor:grab}#wStage{position:relative}#wStage .s3hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:#cfe3ec;background:rgba(0,0,0,.4);border-radius:999px;padding:3px 9px;pointer-events:none}
 .wtab{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line);font-size:13px;white-space:nowrap;color:var(--mute)}
 .wtab[aria-selected="true"]{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:600}
 .wopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1256,7 +1256,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v480 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v481 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -7604,7 +7604,8 @@ let wDet={};
 function tgkSVG(x,y,w){const h=w*2/3,cx=x+w/2,cy=y+h/2,R=h/4,th=Math.atan2(2,3)*180/Math.PI,bt=R/6,gp=R/12,L=R,dist=R*1.5+bt*1.5+gp,a0=Math.atan2(2,3);
   const tri=(ang,bars)=>`<g transform="translate(${(cx+Math.cos(ang)*dist).toFixed(2)},${(cy+Math.sin(ang)*dist).toFixed(2)}) rotate(${(ang*180/Math.PI+90).toFixed(1)})">${bars.map((b,k)=>{const yy=((k-1)*(bt+gp)-bt/2).toFixed(2);return b?`<rect x="${-L/2}" y="${yy}" width="${L}" height="${bt}"/>`:`<rect x="${-L/2}" y="${yy}" width="${L/2-gp/2}" height="${bt}"/><rect x="${gp/2}" y="${yy}" width="${L/2-gp/2}" height="${bt}"/>`;}).join('')}</g>`;
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#c9c9c9" stroke-width=".5"/><g transform="translate(${cx},${cy}) rotate(${th.toFixed(1)})"><path d="M${-R},0 A${R},${R} 0 0 1 ${R},0Z" fill="#cd2e3a"/><path d="M${-R},0 A${R},${R} 0 0 0 ${R},0Z" fill="#0047a0"/><circle cx="${-R/2}" r="${R/2}" fill="#cd2e3a"/><circle cx="${R/2}" r="${R/2}" fill="#0047a0"/></g><g fill="#000">${tri(Math.PI+a0,[1,1,1])+tri(a0,[0,0,0])+tri(-a0,[0,1,0])+tri(Math.PI-a0,[1,0,1])}</g>`;}
-function turtleSVG(o={}){const k='ts'+(o.id||''),sea=o.sea!==false,anim=o.anim!==false,fire=o.fire!==false,OL='stroke="#3a2210" stroke-width="1.3" stroke-linejoin="round"',GO='stroke="#6e420c" stroke-width="1.1" stroke-linejoin="round"';
+function turtleSVG(o={}){return `<image href="assets/item/turtle_06.webp" x="-70" y="-16" width="380" height="216" preserveAspectRatio="xMidYMid meet"/>`;}
+function turtleSVGOld(o={}){const k='ts'+(o.id||''),sea=o.sea!==false,anim=o.anim!==false,fire=o.fire!==false,OL='stroke="#3a2210" stroke-width="1.3" stroke-linejoin="round"',GO='stroke="#6e420c" stroke-width="1.1" stroke-linejoin="round"';
   const A=(s)=>anim?s:'';
   const ROOF='M60,108 Q66,76 118,69 Q170,62 222,69 Q264,76 272,106Z';
   // hexagonal iron shell plates, each with a spike, clipped to the roof
@@ -7735,7 +7736,7 @@ const ITEMSVG={
 // 이순신 쌍룡검 (장검 2자루) / 김유신 환두대도 — viewBox 0 0 400 150
 /* v480 쌍 장검: Tripo 3D 모델을 앞쪽 ±36°로 13장 찍은 그림(assets/item/yisw_00~12) · 옷장 진열장은 끌면 돌아가는 회전 그림 */
 const ttPad=i=>String(i).padStart(2,'0');
-function ttLive(el,base,n){if(!el)return;const mid=(n-1)/2|0;el.classList.add('ys3');el.innerHTML=`<img class="ttimg" alt="" draggable="false" src="${base}${ttPad(mid)}.webp">`;const im=el.firstChild;for(let i=0;i<n;i++){const p=new Image();p.src=`${base}${ttPad(i)}.webp`;}
+function ttLive(el,base,n,cls){if(!el)return;const mid=(n-1)/2|0;el.classList.add(cls||'ys3');el.innerHTML=`<img class="ttimg" alt="" draggable="false" src="${base}${ttPad(mid)}.webp">`;const im=el.firstChild;for(let i=0;i<n;i++){const p=new Image();p.src=`${base}${ttPad(i)}.webp`;}
   let f=mid,dir=1,drag=null,last=0,idle=0;const show=()=>{im.src=`${base}${ttPad(Math.round(f))}.webp`;};
   el.addEventListener('pointerdown',e=>{drag={x:e.clientX,f};idle=performance.now();try{el.setPointerCapture(e.pointerId);}catch(_){}});
   el.addEventListener('pointermove',e=>{if(!drag)return;f=Math.max(0,Math.min(n-1,drag.f-(e.clientX-drag.x)/14));show();});
@@ -7827,7 +7828,7 @@ function renderWard(){if(!WT.some(t=>t.k===wTab))wTab='outfit';
   else if(showSw&&JIV[showSw])wst.innerHTML=`<div class="swstage"><svg viewBox="${JIV[showSw]}" role="img" aria-label="${OPT.sword.find(o=>o.v===showSw).n}">${jpItemSVG(showSw,'st')}</svg><span>${OPT.sword.find(o=>o.v===showSw).n}</span></div>`;
   else if(showSw)wst.innerHTML=`<div class="swstage ${showSw}"><svg viewBox="${showSw==='yi'?'-6 0 412 150':'-2 48 400 58'}" role="img" aria-label="${OPT.sword.find(o=>o.v===showSw).n}">${swordSVG(showSw,'st')}</svg><span>${showSw==='yi'?'⚔ 이순신 쌍 장검':'⚔ 김유신 환두대도'}</span></div>`;
   else if(showHrs&&L3OK){if(!wst.querySelector('.hrs3')){wst.innerHTML='<div class="s3wrap" aria-label="신라 군마 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';hrsLive(wst.querySelector('.s3wrap'));}}
-  else if(showShip&&L3OK){const st=$('#wStage');if(!st.querySelector('.ship3')){st.innerHTML='<div class="s3wrap" aria-label="'+(isJP?'철갑선':'거북선')+' 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';shipLive(st.querySelector('.s3wrap'));}}
+  else if(showShip&&L3OK){const st=$('#wStage');if(!st.querySelector('.ship3')){st.innerHTML='<div class="s3wrap" aria-label="'+(isJP?'철갑선':'거북선')+' 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">'+(isJP?'끌어서 돌리기 · 두 손가락으로 확대·이동':'좌우로 끌어서 돌려 보기')+'</span>';shipLive(st.querySelector('.s3wrap'));}}
   else if(showHrs)$('#wStage').innerHTML='<p class="wnote">🐎 신라 군마</p>';
   else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="${isYi(c.sex)?'-48 -26 196 204':'-30 -14 160 192'}" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
   const wb=document.querySelector('#ward .wbody'),keepY=wb?wb.scrollTop:0;setTimeout(()=>{if(wb)wb.scrollTop=keepY;const a=document.querySelector('#wTabs [aria-selected="true"]'),ts=$('#wTabs');if(a&&ts){const l=a.offsetLeft,r=l+a.offsetWidth;if(l<ts.scrollLeft)ts.scrollLeft=l-12;else if(r>ts.scrollLeft+ts.clientWidth)ts.scrollLeft=r-ts.clientWidth+12;}},0);
@@ -9922,7 +9923,8 @@ function s3Scene(o={}){const T=THREE,sc=new T.Scene();sc.add(new T.HemisphereLig
   return {sc,ship,water,tick(t,dt){for(const a of ship.userData.anims)a(t);if(o.fire!==false)ship.userData.fireTick(dt);ship.position.y=Math.sin(t*1.9)*.04;ship.rotation.x=Math.sin(t*1.3)*.015;if(water)water.userData.tick(t);}};}
 // static snapshot (cached): angle 'side' (broadside, bow left) or 'q' (three-quarter)
 var S3SHOT={},s3Ren=null;
-function shipShot(kind='q',w=640,h=380,o={}){const key=(isJP?'J':'')+kind+w+'x'+h+(o.sea===false?'n':'s')+(o.fire===false?'f':'');if(S3SHOT[key]||typeof THREE==='undefined')return S3SHOT[key]||null;try{
+/* v481 거북선(한국)은 Tripo 3D 모델을 찍은 그림으로 · 일본 철갑선은 그대로 */
+function shipShot(kind='q',w=640,h=380,o={}){if(!isJP)return kind==='side'?'assets/item/turtle_side.webp':'assets/item/turtle_06.webp';const key=(isJP?'J':'')+kind+w+'x'+h+(o.sea===false?'n':'s')+(o.fire===false?'f':'');if(S3SHOT[key]||typeof THREE==='undefined')return S3SHOT[key]||null;try{
   if(!s3Ren){s3Ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});s3Ren.setPixelRatio(1);}s3Ren.setSize(w,h,false);
   const S=s3Scene(o);for(let i=0;i<40;i++)S.tick(1.2+i*.03,.03);S.ship.position.y=0;
   const cam=new THREE.PerspectiveCamera(o.fov||28,w/h,.1,100);if(isJP){if(kind==='side'){cam.position.set(-.4,2.0,13.5);cam.lookAt(-.4,1.6,0);}else{cam.position.set(-9.6,5.6,13.6);cam.lookAt(-.6,1.65,0);}}else if(kind==='side'){cam.position.set(-1.1,1.4,15);cam.lookAt(-1.1,1.1,0);}else{cam.position.set(-8.2,4.4,11.6);cam.lookAt(-1.0,1.0,0);}
@@ -10052,7 +10054,7 @@ function hrsLive(el){if(typeof THREE==='undefined')return false;const w=el.clien
   cv.addEventListener('pointermove',e=>{if(!drag||cv._pz)return;cv._sp=cv._lx==null?0:-(e.clientX-cv._lx)*.01;cv._lx=e.clientX;yaw=drag.yaw-(e.clientX-drag.x)*.01;pitch=Math.max(.02,Math.min(1.1,drag.pitch+(e.clientY-drag.y)*.006));});cv.addEventListener('pointerup',()=>{drag=null;cv._lx=null;});const D0=dist;cv.addEventListener('wheel',e=>{dist=Math.max(D0*.4,Math.min(D0*1.6,dist*(1+Math.sign(e.deltaY)*.08)));auto=false;e.preventDefault();},{passive:false});pinchZoom(cv,()=>dist,v=>{dist=Math.max(D0*.3,Math.min(D0*1.6,v));auto=false;drag=null;},vPan(cv,cam,w,h));cv.addEventListener('dblclick',()=>{dist=D0;cv._ox=cv._oy=0;cam.clearViewOffset();});
   const loop=now=>{if(!cv.isConnected||tok!==liveTok){S.sc.traverse(x=>{if(x.geometry)x.geometry.dispose();});return;}if(!cv.offsetParent||document.hidden){last=now;setTimeout(()=>requestAnimationFrame(loop),250);return;}if(now-last<(PWR.saving?120:31)){requestAnimationFrame(loop);return;}const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;if(!auto&&!drag&&Math.abs(cv._sp||0)>1e-4){yaw+=cv._sp;cv._sp*=.9;}if(auto)yaw+=dt*.2;place();S.tick(t,'gallop');ren.render(S.sc,cam);requestAnimationFrame(loop);};requestAnimationFrame(loop);return true;}
 // live, rotatable view mounted into an element (wardrobe stage); stops when the element leaves the page
-function shipLive(el){if(typeof THREE==='undefined')return false;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'ship3');
+function shipLive(el){if(!isJP){ttLive(el,'assets/item/turtle_',13,'ship3');return true;}if(typeof THREE==='undefined')return false;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'ship3');
   const S=s3Scene({}),cam=new THREE.PerspectiveCamera(30,w/h,.1,100),LY=isJP?1.7:1.1;let yaw=-.55,pitch=.32,dist=isJP?16:13,auto=true,drag=null,t0=performance.now(),last=t0;
   const place=()=>{cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist-.3,Math.sin(pitch)*dist+LY,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(-.3,LY,0);};
   const cv=el;cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};auto=false;cv.setPointerCapture(e.pointerId);});
@@ -17314,7 +17316,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=480;
+const GVER=481;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
