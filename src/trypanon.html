@@ -344,7 +344,7 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:0;
 .lp .hoff{display:block;font-size:10px;color:#9fd6ff;font-weight:700;line-height:1.2}.hoffm{display:block;margin-top:4px;color:#9fd6ff}.hoffm small{color:#8fb3c4;font-size:11.5px}.hoffm b{color:#cfeaff}
 .wopt.wship{grid-column:1/-1}.wopt.wship svg,.wopt.wship img{width:100%;height:auto;max-height:170px;object-fit:contain}.wopt.wship img{border-radius:12px;background:radial-gradient(ellipse at 50% 78%,#3a9be8 0%,#1d69b8 45%,#0f3e74 100%)}
 .wshipcyc{grid-column:1/-1;display:grid;gap:6px;font-size:12px;color:var(--mute);padding:2px 2px 4px}.wshipcyc>span{font-weight:700;color:var(--fg)}.wshipcyc .segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.wshipcyc .segs button{padding:7px 0;font-size:12px}.wshipcyc small{font-size:11.5px}
-#wStage .s3wrap{width:100%;height:100%;min-height:200px}#wStage .hrsrun{grid-area:1/1;display:grid;pointer-events:none}#wStage .ttimg{display:block;width:100%;height:100%;max-height:280px;object-fit:contain;cursor:grab;touch-action:pan-y;user-select:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}#wStage .s3wrap canvas{display:block;width:100%!important;height:100%!important;cursor:grab}#wStage{position:relative}#wStage .s3hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:#cfe3ec;background:rgba(0,0,0,.4);border-radius:999px;padding:3px 9px;pointer-events:none}
+#wStage .s3wrap{width:100%;height:100%;min-height:200px}#wStage .ttcv{display:block;width:100%;height:100%;max-height:280px;object-fit:contain;cursor:grab;touch-action:pan-y;user-select:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}#wStage .ttimg{display:block;width:100%;height:100%;max-height:280px;object-fit:contain;cursor:grab;touch-action:pan-y;user-select:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}#wStage .s3wrap canvas{display:block;width:100%!important;height:100%!important;cursor:grab}#wStage{position:relative}#wStage .s3hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:#cfe3ec;background:rgba(0,0,0,.4);border-radius:999px;padding:3px 9px;pointer-events:none}
 .wtab{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line);font-size:13px;white-space:nowrap;color:var(--mute)}
 .wtab[aria-selected="true"]{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:600}
 .wopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -743,7 +743,7 @@ nav.tabs button{font-size:12px}
 @keyframes jangMeteorB{0%{opacity:0;transform:translate(160px,-115px)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-190px,137px)}}
 .jstar{animation:jStar 1.6s ease-in-out infinite alternate}@keyframes jStar{to{opacity:.15}}
 .yiev.jy .supit.hc3{width:min(50vw,230px);left:-2%;bottom:8%;filter:drop-shadow(0 0 18px rgba(255,210,116,.6)) drop-shadow(0 0 40px rgba(120,200,255,.35))}
-.yiev .hc3 .ttimg{display:block;width:100%;height:auto}
+.yiev .hc3 .ttcv{display:block;width:100%;height:auto}
 @keyframes jangMeteor{
   0%{opacity:0;transform:translate(115px,-83px)}
   20%,49%{opacity:1}
@@ -1279,7 +1279,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v487 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v488 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -7774,14 +7774,26 @@ const ITEMSVG={
 // 이순신 쌍룡검 (장검 2자루) / 김유신 환두대도 — viewBox 0 0 400 150
 /* v480 쌍 장검: Tripo 3D 모델을 앞쪽 ±36°로 13장 찍은 그림(assets/item/yisw_00~12) · 옷장 진열장은 끌면 돌아가는 회전 그림 */
 const ttPad=i=>String(i).padStart(2,'0');
-function ttLive(el,base,n,cls,loop,ms){if(!el)return;const mid=loop?0:(n-1)/2|0;el.classList.add(cls||'ys3');
-  /* v482 회전 지연 수정: 그림 n장을 한 칸에 겹쳐 두고 보이기만 바꿈(src를 바꾸면 매번 다시 풀어서 끊김) */
-  el.style.display='grid';el.innerHTML=Array.from({length:n},(_,i)=>`<img class="ttimg" alt="" draggable="false" decoding="sync" src="${base}${ttPad(i)}.webp" style="grid-area:1/1;visibility:${i===mid?'visible':'hidden'}">`).join('');
-  const ims=[...el.children];let f=mid,cur=mid,dir=1,drag=null,last=0,idle=0;const show=()=>{const k=loop?((Math.round(f)%n)+n)%n:Math.round(f);if(k===cur)return;ims[cur].style.visibility='hidden';ims[k].style.visibility='visible';cur=k;};
-  el.addEventListener('pointerdown',e=>{drag={x:e.clientX,f};idle=performance.now();try{el.setPointerCapture(e.pointerId);}catch(_){}});
-  el.addEventListener('pointermove',e=>{if(!drag)return;f=drag.f-(e.clientX-drag.x)/12;if(!loop)f=Math.max(0,Math.min(n-1,f));show();});
-  const up=()=>{drag=null;idle=performance.now();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  const tick=t=>{if(!el.isConnected)return;requestAnimationFrame(tick);if(drag||t-idle<2000||t-last<(ms||85))return;last=t;f+=dir;if(!loop&&(f>=n-1||f<=0)){dir=-dir;f=Math.max(0,Math.min(n-1,f));}show();};requestAnimationFrame(tick);}
+/* v488 회전 그림을 캔버스 한 장에 그림: 그림을 미리 풀어 두고(decode) 한 장만 다시 그려서 끊김·잔상 없앰.
+   idle = 가만히 있을 때 보여 줄 다른 묶음(군마 제자리 달리기) */
+const TTIMG={};function ttImg(src){let i=TTIMG[src];if(!i){i=new Image();i.decoding='async';i.src=src;TTIMG[src]=i;if(i.decode)i.decode().catch(()=>{});}return i;}
+function ttLive(el,base,n,cls,loop,ms,idle){if(!el)return;const mid=loop?0:(n-1)/2|0;el.classList.add(cls||'ys3');
+  el.innerHTML='<canvas class="ttcv"></canvas>';const cv=el.firstChild,cx=cv.getContext('2d');
+  const A=Array.from({length:n},(_,i)=>ttImg(`${base}${ttPad(i)}.webp`)),B=idle?Array.from({length:idle.n},(_,i)=>ttImg(`${idle.base}${i}.webp`)):null;
+  let f=mid,dir=1,drag=null,last=0,lastI=0,bi=0,idleT=performance.now()-(idle?5000:0),shown=null;
+  const ok=im=>im.complete&&im.naturalWidth>0;
+  const draw=im=>{if(!ok(im)||im===shown)return;const r=A.find(ok)||im;if(cv.width!==r.naturalWidth||cv.height!==r.naturalHeight){cv.width=r.naturalWidth;cv.height=r.naturalHeight;}
+    const s=Math.min(cv.width/im.naturalWidth,cv.height/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(im,(cv.width-w)/2,cv.height-h,w,h);shown=im;};
+  const cur=()=>A[loop?((Math.round(f)%n)+n)%n:Math.max(0,Math.min(n-1,Math.round(f)))];
+  el.addEventListener('pointerdown',e=>{drag={x:e.clientX,f};idleT=performance.now();try{el.setPointerCapture(e.pointerId);}catch(_){}});
+  el.addEventListener('pointermove',e=>{if(!drag)return;f=drag.f-(e.clientX-drag.x)/12;if(!loop)f=Math.max(0,Math.min(n-1,f));draw(cur());});
+  const up=()=>{drag=null;idleT=performance.now();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  const tick=t=>{if(!el.isConnected)return;requestAnimationFrame(tick);
+    if(drag){draw(cur());return;}
+    if(t-idleT<1800){draw(cur());return;}
+    if(B){if(t-lastI>=idle.ms){lastI=t;bi=(bi+1)%B.length;}const im=B[bi];if(ok(im))draw(im);else draw(cur());return;}
+    if(t-last>=(ms||85)){last=t;f+=dir;if(!loop&&(f>=n-1||f<=0)){dir=-dir;f=Math.max(0,Math.min(n-1,f));}}draw(cur());};
+  requestAnimationFrame(tick);}
 function swordSVG(kind,id='s',anim=true){
   if(kind==='kim')return `<image href="assets/item/kimsw_06.webp" x="-6" y="-12" width="412" height="174" preserveAspectRatio="xMidYMid meet"/>`;
   if(kind==='yi')return `<image href="assets/item/yisw_06.webp" x="-6" y="-12" width="412" height="174" preserveAspectRatio="xMidYMid meet"/>`;
@@ -10075,10 +10087,6 @@ function bzShot(kind='q',w=400,h=400,fr=-1){const key='bz'+kind+w+'x'+h+'f'+fr;i
   if(kind==='side'){ob.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='CircleGeometry')o.visible=false;});cam.position.set(-.6,1.4,9.4);cam.lookAt(-.6,1.3,0);}else{cam.position.set(-6.4,3.2,8.6);cam.lookAt(-.6,1.15,0);}
   s3Ren.setClearColor(0,0);s3Ren.render(sc,cam);HSHOT[key]=s3Ren.domElement.toDataURL();sc.traverse(x=>{if(x.geometry)x.geometry.dispose();});}catch(e){HSHOT[key]=null;}return HSHOT[key];}
 /* v483 신라 군마: Tripo 3D 모델 그림 · 달리는 장면은 김유신이 탄 모델(kimride) */
-/* v485 옷장 군마: 가만히 두면 제자리 달리기(8장), 끌면 돌려 보기 그림으로 */
-function hrsRunOver(el){const R=document.createElement('div');R.className='hrsrun';R.innerHTML=[0,1,2,3,4,5,6,7].map(i=>`<img class="ttimg" alt="" draggable="false" src="assets/item/horse_run${i}.webp" style="grid-area:1/1;visibility:${i?'hidden':'visible'}">`).join('');el.appendChild(R);
-  const ims=[...R.children];let k=0,last=0,idle=performance.now()-5000;el.addEventListener('pointerdown',()=>{idle=performance.now();R.style.visibility='hidden';});el.addEventListener('pointerup',()=>{idle=performance.now();});el.addEventListener('pointercancel',()=>{idle=performance.now();});
-  const tick=t=>{if(!el.isConnected)return;requestAnimationFrame(tick);const on=t-idle>1800;if(on!==(R.style.visibility!=='hidden')){R.style.visibility=on?'':'hidden';[...el.children].forEach(c=>{if(c!==R&&c.classList.contains('ttimg'))c.style.opacity=on?'0':'';});}if(!on||t-last<95)return;last=t;ims[k].style.visibility='hidden';k=(k+1)%8;ims[k].style.visibility='visible';};requestAnimationFrame(tick);}
 function hrsShot(kind='q',w=480,h=360,fr=-1){if(kind==='q')return 'assets/item/horse_06.webp';if(kind==='side')return `assets/item/horse_side${fr<0?0:fr%8}.webp`; /* v485 걷기 동작 8장(빠르게 돌려 달리기) */if(kind==='ride'||kind==='rear')return kimT()>=2?'assets/hero/kimride3.webp':'assets/hero/kimride.webp';const key=kind+w+'x'+h+'f'+fr;if(HSHOT[key]!==undefined||typeof THREE==='undefined')return HSHOT[key]||null;try{
   if(!s3Ren){s3Ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});s3Ren.setPixelRatio(1);}s3Ren.setSize(w,h,false);
   const S=hrsScene(),U=S.h.userData;if(kind==='rear')U.rear(Math.max(0,fr)/6);else if(fr>=0)U.gallop(fr/6/1.6);else U.idle(0);
@@ -10093,7 +10101,7 @@ function hrsShot(kind='q',w=480,h=360,fr=-1){if(kind==='q')return 'assets/item/h
 let liveR=null,liveTok=0;
 function liveMount(el,w,h,cls){if(!liveR||liveR.getContext().isContextLost()){liveR=new THREE.WebGLRenderer({antialias:true,alpha:true});}
   liveR.setPixelRatio(Math.min(1.5,devicePixelRatio||1));liveR.setSize(w,h);liveR.setClearColor(0,0);liveR.domElement.className=cls;liveR.domElement.style.pointerEvents='none';el.appendChild(liveR.domElement);return {ren:liveR,tok:++liveTok};}
-function hrsLive(el){ttLive(el,'assets/item/horse_',13,'hrs3');hrsRunOver(el);return true;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'ship3 hrs3');
+function hrsLive(el){ttLive(el,'assets/item/horse_',13,'hrs3',false,85,{base:'assets/item/horse_run',n:8,ms:95});return true;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'ship3 hrs3');
   const S=hrsScene(),cam=new THREE.PerspectiveCamera(30,w/h,.1,100);let yaw=-.7,pitch=.2,dist=11,auto=true,drag=null,t0=performance.now(),last=t0;
   const place=()=>{cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist-.2,Math.sin(pitch)*dist+1.1,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(-.2,1.1,0);};
   const cv=el;cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};auto=false;cv.setPointerCapture(e.pointerId);});
@@ -17362,7 +17370,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=487;
+const GVER=488;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18270,6 +18278,8 @@ setTimeout(function warmTravel(){
   if(exp||titleOn||document.hidden||!$('#ward').hidden){setTimeout(warmTravel,2000);return;}
   const idle=window.requestIdleCallback||(fn=>setTimeout(fn,60));
   idle(()=>{try{shipShot('q',640,380,{sea:false});hrsShot('q',480,360);}catch(e){}},{timeout:3000});
+/* v488 한국 영웅·소장품 3D 그림을 미리 풀어 둠(옷장에서 고를 때 깜빡임·잔상 줄이기) */
+if(!isJP&&!isCN)idle(()=>{try{['yi1','yi2','yi3','kim1','kim2','kim3','jys1','jys2','jys3','kimride','kimride3'].forEach(k=>ttImg(`assets/hero/${k}.webp${/^yi/.test(k)?'?v=482':/^jys/.test(k)?'?v=484':/^kim\d/.test(k)?'?v=482':''}`));['yisw_06','kimsw_06','turtle_06','turtle_side','horse_06','honc_00'].forEach(k=>ttImg(`assets/item/${k}.webp`));}catch(e){}},{timeout:6000});
 },5000);
 let lastF=0;function loop(t){pwrCheck();const minMs=PWR.saving?250:0;if(minMs&&t-lastF<minMs-4){requestAnimationFrame(loop);return;}lastF=t;try{frame(t);}catch(err){console.error(err);}requestAnimationFrame(loop);}
 let hidAt=0;
