@@ -2964,3 +2964,38 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 📡 먼저 탐사선을 보내 결과를 봐야 시추할 수 있어요	📡 Send a survey ship and see the result before drilling	📡 先に探査船を送って結果を見ないと掘削できない
 탐사 끝나면 가능	After the survey	探査後に可能
 먼저 탐사 필요	Survey first	先に探査が必要
+🛢 유전	🛢 Fields	🛢 油田
+🏭 정유	🏭 Refinery	🏭 精製
+휘발유	Gasoline	ガソリン
+경유	Diesel	軽油
+나프타	Naphtha	ナフサ
+아스팔트	Asphalt	アスファルト
+정유소	Refinery	製油所
+🏭 정유소 Lv.{}	🏭 Refinery Lv.{}	🏭 製油所 Lv.{}
+10배럴 정제	Refine 10 bbl	10バレル精製
+전부 정제 ({}번)	Refine all ({}x)	全部精製（{}回）
+보유 원유 {} · 정제 중 <b>{}번</b> 남음 · 다음 {}초	Crude {} · <b>{}</b> batches left · next {}s	保有原油 {} · 精製残り<b>{}回</b> · 次 {}秒
+쉬는 중	Idle	休止中
+휘발유 → 본공 부스터	Gasoline → Main Bore booster	ガソリン → 本坑ブースター
+경유 → 원정 연료	Diesel → Expedition fuel	軽油 → 遠征燃料
+나프타 → 플라스틱 부품	Naphtha → plastic parts	ナフサ → プラスチック部品
+🔧 강화 탭에서 시추 장비 강화 재료로 써요	Used as material in the 🔧 Upgrade tab	🔧強化タブで掘削装備の強化素材に使う
+아스팔트 → 도로 포장	Asphalt → road paving	アスファルト → 道路舗装
+🚇 터널 브레이커 예산 +{}	🚇 Tunnel Breaker budget +{}	🚇 トンネルブレイカー予算 +{}
+강화로	To upgrades	強化へ
+켜짐 · {}분	On · {} min	オン · {}分
+꺼짐	Off	オフ
+📈 국제 유가	📈 Oil price	📈 国際原油価格
+1시간마다 바뀌어요 · 비쌀 때 🛢 유전 탭에서 원유를 팔면 이득 · 지금 1배럴 {}	Changes hourly · sell crude in 🛢 Fields when it's high · now {} per bbl	1時間ごとに変動 · 高い時に🛢油田タブで売るとお得 · 今1バレル{}
+정제 한 번 {}초	{}s per refine	精製1回{}秒
+강화는 세 나라가 같이 써요. 돈은 지금 나라의 돈으로 내요. Lv.1부터는 🧪 나프타(정유소)도 필요해요 · 보유 🧪 {}	Upgrades are shared by all three countries and paid with this country's money. From Lv.1 they also need 🧪 naphtha (refinery) · have 🧪 {}	強化は3か国共通・今の国のお金で払う。Lv.1からは🧪ナフサ（製油所）も必要 · 保有🧪{}
+📈 지금 원유 값 ×{} · 🏭 정유 탭에서 휘발유·경유·나프타·아스팔트로 바꿀 수 있어요	📈 Crude price now ×{} · turn it into gasoline, diesel, naphtha and asphalt in 🏭 Refinery	📈 今の原油価格 ×{} · 🏭精製タブでガソリン・軽油・ナフサ・アスファルトに変えられる
+🛢 원유가 모자라요 · 10배럴에 1번 정제	🛢 Not enough crude · 10 bbl per refine	🛢 原油が足りない · 10バレルで1回精製
+🏭 정제 {}번 시작 · 한 번에 {}초	🏭 Started {} refines · {}s each	🏭 精製{}回開始 · 1回{}秒
+부스터는 60분까지만 쌓을 수 있어요	Boosters stack up to 60 minutes	ブースターは60分まで
+⛽ 본공 굴착 ×{} · {}분 남음	⛽ Main Bore drilling ×{} · {} min left	⛽ 本坑掘削 ×{} · 残り{}分
+🚚 원정 굴착 ×{} · {}분 남음	🚚 Expedition drilling ×{} · {} min left	🚚 遠征掘削 ×{} · 残り{}分
+⬛ 아스팔트가 모자라요 · 10개 필요	⬛ Not enough asphalt · need 10	⬛ アスファルトが足りない · 10個必要
+⬛ 아스팔트 10 → 🚇 터널 예산 +{}	⬛ Asphalt 10 → 🚇 tunnel budget +{}	⬛ アスファルト10 → 🚇 トンネル予算 +{}
+터널 브레이커를 한 번 열어 주세요	Open Tunnel Breaker once first	トンネルブレイカーを一度開いてね
+🧪 나프타가 모자라요 · {}개 필요(정유소에서 만들어요)	🧪 Not enough naphtha · need {} (make it at the refinery)	🧪 ナフサが足りない · {}個必要（製油所で作る）
