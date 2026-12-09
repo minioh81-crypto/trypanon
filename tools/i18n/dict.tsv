@@ -2864,3 +2864,93 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 화면을 누르면 넘어가요	Tap the screen to skip	画面をタップでスキップ
 끝없이 내려가며 몇 층까지 가나 도전	Dig endlessly · how deep can you go?	どこまで深く掘れるか挑戦
 🏆 최고 {}층	🏆 Best: layer {}	🏆 最高 {}層
+해양 유전 탐사	Offshore Oil Hunt	海洋油田探査
+🛢️ 해양 유전 탐사	🛢️ Offshore Oil Hunt	🛢️ 海洋油田探査
+바다에서 숨은 유전을 찾아 시추	Find hidden oil fields at sea and drill	海で隠れた油田を探して掘削
+동해	East Sea	東海
+서해	Yellow Sea	黄海
+남해	South Sea	南海
+태평양	Pacific	太平洋
+인도양	Indian Ocean	インド洋
+대서양	Atlantic	大西洋
+바다	Sea	海
+퇴적층	Sediment	堆積層
+암염층	Salt layer	岩塩層
+저류층	Reservoir	貯留層
+유력	Promising	有望
+가능성	Possible	可能性
+희박	Unlikely	薄い
+🌊 탐사	🌊 Survey	🌊 探査
+⛽ 시추	⛽ Drill	⛽ 掘削
+🛢 내 유전	🛢 My fields	🛢 マイ油田
+🔧 강화	🔧 Upgrade	🔧 強化
+← 나가기	← Exit	← 出る
+미탐사	Unsurveyed	未探査
+🛢 내 유전	🛢 My field	🛢 マイ油田
+🕳 마른 구멍	🕳 Dry hole	🕳 空井戸
+⛽ 시추 중	⛽ Drilling	⛽ 掘削中
+📡 탐사 중… {}초	📡 Surveying… {}s	📡 探査中… {}秒
+🔥 유력	🔥 Promising	🔥 有望
+🌤 가능성	🌤 Possible	🌤 可能性
+🧊 희박	🧊 Unlikely	🧊 薄い
+🕳 마름	🕳 Dry	🕳 空
+🛢 유전	🛢 Field	🛢 油田
+📡 탐사선 보내기	📡 Send survey ship	📡 探査船を送る
+⛽ 시추선 세우기	⛽ Set up drill rig	⛽ 掘削船を立てる
+이미 탐사함	Already surveyed	探査済み
+남은 {}/{}회 · {}초	{}/{} left · {}s	残り{}/{}回 · {}秒
+다른 곳 시추 중	Drilling elsewhere	他で掘削中
+🌊 {} · 깊이 {}m	🌊 {} · depth {}m	🌊 {} · 深さ{}m
+📡 탐사선 {}/{}	📡 Survey ships {}/{}	📡 探査船 {}/{}
+🛢 유전 {} · 숨은 유전 2~3곳	🛢 Fields {} · 2–3 hidden	🛢 油田 {} · 隠れ油田2〜3か所
+다른 바다(서해·남해·태평양·인도양·대서양)는 다음 업데이트에서 열려요	Other seas (Yellow Sea, South Sea, Pacific, Indian, Atlantic) open in a later update	他の海（黄海・南海・太平洋・インド洋・大西洋）は次のアップデートで開放
+구획을 눌러 고르세요. 📡 탐사선을 보내면 <b>🔥 유력 · 🌤 가능성 · 🧊 희박</b>으로 알려 줘요. 힌트일 뿐이라 <b>끝까지 시추해야</b> 기름이 있는지 알 수 있어요.	Tap a block to choose it. A 📡 survey ship reports <b>🔥 promising · 🌤 possible · 🧊 unlikely</b>. It's only a hint — you only know if there's oil <b>after drilling all the way</b>.	区画をタップして選んでね。📡探査船を送ると<b>🔥有望・🌤可能性・🧊薄い</b>で教えてくれる。ヒントにすぎず、<b>最後まで掘らないと</b>油があるか分からない。
+⛽ 시추 화면으로	⛽ To drilling	⛽ 掘削画面へ
+🌊 탐사하러 가기	🌊 Go survey	🌊 探査しに行く
+⛏ 저절로 파 내려가요(초당 {}m). <b>플랫폼을 톡톡 누르면</b> 한 번에 {}m 더! 단단한 암염층은 느려요 · 🔧 드릴 비트를 강화하면 빨라져요. 끝까지 파야 결과를 알 수 있어요.	⛏ Drills by itself ({} m/s). <b>Tap the platform</b> for {} m more! The hard salt layer is slow · upgrade the 🔧 drill bit to go faster. You only know the result at the bottom.	⛏ 自動で掘り進む（毎秒{}m）。<b>プラットフォームをタップ</b>で一回{}m追加! 硬い岩塩層は遅い · 🔧ドリルビット強化で速くなる。最後まで掘らないと結果は分からない。
+🛢 원유 발견!	🛢 Oil found!	🛢 原油発見!
+🎉 {} {}에서 원유를 찾았어요!	🎉 Found oil at {} {}!	🎉 {} {}で原油を発見!
+유전 이름을 지어 주세요. 이제 시간마다 원유가 저절로 나와요.	Name your oil field. Crude now flows every hour on its own.	油田に名前を付けてね。これから毎時間原油が自然に出るよ。
+저장	Save	保存
+🛢 내 유전 보러 가기	🛢 See my field	🛢 マイ油田を見る
+🕳 기름이 없었어요. 시추선 값의 절반은 돌려받았어요. 남은 구획에서 다시 도전해요!	🕳 No oil. Half the rig cost was refunded. Try another block!	🕳 油はなかった。掘削船代の半分は返ってきた。残りの区画で再挑戦!
+🌊 다른 구획 탐사	🌊 Survey another block	🌊 別の区画を探査
+🛢 보유 원유 {}배럴	🛢 Crude on hand: {} bbl	🛢 保有原油 {}バレル
+1배럴 {} · 지금까지 {}배럴 생산	{} per bbl · {} bbl produced so far	1バレル{} · これまで{}バレル生産
+📦 탱크에서 받기 (+{})	📦 Collect from tanks (+{})	📦 タンクから受け取る (+{})
+💰 원유 팔기	💰 Sell crude	💰 原油を売る
+🏭 정유소(휘발유·경유·나프타·아스팔트)는 다음 업데이트에서 열려요	🏭 The refinery (gasoline, diesel, naphtha, asphalt) opens in a later update	🏭 製油所（ガソリン・軽油・ナフサ・アスファルト）は次のアップデートで開放
+✏️ 이름	✏️ Name	✏️ 名前
+생산	Output	生産
+탱크	Tank	タンク
+{} / 시간	{} / hr	{} / 時間
+탱크가 가득 차서 멈췄어요 · 받아 주세요!	Tank full — production stopped · collect it!	タンクが満杯で停止中 · 受け取って!
+아직 유전이 없어요. 🌊 탐사에서 기름을 찾아 보세요!	No oil fields yet. Find oil in 🌊 Survey!	まだ油田がない。🌊探査で油を探そう!
+드릴 비트	Drill bit	ドリルビット
+펌프	Pump	ポンプ
+저장 탱크	Storage tank	貯蔵タンク
+시추 속도 초당 {}m · 톡톡 {}m	Drill speed {} m/s · tap {} m	掘削速度 毎秒{}m · タップ{}m
+유전마다 시간당 {}배럴	{} bbl/hr per field	油田ごとに毎時{}バレル
+유전마다 {}배럴까지 모아 둠	Stores up to {} bbl per field	油田ごとに{}バレルまで貯める
+강화는 세 나라가 같이 써요. 돈은 지금 나라의 돈으로 내요.	Upgrades are shared by all three countries. You pay with the current country's money.	強化は3か国共通。お金は今の国のお金で払う。
+시추 중인 곳이 없어요. 🌊 탐사 탭에서 구획을 고르고 <b>⛽ 시추선 세우기</b>를 눌러요.	Nothing is being drilled. Pick a block in 🌊 Survey and tap <b>⛽ Set up drill rig</b>.	掘削中の場所はない。🌊探査タブで区画を選び<b>⛽掘削船を立てる</b>を押してね。
+📡 {} 탐사 결과: {} {}	📡 {} survey result: {} {}	📡 {} 探査結果: {} {}
+🛢️ 원유 발견! 유전 이름을 지어 주세요	🛢️ Oil found! Name your field	🛢️ 原油発見! 油田に名前を付けて
+🛢️ 해양 유전 탐사: 원유를 찾았어요!	🛢️ Offshore Oil Hunt: oil found!	🛢️ 海洋油田探査: 原油発見!
+🕳 마른 구멍… 기름이 없었어요 · 시추선 값 절반 {} 돌려받음	🕳 Dry hole… no oil · half the rig cost ({}) refunded	🕳 空井戸… 油なし · 掘削船代の半分{}を返金
+오늘 탐사선을 다 썼어요 · 내일 다시 6회	Out of survey ships today · 6 more tomorrow	今日の探査船は使い切った · 明日また6回
+탐사선이 이미 나가 있어요	A survey ship is already out	探査船はもう出ている
+이미 다른 곳을 시추 중이에요	Already drilling somewhere else	すでに別の場所を掘削中
+돈이 모자라요 · 시추선 {}	Not enough money · rig costs {}	お金が足りない · 掘削船 {}
+돈이 모자라요 · {}	Not enough money · {}	お金が足りない · {}
+탱크가 비어 있어요	The tanks are empty	タンクは空っぽ
+🛢 원유 {}배럴을 받았어요	🛢 Collected {} bbl of crude	🛢 原油{}バレルを受け取った
+팔 원유가 없어요	No crude to sell	売る原油がない
+💰 원유 {}배럴 → {}	💰 {} bbl of crude → {}	💰 原油{}バレル → {}
+⏳ 자리를 비운 {}분 동안 유전 탱크가 찼어요	⏳ Your tanks filled up during the {} min you were away	⏳ 離れていた{}分の間に油田タンクがたまった
+? 기름이 있을까 ?	? Is there oil ?	? 油はあるかな ?
+지금 {} · 남은 약 {}분	now {} · about {} min left	今 {} · 残り約{}分
+{}호 유전	Field No. {}	{}号油田
+강릉	Gangneung	江陵
+포항	Pohang	浦項
+입장하기	Enter	入場する
