@@ -700,6 +700,24 @@ nav.tabs button{font-size:12px}
 .yiev{position:fixed;inset:0;z-index:58;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,196,90,.42),rgba(40,8,6,.62) 72%)}
 .yiev[hidden]{display:none}#rotNote{display:none}
 @media (orientation:landscape) and (max-height:520px) and (pointer:coarse){#rotNote{display:flex;position:fixed;inset:0;z-index:999;background:#07090a;align-items:center;justify-content:center;text-align:center;color:#eaf1f3}#rotNote>div{display:grid;gap:8px;justify-items:center}#rotNote b{font-size:18px}#rotNote span{font-size:13px;color:#9fb0b6}}#eArt{position:relative}#eArt .eship{position:absolute;right:4%;bottom:14%;width:46%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));pointer-events:none}#eArt .ehrs{width:34%;right:2%;bottom:6%}.yiship{position:absolute;bottom:4%;left:0;width:min(62vw,300px);height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:yiShip 5.4s linear both;pointer-events:none}
+.yiev .yifleet{position:absolute;bottom:7%;left:0;width:min(104vw,520px);z-index:1;pointer-events:none;animation:yiFleet 8s linear both}
+@keyframes yiFleet{0%{transform:translateX(100vw) scale(.9)}22%{transform:translateX(8%) scale(1)}78%{transform:translateX(-22%) scale(1.04)}100%{transform:translateX(-105%) scale(1.06)}}@media (min-width:561px){@keyframes yiFleet{0%{transform:translateX(560px) scale(.9)}22%{transform:translateX(8%) scale(1)}78%{transform:translateX(-22%) scale(1.04)}100%{transform:translateX(-105%) scale(1.06)}}}
+.yiev .yiship3{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6));transform-origin:50% 85%;animation:yiRoll 2.4s ease-in-out infinite}
+@keyframes yiRoll{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-7px) rotate(1.6deg)}}
+.yiev .yiboom{position:absolute;top:66%;width:20%;aspect-ratio:1;margin-left:-10%;border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffc24a 22%,rgba(255,96,24,.75) 40%,rgba(150,150,150,.55) 58%,transparent 72%);opacity:0;animation:yiBoom 2.6s ease-out infinite}
+@keyframes yiBoom{0%{opacity:0;transform:scale(.15)}6%{opacity:1;transform:scale(1)}30%{opacity:.55;transform:scale(1.7) translateY(20%)}55%,100%{opacity:0;transform:scale(2.3) translateY(40%)}}
+.yiev .yispray{position:absolute;left:-8%;bottom:2%;width:30%;height:34%;border-radius:50%;background:radial-gradient(ellipse at 65% 70%,rgba(255,255,255,.95),rgba(220,240,255,.5) 35%,transparent 62%);animation:yiSpray .45s ease-in-out infinite alternate}
+@keyframes yiSpray{to{transform:scale(1.2,1.35) translateY(-8%);opacity:.75}}
+.yiev .yiwake{position:absolute;right:-42%;bottom:3%;width:62%;height:18%;border-radius:50%;background:radial-gradient(ellipse at 15% 50%,rgba(255,255,255,.85),rgba(255,255,255,.25) 45%,transparent 70%)}
+.yiev .yisea{position:absolute;left:0;right:0;bottom:0;height:20%;pointer-events:none;background:linear-gradient(180deg,rgba(30,110,180,0),rgba(18,80,150,.8) 40%,#0a3466);z-index:0;overflow:hidden}
+.yiev .yisea.front{height:9%;z-index:2;background:none}
+.yiev .yiwave{position:absolute;left:0;top:-2px;width:200%;height:30px;fill:rgba(60,150,220,.85);animation:yiWave 3s linear infinite}.yiev .yiwave.f{top:auto;bottom:0;height:100%;fill:rgba(16,70,140,.9);animation-duration:2.2s;animation-direction:reverse}
+@keyframes yiWave{to{transform:translateX(-50%)}}
+.yiev .yiflash{position:absolute;inset:0;pointer-events:none;background:rgba(255,220,150,.0);animation:yiFlash 2.6s .5s ease-out 3;z-index:3}
+@keyframes yiFlash{0%,100%{background:rgba(255,220,150,0)}3%{background:rgba(255,220,150,.28)}12%{background:rgba(255,220,150,0)}}
+.yiev.go.fleet{animation:yiIn .4s ease both,yiShake .35s .55s 4}@keyframes yiShake{25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
+.yiev.go.fleet.out{animation:yiOut .6s ease forwards}
+.yiev.fleet .yifig,.yiev.fleet .yitxt{position:relative;z-index:4}
 @keyframes yiShip{0%{transform:translateX(110vw)}100%{transform:translateX(-80%)}}@media (min-width:561px){@keyframes yiShip{0%{transform:translateX(560px)}100%{transform:translateX(-80%)}}}.yiev.go{animation:yiIn .4s ease both}.yiev.out{animation:yiOut .6s ease forwards}
 @keyframes yiIn{from{opacity:0}to{opacity:1}}@keyframes yiOut{to{opacity:0;visibility:hidden}}
 .yirays{position:absolute;width:170vmax;height:170vmax;left:50%;top:42%;transform:translate(-50%,-50%);background:repeating-conic-gradient(rgba(255,222,150,.26) 0 5deg,transparent 5deg 16deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 42%);mask:radial-gradient(circle,#000 8%,transparent 42%);animation:yiSpin 14s linear infinite}
@@ -740,6 +758,11 @@ nav.tabs button{font-size:12px}
 .yiev.jy .honcheon-rotor{animation-duration:3.8s}
 .jang-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .jang-meteor{opacity:0;animation:jangMeteor 1.3s var(--meteor-delay) linear both}
+.jang-meteor.big{animation:jangMeteorB 1.6s var(--meteor-delay) cubic-bezier(.4,.1,.7,1) infinite;filter:drop-shadow(0 0 6px rgba(200,240,255,.8))}
+@keyframes jangMeteorB{0%{opacity:0;transform:translate(160px,-115px)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-190px,137px)}}
+.jstar{animation:jStar 1.6s ease-in-out infinite alternate}@keyframes jStar{to{opacity:.15}}
+.yiev.jy .supit.hc3{width:min(50vw,230px);left:-2%;bottom:8%;filter:drop-shadow(0 0 18px rgba(255,210,116,.6)) drop-shadow(0 0 40px rgba(120,200,255,.35))}
+.yiev .hc3 .ttimg{display:block;width:100%;height:auto}
 @keyframes jangMeteor{
   0%{opacity:0;transform:translate(115px,-83px)}
   20%,49%{opacity:1}
@@ -751,7 +774,7 @@ nav.tabs button{font-size:12px}
 .yiev.kim .yirays{background:repeating-conic-gradient(rgba(220,230,255,.28) 0 5deg,transparent 5deg 16deg)}.yiev.kim.k2 .yirays{background:repeating-conic-gradient(rgba(255,222,150,.3) 0 5deg,transparent 5deg 16deg)}
 .yiev.kim .yitxt b{color:#f4f6ff;text-shadow:0 0 14px #4a6ae8,0 3px 0 #101a50}.yiev.kim.k2 .yitxt b{color:#ffe6a0;text-shadow:0 0 14px #e8b23a,0 3px 0 #3a2400}.yiev.kim .yitxt span{text-shadow:0 2px 6px #000,0 0 10px #3a5ae8}
 .kimmount{position:relative;width:min(84vw,360px,52vh);animation:yiRise .9s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}.kimmount img{display:block;width:100%;height:auto}.kimmount svg{position:absolute}
-.kimmount.rear img{transform-origin:70% 90%;animation:kimRear 1.6s ease-in-out .9s infinite}@keyframes kimRear{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(-11deg)}}.kimmount.gal{animation:yiRise .9s cubic-bezier(.2,1.4,.4,1) both,kimGal .45s ease-in-out .9s infinite}@keyframes kimGal{50%{transform:translateY(-6px)}}
+.kimmount.rear img{transform-origin:72% 94%;animation:kimRear 1.5s ease-in-out .9s infinite}.kimmount.rear{animation:yiRise .9s cubic-bezier(.2,1.4,.4,1) both,kimStep 1.5s ease-in-out .9s infinite}@keyframes kimStep{0%,100%{translate:0 0}50%{translate:-10px 0}}@keyframes kimRear{0%,100%{transform:rotate(0) translateY(0)}35%{transform:rotate(21deg) translateY(-14px)}50%{transform:rotate(17deg) translateY(-10px)}62%{transform:rotate(22deg) translateY(-15px)}80%{transform:rotate(4deg) translateY(0)}90%{transform:rotate(-1deg) translateY(2px)}}.kimmount.gal{animation:yiRise .9s cubic-bezier(.2,1.4,.4,1) both,kimGal .45s ease-in-out .9s infinite}@keyframes kimGal{50%{transform:translateY(-6px)}}
 .kimmount .dust{position:absolute;bottom:4%;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(220,200,160,.8),transparent 70%);animation:kimDust .7s linear infinite}@keyframes kimDust{from{transform:translate(0,0) scale(.4);opacity:.9}to{transform:translate(60px,-14px) scale(1.6);opacity:0}}
 .yitxt b{font:900 clamp(26px,7.5vw,42px)/1.1 serif;color:#ffe6a0;text-shadow:0 0 14px #e0402a,0 3px 0 #5a1010;letter-spacing:.06em;animation:yiShout .5s .7s both}
 .yitxt span{font-weight:900;font-size:clamp(19px,5.4vw,28px);color:#fff;text-shadow:0 2px 6px #000,0 0 10px #c8302a;animation:yiShout .5s .95s both}
@@ -1275,7 +1298,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v483 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v484 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -4512,7 +4535,7 @@ function marchSVG(){// 화승총 부대(아시가루): 진가사 · 검은 옻�
 function odaMapTick(){const g=document.getElementById('mOda');if(!g||!ODAP)return;const ph=odaPhase();g.style.display=ph.vis?'':'none';if(!ph.vis)return;const [x,y]=polyAt(ODAP,ph.p);
   document.getElementById('mOdaPos').setAttribute('transform',`translate(${x.toFixed(1)},${(y-6).toFixed(1)})`);document.getElementById('mOdaDir').setAttribute('transform',`scale(${ph.dir>0?-1:1},1) scale(1.15)`);}
 // v340 지도 배 그림은 배를 가졌을 때만 만듦(시작 때 3D 렌더 줄이기) — 나중에 사면 처음 나타날 때 만듦
-function shipMapArt(){const im=!isCN&&L3OK?shipShot('side',360,170,{sea:false,fire:false}):null;return isCN?`<g transform="scale(-1,1)"><clipPath id="cnbaoC"><rect x="0" y="0" width="200" height="160"/></clipPath><g transform="translate(-14,-13) scale(.14)" clip-path="url(#cnbaoC)">${cnItemSVG('bao','mp')}</g></g>`:im?`<image href="${im}" x="-27" y="-17" width="54" height="25.5"/>`:`<g transform="translate(-20,-22) scale(.133)">${isJP?tekkoSVG({id:'m',anim:false}):turtleSVG({id:'m',sea:false,anim:false,fire:false})}</g>`;}
+function shipMapArt(){const im=!isCN&&L3OK?shipShot('side',360,170,{sea:false,fire:false}):null;return isCN?`<g transform="scale(-1,1)"><clipPath id="cnbaoC"><rect x="0" y="0" width="200" height="160"/></clipPath><g transform="translate(-14,-13) scale(.14)" clip-path="url(#cnbaoC)">${cnItemSVG('bao','mp')}</g></g>`:im?`<image href="${im}" x="-27" y="${isJP?-17:-20}" width="54" height="${isJP?25.5:29.25}"/>`:`<g transform="translate(-20,-22) scale(.133)">${isJP?tekkoSVG({id:'m',anim:false}):turtleSVG({id:'m',sea:false,anim:false,fire:false})}</g>`;}
 function shipMapTick(){const g=document.getElementById('mShip');if(!g||!SHIPR)return;const ph=shipPhase();g.style.display=ph.vis?'':'none';if(!ph.vis)return;if(!g.dataset.ok){g.dataset.ok='1';const a=document.getElementById('mShipArt');if(a)a.innerHTML=shipMapArt();}
   // the bow always points where it is going: outbound (to the East Sea) = bow east, homebound = bow west; pitch follows the course (clamped ±40° so it never sails stern-first)
   const p2=Math.min(1,Math.max(0,ph.p+ph.dir*.012)),[x,y]=shipAt(ph.p),[x2,y2]=shipAt(p2),a=Math.atan2(y2-y,x2-x)*180/Math.PI,out=ph.dir>0,cl=v=>Math.max(-40,Math.min(40,v)),A=out?cl(a):cl(((a-180+540)%360)-180);
@@ -5155,12 +5178,16 @@ function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const hlw=
     SND.next+=spb;SND.step++;}}
 // ---------------- Admiral Yi event: owned special character appears on the map ----------------
 let yiPend=false,yiRoll=Date.now()+20000;
+/* v484 이순신 이벤트 거북선: 3D 그림을 크게 · 파도 위로 흔들리며 지나가고 포문에서 포격(불꽃·연기·포성) */
+function yiFleetHTML(){const W=(o)=>`<svg class="yiwave ${o}" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 Q50 8 100 26 T200 26 T300 26 T400 26 T500 26 T600 26 T700 26 T800 26 V60 H0Z"/></svg>`;
+  return `<div class="yisea">${W('b')}</div><div class="yifleet"><i class="yiwake"></i><img class="yiship3" src="assets/item/turtle_side.webp" alt="">${[.18,.30,.42,.56,.68].map((x,i)=>`<i class="yiboom" style="left:${x*100}%;animation-delay:${(.5+i*.28).toFixed(2)}s"></i>`).join('')}<i class="yispray"></i></div><div class="yisea front">${W('f')}</div><div class="yiflash"></div>`;}
+function yiBoomSnd(n=5){try{if(!sndPref().sfx)return;const c=sndInit();if(!c||c.state!=='running')return;const t0=c.currentTime;for(let i=0;i<n;i++){const t=t0+.5+i*.28;tone({f:120,f2:32,t,d:.55,v:.32});noise({f:700,q:.6,t,d:.45,v:.16});}}catch(e){}}
 function playYi(){$('#yiEv').className='yiev';const el=$('#yiEv'),left=Math.max(0,Math.ceil((S.yiB-Date.now())/1000));
-  el.innerHTML=`<div class="yirays"></div><svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${yiSVG({sex:['yi','yi2','yi3'][yiT()]},{pose:'raise',anim:true})}</svg><div class="yitxt"><b>必死則生 必生則死</b><span>필사즉생 필생즉사</span><em>본공·원정 굴착량 +${Math.round((yiM()>1?yiM():yiInfo().m)*100-100)}% · ${left}초</em></div>${yiSet()?(L3OK&&shipShot('side',640,300,{sea:false})?`<img class="yiship" id="yiShipImg" src="${shipShot('side',640,300,{sea:false})}" alt="">`:`<svg class="yiship" viewBox="-70 -16 380 216" aria-hidden="true">${turtleSVG({id:'y',sea:true})}</svg>`):''}`;
-  el.hidden=false;el.classList.remove('go','out');void el.offsetWidth;el.classList.add('go');clearTimeout(playYi.t);clearTimeout(playYi.t2);const t0=Date.now();
+  el.innerHTML=`<div class="yirays"></div><svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${yiSVG({sex:['yi','yi2','yi3'][yiT()]},{pose:'raise',anim:true})}</svg><div class="yitxt"><b>必死則生 必生則死</b><span>필사즉생 필생즉사</span><em>본공·원정 굴착량 +${Math.round((yiM()>1?yiM():yiInfo().m)*100-100)}% · ${left}초</em></div>${yiSet()?(isJP?(L3OK&&shipShot('side',640,300,{sea:false})?`<img class="yiship" id="yiShipImg" src="${shipShot('side',640,300,{sea:false})}" alt="">`:`<svg class="yiship" viewBox="-70 -16 380 216" aria-hidden="true">${turtleSVG({id:'y',sea:true})}</svg>`):yiFleetHTML()):''}`;
+  el.hidden=false;el.classList.remove('go','out');void el.offsetWidth;el.classList.add('go');clearTimeout(playYi.t);clearTimeout(playYi.t2);const t0=Date.now(),hold=el.querySelector('.yifleet')?7800:4800;if(el.querySelector('.yifleet')){el.classList.add('fleet');yiBoomSnd();clearTimeout(playYi.b2);playYi.b2=setTimeout(()=>{if(!el.hidden)yiBoomSnd();},2600);playYi.b3=setTimeout(()=>{if(!el.hidden)yiBoomSnd();},5200);}
   clearInterval(playYi.iv);if($('#yiShipImg')){const F=shipFrames(640,300,{sea:false});let f=0;playYi.iv=setInterval(()=>{const im=$('#yiShipImg');if(el.hidden||!im){clearInterval(playYi.iv);return;}if(F.length>1){f=(f+1)%F.length;im.src=F[f];}},100);}
   // hold the scene for at least 5 s and until the admiral has finished speaking (hard cap 22 s)
-  const chk=()=>{if(el.hidden)return;if(Date.now()-t0<4800||(yiVoice.busy&&Date.now()-t0<22000)){playYi.t=setTimeout(chk,250);return;}yiHide();};playYi.t=setTimeout(chk,250);}
+  const chk=()=>{if(el.hidden)return;if(Date.now()-t0<hold||(yiVoice.busy&&Date.now()-t0<22000)){playYi.t=setTimeout(chk,250);return;}yiHide();};playYi.t=setTimeout(chk,250);}
 function yiHide(){const el=$('#yiEv');if(el.hidden)return;clearTimeout(playYi.t);el.classList.add('out');clearTimeout(playYi.t2);playYi.t2=setTimeout(()=>{el.hidden=true;el.innerHTML='';el.classList.remove('go','out');},620);}
 function yiEvent(){const I=yiInfo(),d=I.dur;S.yiB=Date.now()+d*1000;save();
   toast((yiSet()?'⚔🐢 '+I.name+'과 거북선 출격!':'⚔ '+I.name+' 출현!')+' 「필사즉생 필생즉사」 굴착량 +'+Math.round((I.m-1)*100)+'% · '+d+'초');sfx('yi');yiVoice(2600);
@@ -5210,19 +5237,21 @@ function supSnd(k){const c=slOK();if(!c)return;const t=c.currentTime+.05;
   if(k==='jy'){[0,.55,1.1].forEach((d,i)=>{tone({t:t+d,f:110,f2:60,d:.5,v:.35,type:'sine'});noise({t:t+d,f:200,q:.8,d:.25,v:.25});});[784,988,1175,1568].forEach((f,i)=>slDing(t+1.7+i*.18,f,.2,.9));tone({t:t+2.6,f:196,d:2.2,v:.16,type:'sine'});tone({t:t+2.6,f:392.5,d:1.6,v:.07,type:'sine'});}
   else{for(let i=0;i<8;i++){noise({t:t+i*.32,f:500,q:1.2,d:.09,v:.22});tone({t:t+i*.32,f:90,f2:60,d:.08,v:.12,type:'sine'});}[659,784,988,1319].forEach((f,i)=>slDing(t+2.7+i*.14,f,.18,.7));}
   return true;}
+/* v484 장영실 이벤트 하늘: 크고 화려한 유성우(굵은 꼬리·빛나는 머리·여러 색) + 반짝이는 별 */
 function jangSky(){
-  const stars=[[24,26],[62,64],[112,27],[133,115],[173,72],[225,35],[258,95],[296,47],[329,132],[370,68],[56,174],[89,231],[310,215],[360,282],[27,338],[355,440],[288,539],[148,564],[219,618]];
-  const meteors=[[276,118,.15],[143,178,.8],[319,231,1.5],[215,87,2.18],[361,156,2.8],[178,278,3.47]];
+  const stars=[[24,26],[62,64],[112,27],[133,115],[173,72],[225,35],[258,95],[296,47],[329,132],[370,68],[56,174],[89,231],[310,215],[360,282],[27,338],[355,440],[288,539],[148,564],[219,618],[200,150],[90,410],[250,330]];
+  const C=[['#a3e8ff','#fff8df'],['#ffd27a','#fffbe8'],['#c9a3ff','#fff2ff'],['#8affd2','#f0fff8']];
+  const M=[[300,90,0,1],[170,150,.35,0],[380,200,.7,2],[250,40,1.05,1],[340,300,1.4,3],[120,90,1.75,0],[400,120,2.1,2],[220,240,2.45,1],[300,380,2.8,0],[160,30,3.15,3]];
   return `<svg class="jang-sky" viewBox="0 0 400 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="jangMeteorTail" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#a3e8ff" stop-opacity="0"/><stop offset=".76" stop-color="#86dfff" stop-opacity=".75"/><stop offset="1" stop-color="#fff3bf"/></linearGradient></defs>
-    <g fill="#e5faff">${stars.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%4===0?1.6:.9}" opacity="${i%3===0?.84:.46}"/>`).join('')}</g>
-    ${meteors.map(([x,y,delay])=>`<g class="jang-meteor" style="--meteor-delay:${delay}s"><path d="M${x+64} ${y-46}L${x} ${y}" stroke="url(#jangMeteorTail)" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="#a3e8ff" opacity=".28"/><circle cx="${x}" cy="${y}" r="2.5" fill="#fff8df"/></g>`).join('')}
+    <defs>${C.map((c,i)=>`<linearGradient id="jmT${i}" x1="1" y1="0" x2="0" y2="1"><stop stop-color="${c[0]}" stop-opacity="0"/><stop offset=".7" stop-color="${c[0]}" stop-opacity=".8"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><radialGradient id="jmH${i}"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c[1]}"/><stop offset=".6" stop-color="${c[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${c[0]}" stop-opacity="0"/></radialGradient>`).join('')}</defs>
+    <g fill="#e5faff">${stars.map(([x,y],i)=>`<circle class="jstar" style="animation-delay:${(i*.23%1.6).toFixed(2)}s" cx="${x}" cy="${y}" r="${i%4===0?2:1.1}" opacity="${i%3===0?.9:.5}"/>`).join('')}</g>
+    ${M.map(([x,y,d,c],i)=>{const L=i%3===0?190:140,w=i%3===0?7:4.5;return `<g class="jang-meteor big" style="--meteor-delay:${d}s"><path d="M${x+L} ${y-L*.72}L${x} ${y}" stroke="url(#jmT${c})" stroke-width="${w}" stroke-linecap="round"/><path d="M${x+L*.6} ${y-L*.43}L${x} ${y}" stroke="#fff" stroke-opacity=".7" stroke-width="${(w/3).toFixed(1)}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${w*2.6}" fill="url(#jmH${c})"/><circle cx="${x}" cy="${y}" r="${(w*.6).toFixed(1)}" fill="#fff"/></g>`;}).join('')}
   </svg>`;}
 function playSup(k){const el=$('#yiEv'),jy=k==='jy',I=jy?jyInfo():inoInfo(),left=Math.max(0,Math.ceil(((jy?S.jyB:S.inoB)-Date.now())/1000));
   el.className='yiev sup '+(jy?'jy':'ino')+(I.up?' k2':'');
-  el.innerHTML=`<div class="yirays"></div>${jy?jangSky():''}${jy||I.set?`<svg class="supit" viewBox="0 0 200 200" aria-hidden="true">${supItemSVG(jy?'honcheon':'shoko','ev')}</svg>`:''}<svg class="yifig" viewBox="-14 -8 140 182" aria-hidden="true">${I.up?yiHalo(true):''}${jy?jysSVG({sex:'jys'+['','2','3'][I.t]},{pose:'raise'}):inoSVG({sex:'ino'+['','2','3'][I.t]},{pose:'raise'})}</svg>`
+  el.innerHTML=`<div class="yirays"></div>${jy?jangSky():''}${jy?`<div class="supit hc3" aria-hidden="true"></div>`:jy||I.set?`<svg class="supit" viewBox="0 0 200 200" aria-hidden="true">${supItemSVG(jy?'honcheon':'shoko','ev')}</svg>`:''}<svg class="yifig${jy?' yi3d':''}" viewBox="${jy?'-48 -26 196 204':'-14 -8 140 182'}" aria-hidden="true">${I.up&&!jy?yiHalo(true):''}${jy?jysSVG({sex:'jys'+['','2','3'][I.t]},{pose:'raise'}):inoSVG({sex:'ino'+['','2','3'][I.t]},{pose:'raise'})}</svg>`
    +`<div class="yitxt"><b>${jy?'自擊漏':'測量'}</b><span>${jy?(I.set?'혼천의가 돌고 자격루가 울린다!':'자격루가 울린다!'):(I.set?'별을 재고, 한 걸음씩 측량!':'한 걸음씩 측량!')}</span><em>${jy?'본공 수입':'원정 재료'} +${Math.round((I.m-1)*100)}% · ${left}초</em></div>`;
-  el.hidden=false;void el.offsetWidth;el.classList.add('go');clearTimeout(playYi.t);clearTimeout(playYi.t2);clearTimeout(playSup.voiceTimer);
+  el.hidden=false;void el.offsetWidth;el.classList.add('go');clearTimeout(playYi.t);clearTimeout(playYi.t2);clearTimeout(playSup.voiceTimer);{const hc=el.querySelector('.hc3');if(hc)ttLive(hc,'assets/item/honc_',24,'hcspin',true);}
   if(jy){
     const chimes=supSnd(k);
     const speak=()=>{
@@ -6470,7 +6499,11 @@ function hvHead(o){const {sk,skD}=o;return `<ellipse cx="16" cy="70" rx="5" ry="
 function hvBanner(x,txt,c1,c2){return `<line x1="${x}" y1="-6" x2="${x}" y2="160" stroke="#6a4a26" stroke-width="2.6"/><circle cx="${x}" cy="-7" r="2.6" fill="#f2c14e"/><path d="M${x} 0 h24 l-5 9 l5 9 l-5 9 l5 9 l-5 9 l5 9 h-24z" fill="${c1}" stroke="${c2}" stroke-width="1.6"/>${txt.split('').map((ch,i)=>`<text x="${x+10}" y="${15+i*15}" text-anchor="middle" font-size="12" font-weight="900" fill="${c2}" font-family="serif">${ch}</text>`).join('')}`;}
 function hvU(p){return p+(typeof UID!=='undefined'?++UID:Math.random().toString(36).slice(2,7));}
 // ---- 장영실: ★ 청록 단령 / ★★ 대호군: 붉은 단령 · 쌍학 흉배 · 금 서대 · 「自擊漏」 깃발 ----
-function jysSVG(c={},o={}){const up=c.sex==='jys2',u=hvU('jy'),sk='#f3cfae',skD='#b07a56',G='#f2c14e',GL='#ffe9a0',GD='#94621a',BK='#17141a';
+/* v484 장영실 ★1~3: Tripo 3D 모델 그림 */
+const JYS_AR=[0,.683,.751,.882];
+function jysSVG(c={},o={}){const T=o.t3||c.sex==='jys3'?3:c.sex==='jys2'?2:1,H=T===3?194:T===2?186:178,W=H*JYS_AR[T],an=!!o.anim;
+  return `${o.noShadow?'':'<ellipse cx="50" cy="170" rx="34" ry="5" fill="#000" opacity=".22"/>'}<g>${an?`<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur="2.4s" repeatCount="indefinite"/>`:''}<image href="assets/hero/jys${T}.webp?v=484" x="${(50-W/2).toFixed(1)}" y="${171-H}" width="${W.toFixed(1)}" height="${H}" preserveAspectRatio="xMidYMax meet"/></g>`;}
+function jysSVGOld(c={},o={}){const up=c.sex==='jys2',u=hvU('jy'),sk='#f3cfae',skD='#b07a56',G='#f2c14e',GL='#ffe9a0',GD='#94621a',BK='#17141a';
   const R=o.t3?{a:'#2a3a8a',d:'#10184a',l:'#5a72d0'}:up?{a:'#b8242a',d:'#5e0e12',l:'#e0504a'}:{a:'#2a8a7a',d:'#0e4a42',l:'#5ac0a8'};
   const armil=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-4 22 L0 12 L4 22Z" fill="${GD}"/><rect x="-9" y="21" width="18" height="4" rx="1.5" fill="${G}" stroke="${GD}" stroke-width="1"/>
     <circle r="15" fill="rgba(255,240,170,.14)" stroke="url(#${u}g)" stroke-width="2.8"/><ellipse rx="15" ry="5" fill="none" stroke="url(#${u}g)" stroke-width="2.2"/><ellipse rx="5.5" ry="15" fill="none" stroke="url(#${u}g)" stroke-width="2.2" transform="rotate(28)"/><ellipse rx="15" ry="6.5" fill="none" stroke="${GL}" stroke-width="1.5" transform="rotate(-32)"/>
@@ -6827,7 +6860,8 @@ function sgSVG(c={},o={}){const k=c.sex,u=hvU('sg'),G='#f2c14e',GL='#fff0b0',GD=
   ${eyes(37)}${eyes(63)}<path d="M49 76 q2.6 3.2 0 5.6" stroke="${skD}" stroke-width="1.5" fill="none" stroke-linecap="round"/>${k==='liubei'||k==='zhaoyun'?`<ellipse cx="33" cy="82" rx="6" ry="3.4" fill="#f29a8a" opacity=".38"/><ellipse cx="67" cy="82" rx="6" ry="3.4" fill="#f29a8a" opacity=".38"/>`:''}${mouth}${beard}
   ${hat}`;}
 yiSVG=t3W(yiSVG);kimSVG=t3W(kimSVG);jysSVG=t3W(jysSVG);inoSVG=t3W(inoSVG);jpGenSVG=t3W(jpGenSVG);cnGenSVG=t3W(cnGenSVG);
-function supItemSVG(v,id='s'){const u='si'+id+(++UID),G='#f2c14e',GL='#fff3b8',GD='#8a5a12',W='#6a3e1c',WD='#3a200c';
+/* v484 혼천의: Tripo 3D 모델 그림 */
+function supItemSVG(v,id='s'){if(v==='honcheon')return `<image href="assets/item/honc_00.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid meet"/>`;const u='si'+id+(++UID),G='#f2c14e',GL='#fff3b8',GD='#8a5a12',W='#6a3e1c',WD='#3a200c';
   const defs=`<defs><linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${GL}"/><stop offset=".4" stop-color="${G}"/><stop offset=".7" stop-color="#c88a20"/><stop offset="1" stop-color="${GD}"/></linearGradient>
    <linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5e2c"/><stop offset="1" stop-color="${WD}"/></linearGradient><radialGradient id="${u}e" cx=".35" cy=".3"><stop offset="0" stop-color="#bfe8ff"/><stop offset=".5" stop-color="#3a8ae0"/><stop offset="1" stop-color="#0e2e78"/></radialGradient>
    <radialGradient id="${u}h"><stop offset="0" stop-color="#fff6c0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c0" stop-opacity="0"/></radialGradient></defs>`;
@@ -7020,7 +7054,7 @@ function cnDrgHead3(mat,gold,dark){const T=THREE,g=new T.Group(),M=(geo,m,x,y,z)
   for(let i=0;i<6;i++){const m=M(new T.ConeGeometry(.035,.16,5),gold,-.12-i*.035,.1-i*.03,(i%2?.06:-.06));m.rotation.z=1.9+i*.08;}
   return g;}
 // 청룡언월도 칼날에 새긴 청룡(투명 텍스처)
-function supLive(el,v){if(typeof THREE==='undefined')return false;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'sp3');
+function supLive(el,v){if(v==='honcheon'){ttLive(el,'assets/item/honc_',24,'sp3',true);const h=el.parentNode&&el.parentNode.querySelector('.s3hint');if(h)h.textContent='좌우로 끌어서 돌려 보기';return true;}if(typeof THREE==='undefined')return false;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'sp3');
   const T=THREE,sc=new T.Scene();sc.add(new T.HemisphereLight('#fff8ec','#403040',.9));const d=new T.DirectionalLight('#fff2d6',.95);d.position.set(-3,6,5);sc.add(d);const d2=new T.DirectionalLight('#ffb070',.45);d2.position.set(4,2,-5);sc.add(d2);
   const ob=isCN&&CN3V.has(v)?s3Cn(v):s3Sup(v);sc.add(ob);const L=ob.userData.look,cam=new T.PerspectiveCamera(30,w/h,.1,100);let yaw=-.5,pitch=.25,dist=ob.userData.dist,auto=true,drag=null,t0=performance.now(),last=t0;
   const place=()=>{cam.position.set(L[0]+Math.sin(yaw)*Math.cos(pitch)*dist,L[1]+Math.sin(pitch)*dist,L[2]+Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(L[0],L[1],L[2]);};
@@ -7758,14 +7792,14 @@ const ITEMSVG={
 // 이순신 쌍룡검 (장검 2자루) / 김유신 환두대도 — viewBox 0 0 400 150
 /* v480 쌍 장검: Tripo 3D 모델을 앞쪽 ±36°로 13장 찍은 그림(assets/item/yisw_00~12) · 옷장 진열장은 끌면 돌아가는 회전 그림 */
 const ttPad=i=>String(i).padStart(2,'0');
-function ttLive(el,base,n,cls){if(!el)return;const mid=(n-1)/2|0;el.classList.add(cls||'ys3');
+function ttLive(el,base,n,cls,loop){if(!el)return;const mid=loop?0:(n-1)/2|0;el.classList.add(cls||'ys3');
   /* v482 회전 지연 수정: 그림 n장을 한 칸에 겹쳐 두고 보이기만 바꿈(src를 바꾸면 매번 다시 풀어서 끊김) */
   el.style.display='grid';el.innerHTML=Array.from({length:n},(_,i)=>`<img class="ttimg" alt="" draggable="false" decoding="sync" src="${base}${ttPad(i)}.webp" style="grid-area:1/1;visibility:${i===mid?'visible':'hidden'}">`).join('');
-  const ims=[...el.children];let f=mid,cur=mid,dir=1,drag=null,last=0,idle=0;const show=()=>{const k=Math.round(f);if(k===cur)return;ims[cur].style.visibility='hidden';ims[k].style.visibility='visible';cur=k;};
+  const ims=[...el.children];let f=mid,cur=mid,dir=1,drag=null,last=0,idle=0;const show=()=>{const k=loop?((Math.round(f)%n)+n)%n:Math.round(f);if(k===cur)return;ims[cur].style.visibility='hidden';ims[k].style.visibility='visible';cur=k;};
   el.addEventListener('pointerdown',e=>{drag={x:e.clientX,f};idle=performance.now();try{el.setPointerCapture(e.pointerId);}catch(_){}});
-  el.addEventListener('pointermove',e=>{if(!drag)return;f=Math.max(0,Math.min(n-1,drag.f-(e.clientX-drag.x)/12));show();});
+  el.addEventListener('pointermove',e=>{if(!drag)return;f=drag.f-(e.clientX-drag.x)/12;if(!loop)f=Math.max(0,Math.min(n-1,f));show();});
   const up=()=>{drag=null;idle=performance.now();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
-  const tick=t=>{if(!el.isConnected)return;requestAnimationFrame(tick);if(drag||t-idle<2000||t-last<85)return;last=t;f+=dir;if(f>=n-1||f<=0){dir=-dir;f=Math.max(0,Math.min(n-1,f));}show();};requestAnimationFrame(tick);}
+  const tick=t=>{if(!el.isConnected)return;requestAnimationFrame(tick);if(drag||t-idle<2000||t-last<85)return;last=t;f+=dir;if(!loop&&(f>=n-1||f<=0)){dir=-dir;f=Math.max(0,Math.min(n-1,f));}show();};requestAnimationFrame(tick);}
 function swordSVG(kind,id='s',anim=true){
   if(kind==='kim')return `<image href="assets/item/kimsw_06.webp" x="-6" y="-12" width="412" height="174" preserveAspectRatio="xMidYMid meet"/>`;
   if(kind==='yi')return `<image href="assets/item/yisw_06.webp" x="-6" y="-12" width="412" height="174" preserveAspectRatio="xMidYMid meet"/>`;
@@ -7855,7 +7889,7 @@ function renderWard(){if(!WT.some(t=>t.k===wTab))wTab='outfit';
   else if(showHrs&&L3OK){if(!wst.querySelector('.hrs3')){wst.innerHTML='<div class="s3wrap" aria-label="신라 군마 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">좌우로 끌어서 돌려 보기</span>';hrsLive(wst.querySelector('.s3wrap'));}}
   else if(showShip&&L3OK){const st=$('#wStage');if(!st.querySelector('.ship3')){st.innerHTML='<div class="s3wrap" aria-label="'+(isJP?'철갑선':'거북선')+' 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">'+(isJP?'끌어서 돌리기 · 두 손가락으로 확대·이동':'좌우로 끌어서 돌려 보기')+'</span>';shipLive(st.querySelector('.s3wrap'));}}
   else if(showHrs)$('#wStage').innerHTML='<p class="wnote">🐎 신라 군마</p>';
-  else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="${isYi(c.sex)||isKim(c.sex)?'-48 -26 196 204':'-30 -14 160 192'}" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
+  else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="${isYi(c.sex)||isKim(c.sex)||isJys(c.sex)?'-48 -26 196 204':'-30 -14 160 192'}" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
   const wb=document.querySelector('#ward .wbody'),keepY=wb?wb.scrollTop:0;setTimeout(()=>{if(wb)wb.scrollTop=keepY;const a=document.querySelector('#wTabs [aria-selected="true"]'),ts=$('#wTabs');if(a&&ts){const l=a.offsetLeft,r=l+a.offsetWidth;if(l<ts.scrollLeft)ts.scrollLeft=l-12;else if(r>ts.scrollLeft+ts.clientWidth)ts.scrollLeft=r-ts.clientWidth+12;}},0);
   $('#wTabs').innerHTML=WT.map(t=>`<button class="wtab" type="button" role="tab" data-t="${t.k}" aria-selected="${t.k===wTab}">${t.n}</button>`).join('');
   const head=['hair','hcol','eyes','skin','hat'].includes(wTab);
@@ -9955,7 +9989,7 @@ function shipShot(kind='q',w=640,h=380,o={}){if(!isJP)return kind==='side'?'asse
   const cam=new THREE.PerspectiveCamera(o.fov||28,w/h,.1,100);if(isJP){if(kind==='side'){cam.position.set(-.4,2.0,13.5);cam.lookAt(-.4,1.6,0);}else{cam.position.set(-9.6,5.6,13.6);cam.lookAt(-.6,1.65,0);}}else if(kind==='side'){cam.position.set(-1.1,1.4,15);cam.lookAt(-1.1,1.1,0);}else{cam.position.set(-8.2,4.4,11.6);cam.lookAt(-1.0,1.0,0);}
   s3Ren.setClearColor(0,0);s3Ren.render(S.sc,cam);S3SHOT[key]=s3Ren.domElement.toDataURL();S.sc.traverse(x=>{if(x.geometry)x.geometry.dispose();});}catch(e){S3SHOT[key]=null;}return S3SHOT[key];}
 // v340 움직이는 배 프레임(이벤트용): 노 젓기 · 용머리 불 · 옆 포문 일제 사격이 모두 움직이도록 한 장면을 조금씩 진행하며 여러 장 렌더 — 한 장씩 나눠 만들어 멈춤 없이
-const SHIPFR={};function shipFrames(w,h,o={},n=24,cb){const key=(isJP?'J':'')+'fr'+w+'x'+h+(o.sea===false?'n':'s');if(SHIPFR[key]){if(SHIPFR[key].done&&cb)cb(SHIPFR[key].f);return SHIPFR[key].f;}if(typeof THREE==='undefined')return [];
+const SHIPFR={};function shipFrames(w,h,o={},n=24,cb){if(!isJP)return [];const key=(isJP?'J':'')+'fr'+w+'x'+h+(o.sea===false?'n':'s');if(SHIPFR[key]){if(SHIPFR[key].done&&cb)cb(SHIPFR[key].f);return SHIPFR[key].f;}if(typeof THREE==='undefined')return [];
   const R={f:[],done:false};SHIPFR[key]=R;let S=null,cam=null,i=0,t=1.2;
   const step=()=>{try{if(!S){if(!s3Ren){s3Ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});s3Ren.setPixelRatio(1);}S=s3Scene(o);for(let k=0;k<20;k++){S.tick(t,.05);t+=.05;}
       cam=new THREE.PerspectiveCamera(28,w/h,.1,100);if(isJP){cam.position.set(-.4,2.0,13.5);cam.lookAt(-.4,1.6,0);}else{cam.position.set(-1.1,1.4,15);cam.lookAt(-1.1,1.1,0);}}
@@ -10059,7 +10093,7 @@ function bzShot(kind='q',w=400,h=400,fr=-1){const key='bz'+kind+w+'x'+h+'f'+fr;i
   if(kind==='side'){ob.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='CircleGeometry')o.visible=false;});cam.position.set(-.6,1.4,9.4);cam.lookAt(-.6,1.3,0);}else{cam.position.set(-6.4,3.2,8.6);cam.lookAt(-.6,1.15,0);}
   s3Ren.setClearColor(0,0);s3Ren.render(sc,cam);HSHOT[key]=s3Ren.domElement.toDataURL();sc.traverse(x=>{if(x.geometry)x.geometry.dispose();});}catch(e){HSHOT[key]=null;}return HSHOT[key];}
 /* v483 신라 군마: Tripo 3D 모델 그림 · 달리는 장면은 김유신이 탄 모델(kimride) */
-function hrsShot(kind='q',w=480,h=360,fr=-1){if(kind==='q')return 'assets/item/horse_06.webp';if(kind==='side')return 'assets/item/horse_side.webp';if(kind==='ride'||kind==='rear')return 'assets/hero/kimride.webp';const key=kind+w+'x'+h+'f'+fr;if(HSHOT[key]!==undefined||typeof THREE==='undefined')return HSHOT[key]||null;try{
+function hrsShot(kind='q',w=480,h=360,fr=-1){if(kind==='q')return 'assets/item/horse_06.webp';if(kind==='side')return 'assets/item/horse_side.webp';if(kind==='ride'||kind==='rear')return kimT()>=2?'assets/hero/kimride3.webp':'assets/hero/kimride.webp';const key=kind+w+'x'+h+'f'+fr;if(HSHOT[key]!==undefined||typeof THREE==='undefined')return HSHOT[key]||null;try{
   if(!s3Ren){s3Ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});s3Ren.setPixelRatio(1);}s3Ren.setSize(w,h,false);
   const S=hrsScene(),U=S.h.userData;if(kind==='rear')U.rear(Math.max(0,fr)/6);else if(fr>=0)U.gallop(fr/6/1.6);else U.idle(0);
   const cam=new THREE.PerspectiveCamera(28,w/h,.1,100);
@@ -17342,7 +17376,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=483;
+const GVER=484;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
