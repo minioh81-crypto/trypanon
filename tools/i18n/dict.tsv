@@ -2954,3 +2954,9 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 강릉	Gangneung	江陵
 포항	Pohang	浦項
 입장하기	Enter	入場する
+⛏ 저절로 초당 {}m · <b>화면 아무 곳이나 톡톡</b> 한 번에 {}m · 암염층은 단단해요 · 끝까지 파야 결과를 알아요	⛏ Auto {} m/s · <b>tap anywhere</b> for {} m · the salt layer is hard · you only know at the bottom	⛏ 自動で毎秒{}m · <b>画面のどこでもタップ</b>で{}m · 岩塩層は硬い · 最後まで掘らないと分からない
+{} · 남은 약 {}	{} · about {} left	{} · 残り約{}
+{}시간 {}분	{} h {} min	{}時間{}分
+{}분	{} min	{}分
+▼ 드릴 끝 따라가기 · {}m	▼ Following the drill bit · {} m	▼ ドリル先端を追跡 · {}m
+BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
