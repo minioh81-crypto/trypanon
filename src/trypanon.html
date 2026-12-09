@@ -1255,7 +1255,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v471 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v472 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17065,7 +17065,7 @@ function olBuild(){if($('#olWin'))return;
 #olWin .ifhd{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 8px;border-bottom:1px solid rgba(120,190,255,.25)}#olWin h2{margin:0;font-size:17px;flex:1;background:linear-gradient(90deg,#ffe9a8,#8ad0ff);-webkit-background-clip:text;background-clip:text;color:transparent}#olWin .ifm{font-weight:900;color:#ffd257;font-size:15px}#olWin .ifhd button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
 .oltabs{display:flex;gap:6px;padding:8px 12px 0}.oltabs button{flex:1;min-width:0;padding:9px 2px;border-radius:12px;border:1.5px solid #2c4a62;background:#0e1c28;color:#cfe4f4;font-weight:800;font-size:12.5px;white-space:nowrap}.oltabs button[aria-pressed=true]{background:#e8a93a;border-color:#ffd77a;color:#2a1a00}
 #olBody{flex:1;min-height:0;overflow:auto;padding:10px 12px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:10px}#olBody>*{flex:none}#olBody>.olfill{flex:1 1 auto;min-height:0}/* v467 바다 지도가 줄어들어 아래 줄(D)이 잘리던 문제 */
-.olbar{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;font-size:11.5px}.olbar span{white-space:nowrap}.olbar span{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid #2c4a62}
+.olbar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:11.5px}.olbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:5px 4px!important} /* v472 좌우로 밀리지 않게 3칸 고정 */.olbar span{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid #2c4a62}
 .olsea{position:relative;min-height:300px;border-radius:18px;overflow:hidden;border:2px solid #3a6a90;background:radial-gradient(circle at 60% 40%,#2386cc,#0f4f86 70%,#0a3460);padding:10px 10px 10px 34px}
 .olsea .coast{position:absolute;left:0;top:0;bottom:0;width:34px}
 .olzg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:7px;position:relative;height:100%}
@@ -17088,7 +17088,7 @@ function olBuild(){if($('#olWin'))return;
 .oltank{height:12px;border-radius:7px;background:#1a1a1a;overflow:hidden;margin-top:6px;border:1px solid #3a3020}.oltank i{display:block;height:100%;background:linear-gradient(90deg,#1a1208,#3a2a10);border-right:3px solid #ffb030}
 #olMsg{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 116px);transform:translateX(-50%);z-index:910;max-width:90vw;padding:10px 14px;border-radius:14px;background:rgba(8,18,28,.94);border:1.5px solid #ffd23a;color:#fff;font-weight:800;font-size:13px;text-align:center}
 .olprs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.olprs div{background:#0e1c28;border:1.5px solid #2c4a62;border-radius:12px;padding:6px 4px;text-align:center}.olprs span{font-size:20px;display:block}.olprs b{display:block;font-size:15px}.olprs small{font-size:11px;opacity:.75}.olup button small{font-size:11px}
-.olseas{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.olseas span{flex:0 0 auto;padding:6px 10px;border-radius:12px;font-size:12px;background:#0e1c28;border:1.5px solid #2c4a62}.olseas span.on{border-color:#ffd23a;color:#ffe28a;font-weight:900}.olseas span.lk{opacity:.5}
+.olseas{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.olseas span{min-width:0;padding:6px 2px;text-align:center;white-space:nowrap;overflow:hidden;border-radius:10px;font-size:11.5px;background:#0e1c28;border:1.5px solid #2c4a62}.olseas span.on{border-color:#ffd23a;color:#ffe28a;font-weight:900}.olseas span.lk{opacity:.5}
 </style>`);
   document.body.insertAdjacentHTML('beforeend',`<section id="olWin" hidden><div class="ifhd"><button type="button" id="olX">← 나가기</button><span style="font-size:18px">🛢️</span><h2>해양 유전 탐사</h2><span class="ifm" id="olMoney"></span></div>
     <div class="oltabs"><button type="button" data-ot="sea">🌊 탐사</button><button type="button" data-ot="drill">⛽ 시추</button><button type="button" data-ot="wells">🛢 유전</button><button type="button" data-ot="ref">🏭 정유</button><button type="button" data-ot="up">🔧 강화</button></div>
@@ -17203,8 +17203,8 @@ function olRender(){if(!OL)return;const B=$('#olBody');if(!B)return;$('#olMoney'
     else if(z.st==='dry')act=`<div class="olcard">🕳 ${olZn(olSel)}은 마른 구멍이었어요. 다른 구획을 골라 보세요.</div>`;
     else if(z.st==='drill')act=`<button class="olbtn" type="button" data-oa="tab" data-ov="drill">⛽ 시추 화면으로</button>`;
     else act=`<div class="olrow"><button class="olbtn g" type="button" data-oa="scan" ${z.sc||OL.scan||OL.scans<=0?'disabled':''}>📡 탐사선 보내기<br><small>${z.sc?'이미 탐사함':`남은 ${OL.scans}/${OL_SCAN}회 · ${OL_SCANT}초`}</small></button><button class="olbtn" type="button" data-oa="rig" ${busy||!z.sc?'disabled':''}>⛽ 시추선 세우기<br><small>${busy?'다른 곳 시추 중':!z.sc?(OL.scan&&OL.scan.z===olSel?'탐사 끝나면 가능':'먼저 탐사 필요'):won(olRigCost())}</small></button></div>`;
-    B.innerHTML=`<div class="olseas">${OL_SEAS.map(s=>`<span class="${s.k===OL.sea.k?'on':s.open?'':'lk'}">${s.open?'':'🔒 '}${s.n}${s.open?` · ${s.d.toLocaleString()}m`:''}</span>`).join('')}</div>
-      <div class="olbar"><span>🌊 ${sea.n} · 깊이 ${sea.d.toLocaleString()}m</span><span>📡 탐사선 ${OL.scans}/${OL_SCAN}</span><span>🛢 유전 ${Z.filter(q=>q.st==='well').length} · 숨은 유전 2~3곳</span></div>
+    B.innerHTML=`<div class="olseas">${OL_SEAS.map(s=>`<span class="${s.k===OL.sea.k?'on':s.open?'':'lk'}">${s.open?'':'🔒'}${s.n}</span>`).join('')}</div>
+      <div class="olbar"><span>🌊 ${sea.d.toLocaleString()}m</span><span>📡 탐사선 ${OL.scans}/${OL_SCAN}</span><span>🛢 유전 ${Z.filter(q=>q.st==='well').length}/2~3</span></div>
       <div class="olsea olfill"><svg class="coast" viewBox="0 0 34 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H18 Q26 40 20 80 Q14 120 24 170 Q30 220 22 260 Q16 300 26 340 Q30 370 22 400 H0Z" fill="#c9b27a"/><path d="M18 0 Q26 40 20 80 Q14 120 24 170 Q30 220 22 260 Q16 300 26 340 Q30 370 22 400" fill="none" stroke="#f4e6c0" stroke-width="2"/><text x="5" y="70" font-size="9" fill="#5a4026" font-weight="800" writing-mode="tb">강릉</text><text x="5" y="300" font-size="9" fill="#5a4026" font-weight="800" writing-mode="tb">포항</text></svg>
         <div class="olzg">${Z.map(tile).join('')}</div></div>
       <div class="olleg"><span>🔥 유력</span><span>🌤 가능성</span><span>🧊 희박</span><span>🕳 마름</span><span>🛢 유전</span></div>${act}
@@ -18983,7 +18983,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=471;
+const GVER=472;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
