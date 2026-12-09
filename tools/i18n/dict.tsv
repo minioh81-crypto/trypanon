@@ -3012,3 +3012,10 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 아스팔트 → 내 땅 공사	Asphalt → land construction	アスファルト → マイランド工事
 🏗 건설 중인 시설 {}분 단축	🏗 Cuts {} min off the current build	🏗 建設中の施設を{}分短縮
 ⬛ 10개 쓰기	⬛ Use 10	⬛ 10個使う
+🛢 5,000m 통과! 아래에 큰 유전이 있을지도…	🛢 Past 5,000 m! There may be a big field below…	🛢 5,000m通過! 下に大油田があるかも…
+🛢️ 작은 유전 발견! 생산량 35% · 이름을 지어 주세요	🛢️ Small field found! 35% output · name it	🛢️ 小さな油田発見! 生産量35% · 名前を付けて
+🛢️ 큰 유전 발견! 이름을 지어 주세요	🛢️ Big field found! Name it	🛢️ 大油田発見! 名前を付けて
+🛢 작은 유전!	🛢 Small field!	🛢 小さな油田!
+🛢 큰 유전!	🛢 Big field!	🛢 大油田!
+어디서 판정될지 몰라요	You won't know where it ends	どこで判定されるか分からない
+작은 유전 · 	Small field · 	小さな油田 · 
