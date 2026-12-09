@@ -732,7 +732,7 @@ nav.tabs button{font-size:12px}
 .yiev.kim .yirays{background:repeating-conic-gradient(rgba(220,230,255,.28) 0 5deg,transparent 5deg 16deg)}.yiev.kim.k2 .yirays{background:repeating-conic-gradient(rgba(255,222,150,.3) 0 5deg,transparent 5deg 16deg)}
 .yiev.kim .yitxt b{color:#f4f6ff;text-shadow:0 0 14px #4a6ae8,0 3px 0 #101a50}.yiev.kim.k2 .yitxt b{color:#ffe6a0;text-shadow:0 0 14px #e8b23a,0 3px 0 #3a2400}.yiev.kim .yitxt span{text-shadow:0 2px 6px #000,0 0 10px #3a5ae8}
 .kimmount{position:relative;width:min(84vw,360px,52vh);animation:yiRise .9s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}.kimmount img{display:block;width:100%;height:auto}.kimmount svg{position:absolute}
-.kimmount.gal{animation:yiRise .9s cubic-bezier(.2,1.4,.4,1) both,kimGal .45s ease-in-out .9s infinite}@keyframes kimGal{50%{transform:translateY(-6px)}}
+.kimmount.rear img{transform-origin:70% 90%;animation:kimRear 1.6s ease-in-out .9s infinite}@keyframes kimRear{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(-11deg)}}.kimmount.gal{animation:yiRise .9s cubic-bezier(.2,1.4,.4,1) both,kimGal .45s ease-in-out .9s infinite}@keyframes kimGal{50%{transform:translateY(-6px)}}
 .kimmount .dust{position:absolute;bottom:4%;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(220,200,160,.8),transparent 70%);animation:kimDust .7s linear infinite}@keyframes kimDust{from{transform:translate(0,0) scale(.4);opacity:.9}to{transform:translate(60px,-14px) scale(1.6);opacity:0}}
 .yitxt b{font:900 clamp(26px,7.5vw,42px)/1.1 serif;color:#ffe6a0;text-shadow:0 0 14px #e0402a,0 3px 0 #5a1010;letter-spacing:.06em;animation:yiShout .5s .7s both}
 .yitxt span{font-weight:900;font-size:clamp(19px,5.4vw,28px);color:#fff;text-shadow:0 2px 6px #000,0 0 10px #c8302a;animation:yiShout .5s .95s both}
@@ -1256,7 +1256,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v482 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v483 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -4502,7 +4502,7 @@ function hrsAt(p){const W=HRSR,L=[0];for(let i=1;i<W.length;i++)L.push(L[i-1]+Ma
   const k=(d-L[i-1])/((L[i]-L[i-1])||1),P0=W[Math.max(0,i-2)],P1=W[i-1],P2=W[i],P3=W[Math.min(W.length-1,i+1)],cr=(a,b,c,e)=>.5*((2*b)+(-a+c)*k+(2*a-5*b+4*c-e)*k*k+(-a+3*b-3*c+e)*k*k*k);
   return [cr(P0[0],P1[0],P2[0],P3[0]),cr(P0[1],P1[1],P2[1],P3[1])];}
 let hrsF=0;function hrsMapTick(){const g=document.getElementById('mHrs');if(!g||!HRSR)return;const ph=hrsPhase();g.style.display=ph.vis?'':'none';if(!ph.vis)return;
-  if(!HRSFR.length&&L3OK&&!g.dataset.tried){g.dataset.tried='1';HRSFR=[0,1,2,3,4,5].map(i=>hrsShot('side',240,170,i)).filter(Boolean);const tx=g.querySelector('#mHrsDir text');if(HRSFR.length&&tx)tx.outerHTML=`<image id="mHrsImg" href="${HRSFR[0]}" x="-21" y="-19" width="42" height="29.75"/>`;}
+  if(!HRSFR.length&&L3OK&&!g.dataset.tried){g.dataset.tried='1';HRSFR=[0,1,2,3,4,5].map(i=>hrsShot('side',240,170,i)).filter(Boolean);const tx=g.querySelector('#mHrsDir text');if(HRSFR.length&&tx)tx.outerHTML=`<image id="mHrsImg" href="${HRSFR[0]}" x="-17" y="-22" width="36" height="31"><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.3;0 0" dur=".42s" repeatCount="indefinite"/></image>`;}
   const p2=Math.min(1,Math.max(0,ph.p+ph.dir*.01)),[x,y]=hrsAt(ph.p),[x2]=hrsAt(p2);
   document.getElementById('mHrsPos').setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)})`);document.getElementById('mHrsDir').setAttribute('transform',(x2>x?'scale(-1,1)':''));
   const im=document.getElementById('mHrsImg');if(im&&HRSFR.length){hrsF=(hrsF+1)%HRSFR.length;im.setAttribute('href',HRSFR[hrsF]);}}
@@ -4777,18 +4777,18 @@ var RIPC=null;function RIPPLES(){if(RIPC)return RIPC;let a='',b='';for(let y=-26
   if(0)g+=`<g class="ptags" style="pointer-events:none">${(isJP?JTAG:PROV).map(p=>{const [x,y]=(isJP?null:TAG[p.id])||p.c,w=p.n.length*5.4+4;return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="${-w/2}" y="-4.2" width="${w}" height="7.6" rx="1.8" fill="#7a4a24" stroke="#4a2a12" stroke-width=".5" opacity=".88"/><rect x="${-w/2+.6}" y="-3.6" width="${w-1.2}" height="1.4" rx="1" fill="#a8703c" opacity=".7"/><text class="plab" y="1.9">${p.n}</text></g>`;}).join('')}</g>`;
   {SHIPR=isCN?[[113.4,18.4],[117.2,19.2],[120.8,21.0],[123.4,23.8],[125.2,27.2],[125.9,30.6],[125.6,33.4]].map(([lo,la])=>CNP(lo,la).map(v=>+v.toFixed(1))):isJP?[[131.3,30.55],[131.8,31.05],[132.25,31.65],[132.85,31.95],[133.55,32.05],[134.35,32.35],[135.15,32.7],[135.95,32.9],[136.7,33.25],[137.4,33.7],[138.0,34.1],[138.45,34.5],[138.62,34.82]].map(([lo,la])=>[lo+.25,la-.55])/* v336 해안에서 더 떨어져 항해 */.map(([lo,la])=>JPP(lo,la).map(v=>+v.toFixed(1))):[[127.2,33.95],[127.9,33.85],[128.6,33.95],[129.3,34.35],[129.85,34.95],[130.2,35.6],[130.35,36.25],[130.25,36.9],[130.05,37.45]].map(([lo,la])=>[+PX(lo).toFixed(1),+PY(la).toFixed(1)]);const SO=shipOn();
    g+=`<g id="mShip" style="pointer-events:none;display:none"${SO?' data-ok="1"':''}><g id="mShipPos"><g id="mShipDir"><g id="mShipArt">${SO?shipMapArt():''}</g>
-    ${(()=>{// foam only: churning bubbles at the bow (left end, x≈-9) and a trail of bubbles behind the stern (x≈+14) that drift back and fade
+    <g${!isJP&&!isCN?' transform="translate(-7,1.5) scale(1.5)"':''}>${(()=>{/* v483 거북선 3D 그림: 물보라를 뱃머리(-22)·고물(+14)·물높이에 맞춤 */// foam only: churning bubbles at the bow (left end, x≈-9) and a trail of bubbles behind the stern (x≈+14) that drift back and fade
       let f='';for(let i=0;i<7;i++){const x=-10-i%3*1.6,y=2.4+(i%2?1:-.6),r=(.8+(i*37%5)*.22).toFixed(2),d=(.9+i%3*.25).toFixed(2),bg=(i*.13).toFixed(2);
         f+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"><animate attributeName="r" values="${r};${(+r*1.5).toFixed(2)};${r}" dur="${d}s" begin="${bg}s" repeatCount="indefinite"/><animate attributeName="cx" values="${x};${(x-1.4).toFixed(1)};${x}" dur="${d}s" begin="${bg}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".95;.55;.95" dur="${d}s" begin="${bg}s" repeatCount="indefinite"/></circle>`;}
       for(let i=0;i<4;i++){const bg=(i*.2).toFixed(2);f+=`<circle cx="-11" cy="1.6" r=".6" fill="#fff"><animate attributeName="cx" values="-11;${(-14-i).toFixed(1)}" dur=".8s" begin="${bg}s" repeatCount="indefinite"/><animate attributeName="cy" values="1.6;${(-2.4+i%2*1.2).toFixed(1)};2.8" dur=".8s" begin="${bg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur=".8s" begin="${bg}s" repeatCount="indefinite"/></circle>`;}
       for(let i=0;i<9;i++){const bg=(i*.22).toFixed(2),y0=(2.2+(i%3-1)*.8).toFixed(1),y1=(2.2+(i%3-1)*3.2).toFixed(1),r=(.7+i%3*.3).toFixed(1);
         f+=`<circle cx="14" cy="${y0}" r="${r}" fill="#fff"><animate attributeName="cx" values="14;${(30+i%4*2).toFixed(0)}" dur="2s" begin="${bg}s" repeatCount="indefinite"/><animate attributeName="cy" values="${y0};${y1}" dur="2s" begin="${bg}s" repeatCount="indefinite"/><animate attributeName="r" values="${r};${(+r*1.8).toFixed(1)}" dur="2s" begin="${bg}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".95;0" dur="2s" begin="${bg}s" repeatCount="indefinite"/></circle>`;}
-      return f;})()}</g></g></g>`;}
+      return f;})()}</g></g></g></g>`;}
   {HRSR=[[127.95,38.02],[127.55,37.82],[127.12,37.5],[127.22,36.9],[127.18,36.36],[127.45,35.86],[127.78,35.36],[128.3,35.58],[128.66,35.95],[128.86,36.5],[128.97,37.1],[128.62,37.62],[128.2,37.98]].map(([lo,la])=>[+PX(lo).toFixed(1),+PY(la).toFixed(1)]);
    const fr=L3OK&&hrsOn()?[0,1,2,3,4,5].map(i=>hrsShot('side',240,170,i)):[];HRSFR=fr.filter(Boolean);
    g+=`<g id="mHrs" style="pointer-events:none;display:none"><g id="mHrsPos"><ellipse cx="0" cy="8.6" rx="12" ry="2.4" fill="rgba(0,0,0,.28)"/><g id="mHrsDir">
      ${[0,1,2,3,4,5].map(i=>{const x0=[-9,-2,5,9,-6,2][i],dl=(i*.13).toFixed(2);return `<circle cx="${x0}" cy="8.4" r="1" fill="#c9b48c" opacity="0"><animate attributeName="cx" values="${x0};${x0+9+i%3*3}" dur=".7s" begin="${dl}s" repeatCount="indefinite"/><animate attributeName="cy" values="8.4;${4-i%2*2}" dur=".7s" begin="${dl}s" repeatCount="indefinite"/><animate attributeName="r" values=".8;${3.4+i%3}" dur=".7s" begin="${dl}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur=".7s" begin="${dl}s" repeatCount="indefinite"/></circle>`;}).join('')}
-     ${HRSFR.length?`<image id="mHrsImg" href="${HRSFR[0]}" x="-21" y="-19" width="42" height="29.75"/>`:'<text x="0" y="4" text-anchor="middle" font-size="12">🐎</text>'}</g></g></g>`;}
+     ${HRSFR.length?`<image id="mHrsImg" href="${HRSFR[0]}" x="-17" y="-22" width="36" height="31"><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.3;0 0" dur=".42s" repeatCount="indefinite"/></image>`:'<text x="0" y="4" text-anchor="middle" font-size="12">🐎</text>'}</g></g></g>`;}
   g+='<g id="mRb" style="pointer-events:none"></g>';
   const node=(id,cls,x,y,label,lx,la,ly,res)=>`<g class="node ${cls}" data-id="${id}" tabindex="0" role="button" aria-label="${label}">
     <circle class="hit" cx="${x}" cy="${y}" r="16"/><circle class="ring" cx="${x}" cy="${y}" r="10"/>
@@ -5156,9 +5156,7 @@ let kimRoll=Date.now()+75000,kimPend=false;
 function kimFig(){const k2=kimT()>0,set=kimSet(),sx=['kim','kim2','kim3'][kimT()];
   if(!set||!L3OK)return `<svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${kimSVG({sex:sx},{pose:'raise',anim:true})}</svg>`;
   const kind=k2?'rear':'ride',W=600,H=k2?560:430,fr=[0,1,2,3,4,5].map(i=>hrsShot(kind,W,H,i)).filter(Boolean);if(!fr.length)return `<svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${kimSVG({sex:sx},{pose:'raise',anim:true})}</svg>`;
-  const sad=HSAD[kind+W+'x'+H+'f0']||[.5,.4],sw=k2?31:30,svH=sw*(190/128)*(W/H);
-  return `<div class="kimmount ${k2?'':'gal'}"><img id="kimHrs" src="${fr[0]}" alt="">${k2?'':'<i class="dust" style="right:6%"></i><i class="dust" style="right:22%;animation-delay:.35s"></i>'}
-    <svg viewBox="-14 -8 128 190" aria-hidden="true" style="width:${sw}%;left:${(sad[0]*100-sw*(64/128)).toFixed(1)}%;top:${(sad[1]*100-svH*(150/190)).toFixed(1)}%;${k2?'transform:rotate(-12deg);transform-origin:50% 82%':''}">${kimSVG({sex:sx.replace(/3$/,'2')},{pose:'raise',anim:true,ride:true,noShadow:true})}</svg></div>`;}
+  return `<div class="kimmount ${k2?'rear':'gal'}"><img id="kimHrs" src="${fr[0]}" alt="">${k2?'':'<i class="dust" style="right:6%"></i><i class="dust" style="right:22%;animation-delay:.35s"></i>'}</div>`;}
 function playKim(){const el=$('#yiEv'),I=kimEvInfo(),left=Math.max(0,Math.ceil((S.kimB-Date.now())/1000));
   el.className='yiev kim'+(I.up?' k2':'');el.innerHTML=`<div class="yirays"></div>${kimFig()}<div class="yitxt"><b>三國統一</b><span>삼국통일의 기세!</span><em>육상 원정 재료 +${Math.round((I.m-1)*100)}% · ${left}초</em></div>`;
   el.hidden=false;el.classList.remove('go','out');void el.offsetWidth;el.classList.add('go');
@@ -6519,7 +6517,8 @@ function t3Back(sx){const k=sx.replace(/3$/,''),[a,b]=T3COL[k]||['#ffe08a','#e8a
     <g class="hero-halo-rays tier3" opacity=".95">${r}<circle cx="50" cy="92" r="58" fill="none" stroke="${a}" stroke-width="1.6" stroke-dasharray="3 4" opacity=".8"/></g>`;}
 function t3Front(sx){const [a,b]=T3COL[sx.replace(/3$/,'')]||['#ffe08a','#e8a02a'],st=(x,y,k)=>`<path transform="translate(${x},${y}) scale(${k})" d="M0,-6 L1.8,-1.9 L6.2,-1.9 L2.7,.9 L4,5.2 L0,2.6 L-4,5.2 L-2.7,.9 L-6.2,-1.9 L-1.8,-1.9Z" fill="${a}" stroke="${b}" stroke-width=".9"><animate attributeName="opacity" values="1;.55;1" dur="1.6s" begin="${(x/60).toFixed(2)}s" repeatCount="indefinite"/></path>`;const n=/3$/.test(sx)?3:/2$/.test(sx)?2:1;return n===3?st(32,6,1)+st(50,0,1.25)+st(68,6,1):n===2?st(42,3,1.1)+st(58,3,1.1):st(50,1,1.2);}
 // ★★★ 망토(몸 뒤): 이순신 붉은 비단 · 김유신 왕의 자주 망토
-const t3Cape=sx=>{const k=sx.replace(/3$/,''),C={yi:['#d8282e','#7a0c12','#ffd24a'],kim:['#7a1a6a','#3a0a34','#ffd24a']}[k];if(!C)return '';return `<path d="M30,104 Q14,140 8,172 Q50,180 92,172 Q86,140 70,104Z" fill="${C[0]}" stroke="${C[1]}" stroke-width="1.6"/><path d="M14,160 Q50,170 86,160" stroke="${C[2]}" stroke-width="2" fill="none"/><path d="M24,124 Q20,150 16,168 M76,124 Q80,150 84,168" stroke="${C[1]}" stroke-width="1" fill="none" opacity=".6"/>`;};
+/* v483 이순신·김유신은 3D 그림에 망토가 있어서 옛 SVG 망토(발밑에 비치던 붉은·자주 천)를 그리지 않음 */
+const t3Cape=sx=>'';const t3CapeOld=sx=>{const k=sx.replace(/3$/,''),C={yi:['#d8282e','#7a0c12','#ffd24a'],kim:['#7a1a6a','#3a0a34','#ffd24a']}[k];if(!C)return '';return `<path d="M30,104 Q14,140 8,172 Q50,180 92,172 Q86,140 70,104Z" fill="${C[0]}" stroke="${C[1]}" stroke-width="1.6"/><path d="M14,160 Q50,170 86,160" stroke="${C[2]}" stroke-width="2" fill="none"/><path d="M24,124 Q20,150 16,168 M76,124 Q80,150 84,168" stroke="${C[1]}" stroke-width="1" fill="none" opacity=".6"/>`;};
 const t3W=f=>(c={},o={})=>c&&/3$/.test(c.sex||'')?t3Back(c.sex)+t3Cape(c.sex)+f(Object.assign({},c,{sex:c.sex.slice(0,-1)+'2'}),Object.assign({},o,{t3:true}))+(o.noStars?'':t3Front(c.sex)):f(c,o)+(o.noStars||!c||!c.sex?'':t3Front(c.sex));
 // ---- 중국편 특수 영웅(치비 · 장영실과 같은 틀: 얼굴 중심 (50,66), 몸 90~170) ----
 // 얼굴·눈·머리·모자를 영웅마다 따로: 진시황(매서운 눈·짙은 눈썹·큰 면류관) · 제갈량(가늘고 차분한 눈·윤건·깃털 부채) · 정화(둥근 눈·수염 없음·검은 관모) · 장형(위를 보는 눈·상투·금관)
@@ -7749,6 +7748,7 @@ function ttLive(el,base,n,cls){if(!el)return;const mid=(n-1)/2|0;el.classList.ad
   const up=()=>{drag=null;idle=performance.now();};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   const tick=t=>{if(!el.isConnected)return;requestAnimationFrame(tick);if(drag||t-idle<2000||t-last<85)return;last=t;f+=dir;if(f>=n-1||f<=0){dir=-dir;f=Math.max(0,Math.min(n-1,f));}show();};requestAnimationFrame(tick);}
 function swordSVG(kind,id='s',anim=true){
+  if(kind==='kim')return `<image href="assets/item/kimsw_06.webp" x="-6" y="-12" width="412" height="174" preserveAspectRatio="xMidYMid meet"/>`;
   if(kind==='yi')return `<image href="assets/item/yisw_06.webp" x="-6" y="-12" width="412" height="174" preserveAspectRatio="xMidYMid meet"/>`;
  const u=k=>`${k}${id}`;
  if(kind==='yi'){
@@ -7822,18 +7822,18 @@ const wardHeroHalo=sex=>isGen(sex)&&!sex.endsWith('3')?yiHalo(sex.endsWith('2'))
 function renderWard(){if(!WT.some(t=>t.k===wTab))wTab='outfit';
   const c=wardChar();
   if(wTab==='dskin'){renderDsk();return;}
-  const showSw=wTab==='hero'&&(wTry?wTry.k==='sword'&&wTry.v:wSw),showShip=!showSw&&wTab==='hero'&&(wTry?wTry.k==='ship':wShip),showHrs=!showSw&&wTab==='hero'&&(wTry?wTry.k==='horse':wHorse),wst=$('#wStage');if((!showShip&&!showHrs&&wst.querySelector('.ship3'))||(showShip&&wst.querySelector('.hrs3')))wst.innerHTML='';
+  const showSw=wTab==='hero'&&(wTry?wTry.k==='sword'&&wTry.v:wSw),showShip=!showSw&&wTab==='hero'&&(wTry?wTry.k==='ship':wShip),showHrs=!showSw&&wTab==='hero'&&(wTry?wTry.k==='horse':wHorse),wst=$('#wStage');if((!showShip&&wst.querySelector('.ship3'))||(!showHrs&&wst.querySelector('.hrs3')))wst.innerHTML='';
   const JIV={azuchi:'30 -60 340 220',fan:'40 -4 320 190',teppo:'20 30 380 100',katana:'0 40 400 90'};
   if(!(showSw==='teppo'&&L3OK)&&wst.querySelector('.tp3'))wst.innerHTML='';if(!(showSw==='katana'&&L3OK)&&wst.querySelector('.kt3'))wst.innerHTML='';if(!(showSw==='yi'&&L3OK)&&wst.querySelector('.ys3'))wst.innerHTML='';if(!(showSw==='kim'&&L3OK)&&wst.querySelector('.km3'))wst.innerHTML='';const SUPV=showSw==='honcheon'||showSw==='shoko'||(isCN&&CN3V.has(showSw));if(!(SUPV&&L3OK&&wst.dataset.sp===showSw)&&wst.querySelector('.sp3'))wst.innerHTML='';if(!(showSw==='azuchi'&&L3OK)&&wst.querySelector('.az3'))wst.innerHTML='';
   if(SUPV){const nm=OPT.sword.find(o=>o.v===showSw).n;if(L3OK){if(!wst.querySelector('.sp3')){wst.dataset.sp=showSw;wst.innerHTML=`<div class="s3wrap" aria-label="${nm} 3D · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>`;supLive(wst.querySelector('.s3wrap'),showSw);}}else wst.innerHTML=`<div class="swstage"><svg viewBox="0 0 200 200" role="img" aria-label="${nm}" style="max-height:220px">${isCN?cnItemSVG(showSw,'st'):supItemSVG(showSw,'st')}</svg><span>${nm}</span></div>`;}else
   if(showSw==='azuchi'&&L3OK){if(!wst.querySelector('.az3')){wst.innerHTML='<div class="s3wrap" aria-label="아즈치성 3D · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';azuchiLive(wst.querySelector('.s3wrap'));}}else
-  if(showSw==='kim'&&L3OK){if(!wst.querySelector('.km3')){wst.innerHTML='<div class="s3wrap" aria-label="김유신 환두대도 3D · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';kimSwLive(wst.querySelector('.s3wrap'));}}else
+  if(showSw==='kim'&&L3OK){if(!wst.querySelector('.km3')){wst.innerHTML='<div class="s3wrap" aria-label="김유신 환두대도 3D · 끌어서 돌려 보기"></div><span class="s3hint">좌우로 끌어서 돌려 보기</span>';kimSwLive(wst.querySelector('.s3wrap'));}}else
   if(showSw==='yi'&&L3OK){if(!wst.querySelector('.ys3')){wst.innerHTML='<div class="s3wrap" aria-label="이순신 쌍 장검 3D · 끌어서 돌려 보기"></div><span class="s3hint">좌우로 끌어서 돌려 보기</span>';ttLive(wst.querySelector('.s3wrap'),'assets/item/yisw_',13);}}else
   if(showSw==='katana'&&L3OK){if(!wst.querySelector('.kt3')){wst.innerHTML='<div class="s3wrap" aria-label="장검 3D · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';katanaLive(wst.querySelector('.s3wrap'));}}else
   if(showSw==='teppo'&&L3OK){if(!wst.querySelector('.tp3')){wst.innerHTML='<div class="s3wrap" aria-label="화승총 3D · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';teppoLive(wst.querySelector('.s3wrap'));}}
   else if(showSw&&JIV[showSw])wst.innerHTML=`<div class="swstage"><svg viewBox="${JIV[showSw]}" role="img" aria-label="${OPT.sword.find(o=>o.v===showSw).n}">${jpItemSVG(showSw,'st')}</svg><span>${OPT.sword.find(o=>o.v===showSw).n}</span></div>`;
   else if(showSw)wst.innerHTML=`<div class="swstage ${showSw}"><svg viewBox="${showSw==='yi'?'-6 0 412 150':'-2 48 400 58'}" role="img" aria-label="${OPT.sword.find(o=>o.v===showSw).n}">${swordSVG(showSw,'st')}</svg><span>${showSw==='yi'?'⚔ 이순신 쌍 장검':'⚔ 김유신 환두대도'}</span></div>`;
-  else if(showHrs&&L3OK){if(!wst.querySelector('.hrs3')){wst.innerHTML='<div class="s3wrap" aria-label="신라 군마 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';hrsLive(wst.querySelector('.s3wrap'));}}
+  else if(showHrs&&L3OK){if(!wst.querySelector('.hrs3')){wst.innerHTML='<div class="s3wrap" aria-label="신라 군마 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">좌우로 끌어서 돌려 보기</span>';hrsLive(wst.querySelector('.s3wrap'));}}
   else if(showShip&&L3OK){const st=$('#wStage');if(!st.querySelector('.ship3')){st.innerHTML='<div class="s3wrap" aria-label="'+(isJP?'철갑선':'거북선')+' 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">'+(isJP?'끌어서 돌리기 · 두 손가락으로 확대·이동':'좌우로 끌어서 돌려 보기')+'</span>';shipLive(st.querySelector('.s3wrap'));}}
   else if(showHrs)$('#wStage').innerHTML='<p class="wnote">🐎 신라 군마</p>';
   else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="${isYi(c.sex)||isKim(c.sex)?'-48 -26 196 204':'-30 -14 160 192'}" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
@@ -9767,7 +9767,7 @@ function wpLive(el,cls,ob,dist,LY,yaw0=-.2){if(typeof THREE==='undefined')return
   const loop=now=>{if(!cv.isConnected||tok!==liveTok){sc.traverse(x=>{if(x.geometry)x.geometry.dispose();});return;}if(!cv.offsetParent||document.hidden){last=now;setTimeout(()=>requestAnimationFrame(loop),250);return;}if(now-last<(PWR.saving?120:31)){requestAnimationFrame(loop);return;}last=now;const t=(now-t0)/1000;
     if(!auto&&!drag&&Math.abs(cv._sp||0)>1e-4){yaw+=cv._sp;cv._sp*=.9;}if(auto)yaw=Math.sin(t*.3)*.6+yaw0+.05;place();ob.userData.tick(t);ren.render(sc,cam);requestAnimationFrame(loop);};requestAnimationFrame(loop);return true;}
 function yiSwLive(el){return wpLive(el,'ys3',s3YiSw(),11.0,1.3,-.2);}
-function kimSwLive(el){return wpLive(el,'km3',s3KimSw(),10.4,1.25,-.2);}
+function kimSwLive(el){ttLive(el,'assets/item/kimsw_',13,'km3');return true;return wpLive(el,'km3',s3KimSw(),10.4,1.25,-.2);}
 // v340 김유신 환두대도 3D: 검은 옻칠 받침 + 금 테 · 금동 기둥 · 위 = 뽑은 곧은 외날 칼(등 · 날 · 은빛 물결) · 아래 = 금동 칼집(은 판 두 칸 · 금 점 상감 · 매달이 고리 · 은 칼끝)
 //  손잡이: 푸른 끈 비스듬히 감기 · 금 띠 · 둥근 고리 머리(환두) 안 세 잎 무늬(삼엽) + 붉은 술
 function s3KimSw(){const T=THREE,G=new T.Group(),ph=(c,o={})=>new T.MeshPhongMaterial(Object.assign({color:c,shininess:30,specular:'#222'},o));
@@ -10039,7 +10039,8 @@ function bzShot(kind='q',w=400,h=400,fr=-1){const key='bz'+kind+w+'x'+h+'f'+fr;i
   const ob=s3Cn('bronze');sc.add(ob);ob.userData.tick(fr>=0?fr/6/1.6:.22);const cam=new T.PerspectiveCamera(28,w/h,.1,100);
   if(kind==='side'){ob.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='CircleGeometry')o.visible=false;});cam.position.set(-.6,1.4,9.4);cam.lookAt(-.6,1.3,0);}else{cam.position.set(-6.4,3.2,8.6);cam.lookAt(-.6,1.15,0);}
   s3Ren.setClearColor(0,0);s3Ren.render(sc,cam);HSHOT[key]=s3Ren.domElement.toDataURL();sc.traverse(x=>{if(x.geometry)x.geometry.dispose();});}catch(e){HSHOT[key]=null;}return HSHOT[key];}
-function hrsShot(kind='q',w=480,h=360,fr=-1){const key=kind+w+'x'+h+'f'+fr;if(HSHOT[key]!==undefined||typeof THREE==='undefined')return HSHOT[key]||null;try{
+/* v483 신라 군마: Tripo 3D 모델 그림 · 달리는 장면은 김유신이 탄 모델(kimride) */
+function hrsShot(kind='q',w=480,h=360,fr=-1){if(kind==='q')return 'assets/item/horse_06.webp';if(kind==='side')return 'assets/item/horse_side.webp';if(kind==='ride'||kind==='rear')return 'assets/hero/kimride.webp';const key=kind+w+'x'+h+'f'+fr;if(HSHOT[key]!==undefined||typeof THREE==='undefined')return HSHOT[key]||null;try{
   if(!s3Ren){s3Ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});s3Ren.setPixelRatio(1);}s3Ren.setSize(w,h,false);
   const S=hrsScene(),U=S.h.userData;if(kind==='rear')U.rear(Math.max(0,fr)/6);else if(fr>=0)U.gallop(fr/6/1.6);else U.idle(0);
   const cam=new THREE.PerspectiveCamera(28,w/h,.1,100);
@@ -10053,7 +10054,7 @@ function hrsShot(kind='q',w=480,h=360,fr=-1){const key=kind+w+'x'+h+'f'+fr;if(HS
 let liveR=null,liveTok=0;
 function liveMount(el,w,h,cls){if(!liveR||liveR.getContext().isContextLost()){liveR=new THREE.WebGLRenderer({antialias:true,alpha:true});}
   liveR.setPixelRatio(Math.min(1.5,devicePixelRatio||1));liveR.setSize(w,h);liveR.setClearColor(0,0);liveR.domElement.className=cls;liveR.domElement.style.pointerEvents='none';el.appendChild(liveR.domElement);return {ren:liveR,tok:++liveTok};}
-function hrsLive(el){if(typeof THREE==='undefined')return false;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'ship3 hrs3');
+function hrsLive(el){ttLive(el,'assets/item/horse_',13,'hrs3');return true;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'ship3 hrs3');
   const S=hrsScene(),cam=new THREE.PerspectiveCamera(30,w/h,.1,100);let yaw=-.7,pitch=.2,dist=11,auto=true,drag=null,t0=performance.now(),last=t0;
   const place=()=>{cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist-.2,Math.sin(pitch)*dist+1.1,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(-.2,1.1,0);};
   const cv=el;cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};auto=false;cv.setPointerCapture(e.pointerId);});
@@ -17322,7 +17323,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=482;
+const GVER=483;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
