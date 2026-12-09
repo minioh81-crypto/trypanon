@@ -2960,3 +2960,7 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 {}분	{} min	{}分
 ▼ 드릴 끝 따라가기 · {}m	▼ Following the drill bit · {} m	▼ ドリル先端を追跡 · {}m
 BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
+📡 탐사가 끝나야 시추할 수 있어요	📡 Wait for the survey to finish before drilling	📡 探査が終わるまで掘削できない
+📡 먼저 탐사선을 보내 결과를 봐야 시추할 수 있어요	📡 Send a survey ship and see the result before drilling	📡 先に探査船を送って結果を見ないと掘削できない
+탐사 끝나면 가능	After the survey	探査後に可能
+먼저 탐사 필요	Survey first	先に探査が必要
