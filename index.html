@@ -708,6 +708,7 @@ nav.tabs button{font-size:12px}
 @keyframes yiRise{from{transform:translateY(45%) scale(.35);opacity:0}to{transform:none;opacity:1}}
 .yitxt{position:relative;text-align:center;display:grid;gap:4px;padding:0 16px}
 .yiev.zhuge-event{box-sizing:border-box;padding-top:min(27dvh,150px)}
+.yiev .yifig.yi3d{width:min(78vw,330px,52vh)}
 .yiev.zhuge-event .yifig{width:min(54vw,236px,35dvh)}
 .yiev .sgstrip{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);transform:translateX(-50%);width:min(96%,520px);height:auto;pointer-events:none;z-index:4;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}.yiev .jpvol{position:absolute;left:0;width:100%;bottom:4%;pointer-events:none;z-index:3}
 .mjwrap{display:grid;gap:8px}.mjtop{display:flex;align-items:center;gap:8px}.mjtime{flex:1;height:10px;border-radius:99px;background:#2a2e38;overflow:hidden}.mjtime i{display:block;height:100%;background:linear-gradient(90deg,#3ad08a,#f2c14e);transition:width .25s linear}.mjtime i.low{background:linear-gradient(90deg,#ff5a3a,#ff9a3a)}.mjtop b{font:900 16px var(--f-num,inherit);color:#ffd56a;min-width:26px;text-align:right}
@@ -1274,7 +1275,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v478 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v479 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -5155,7 +5156,7 @@ function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const hlw=
 // ---------------- Admiral Yi event: owned special character appears on the map ----------------
 let yiPend=false,yiRoll=Date.now()+20000;
 function playYi(){$('#yiEv').className='yiev';const el=$('#yiEv'),left=Math.max(0,Math.ceil((S.yiB-Date.now())/1000));
-  el.innerHTML=`<div class="yirays"></div><svg class="yifig" viewBox="-14 -8 128 182" aria-hidden="true">${yiSVG({sex:['yi','yi2','yi3'][yiT()]},{pose:'raise',anim:true})}</svg><div class="yitxt"><b>必死則生 必生則死</b><span>필사즉생 필생즉사</span><em>본공·원정 굴착량 +${Math.round((yiM()>1?yiM():yiInfo().m)*100-100)}% · ${left}초</em></div>${yiSet()?(L3OK&&shipShot('side',640,300,{sea:false})?`<img class="yiship" id="yiShipImg" src="${shipShot('side',640,300,{sea:false})}" alt="">`:`<svg class="yiship" viewBox="-70 -16 380 216" aria-hidden="true">${turtleSVG({id:'y',sea:true})}</svg>`):''}`;
+  el.innerHTML=`<div class="yirays"></div><svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${yiSVG({sex:['yi','yi2','yi3'][yiT()]},{pose:'raise',anim:true})}</svg><div class="yitxt"><b>必死則生 必生則死</b><span>필사즉생 필생즉사</span><em>본공·원정 굴착량 +${Math.round((yiM()>1?yiM():yiInfo().m)*100-100)}% · ${left}초</em></div>${yiSet()?(L3OK&&shipShot('side',640,300,{sea:false})?`<img class="yiship" id="yiShipImg" src="${shipShot('side',640,300,{sea:false})}" alt="">`:`<svg class="yiship" viewBox="-70 -16 380 216" aria-hidden="true">${turtleSVG({id:'y',sea:true})}</svg>`):''}`;
   el.hidden=false;el.classList.remove('go','out');void el.offsetWidth;el.classList.add('go');clearTimeout(playYi.t);clearTimeout(playYi.t2);const t0=Date.now();
   clearInterval(playYi.iv);if($('#yiShipImg')){const F=shipFrames(640,300,{sea:false});let f=0;playYi.iv=setInterval(()=>{const im=$('#yiShipImg');if(el.hidden||!im){clearInterval(playYi.iv);return;}if(F.length>1){f=(f+1)%F.length;im.src=F[f];}},100);}
   // hold the scene for at least 5 s and until the admiral has finished speaking (hard cap 22 s)
@@ -6272,8 +6273,9 @@ function yiHalo(gold){const u='hl'+(++UID),c1=gold?'#fff2b0':'#ffffff',c2=gold?'
     <g class="hero-halo-rays${gold?' gold':''}" fill="url(#${u}r)" opacity=".87">${rays}</g>
     <circle cx="50" cy="38" r="33" fill="none" stroke="${c2}" stroke-width="3" opacity=".9"/><circle cx="50" cy="38" r="33" fill="none" stroke="${c1}" stroke-width="1.2"/><circle cx="50" cy="38" r="38" fill="none" stroke="${c3}" stroke-width=".8" opacity=".6"/>`;}
 /* v478 이순신 ★1·★2·★3을 Tripo로 만든 3D 모델을 찍은 그림(assets/hero/yi1~3.webp)으로 · 옛 SVG는 아래 yiSVGOld로 남김 */
-function yiSVG(c,o={}){const T=o.t3||c.sex==='yi3'?3:c.sex==='yi2'?2:1,H=T===3?190:T===2?184:178,an=!!o.anim;
-  return `${o.noShadow?'':'<ellipse cx="50" cy="170" rx="34" ry="5" fill="#000" opacity=".22"/>'}<g>${an?`<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur="2.4s" repeatCount="indefinite"/>`:''}<image href="assets/hero/yi${T}.webp" x="${50-H*.42}" y="${171-H}" width="${H*.84}" height="${H}" preserveAspectRatio="xMidYMax meet"/></g>`;}
+const YI_AR=[0,.692,.755,.909]; /* v479 정면(망토가 뒤로) 그림 · 비율에 맞춰 잘리지 않게 */
+function yiSVG(c,o={}){const T=o.t3||c.sex==='yi3'?3:c.sex==='yi2'?2:1,H=T===3?194:T===2?186:178,W=H*YI_AR[T],an=!!o.anim;
+  return `${o.noShadow?'':'<ellipse cx="50" cy="170" rx="34" ry="5" fill="#000" opacity=".22"/>'}<g>${an?`<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur="2.4s" repeatCount="indefinite"/>`:''}<image href="assets/hero/yi${T}.webp?v=479" x="${(50-W/2).toFixed(1)}" y="${171-H}" width="${W.toFixed(1)}" height="${H}" preserveAspectRatio="xMidYMax meet"/></g>`;}
 function yiSVGOld(c,o={}){const u='yi'+(++UID),ex=o.expr||'',up=o.pose==='raise',an=!!o.anim,GR=c.sex==='yi2',X=!!o.t3;
   const R=X?'#e02a30':'#b8242a',RD=X?'#7a0c12':'#5e0e12',RL=X?'#ff6a5a':'#e0504a',G=X?'#ffd24a':'#f2c14e',GL=X?'#fff4c0':'#ffe9a0',GD=X?'#a8700e':'#94621a',BK=X?'#4a0c14':'#141016',BL=X?'#7a1a24':'#2a2630',sk='#f3cfae',skD='#b07a56';
   const st=(id,path,c1,c2,step=5.2,r=1.15)=>{let d='';const nm=path.match(/-?[\d.]+/g).map(Number),xs=nm.filter((_,i)=>i%2===0),ys=nm.filter((_,i)=>i%2);for(let y=Math.min(...ys);y<Math.max(...ys)+step;y+=step)for(let x=Math.min(...xs)-step;x<Math.max(...xs)+step;x+=step)d+=`M${(x+(Math.round(y/step)%2?step/2:0)).toFixed(1)},${y.toFixed(1)}m-${r},0a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 -${2*r},0`;
@@ -7837,7 +7839,7 @@ function renderWard(){if(!WT.some(t=>t.k===wTab))wTab='outfit';
   else if(showHrs&&L3OK){if(!wst.querySelector('.hrs3')){wst.innerHTML='<div class="s3wrap" aria-label="신라 군마 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';hrsLive(wst.querySelector('.s3wrap'));}}
   else if(showShip&&L3OK){const st=$('#wStage');if(!st.querySelector('.ship3')){st.innerHTML='<div class="s3wrap" aria-label="'+(isJP?'철갑선':'거북선')+' 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">끌어서 돌리기 · 두 손가락으로 확대·이동</span>';shipLive(st.querySelector('.s3wrap'));}}
   else if(showHrs)$('#wStage').innerHTML='<p class="wnote">🐎 신라 군마</p>';
-  else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="-30 -14 160 192" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
+  else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="${isYi(c.sex)?'-48 -26 196 204':'-30 -14 160 192'}" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
   const wb=document.querySelector('#ward .wbody'),keepY=wb?wb.scrollTop:0;setTimeout(()=>{if(wb)wb.scrollTop=keepY;const a=document.querySelector('#wTabs [aria-selected="true"]'),ts=$('#wTabs');if(a&&ts){const l=a.offsetLeft,r=l+a.offsetWidth;if(l<ts.scrollLeft)ts.scrollLeft=l-12;else if(r>ts.scrollLeft+ts.clientWidth)ts.scrollLeft=r-ts.clientWidth+12;}},0);
   $('#wTabs').innerHTML=WT.map(t=>`<button class="wtab" type="button" role="tab" data-t="${t.k}" aria-selected="${t.k===wTab}">${t.n}</button>`).join('');
   const head=['hair','hcol','eyes','skin','hat'].includes(wTab);
@@ -17322,7 +17324,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=478;
+const GVER=479;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
