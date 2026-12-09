@@ -1269,7 +1269,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v460 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v461 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -18047,7 +18047,7 @@ const DTV={p:[],shake:0,flash:0,txt:[],cam:null,dy:null,raf:0,crack:[],last:0};
 const DT_FX=[{c:['#8a6a44','#a8865a','#5a4026'],s:'#d8c098'},{c:['#7a7a80','#9a9aa2','#4a4a52'],s:'#ffd070'},{c:['#a8868a','#d8c0c4','#6a4e52'],s:'#8fd8ff'},{c:['#c8521e','#ff8a2a','#6a1a08'],s:'#ffb040'},{c:['#ffb02a','#fff0a0','#d8701a'],s:'#ffffff'}];
 function dtSVG(){return '<canvas id="dtCv" aria-hidden="true"></canvas>';}
 function dtTex(){/* 지층 한 장을 미리 그림(뿌리·돌·금·결정·용암 줄) */
-  const W=300,LH=150,TOP=70,H=TOP+LH*5+80,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a);
+  const W=300,LH=150,TOP=170,H=TOP+LH*5+80 /* v461 하늘을 넓혀 드릴·고리가 위로 잘리지 않게 */,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a);
   const sky=g.createLinearGradient(0,0,0,TOP);sky.addColorStop(0,'#6ab0e8');sky.addColorStop(1,'#cfe8f8');g.fillStyle=sky;g.fillRect(0,0,W,TOP);
   for(let i=0;i<5;i++){const L=DT_L[i],y=TOP+i*LH,gr=g.createLinearGradient(0,y,0,y+LH);gr.addColorStop(0,L.c);gr.addColorStop(1,L.d);g.fillStyle=gr;g.fillRect(0,y,W,LH+2);
     if(i===0){g.strokeStyle='#4a3420';g.lineWidth=2;for(let k=0;k<9;k++){g.beginPath();let x=R(0,W),yy=y+4;g.moveTo(x,yy);for(let j=0;j<5;j++){x+=R(-12,12);yy+=R(8,18);g.lineTo(x,yy);}g.stroke();}for(let k=0;k<26;k++){g.fillStyle=['#6a5038','#9a7a52','#5a4430'][k%3];g.beginPath();g.ellipse(R(0,W),R(y+10,y+LH),R(3,8),R(2,5),R(0,3),0,7);g.fill();}}
@@ -18093,11 +18093,11 @@ function dtDraw(cv,now){const D=gh.dt,T=DTV.tex;if(!D||!T)return;const dt=Math.m
   try{const P=levels(),D0=drillDims(P,1),k=Math.min(1.05,118/((D0.bw+2*D0.pw)*1.9));DTV.spin=(DTV.spin||0)+dt*(D.on?16:4);drawDrill(g,150,tip,k,P,{t,spin:DTV.spin,rodTop:DTV.cam-20});}catch(_){g.fillStyle='#e03a44';g.fillRect(132,tip-60,36,30);g.fillStyle='#d8b040';g.beginPath();g.moveTo(134,tip-30);g.lineTo(166,tip-30);g.lineTo(150,tip);g.fill();}
   /* 원형 게이지 */
   if(D.on||(!D.over&&D.st===0)){const cx=150,cy=tip-52,rr=72,a0=Math.PI*.75,span=Math.PI*1.5,i=Math.min(4,D.st),z=D.z[i],w=DT_W[i],ang=p=>a0+span*p;
-    g.lineCap='round';g.lineWidth=12;g.strokeStyle='rgba(20,10,8,.75)';g.beginPath();g.arc(cx,cy,rr,a0,a0+span);g.stroke();
-    g.lineWidth=9;g.strokeStyle='#3ac85a';g.shadowColor='#5aff7a';g.shadowBlur=10;g.beginPath();g.arc(cx,cy,rr,ang(Math.max(0,z-w/2)),ang(Math.min(1,z+w/2)));g.stroke();
+    g.lineCap='round';g.lineWidth=17;g.strokeStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(cx,cy,rr,a0,a0+span);g.stroke();g.lineWidth=13;g.strokeStyle='rgba(20,10,8,.85)';g.beginPath();g.arc(cx,cy,rr,a0,a0+span);g.stroke();
+    g.lineWidth=11;g.strokeStyle='#3ac85a';g.shadowColor='#5aff7a';g.shadowBlur=10;g.beginPath();g.arc(cx,cy,rr,ang(Math.max(0,z-w/2)),ang(Math.min(1,z+w/2)));g.stroke();
     g.strokeStyle='#ffd23a';g.shadowColor='#fff3a0';g.beginPath();g.arc(cx,cy,rr,ang(z-w*.14),ang(z+w*.14));g.stroke();g.shadowBlur=0;
     const pa=ang(D.pos);for(let q=1;q<6;q++){const tp=ang(Math.max(0,Math.min(1,D.pos-D.dir*q*.012)));g.fillStyle=`rgba(255,255,255,${.35-q*.05})`;g.beginPath();g.arc(cx+Math.cos(tp)*rr,cy+Math.sin(tp)*rr,6-q*.6,0,7);g.fill();}
-    g.fillStyle='#fff';g.shadowColor='#fff';g.shadowBlur=14;g.beginPath();g.arc(cx+Math.cos(pa)*rr,cy+Math.sin(pa)*rr,7,0,7);g.fill();g.shadowBlur=0;}
+    g.fillStyle='#fff';g.shadowColor='#fff';g.shadowBlur=14;g.beginPath();g.arc(cx+Math.cos(pa)*rr,cy+Math.sin(pa)*rr,8.5,0,7);g.fill();g.shadowBlur=0;}
   /* 파티클 */
   for(let n=DTV.p.length-1;n>=0;n--){const q=DTV.p[n];q.t+=dt;if(q.t>=q.l){DTV.p.splice(n,1);continue;}const f=1-q.t/q.l;
     if(q.k==='r'){q.vy+=520*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=dt*8;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.globalAlpha=Math.min(1,f*2);g.fillStyle=q.c;g.fillRect(-q.sz/2,-q.sz/2,q.sz,q.sz*.8);g.restore();}
@@ -18712,7 +18712,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=460;
+const GVER=461;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
