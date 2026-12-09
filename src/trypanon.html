@@ -1252,7 +1252,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v466 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v467 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17042,12 +17042,12 @@ function olBuild(){if($('#olWin'))return;
 #olWin{position:fixed;inset:0;z-index:900;background:radial-gradient(120% 80% at 50% 0%,#12324e,#060c14 70%);color:#eee;display:flex;flex-direction:column;max-width:560px;margin:0 auto}#olWin[hidden]{display:none}
 #olWin .ifhd{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 8px;border-bottom:1px solid rgba(120,190,255,.25)}#olWin h2{margin:0;font-size:17px;flex:1;background:linear-gradient(90deg,#ffe9a8,#8ad0ff);-webkit-background-clip:text;background-clip:text;color:transparent}#olWin .ifm{font-weight:900;color:#ffd257;font-size:15px}#olWin .ifhd button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:6px 10px;font-weight:800}
 .oltabs{display:flex;gap:6px;padding:8px 12px 0}.oltabs button{flex:1;padding:9px 4px;border-radius:12px;border:1.5px solid #2c4a62;background:#0e1c28;color:#cfe4f4;font-weight:800;font-size:13px}.oltabs button[aria-pressed=true]{background:#e8a93a;border-color:#ffd77a;color:#2a1a00}
-#olBody{flex:1;min-height:0;overflow:auto;padding:10px 12px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:10px}
-.olbar{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}.olbar span{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid #2c4a62}
+#olBody{flex:1;min-height:0;overflow:auto;padding:10px 12px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:10px}#olBody>*{flex:none}/* v467 바다 지도가 줄어들어 아래 줄(D)이 잘리던 문제 */
+.olbar{display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;font-size:11.5px}.olbar span{white-space:nowrap}.olbar span{padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid #2c4a62}
 .olsea{position:relative;border-radius:18px;overflow:hidden;border:2px solid #3a6a90;background:radial-gradient(circle at 60% 40%,#2386cc,#0f4f86 70%,#0a3460);padding:10px 10px 10px 34px}
 .olsea .coast{position:absolute;left:0;top:0;bottom:0;width:34px}
 .olzg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;position:relative}
-.olz{aspect-ratio:1/.82;border-radius:14px;border:2px solid rgba(160,210,255,.35);background:rgba(10,40,70,.42);color:#fff;text-align:left;padding:7px;position:relative;font-size:11px;overflow:hidden}
+.olz{aspect-ratio:1/.72;border-radius:14px;border:2px solid rgba(160,210,255,.35);background:rgba(10,40,70,.42);color:#fff;text-align:left;padding:7px;position:relative;font-size:11px;overflow:hidden}
 .olz b{display:block;font-size:14px}.olz small{display:block;opacity:.9;margin-top:2px;line-height:1.3}.olz .tg{position:absolute;right:6px;bottom:4px;font-size:22px}
 .olz.hot{background:radial-gradient(circle at 50% 65%,rgba(255,140,40,.7),rgba(120,40,10,.35));border-color:#ffb04a}.olz.warm{background:radial-gradient(circle at 50% 65%,rgba(255,220,80,.5),rgba(60,60,20,.3));border-color:#ffd86a}.olz.cold{background:rgba(20,60,110,.62);border-color:#4a7aa8}
 .olz.dry{background:repeating-linear-gradient(135deg,rgba(80,58,36,.9) 0 8px,rgba(66,48,30,.9) 8px 16px);border-color:#8a6a44}.olz.well{background:radial-gradient(circle at 50% 60%,#2a1a08,#0a0604);border-color:#ffd23a;box-shadow:0 0 12px rgba(255,200,60,.5)}
@@ -18892,7 +18892,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=466;
+const GVER=467;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
