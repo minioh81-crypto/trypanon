@@ -353,6 +353,8 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:0;
 .hero-halo-rays.gold{animation-duration:9s;animation-direction:reverse}
 .hero-halo-rays.tier3{animation-duration:7s}
 .hero-halo-glow{animation:heroHaloGlow 2.8s ease-in-out infinite}
+/* v489 옷장 카드의 후광은 멈춤(카드마다 돌면 폰에서 잔상·버벅임) · 스크롤 앵커 끔(위로 튀는 문제) */
+#wOpts .hero-halo-rays,#wOpts .hero-halo-glow{animation:none}#ward .wbody,#wOpts{overflow-anchor:none}
 .frozen .hero-halo-rays,.frozen .hero-halo-glow{animation-play-state:paused}
 @keyframes heroHaloTurn{to{transform:rotate(360deg)}}
 @keyframes heroHaloGlow{0%,100%{opacity:.56}50%{opacity:1}}
@@ -1298,7 +1300,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v488 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v489 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -7811,7 +7813,7 @@ function ttLive(el,base,n,cls,loop,ms,idle){if(!el)return;const mid=loop?0:(n-1)
     if(drag){draw(cur());return;}
     if(t-idleT<1800){draw(cur());return;}
     if(B){if(t-lastI>=idle.ms){lastI=t;bi=(bi+1)%B.length;}const im=B[bi];if(ok(im))draw(im);else draw(cur());return;}
-    if(t-last>=(ms||85)){last=t;f+=dir;if(!loop&&(f>=n-1||f<=0)){dir=-dir;f=Math.max(0,Math.min(n-1,f));}}draw(cur());};
+    if(ms!==0&&t-last>=(ms||85)){last=t;f+=dir;if(!loop&&(f>=n-1||f<=0)){dir=-dir;f=Math.max(0,Math.min(n-1,f));}}draw(cur());};
   requestAnimationFrame(tick);}
 function swordSVG(kind,id='s',anim=true){
   if(kind==='kim')return `<image href="assets/item/kimsw_06.webp" x="-6" y="-12" width="412" height="174" preserveAspectRatio="xMidYMid meet"/>`;
@@ -7902,15 +7904,17 @@ function renderWard(){if(!WT.some(t=>t.k===wTab))wTab='outfit';
   else if(showHrs&&L3OK){if(!wst.querySelector('.hrs3')){wst.innerHTML='<div class="s3wrap" aria-label="신라 군마 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">좌우로 끌어서 돌려 보기</span>';hrsLive(wst.querySelector('.s3wrap'));}}
   else if(showShip&&L3OK){const st=$('#wStage');if(!st.querySelector('.ship3')){st.innerHTML='<div class="s3wrap" aria-label="'+(isJP?'철갑선':'거북선')+' 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">'+(isJP?'끌어서 돌리기 · 두 손가락으로 확대·이동':'좌우로 끌어서 돌려 보기')+'</span>';shipLive(st.querySelector('.s3wrap'));}}
   else if(showHrs)$('#wStage').innerHTML='<p class="wnote">🐎 신라 군마</p>';
+  else if(!showShip&&wst.dataset.k==='h:'+JSON.stringify(c)){}
   else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="${isYi(c.sex)||isKim(c.sex)||isJys(c.sex)?'-48 -26 196 204':'-30 -14 160 192'}" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
-  const wb=document.querySelector('#ward .wbody'),keepY=wb?wb.scrollTop:0;setTimeout(()=>{if(wb)wb.scrollTop=keepY;const a=document.querySelector('#wTabs [aria-selected="true"]'),ts=$('#wTabs');if(a&&ts){const l=a.offsetLeft,r=l+a.offsetWidth;if(l<ts.scrollLeft)ts.scrollLeft=l-12;else if(r>ts.scrollLeft+ts.clientWidth)ts.scrollLeft=r-ts.clientWidth+12;}},0);
+  wst.dataset.k=!showSw&&!showShip&&!showHrs?'h:'+JSON.stringify(c):'';
+  const wb=document.querySelector('#ward .wbody'),keepY=wb?wb.scrollTop:0;[120,350].forEach(d=>setTimeout(()=>{if(wb&&Math.abs(wb.scrollTop-keepY)>2)wb.scrollTop=keepY;},d));setTimeout(()=>{if(wb)wb.scrollTop=keepY;const a=document.querySelector('#wTabs [aria-selected="true"]'),ts=$('#wTabs');if(a&&ts){const l=a.offsetLeft,r=l+a.offsetWidth;if(l<ts.scrollLeft)ts.scrollLeft=l-12;else if(r>ts.scrollLeft+ts.clientWidth)ts.scrollLeft=r-ts.clientWidth+12;}},0);
   $('#wTabs').innerHTML=WT.map(t=>`<button class="wtab" type="button" role="tab" data-t="${t.k}" aria-selected="${t.k===wTab}">${t.n}</button>`).join('');
   const head=['hair','hcol','eyes','skin','hat'].includes(wTab);
   const K=wKey(),HT=wTab==='hero',SXT=wTab==='sex'||HT;
   const card=o=>{const cur=(S.char[K]??(K==='ahair'?'none':undefined))===o.v,tr=wTry&&wTry.k===K&&wTry.v===o.v,own=owns(K,o);
     const pv=Object.assign({},S.char,{[K]:o.v},!SXT&&isGen(S.char.sex)?{sex:S.char.lastSex||'m'}:{},wTab==='sex'&&(o.v==='m'||o.v==='f')&&o.v!==S.char.sex&&!S.char.hair?{hair:o.v==='f'?'tail':'short'}:{});
     const pic=wTab==='hcol'?`<div class="wsw" style="background:${o.c}"></div>`:wTab==='item'&&ITEMSVG[o.v]?`<span class="witem"><svg viewBox="0 0 60 60" aria-hidden="true">${ITEMSVG[o.v]}</svg><svg class="wmini" viewBox="${BODYVB}" aria-hidden="true">${charGC(pv)}</svg></span>`:`<svg viewBox="${head?headVB(pv):BODYVB}" aria-hidden="true">${HT?wardHeroHalo(pv.sex):''}${charGC(pv)}</svg>`;
-    return `<button class="wopt ${cur?'on':''} ${tr?'try':''}" type="button" data-v="${o.v}">${pic}<span class="wn">${o.n}</span><span class="wp ${cur?'own':own?'own':(()=>{const hs=hlHS(K,o);return hs?(hs.have<hs.need||(hs.s>1&&S.money<o.p)?'no':''):S.money<o.p?'no':'';})()}">${cur?'착용 중':own?'보유':(()=>{const hs=hlHS(K,o);return hs?`🎖 조각 ${hs.have}/${hs.need}${hs.s>1?' + '+won(o.p):''}`:won(o.p);})()}</span></button>`;};
+    return `<button class="wopt ${cur?'on':''} ${tr?'try':''}" type="button" data-v="${o.v}">${pic.replace(/<animate(Transform)?\b[^>]*\/>/g,'')}<span class="wn">${o.n}</span><span class="wp ${cur?'own':own?'own':(()=>{const hs=hlHS(K,o);return hs?(hs.have<hs.need||(hs.s>1&&S.money<o.p)?'no':''):S.money<o.p?'no':'';})()}">${cur?'착용 중':own?'보유':(()=>{const hs=hlHS(K,o);return hs?`🎖 조각 ${hs.have}/${hs.need}${hs.s>1?' + '+won(o.p):''}`:won(o.p);})()}</span></button>`;};
   if(HT&&isCN){const chip=(on,t)=>`<span class="wfx ${on?'on':''}">${on?'✓ ':''}${t}</span>`,dets=(id,det)=>`<details class="wdet" data-det="${id}" ${wDet[id]?'open':''}><summary>ⓘ 보유 효과 자세히 보기</summary>${det}</details>`,
       ok=b=>b?'<b style="color:#7bd88f">(적용 중)</b>':'<span style="color:#ff9a7a">(미보유)</span>';
     const it=v=>{const o=OPT.sword.find(x=>x.v===v),own=owns('sword',o),tr=wTry&&wTry.k==='sword'&&wTry.v===v;return `<button class="wopt wship wsword ${own&&wSw===v?'on':''} ${tr?'try':''}" type="button" data-k="sword" data-v="${v}"><svg viewBox="0 0 200 200" aria-hidden="true" style="max-height:120px">${cnItemSVG(v,'w'+v)}</svg><span class="wn">${o.n}</span><span class="wp ${own?'own':S.money<o.p?'no':''}">${own?'보유 · 효과 적용 중':won(o.p)}</span></button>`;};
@@ -10120,7 +10124,7 @@ function hrsShot(kind='q',w=480,h=360,fr=-1){if(kind==='q')return 'assets/item/h
 let liveR=null,liveTok=0;
 function liveMount(el,w,h,cls){if(!liveR||liveR.getContext().isContextLost()){liveR=new THREE.WebGLRenderer({antialias:true,alpha:true});}
   liveR.setPixelRatio(Math.min(1.5,devicePixelRatio||1));liveR.setSize(w,h);liveR.setClearColor(0,0);liveR.domElement.className=cls;liveR.domElement.style.pointerEvents='none';el.appendChild(liveR.domElement);return {ren:liveR,tok:++liveTok};}
-function hrsLive(el){ttLive(el,'assets/item/horse_',13,'hrs3',false,85,{base:'assets/item/horse_run',n:8,ms:95});return true;const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'ship3 hrs3');
+function hrsLive(el){ttLive(el,'assets/item/horse_',13,'hrs3',false,0);return true; /* v489 옷장 군마는 가만히(끌면 돌려 보기) */const w=el.clientWidth||360,h=el.clientHeight||240;const {ren,tok}=liveMount(el,w,h,'ship3 hrs3');
   const S=hrsScene(),cam=new THREE.PerspectiveCamera(30,w/h,.1,100);let yaw=-.7,pitch=.2,dist=11,auto=true,drag=null,t0=performance.now(),last=t0;
   const place=()=>{cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist-.2,Math.sin(pitch)*dist+1.1,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(-.2,1.1,0);};
   const cv=el;cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};auto=false;cv.setPointerCapture(e.pointerId);});
@@ -17389,7 +17393,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=488;
+const GVER=489;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
