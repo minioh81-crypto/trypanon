@@ -335,7 +335,18 @@ nav.tabs button[aria-current="page"]::before{content:"";position:absolute;top:0;
 .hero-halo-rays.tier3{animation-duration:7s}
 .hero-halo-glow{animation:heroHaloGlow 2.8s ease-in-out infinite}
 /* v489 옷장 카드의 후광은 멈춤(카드마다 돌면 폰에서 잔상·버벅임) · 스크롤 앵커 끔(위로 튀는 문제) */
-#wOpts .hero-halo-rays,#wOpts .hero-halo-glow{animation:none}#ward .wbody,#wOpts{overflow-anchor:none}
+#wOpts .hero-halo-rays,#wOpts .hero-halo-glow{animation:none}
+#wStage .hstage{position:relative;width:100%;height:100%;min-height:220px;display:grid;place-items:end center;overflow:hidden}
+#wStage .hhalo{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(rgba(255,240,190,.34) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);will-change:transform;animation:hSpin 16s linear infinite}
+#wStage .hglow{position:absolute;left:50%;top:44%;width:80%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,180,.55),rgba(255,200,90,.18) 45%,transparent 70%)}
+#wStage .hstage.t1 .hhalo{background:repeating-conic-gradient(rgba(230,236,245,.3) 0 5deg,transparent 5deg 15deg)}#wStage .hstage.t1 .hglow{background:radial-gradient(circle,rgba(255,255,255,.45),rgba(200,210,225,.15) 45%,transparent 70%)}
+#wStage .hstage.t3 .hhalo{animation-duration:10s;background:repeating-conic-gradient(rgba(255,214,110,.42) 0 6deg,transparent 6deg 14deg)}
+#wStage .hstage.t3.jys .hhalo{background:repeating-conic-gradient(rgba(150,200,255,.4) 0 6deg,transparent 6deg 14deg)}
+@keyframes hSpin{to{transform:rotate(360deg)}}
+#wStage .himg{position:relative;display:block;width:auto;height:250px;max-height:calc(100% - 8px);max-width:96%;object-fit:contain;margin-bottom:4px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+#wStage .hstars{position:absolute;top:6px;left:0;right:0;text-align:center;color:#ffd24a;font-size:18px;letter-spacing:3px;text-shadow:0 0 6px rgba(255,190,60,.8),0 1px 2px #000}
+@media(prefers-reduced-motion:reduce){#wStage .hhalo{animation:none}}
+#ward .wbody,#wOpts{overflow-anchor:none}
 .frozen .hero-halo-rays,.frozen .hero-halo-glow{animation-play-state:paused}
 @keyframes heroHaloTurn{to{transform:rotate(360deg)}}
 @keyframes heroHaloGlow{0%,100%{opacity:.56}50%{opacity:1}}
@@ -1281,7 +1292,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v489 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v490 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2845,7 +2856,7 @@ function oreShape(c,res,x,y,r,col){c.fillStyle=col;c.strokeStyle='rgba(0,0,0,.35
 // ---------------- shaft renderer ----------------
 class Shaft{
   constructor(cv,src){this.cv=cv;this.c=cv.getContext('2d');this.src=src;this.scroll=0;this.parts=[];this.fl=[];this.kick=0;this.spin=0;this.W=0;this.H=0;this.tipY=0;}
-  size(){const r=this.cv.getBoundingClientRect();if(!r.width)return false;const d=Math.min(1.5,window.devicePixelRatio||1);
+  size(){/* v490 화면 크기는 0.5초마다만 다시 잼(매 장면 레이아웃 읽기 줄임) */const nw=performance.now();if(this._r&&nw-this._rt<500&&this.cv.isConnected){var r=this._r;}else{var r=this.cv.getBoundingClientRect();this._r=r.width?r:null;this._rt=nw;}if(!r||!r.width)return false;const d=Math.min(1.5,window.devicePixelRatio||1);
     const w=Math.round(r.width*d),h=Math.round(r.height*d);if(this.cv.width!==w||this.cv.height!==h){this.cv.width=w;this.cv.height=h;}
     this.W=r.width;this.H=r.height;this.d=d;return true;}
   bh(){return Math.max(48,Math.min(84,this.H/6));}
@@ -2966,7 +2977,9 @@ const STSEQ=[[30,0,['soil']],[15000,600,['sed','lime','sed','granite','ore','wat
 const STKD={soil:'흙과 풀뿌리가 섞인 가장 얕은 층',sed:'오랜 세월 쌓인 모래·진흙이 굳은 층',lime:'옛 바다 생물의 껍데기가 쌓인 층',granite:'마그마가 땅속에서 천천히 식은 단단한 암석',ore:'금속 광물이 줄무늬처럼 박힌 맥',crystal:'반짝이는 수정이 자라는 동굴',cave:'텅 빈 지하 공간, 종유석이 매달려 있어요',water:'암석 틈을 채운 지하수',
  basalt:'용암이 식으며 육각 기둥으로 갈라진 층',diamond:'깊은 곳에서 솟은 다이아몬드 원석 암맥',magma:'녹은 암석이 고여 있는 뜨거운 방',perid:'맨틀을 이루는 초록빛 암석',lava:'붉게 흐르는 용암 줄기',bridg:'하부 맨틀의 초고압 광물',liqfe:'외핵 — 녹아서 흐르는 철',ironx:'내핵 — 거대한 철 결정'};
 function stratumAt(d){if(d>CORE)d=Math.max(0,2*CORE-d);let from=0;for(const [to,band,ks] of STSEQ){if(d<to){if(!band)return {k:ks[0],start:false};const bi=Math.floor((d-from)/band),k=ks[bi%ks.length];return {k,start:Math.abs((d-from)-bi*band)<1e-6||false,bi};}from=to;}return {k:'ironx'};}
-function boreBlock(abs){if(abs<0)return{sky:true};const t=absToDepth(abs),l=layerAt(t),st=l.gate&&Math.abs(t-l.from)<.5;
+/* v490 본공 칸 정보 기억(매 장면 깊이 글자·지층 계산 반복 줄임) */
+const BBM=new Map();let BBdl=-1;function boreBlock(abs){if(BBdl!==S.dl||BBM.size>600){BBM.clear();BBdl=S.dl;}let v=BBM.get(abs);if(!v){v=boreBlock0(abs);BBM.set(abs,v);}return v;}
+function boreBlock0(abs){if(abs<0)return{sky:true};const t=absToDepth(abs),l=layerAt(t),st=l.gate&&Math.abs(t-l.from)<.5;
   const sk=stratumAt(t),pk=stratumAt(Math.max(0,absToDepth(abs-1))),newSk=sk.k!==pk.k||sk.bi!==pk.bi;
   return{c:shade(STK[sk.k][0],l.req>S.dl?-.35:0),k:sk.k,sk:newSk&&abs>0&&!st?sk.k:null,label:fmtD(t)+(st?' · '+l.gate+(l.req>S.dl?' · 단단함 ×'+(1/Math.max(.04,1/Math.pow(1+.3*(l.req-S.dl),1.6))).toFixed(1):''):''),warn:!!st};}
 const bore=new Shaft($('#bCv'),boreBlock);bore.bg='#2a1f17';bore.hole='#3b2a1e';bore.strata=true;bore.banOn=true;bore.lamp=true;bore.labelX=88;
@@ -7886,8 +7899,12 @@ function renderWard(){if(!WT.some(t=>t.k===wTab))wTab='outfit';
   else if(showShip&&L3OK){const st=$('#wStage');if(!st.querySelector('.ship3')){st.innerHTML='<div class="s3wrap" aria-label="'+(isJP?'철갑선':'거북선')+' 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">'+(isJP?'끌어서 돌리기 · 두 손가락으로 확대·이동':'좌우로 끌어서 돌려 보기')+'</span>';shipLive(st.querySelector('.s3wrap'));}}
   else if(showHrs)$('#wStage').innerHTML='<p class="wnote">🐎 신라 군마</p>';
   else if(!showShip&&wst.dataset.k==='h:'+JSON.stringify(c)){}
+  else if(!showShip&&(isYi(c.sex)||isKim(c.sex)||isJys(c.sex))){/* v490 3D 영웅 진열장: 그림 한 장(img) + CSS 후광(합성 레이어로 돌림). 같은 틀은 그대로 두고 그림만 바꿔서 잔상·깜빡임 없앰 */
+    const T=/3$/.test(c.sex)?3:/2$/.test(c.sex)?2:1,b=isYi(c.sex)?'yi':isKim(c.sex)?'kim':'jys',src=`assets/hero/${b}${T}.webp?v=${b==='jys'?484:482}`;let hs=wst.querySelector('.hstage');
+    if(!hs){wst.innerHTML='<div class="hstage"><div class="hhalo"></div><div class="hglow"></div><img class="himg" alt="" draggable="false"><div class="hstars"></div></div>';hs=wst.firstChild;}
+    hs.className='hstage t'+T+' '+b;const im=hs.querySelector('.himg'),ni=ttImg(src);if(im.getAttribute('src')!==src){if(ni.complete)im.src=src;else{ni.decode?ni.decode().then(()=>{if(im.isConnected)im.src=src;}).catch(()=>{im.src=src;}):(im.src=src);}}hs.querySelector('.hstars').textContent='★'.repeat(T);}
   else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="${isYi(c.sex)||isKim(c.sex)||isJys(c.sex)?'-48 -26 196 204':'-30 -14 160 192'}" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
-  wst.dataset.k=!showSw&&!showShip&&!showHrs?'h:'+JSON.stringify(c):'';
+  wst.dataset.k=!showSw&&!showShip&&!showHrs&&!wst.querySelector('.hstage')?'h:'+JSON.stringify(c):'';
   const wb=document.querySelector('#ward .wbody'),keepY=wb?wb.scrollTop:0;[120,350].forEach(d=>setTimeout(()=>{if(wb&&Math.abs(wb.scrollTop-keepY)>2)wb.scrollTop=keepY;},d));setTimeout(()=>{if(wb)wb.scrollTop=keepY;const a=document.querySelector('#wTabs [aria-selected="true"]'),ts=$('#wTabs');if(a&&ts){const l=a.offsetLeft,r=l+a.offsetWidth;if(l<ts.scrollLeft)ts.scrollLeft=l-12;else if(r>ts.scrollLeft+ts.clientWidth)ts.scrollLeft=r-ts.clientWidth+12;}},0);
   $('#wTabs').innerHTML=WT.map(t=>`<button class="wtab" type="button" role="tab" data-t="${t.k}" aria-selected="${t.k===wTab}">${t.n}</button>`).join('');
   const head=['hair','hcol','eyes','skin','hat'].includes(wTab);
@@ -7947,7 +7964,7 @@ function renderWard(){if(!WT.some(t=>t.k===wTab))wTab='outfit';
      h+=grp('kim','🐎','김유신 · 신라 군마',n,chip(ko,`장군 육상 재료 +${pcF(kimInfo().mat)}%`)+chip(swKim(),`환두대도 원정 +${pcF(SWORD.kim.exp[md_()])}% · 재료 +${pcF(SWORD.kim.mat[md_()])}%`)+chip(hrsOwn(),`군마 육상 재료 +${pcF(HRS.mat[md_()])}%`)+chip(kimHeir(),`⚔ 계승 +${pcF(HEIR.kim[md_()]*Math.max(1,HEIRK(kimN())))}%`)+chip(kimSet(),`세트 +${pcF(KIMSET[md_()])}%`)+chip(isKim(S.char.sex),'출현 이벤트 (착용 중)')+`<span class="wfx tot">육상 재료 합계 ×${landMatM().toFixed(2)}</span>`);
      h+=OPT.sex.filter(o=>isKim(o.v)).map(card).join('');h+=dets('kim',`<p class="wnote"><b>${T3S(kimT())+' '+TN.kim[kimT()]} 보유 효과</b><br>· 육상 원정 재료 +${pcF(kimInfo().mat)}% · 본공·원정 굴착력 +${kimInfo().pas}% — 다른 캐릭터로 바꿔도 계속 적용<br>· 지금 육상 원정 재료 합계 ×${landMatM().toFixed(2)}<br>· ⚔ 김유신 계승(장군·명장 모두 보유): 육상 원정 재료 +${pcF(HEIR.kim[md_()])}% ${kimHeir()?'<b style="color:#7bd88f">(적용 중)</b>':'<span style="color:#ff9a7a">(둘 다 필요)</span>'}<br>· 세 단계 모두 보유하면 계승 효과 2배<br>· 출현 이벤트(육상 재료 +${Math.round((kimEvInfo().m-1)*100)}%, ${kimEvInfo().dur}초, 확률 ${(kimEvInfo().p*100).toFixed(1)}%/분${kimSet()?', 군마를 타고 등장':''}): ${isKim(S.char.sex)?'<b style="color:#7bd88f">발동 가능 (착용 중)</b>':'<b style="color:#ff9a7a">김유신 장군을 착용해야 발동</b>'}</p>`+`<p class="wnote"><b>⚔ 김유신 환두대도</b> — 세잎 무늬 고리 손잡이의 신라 금동 큰칼.<br>· 보유: 원정 굴착력 +${pcF(SWORD.kim.exp[md_()])}%, 원정 재료(육상·해상) +${pcF(SWORD.kim.mat[md_()])}% ${swKim()?'<b style="color:#7bd88f">(적용 중)</b>':''}</p>`+`<p class="wnote"><b>🐎 신라 군마</b> — 아래 '달리기 주기'마다 지도 위 육지를 달려요. 주인공은 그대로예요.<br>· 보유: 육상 원정 재료 +${pcF(HRS.mat[md_()])}%, 본공·원정 굴착력 +${+(HRS.all[md_()]*100).toFixed(1)}%<br>· <b>김유신 장군 + 신라 군마 세트</b>: 육상 원정 재료 +${pcF(KIMSET[md_()])}% 추가 ${kimSet()?'<b style="color:#7bd88f">(적용 중)</b>':'<span style="color:#ff9a7a">('+(kimAny()?'신라 군마':hrsOwn()?'김유신 장군':'둘 다')+' 필요)</span>'}</p>`);
      h+=(()=>{const o=OPT.sword.find(x=>x.v==='kim'),own=owns('sword',o),tr=wTry&&wTry.k==='sword'&&wTry.v==='kim';
-    return `<button class="wopt wship wsword ${own&&wSw==='kim'?'on':''} ${tr?'try':''}" type="button" data-k="sword" data-v="kim"><svg viewBox="-2 44 400 66" aria-hidden="true">${swordSVG('kim','ckim',false)}</svg><span class="wn">${o.n}</span><span class="wp ${own?'own':S.money<o.p?'no':''}">${own?'보유 · 효과 적용 중':won(o.p)}</span></button>`;})();
+    return `<button class="wopt wship wsword ${own&&wSw==='kim'?'on':''} ${tr?'try':''}" type="button" data-k="sword" data-v="kim"><svg viewBox="70 -12 260 174" aria-hidden="true">${swordSVG('kim','ckim',false)}</svg><span class="wn">${o.n}</span><span class="wp ${own?'own':S.money<o.p?'no':''}">${own?'보유 · 효과 적용 중':won(o.p)}</span></button>`;})();
      h+=(()=>{const o=OPT.horse[1],own=owns('horse',o),tr=wTry&&wTry.k==='horse',ph=hrsPhase(),im=L3OK?hrsShot('q',480,360):null;
     const st=!own?won(o.p):hrsCyc()==='off'?'보유 · 달리기 꺼짐':ph.vis?'🐎 달리는 중':`⛺ 쉬는 중 · ${ph.next}초 뒤 출발`;
     return `<button class="wopt wship ${own&&wHorse?'on':''} ${tr?'try':''}" type="button" data-k="horse" data-v="silla">${im?`<img src="${im}" alt="">`:'<span style="font-size:42px">🐎</span>'}<span class="wn">${o.n}</span><span class="wp ${own?'own':S.money<o.p?'no':''}">${st}</span></button>`+
@@ -17374,7 +17391,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=489;
+const GVER=490;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18286,7 +18303,7 @@ setTimeout(function warmTravel(){
 if(!isJP&&!isCN)idle(()=>{try{['yi1','yi2','yi3','kim1','kim2','kim3','jys1','jys2','jys3','kimride','kimride3'].forEach(k=>ttImg(`assets/hero/${k}.webp${/^yi/.test(k)?'?v=482':/^jys/.test(k)?'?v=484':/^kim\d/.test(k)?'?v=482':''}`));['yisw_06','kimsw_06','turtle_06','turtle_side','horse_06','honc_00'].forEach(k=>ttImg(`assets/item/${k}.webp`));}catch(e){}},{timeout:6000});
 },5000);
 let lastF=0;function loop(t){pwrCheck();const minMs=PWR.saving?250:0;if(minMs&&t-lastF<minMs-4){requestAnimationFrame(loop);return;}lastF=t;try{frame(t);}catch(err){console.error(err);}requestAnimationFrame(loop);}
-let hidAt=0;
+let hidAt=0,shaftT=0,shaftAcc=0;
 function frame(t){const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;
   if(!hidAt){
     if(raw>1.5)catchUp(raw-dt,1,raw<30);
@@ -18297,8 +18314,9 @@ function frame(t){const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;
   if(PWR.saving){saveT-=dt;if(saveT<=0){saveT=3;save();}return;}
   const blocked=S.done||!!gateAt();
   if(titleOn){}
-  else if(exp){const g=digOf(exp.r.id);ex.draw(dt,{abs0:g.i,frac:1-g.hp/expHP(exp.r,g.i),active:S.ex.active===exp.r.id,boost:boostM()});}
-  else if(view==='bore'){const a=depthToAbs(S.depth),a0=Math.floor(a);bore.draw(dt,{abs0:a0,frac:a-a0,active:!blocked,boost:boostM()});}
+  else if((exp||view==='bore')&&(shaftAcc+=dt,t-shaftT<31)){/* v490 시추 화면은 초당 30장까지만 그림(폰 부담 절반) */}
+  else if(exp){shaftT=t;const sdt=Math.min(.1,shaftAcc);shaftAcc=0;const g=digOf(exp.r.id);ex.draw(sdt,{abs0:g.i,frac:1-g.hp/expHP(exp.r,g.i),active:S.ex.active===exp.r.id,boost:boostM()});}
+  else if(view==='bore'){shaftT=t;const sdt=Math.min(.1,shaftAcc);shaftAcc=0;const a=depthToAbs(S.depth),a0=Math.floor(a);bore.draw(sdt,{abs0:a0,frac:a-a0,active:!blocked,boost:boostM()});}
   else if(view==='craft')drawPreview(dt);
   else if(view==='land'&&L3.on&&$('#room').hidden&&$('#gal').hidden)l3Tick(dt);
   if(!$('#room').hidden&&R3.on)r3Tick(dt);
