@@ -12,8 +12,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/i18n/` — 영어·일본어 번역. `dict.tsv`(한국어\t영어\t일본어, `{}` = 숫자/이름 자리) → `python3 tools/i18n/build.py`
 - `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `endings.py`, `perf.py`. 결과는 `tools/tests/out/`(git 제외)
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
-- `tools/agent/shots.py` — 화면 스크린샷(tour / inf / tunnel / tunnel-sea / tunnel-open / mj / all)
-- `tools/agent/tunnel-sim.js` — 터널 브레이커 밸런스 시뮬레이터
+- `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
 - `tools/balance-*.js`, `hard*.json`, `normal*.json` — 본편 밸런스 시뮬레이터
 - `tools/vendor/three.min.js` — three.js r128 오프라인 사본(테스트용; 게임은 cdnjs에서 불러옴)
 - `CHANGELOG.md` — 버전별 변경 기록(한국어)
@@ -57,11 +56,9 @@ Claude 세션만: 이어서 아티팩트 https://claude.ai/artifact/BycMex7TzF2S
 - **미니게임:** 허브 `ghOpen`/`ghRender`, 드릴 타이밍 `gh.dt`(`dtStart`/`dtStop`), 사천성 마작 `mj*`(`mjPath` 길 찾기, `mjDeal`, `mjTap`, `mjDraw`)
 - **세계 투어(타이틀):** `tourHTML`, 그림 `TOURART.kr/jp/cn`, `INFANIM`, `TUART`, `tStart`(숨김 버튼)
 - **무한의 땅:** 상태 `SI`, `infOpenWin`, `infRender`, `infTab`(bore/up/dr/map/sk), 단계 `INF_STG`, 드론 `INF_DL`, 지도 `infMapSVG`, 드릴 SVG의 배기 불꽃 `motorF`
-- **터널 브레이커:** 상태 `TU`(localStorage `tp-tunnel`), 터널 `TU_T`(km·sea·imm·vf), 재료 `TU_M`, 공장 `TU_F`, 부품 `TU_P`, 진화 `TU_STG`
-  - 수치: `tuV`(m/초, 기본 1/60), `tuGain`(원/m), `tuNeed`(구간 자재), `tuFC`/`tuPC`(비용), `tuRun`(시간 진행)
-  - 화면: `tuOpenWin`/`tuClose`, `tuRender`(탭 dig/mat/tbm/site), `tuTick`, `tuTap`(톡톡·폭주), `tuCeremony`(개통식 SVG)
-  - 3D(three.js r128): `tu3Mount`(카메라 `tgt()`·`tuKey()`), `tuScene`(굴진 현장), `tuOpenScene`(개통 후 차량), `tuImmScene`/`tuImmInside`(침매터널 밖/안, `tuImmPh`), `tuShowScene`(강화 탭 전시)
-  - 모델: `tuTBM(stage)`, `tuDump`, `tuExc`, `tuCarrier`, `tuCargo`, `tuWorker(pose,{harness})`, `tuCar(type,color)`, `tuSea`(바다 생물)
-  - 재질·도구: `tuTex`(캔버스 텍스처 캐시), `tuRB`(둥근 상자), `tuPaint`(때 묻은 도장), `tuWheel`, `tuHaz`, `tuSoft`
-  - 소리: `tuHum`(드릴), `tuSfx`(weld/beep/dump/hyd/truck/horn/clank/tap), 배경음 `SONGS.tun`
+- **해양 유전 탐사(v466~, 터널 브레이커는 v474에 삭제):** 상태 `OL`(localStorage `tp-oil`, 세 나라 공통), `olLoad`/`olSave`, 바다 `OL_SEAS`, 땅층 `OL_LAY`
+  - 탐사: 구획 12개 `olNewSea`(유전 2~3곳·힌트 hot/warm/cold), 탐사선 `OL_SCAN`/`OL_SCANT`, 시간 진행 `olRun`, 결과 `olFinish`
+  - 시추 화면(캔버스): `olDraw`(위 시추선 고정 + 드릴 따라가는 깊이 창), 톡톡 `olTapDrill`, 속도 `olSpd`/`olTap`
+  - 유전·정유: `olRate`/`olCap`, 정유 `OL_PR`·`olRefT`, 유가 `olMk`, 본편 효과 `olBoreM`(boreDps)·`olExpM`(expDps), 아스팔트 = 내 땅 공사 단축
+  - 화면: `olOpenWin`/`olClose`, `olRender`(탭 sea/drill/wells/ref/up), `olAct`, 세계 투어 그림 `OILART`
 - **소리 공통:** `sndInit`, `tone()`, `noise()`, `sfx()`, `SONGS`, 배경음 스케줄러(`want=` 분기)

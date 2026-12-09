@@ -3007,3 +3007,8 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 중국	China	中国
 기타	Other	その他
 강화는 세 나라가 같이 써요. 돈은 지금 나라의 돈으로 내요. Lv.5부터는 🧪 나프타도 필요해요(원유 10배럴 정제 → 나프타 2) · 보유 🧪 {}	Upgrades are shared by all three countries and paid with this country's money. From Lv.5 they also need 🧪 naphtha (refine 10 bbl crude → 2 naphtha) · have 🧪 {}	強化は3か国共通・今の国のお金で払う。Lv.5からは🧪ナフサも必要（原油10バレル精製→ナフサ2） · 保有🧪{}
+🏗 내 땅에 건설 중인 시설이 없어요 · 건설을 시작한 뒤 써요	🏗 Nothing is being built on your land · start a build first	🏗 マイランドで建設中の施設がない · 建設を始めてから使ってね
+⬛ 아스팔트 10 → 🏗 내 땅 공사 {}분 단축	⬛ Asphalt 10 → 🏗 land construction {} min faster	⬛ アスファルト10 → 🏗 マイランド工事{}分短縮
+아스팔트 → 내 땅 공사	Asphalt → land construction	アスファルト → マイランド工事
+🏗 건설 중인 시설 {}분 단축	🏗 Cuts {} min off the current build	🏗 建設中の施設を{}分短縮
+⬛ 10개 쓰기	⬛ Use 10	⬛ 10個使う
