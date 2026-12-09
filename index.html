@@ -1271,7 +1271,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v464 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v465 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -4832,16 +4832,16 @@ var RIPC=null;function RIPPLES(){if(RIPC)return RIPC;let a='',b='';for(let y=-26
 // ---------------- weather: each expedition region has its own weather (changes every 3 minutes) ----------------
 // y: material yield %, g: dig speed %, w: weight by season [spring,summer,autumn,winter]
 const WXT=[
- {id:'sunny',n:'맑음',ic:'☀️',y:25,g:0,w:[24,16,26,18]},
- {id:'cloud',n:'흐림',ic:'☁️',y:0,g:0,w:[18,14,18,18]},
- {id:'hot',n:'땡볕',ic:'🥵',y:-10,g:-10,w:[4,16,2,0]},
- {id:'wind',n:'바람',ic:'🍃',y:0,g:-5,w:[12,8,14,12]},
- {id:'rain',n:'비',ic:'🌧️',y:-15,g:-10,w:[12,16,10,2]},
- {id:'snow',n:'눈',ic:'🌨️',y:-15,g:-10,w:[0,0,0,16]},
- {id:'gale',n:'거센 바람',ic:'💨',y:-20,g:-15,w:[5,4,6,6]},
- {id:'hrain',n:'거센 비',ic:'🌧️',y:-25,g:-20,w:[4,10,3,0]},
- {id:'storm',n:'거센 폭풍',ic:'⛈️',y:-30,g:-25,w:[3,8,4,0]},
- {id:'bliz',n:'거센 눈보라',ic:'❄️',y:-30,g:-30,w:[0,0,0,8]}];
+ {id:'sunny',n:'맑음',ic:'☀️',y:25,g:0,w:[44,36,46,40]} /* v465 맑음이 절반쯤 · 흐림·비·거센 날씨는 줄임 */,
+ {id:'cloud',n:'흐림',ic:'☁️',y:0,g:0,w:[10,8,10,10]},
+ {id:'hot',n:'땡볕',ic:'🥵',y:-10,g:-10,w:[3,10,1,0]},
+ {id:'wind',n:'바람',ic:'🍃',y:0,g:-5,w:[10,6,10,10]},
+ {id:'rain',n:'비',ic:'🌧️',y:-15,g:-10,w:[7,9,6,1]},
+ {id:'snow',n:'눈',ic:'🌨️',y:-15,g:-10,w:[0,0,0,9]},
+ {id:'gale',n:'거센 바람',ic:'💨',y:-20,g:-15,w:[2,2,3,3]},
+ {id:'hrain',n:'거센 비',ic:'🌧️',y:-25,g:-20,w:[2,5,1,0]},
+ {id:'storm',n:'거센 폭풍',ic:'⛈️',y:-30,g:-25,w:[1,4,2,0]},
+ {id:'bliz',n:'거센 눈보라',ic:'❄️',y:-30,g:-30,w:[0,0,0,4]}];
 const WX_MS=180000;let wxSlot=-1,wxSeen={};
 function wxAt(t,rid){const p=Math.floor(t/WX_MS),ri=Math.max(0,REG.findIndex(r=>r.id===rid)),si=['spring','summer','autumn','winter'].indexOf(autoSeason()),tot=WXT.reduce((a,w)=>a+w.w[si],0);let r=hsh(p*31+ri*977+5,911)*tot;for(const w of WXT){r-=w.w[si];if(r<0)return w;}return WXT[0];}
 const wxOf=rid=>wxAt(Date.now(),rid);
@@ -4849,7 +4849,7 @@ const wxOf=rid=>wxAt(Date.now(),rid);
 const wxY=w=>w.y>0?w.y*(S.mode==='hard'?.6:1):w.y*(S.mode==='hard'?1.4:1)*(w.id==='hot'?1-Math.min(1,L('heat')/MAXLV):1);
 const wxG=w=>w.g*(S.mode==='hard'?1.4:1)*(w.id==='hot'?1-Math.min(1,L('heat')/MAXLV):1);
 // rare map-wide rainbow: boosts every expedition regardless of local weather
-const rbAt=t=>hsh(Math.floor(t/WX_MS),4242)<(S.mode==='hard'?.08:.1),rbOn=()=>rbAt(Date.now())&&!(isJP&&S.dz&&S.dz.k==='typhoon'&&S.dz.until>Date.now()),RBY=()=>S.mode==='hard'?20:30,RBG=()=>S.mode==='hard'?12:20;
+const rbAt=t=>hsh(Math.floor(t/WX_MS),4242)<(S.mode==='hard'?.15:.2),rbOn=()=>rbAt(Date.now())&&!(isJP&&S.dz&&S.dz.k==='typhoon'&&S.dz.until>Date.now()),RBY=()=>S.mode==='hard'?20:30,RBG=()=>S.mode==='hard'?12:20;
 const rbFx=()=>`모든 원정 재료 +${RBY()}% · 굴착 +${RBG()}%`;
 const wxDig=rid=>rid?(rbOn()?1+RBG()/100:1+wxG(wxOf(rid))/100):1; // a rainbow replaces the local weather effect
 function wxAmt(amt,rid){const p=rbOn()?RBY()/100:wxY(wxOf(rid))/100;if(!p)return amt;const d=Math.max(1,Math.round(Math.abs(p)*amt));return Math.max(1,amt+(p>0?d:-d));}
@@ -18750,7 +18750,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=464;
+const GVER=465;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
