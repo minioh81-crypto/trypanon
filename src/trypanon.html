@@ -1279,7 +1279,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v485 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v486 · 2026-12-09</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -5164,7 +5164,7 @@ function yiFleetHTML(){const W=(o)=>`<svg class="yiwave ${o}" viewBox="0 0 800 6
   return `<div class="yisea">${W('b')}</div><div class="yifleet"><i class="yiwake"></i><img class="yiship3" src="assets/item/turtle_side.webp" alt="">${[.18,.30,.42,.56,.68].map((x,i)=>`<i class="yiboom" style="left:${x*100}%;animation-delay:${(.5+i*.28).toFixed(2)}s"></i>`).join('')}<i class="yispray"></i></div><div class="yisea front">${W('f')}</div><div class="yiflash"></div>`;}
 function yiBoomSnd(n=5){try{if(!sndPref().sfx)return;const c=sndInit();if(!c||c.state!=='running')return;const t0=c.currentTime;for(let i=0;i<n;i++){const t=t0+.5+i*.28;tone({f:120,f2:32,t,d:.55,v:.32});noise({f:700,q:.6,t,d:.45,v:.16});}}catch(e){}}
 function playYi(){$('#yiEv').className='yiev';const el=$('#yiEv'),left=Math.max(0,Math.ceil((S.yiB-Date.now())/1000));
-  el.innerHTML=`<div class="yirays"></div><svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${yiSVG({sex:['yi','yi2','yi3'][yiT()]},{pose:'raise',anim:true})}</svg><div class="yitxt"><b>必死則生 必生則死</b><span>필사즉생 필생즉사</span><em>본공·원정 굴착량 +${Math.round((yiM()>1?yiM():yiInfo().m)*100-100)}% · ${left}초</em></div>${yiSet()?(isJP?(L3OK&&shipShot('side',640,300,{sea:false})?`<img class="yiship" id="yiShipImg" src="${shipShot('side',640,300,{sea:false})}" alt="">`:`<svg class="yiship" viewBox="-70 -16 380 216" aria-hidden="true">${turtleSVG({id:'y',sea:true})}</svg>`):yiFleetHTML()):''}`;
+  el.innerHTML=`<div class="yirays"></div><svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${yiSVG({sex:['yi','yi2','yi3'][yiT()]},{pose:'raise',anim:true})}</svg><div class="yitxt"><b>必死則生 必生則死</b><span>필사즉생 필생즉사</span><em>본공·원정 굴착량 +${Math.round((yiM()>1?yiM():yiInfo().m)*100-100)}% · ${left}초</em></div>${yiSet()&&(isJP||yiT()>0)?(isJP?(L3OK&&shipShot('side',640,300,{sea:false})?`<img class="yiship" id="yiShipImg" src="${shipShot('side',640,300,{sea:false})}" alt="">`:`<svg class="yiship" viewBox="-70 -16 380 216" aria-hidden="true">${turtleSVG({id:'y',sea:true})}</svg>`):yiT()>=2?yiFleetHTML():`<img class="yiship" src="assets/item/turtle_side.webp" alt="">`):''}`;
   el.hidden=false;el.classList.remove('go','out');void el.offsetWidth;el.classList.add('go');clearTimeout(playYi.t);clearTimeout(playYi.t2);const t0=Date.now(),hold=el.querySelector('.yifleet')?7800:4800;if(el.querySelector('.yifleet')){el.classList.add('fleet');yiBoomSnd();clearTimeout(playYi.b2);playYi.b2=setTimeout(()=>{if(!el.hidden)yiBoomSnd();},2600);playYi.b3=setTimeout(()=>{if(!el.hidden)yiBoomSnd();},5200);}
   clearInterval(playYi.iv);if($('#yiShipImg')){const F=shipFrames(640,300,{sea:false});let f=0;playYi.iv=setInterval(()=>{const im=$('#yiShipImg');if(el.hidden||!im){clearInterval(playYi.iv);return;}if(F.length>1){f=(f+1)%F.length;im.src=F[f];}},100);}
   // hold the scene for at least 5 s and until the admiral has finished speaking (hard cap 22 s)
@@ -5180,14 +5180,15 @@ function evVoiceStop(){try{for(const k of ['t1','t2','t3'])clearTimeout(yiVoice[
   el.addEventListener('click',()=>{if(Date.now()-(+el.dataset.t0||0)<500)return;evVoiceStop();yiHide();});}
 // ---------------- General Kim Yu-sin event: 「삼국통일의 기세」 — land expedition materials boosted; with the warhorse he rides in (★★: the horse rears, sword held high) ----------------
 let kimRoll=Date.now()+75000,kimPend=false;
-function kimFig(){const k2=kimT()>0,set=kimSet(),sx=['kim','kim2','kim3'][kimT()];
-  if(!set||!L3OK)return `<svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${kimSVG({sex:sx},{pose:'raise',anim:true})}</svg>`;
+/* v486 등급별 연출: ★1 영웅만 · ★2 군마를 타고 달림(군마 보유) · ★3 금관 기마로 앞발 들기 */
+function kimFig(){const t=kimT(),k2=t>=2,set=kimSet(),sx=['kim','kim2','kim3'][t];
+  if(!set||!L3OK||t===0)return `<svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${kimSVG({sex:sx},{pose:'raise',anim:true})}</svg>`;
   const kind=k2?'rear':'ride',W=600,H=k2?560:430,fr=[0,1,2,3,4,5].map(i=>hrsShot(kind,W,H,i)).filter(Boolean);if(!fr.length)return `<svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${kimSVG({sex:sx},{pose:'raise',anim:true})}</svg>`;
   return `<div class="kimmount ${k2?'rear':'gal'}"><img id="kimHrs" src="${fr[0]}" alt="">${k2?'':'<i class="dust" style="right:6%"></i><i class="dust" style="right:22%;animation-delay:.35s"></i>'}</div>`;}
 function playKim(){const el=$('#yiEv'),I=kimEvInfo(),left=Math.max(0,Math.ceil((S.kimB-Date.now())/1000));
-  el.className='yiev kim'+(I.up?' k2':'');el.innerHTML=`<div class="yirays"></div>${kimFig()}<div class="yitxt"><b>三國統一</b><span>삼국통일의 기세!</span><em>육상 원정 재료 +${Math.round((I.m-1)*100)}% · ${left}초</em></div>`;
+  el.className='yiev kim'+(kimT()>=2?' k2':'');el.innerHTML=`<div class="yirays"></div>${kimFig()}<div class="yitxt"><b>三國統一</b><span>삼국통일의 기세!</span><em>육상 원정 재료 +${Math.round((I.m-1)*100)}% · ${left}초</em></div>`;
   el.hidden=false;el.classList.remove('go','out');void el.offsetWidth;el.classList.add('go');
-  clearInterval(playKim.iv);const img=$('#kimHrs');if(img){const kind=I.up?'rear':'ride',H=I.up?560:430;let f=0;playKim.iv=setInterval(()=>{if(el.hidden||!img.isConnected){clearInterval(playKim.iv);return;}f=(f+1)%6;const u=hrsShot(kind,600,H,f);if(u)img.src=u;},I.up?105:95);}
+  clearInterval(playKim.iv);const img=$('#kimHrs');if(img){const kind=kimT()>=2?'rear':'ride',H=I.up?560:430;let f=0;playKim.iv=setInterval(()=>{if(el.hidden||!img.isConnected){clearInterval(playKim.iv);return;}f=(f+1)%6;const u=hrsShot(kind,600,H,f);if(u)img.src=u;},I.up?105:95);}
   clearTimeout(playYi.t);clearTimeout(playYi.t2);playYi.t=setTimeout(()=>{yiHide();setTimeout(()=>{el.className='yiev';},700);},5600);}
 function kimNeigh(){const c=SND.ctx;if(!c||c.state!=='running'||!sndPref().sfx)return;const t=c.currentTime;[[0,820,1250,.25],[.22,1150,700,.5],[.7,900,620,.35]].forEach(([o,a,b,d])=>{tone({t:t+o,f:a,f2:b,glide:d,d:d+.05,v:.06,type:'sawtooth',lp:2200});tone({t:t+o,f:a*1.5,f2:b*1.5,glide:d,d:d+.05,v:.025,type:'square',lp:2600});});
   for(let i=0;i<6;i++)noise({t:t+1.1+i*.13,f:600,q:1.4,d:.07,v:.16});}
@@ -5219,19 +5220,19 @@ function supSnd(k){const c=slOK();if(!c)return;const t=c.currentTime+.05;
   else{for(let i=0;i<8;i++){noise({t:t+i*.32,f:500,q:1.2,d:.09,v:.22});tone({t:t+i*.32,f:90,f2:60,d:.08,v:.12,type:'sine'});}[659,784,988,1319].forEach((f,i)=>slDing(t+2.7+i*.14,f,.18,.7));}
   return true;}
 /* v484 장영실 이벤트 하늘: 크고 화려한 유성우(굵은 꼬리·빛나는 머리·여러 색) + 반짝이는 별 */
-function jangSky(){
+function jangSky(big){
   const stars=[[24,26],[62,64],[112,27],[133,115],[173,72],[225,35],[258,95],[296,47],[329,132],[370,68],[56,174],[89,231],[310,215],[360,282],[27,338],[355,440],[288,539],[148,564],[219,618],[200,150],[90,410],[250,330]];
   const C=[['#a3e8ff','#fff8df'],['#ffd27a','#fffbe8'],['#c9a3ff','#fff2ff'],['#8affd2','#f0fff8']];
-  const M=[[300,90,0,1],[170,150,.35,0],[380,200,.7,2],[250,40,1.05,1],[340,300,1.4,3],[120,90,1.75,0],[400,120,2.1,2],[220,240,2.45,1],[300,380,2.8,0],[160,30,3.15,3]];
+  const M0=[[300,90,0,1],[170,150,.35,0],[380,200,.7,2],[250,40,1.05,1],[340,300,1.4,3],[120,90,1.75,0],[400,120,2.1,2],[220,240,2.45,1],[300,380,2.8,0],[160,30,3.15,3]],M=big?M0:M0.filter((_,i)=>i%3===1);
   return `<svg class="jang-sky" viewBox="0 0 400 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>${C.map((c,i)=>`<linearGradient id="jmT${i}" x1="1" y1="0" x2="0" y2="1"><stop stop-color="${c[0]}" stop-opacity="0"/><stop offset=".7" stop-color="${c[0]}" stop-opacity=".8"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><radialGradient id="jmH${i}"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${c[1]}"/><stop offset=".6" stop-color="${c[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${c[0]}" stop-opacity="0"/></radialGradient>`).join('')}</defs>
     <g fill="#e5faff">${stars.map(([x,y],i)=>`<circle class="jstar" style="animation-delay:${(i*.23%1.6).toFixed(2)}s" cx="${x}" cy="${y}" r="${i%4===0?2:1.1}" opacity="${i%3===0?.9:.5}"/>`).join('')}</g>
-    ${M.map(([x,y,d,c],i)=>{const L=i%3===0?190:140,w=i%3===0?7:4.5;return `<g class="jang-meteor big" style="--meteor-delay:${d}s"><path d="M${x+L} ${y-L*.72}L${x} ${y}" stroke="url(#jmT${c})" stroke-width="${w}" stroke-linecap="round"/><path d="M${x+L*.6} ${y-L*.43}L${x} ${y}" stroke="#fff" stroke-opacity=".7" stroke-width="${(w/3).toFixed(1)}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${w*2.6}" fill="url(#jmH${c})"/><circle cx="${x}" cy="${y}" r="${(w*.6).toFixed(1)}" fill="#fff"/></g>`;}).join('')}
+    ${M.map(([x,y,d,c],i)=>{const L=big?(i%3===0?190:140):90,w=big?(i%3===0?7:4.5):2.6;return `<g class="jang-meteor big" style="--meteor-delay:${d}s"><path d="M${x+L} ${y-L*.72}L${x} ${y}" stroke="url(#jmT${c})" stroke-width="${w}" stroke-linecap="round"/><path d="M${x+L*.6} ${y-L*.43}L${x} ${y}" stroke="#fff" stroke-opacity=".7" stroke-width="${(w/3).toFixed(1)}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${w*2.6}" fill="url(#jmH${c})"/><circle cx="${x}" cy="${y}" r="${(w*.6).toFixed(1)}" fill="#fff"/></g>`;}).join('')}
   </svg>`;}
 function playSup(k){const el=$('#yiEv'),jy=k==='jy',I=jy?jyInfo():inoInfo(),left=Math.max(0,Math.ceil(((jy?S.jyB:S.inoB)-Date.now())/1000));
   el.className='yiev sup '+(jy?'jy':'ino')+(I.up?' k2':'');
-  el.innerHTML=`<div class="yirays"></div>${jy?jangSky():''}${jy?`<div class="supit hc3" aria-hidden="true"></div>`:jy||I.set?`<svg class="supit" viewBox="0 0 200 200" aria-hidden="true">${supItemSVG(jy?'honcheon':'shoko','ev')}</svg>`:''}<svg class="yifig${jy?' yi3d':''}" viewBox="${jy?'-48 -26 196 204':'-14 -8 140 182'}" aria-hidden="true">${I.up&&!jy?yiHalo(true):''}${jy?jysSVG({sex:'jys'+['','2','3'][I.t]},{pose:'raise'}):inoSVG({sex:'ino'+['','2','3'][I.t]},{pose:'raise'})}</svg>`
-   +`<div class="yitxt"><b>${jy?'自擊漏':'測量'}</b><span>${jy?(I.set?'혼천의가 돌고 자격루가 울린다!':'자격루가 울린다!'):(I.set?'별을 재고, 한 걸음씩 측량!':'한 걸음씩 측량!')}</span><em>${jy?'본공 수입':'원정 재료'} +${Math.round((I.m-1)*100)}% · ${left}초</em></div>`;
+  el.innerHTML=`<div class="yirays"></div>${jy?jangSky(I.t>=2):''}${jy&&I.t>=1&&I.set?`<div class="supit hc3" aria-hidden="true"></div>`:!jy&&I.set?`<svg class="supit" viewBox="0 0 200 200" aria-hidden="true">${supItemSVG('shoko','ev')}</svg>`:''}<svg class="yifig${jy?' yi3d':''}" viewBox="${jy?'-48 -26 196 204':'-14 -8 140 182'}" aria-hidden="true">${I.up&&!jy?yiHalo(true):''}${jy?jysSVG({sex:'jys'+['','2','3'][I.t]},{pose:'raise'}):inoSVG({sex:'ino'+['','2','3'][I.t]},{pose:'raise'})}</svg>`
+   +`<div class="yitxt"><b>${jy?'自擊漏':'測量'}</b><span>${jy?(I.set&&I.t>=1?'혼천의가 돌고 자격루가 울린다!':'자격루가 울린다!'):(I.set?'별을 재고, 한 걸음씩 측량!':'한 걸음씩 측량!')}</span><em>${jy?'본공 수입':'원정 재료'} +${Math.round((I.m-1)*100)}% · ${left}초</em></div>`;
   el.hidden=false;void el.offsetWidth;el.classList.add('go');clearTimeout(playYi.t);clearTimeout(playYi.t2);clearTimeout(playSup.voiceTimer);{const hc=el.querySelector('.hc3');if(hc)ttLive(hc,'assets/item/honc_',24,'hcspin',true,170);}
   if(jy){
     const chimes=supSnd(k);
@@ -17361,7 +17362,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=485;
+const GVER=486;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
