@@ -13347,7 +13347,7 @@ function estateCityZoom(next){
 /* v503 Tripo GLB를 three 장면에 넣기 — 로더(assets/js)는 처음 필요할 때만 받음 */
 const GLBC={};let GLBL=null;function glbScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 function glbLoader(){if(!GLBL)GLBL=(async()=>{if(typeof THREE==='undefined')throw new Error('no three');if(!THREE.GLTFLoader)await glbScript('assets/js/GLTFLoader.js');if(typeof MeshoptDecoder==='undefined')await glbScript('assets/js/meshopt_decoder.js');await MeshoptDecoder.ready;const L=new THREE.GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);return L;})();return GLBL;}
-function glbGet(url){if(!GLBC[url])GLBC[url]=glbLoader().then(L=>new Promise((res,rej)=>L.load(url,g=>res(g.scene),null,rej)));GLBC[url].catch(()=>{delete GLBC[url];});return GLBC[url];}
+function glbGet(url){if(location.protocol==='file:')return Promise.reject(new Error('file')); /* 파일로 열면(테스트) 모형 대신 원래 그림 */if(!GLBC[url])GLBC[url]=glbLoader().then(L=>new Promise((res,rej)=>L.load(url,g=>res(g.scene),null,rej)));GLBC[url].catch(()=>{delete GLBC[url];});return GLBC[url];}
 const EST_GLB={kr:{base:'assets/estate/3d/kr_lotte.glb'}},EST_3DS={kr:{base:'kr_lotte'}};
 function estateCapital3D(host){
  const T=THREE,city=STAGE;
