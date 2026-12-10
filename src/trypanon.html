@@ -609,7 +609,7 @@ nav.tabs button{font-size:12px}
 .dtgo{height:54px;font-size:18px}
 
 .ghback{justify-self:start;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
-#ghub .ehd,#mgame .ehd{position:relative;z-index:5}/* 뽑기 기계 빛(overflow:visible)이 위쪽 「← 목록」 버튼을 덮지 않게 */
+#ghub .ehd,#mgame .ehd{position:relative;z-index:5}/* v500 드릴 타이밍: 작은 화면에서도 닫기·시작 버튼이 보이게 */#ghub .ehd{position:sticky;top:-1px;background:var(--panel);padding-top:4px;padding-bottom:4px}#dtCv{width:min(100%,calc((100dvh - 340px)*.75));min-width:200px;margin:0 auto}/* 뽑기 기계 빛(overflow:visible)이 위쪽 「← 목록」 버튼을 덮지 않게 */
 .gcm{position:relative;justify-self:center;width:min(92vw,400px,52dvh)}.gcm svg{display:block;width:100%;height:auto;overflow:visible}.gcm .gknob{transform-box:fill-box;transform-origin:center}.gcm.crank .gknob{animation:gcCrank .8s cubic-bezier(.4,0,.3,1) both}@keyframes gcCrank{to{transform:rotate(720deg)}}
 .gcm .gbulb{animation:gcBlink 1.6s steps(1) infinite}.gcm .gbulb.b1{animation-delay:-.8s}.gcm.spin .gbulb{animation-duration:.24s}.gcm.spin .gbulb.b1{animation-delay:-.12s}.gcm.win .gbulb{animation-duration:.14s}@keyframes gcBlink{0%{opacity:1}50%{opacity:.25}}
 .gcm .gglow{opacity:0}.gcm.spin .gglow{animation:gcGlow .5s ease-in-out infinite alternate}.gcm.win .gglow{opacity:.9}@keyframes gcGlow{from{opacity:.15}to{opacity:.75}}.gcm .grays{opacity:0;transform-box:fill-box;transform-origin:center}.gcm.win .grays{opacity:.85;animation:gcRays 6s linear infinite}@keyframes gcRays{to{transform:rotate(360deg)}}
@@ -1295,7 +1295,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v499 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v500 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -7807,16 +7807,17 @@ const ITEMSVG={
 const ttPad=i=>String(i).padStart(2,'0');
 /* v488 회전 그림을 캔버스 한 장에 그림: 그림을 미리 풀어 두고(decode) 한 장만 다시 그려서 끊김·잔상 없앰.
    idle = 가만히 있을 때 보여 줄 다른 묶음(군마 제자리 달리기) */
+/* v500 휴대폰 메모리: 화면에서 사라진 회전 캔버스는 비우고, 큰 회전 그림은 최근 3장만 붙잡아 둠(많이 보면 3D가 안 뜨던 문제) */const TTCV=new Set(),TTSH=[];function ttGc(){for(const c of TTCV)if(!c.isConnected){c.width=c.height=0;TTCV.delete(c);}}function ttKeep(src){const i=TTSH.indexOf(src);if(i>=0)TTSH.splice(i,1);TTSH.push(src);while(TTSH.length>3){const k=TTSH.shift();const im=TTIMG[k];if(im&&![...TTCV].some(c=>c.isConnected&&c._tt===k)){delete TTIMG[k];}}}
 const TTIMG={};function ttImg(src,hi){let i=TTIMG[src];if(!i){i=new Image();i.decoding='async';if(hi)i.fetchPriority='high';i.src=src;TTIMG[src]=i;if(i.decode)i.decode().catch(()=>{});}return i;}
 function ttLive(el,base,n,cls,loop,ms,idle,sheet,opt){if(!el)return; /* v496 손으로만 돌림(자동 회전 없음) · 두 손가락/휠 확대 · 두 번 눌러 원래대로. opt.auto=이벤트용 자동 회전, opt.scene=랜드마크 땅·사람 */
-  opt=opt||{};el.classList.add(cls||'ys3');el.innerHTML='<canvas class="ttcv"></canvas>';const cv=el.firstChild,cx=cv.getContext('2d');
+  opt=opt||{};el.classList.add(cls||'ys3');ttGc();el.innerHTML='<canvas class="ttcv"></canvas>';const cv=el.firstChild,cx=cv.getContext('2d');TTCV.add(cv);if(sheet){cv._tt=base;ttKeep(base);}
   const SH=sheet?ttImg(base,true):null,PO=opt.poster?ttImg(opt.poster,true):null,A=sheet?null:Array.from({length:n},(_,i)=>ttImg(`${base}${ttPad(i)}.webp`));
   let f=loop?0:(n-1)/2|0,z=1,px=0,py=0,dir=1,raf=0,lastA=0,g=null,t0=performance.now();const pts=new Map(),SC=null;
   const ok=im=>im&&im.complete&&im.naturalWidth>0,idx=()=>loop?((Math.round(f)%n)+n)%n:Math.max(0,Math.min(n-1,Math.round(f)));
   const src=k=>{if(sheet){if(!ok(SH))return null;const fw=SH.naturalWidth/6,fh=SH.naturalHeight/4;return [SH,(k%6)*fw,((k/6)|0)*fh,fw,fh];}const im=A[k];return ok(im)?[im,0,0,im.naturalWidth,im.naturalHeight]:null;};
   const req=()=>{if(!raf)raf=requestAnimationFrame(frame);};
-  const paint=()=>{const s=src(idx())||(ok(PO)?[PO,0,0,PO.naturalWidth,PO.naturalHeight]:null);if(!s)return;const [im,sx,sy,fw,fh]=s,dpr=Math.min(2.5,devicePixelRatio||1);let W=el.clientWidth||300,H=el.clientHeight;if(H<80||opt.fitW)H=opt.fitW?W*fh/fw:Math.min(opt.maxH||280,W*fh/fw);
-    const cw=Math.round(W*dpr),ch=Math.round(H*dpr);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;cv.style.width=W+'px';cv.style.height=H+'px';}
+  const paint=()=>{const s=src(idx())||(ok(PO)?[PO,0,0,PO.naturalWidth,PO.naturalHeight]:null);if(!s)return;const [im,sx,sy,fw,fh]=s;let W=el.clientWidth||300,H=el.clientHeight;if(H<80||opt.fitW)H=opt.fitW?W*fh/fw:Math.min(opt.maxH||280,W*fh/fw);
+    const dpr=Math.min(2,devicePixelRatio||1,Math.sqrt(900000/Math.max(1,W*H))),cw=Math.round(W*dpr),ch=Math.round(H*dpr);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;cv.style.width=W+'px';cv.style.height=H+'px';}
     cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cw,ch);cx.imageSmoothingQuality='high';const tt=(performance.now()-t0)/1000,yaw=f/n*Math.PI*2;
     if(SC)SC.sky(cx,cw,ch,yaw);cx.translate(cw/2+px*dpr,ch/2+py*dpr);cx.scale(z,z);cx.translate(-cw/2,-ch/2);
     let k,dx,dy;if(SC){const gy=ch*.84;k=Math.min(cw*.92/fw,ch*.74/fh);dx=(cw-fw*k)/2;dy=gy-fh*k+ch*.015;SC.ground(cx,cw,ch,gy,yaw,tt,0);cx.drawImage(im,sx,sy,fw,fh,dx,dy,fw*k,fh*k);SC.ground(cx,cw,ch,gy,yaw,tt,1);}
@@ -8032,7 +8033,7 @@ function openWard(tab){if(typeof tab!=='string'||!WT.some(t=>t.k===tab))tab=null
   // a special/animal hero is chosen in the 주인공·특수 tab — open there with the current pick in view (otherwise keep the last tab)
   const sp=!tab&&S.char.sex!=='m'&&S.char.sex!=='f';if(tab)wTab=tab;else if(sp)wTab=isGen(S.char.sex)?'hero':'sex';renderWard();
   if(sp)setTimeout(()=>{const on=document.querySelector('#wOpts .wopt.on');if(on)on.scrollIntoView({block:'center'});},30);}
-function closeWard(){wTry=null;$('#ward').hidden=true;if(view==='map')mapAnim(true);renderAvatar();if(view==='map')renderCard();}
+function closeWard(){wTry=null;$('#ward').hidden=true;try{const w=$('#wStage');w.innerHTML='';w.dataset.k='';ttGc();}catch(e){}if(view==='map')mapAnim(true);renderAvatar();if(view==='map')renderCard();}
 $('#avatarBtn').addEventListener('click',openWard);
 $('#mgChip').addEventListener('click',()=>isCN?mjOpen():isJP?pkOpen():mgOpen());$('#mgClose').addEventListener('click',()=>isCN?mjClose():isJP?pkClose():mgClose());$('#mgBack').addEventListener('click',()=>{if(isCN)mjClose();else if(isJP)pkClose();else mgClose();if($('#mgame').hidden)ghOpen();});
 $('#mgBody').addEventListener('click',e=>{if(e.target.closest('#mgDone')){mgClose();return;}const bt=e.target.closest('[data-bet]');if(bt){mgBet(bt.dataset.bet==='max'?'max':+bt.dataset.bet);return;}if(e.target.closest('#slSpin,#slSpin2,#slLever'))mgSpin();});
@@ -14835,7 +14836,7 @@ function openGal(t){if(!hasMuseum()){toast('유물관을 먼저 지어 주세요
 $('#galTab').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(!b)return;galTab=b.dataset.gt;renderGal();$('#gal .dsheet').scrollTop=0;});
 $('#galClose').addEventListener('click',()=>{$('#gal').hidden=true;});$('#galClose2').addEventListener('click',()=>{$('#gal').hidden=true;});
 $('#galBody').addEventListener('click',e=>{const l3=e.target.closest('[data-l3]');if(l3){const l=LANDMARKS.find(x=>x.id===l3.dataset.l3);if(!l)return;$('#fos3d').hidden=false;$('#f3Name').textContent=l.n+' · 3D 모형';$('#f3Txt').textContent=l.where+' · 끌어서 돌리기 · 두 손가락으로 확대·이동';const w=$('#f3Wrap');w.innerHTML='';requestAnimationFrame(()=>lmLive(w,l.id));return;}const b=e.target.closest('[data-f3]');if(!b)return;const f=FOSSILS.find(x=>x.id===b.dataset.f3);if(!f)return;$('#fos3d').hidden=false;$('#f3Name').textContent=f.n+' · 실물 복원 모형';$('#f3Txt').textContent=f.where+' · 끌어서 돌리기 · 두 손가락으로 확대·이동';const w=$('#f3Wrap');w.innerHTML='';requestAnimationFrame(()=>fosLive(w,f.id));});
-$('#f3Close').addEventListener('click',()=>{$('#fos3d').hidden=true;$('#f3Wrap').innerHTML='';});
+$('#f3Close').addEventListener('click',()=>{$('#fos3d').hidden=true;$('#f3Wrap').innerHTML='';ttGc();});
 
 // ---------------- endings ----------------
 const EA=(t,v,d,ex='')=>`<animateTransform attributeName="transform" type="${t}" values="${v}" dur="${d}s" repeatCount="indefinite" ${ex}/>`;
@@ -17423,7 +17424,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=499;
+const GVER=500;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
