@@ -3020,3 +3020,23 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 어디서 판정될지 몰라요	You won't know where it ends	どこで判定されるか分からない
 작은 유전 · 	Small field · 	小さな油田 · 
 좌우로 끌어서 돌려 보기	Drag left/right to turn	左右にドラッグして回す
+🎉 {} 유전을 모두 찾았어요!	🎉 You found every oil field in {}!	🎉 {}の油田をすべて見つけました！
+다음 바다는	The next sea is	次の海は
+— 더 깊고 큰 유전이 있어요. 지금까지 찾은 유전은 계속 원유를 만들어요.	— deeper, with bigger fields. Your existing wells keep producing.	— もっと深く大きな油田があります。見つけた油田は生産を続けます。
+🚢 {}(으)로 출항	🚢 Set sail for {}	🚢 {}へ出航
+🚢 {} 도착! 바닥까지 {}m	🚢 Arrived at {}! Seabed {}m deep	🚢 {}に到着！海底まで{}m
+아직 못 찾은 유전이 있어요	There are still undiscovered fields	まだ見つけていない油田があります
+시추가 끝난 뒤 출항할 수 있어요	You can sail after drilling finishes	掘削が終わってから出航できます
+심해 {}구역	Deep Sea Zone {}	深海{}区域
+💰 정유 제품 팔기	💰 Sell refined products	💰 精製品を売る
+원유로 그냥 팔 때보다 비싸요(값은 1시간마다 바뀌어요)	Worth more than crude (prices change hourly)	原油より高く売れます（価格は1時間ごとに変動）
+개당 {}	{} each	1個 {}
+전부 팔기	Sell all	すべて売る
+팔 제품이 없어요	No products to sell	売る製品がありません
+💰 {} {} {}개 → {}	💰 {} {} ×{} → {}	💰 {} {} {}個 → {}
+서해	West Sea	西海
+남해	South Sea	南海
+인도양	Indian Ocean	インド洋
+태평양	Pacific Ocean	太平洋
+대서양	Atlantic Ocean	大西洋
+이 바다의 유전을 모두 찾으면 더 깊은 다음 바다가 열려요	Find every field in this sea to unlock the next, deeper sea	この海の油田をすべて見つけると、より深い次の海が開きます
