@@ -1295,7 +1295,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v496 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v497 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -7810,7 +7810,7 @@ const TTIMG={};function ttImg(src){let i=TTIMG[src];if(!i){i=new Image();i.decod
 function ttLive(el,base,n,cls,loop,ms,idle,sheet,opt){if(!el)return; /* v496 손으로만 돌림(자동 회전 없음) · 두 손가락/휠 확대 · 두 번 눌러 원래대로. opt.auto=이벤트용 자동 회전, opt.scene=랜드마크 땅·사람 */
   opt=opt||{};el.classList.add(cls||'ys3');el.innerHTML='<canvas class="ttcv"></canvas>';const cv=el.firstChild,cx=cv.getContext('2d');
   const SH=sheet?ttImg(base):null,A=sheet?null:Array.from({length:n},(_,i)=>ttImg(`${base}${ttPad(i)}.webp`));
-  let f=loop?0:(n-1)/2|0,z=1,px=0,py=0,dir=1,raf=0,lastA=0,g=null,t0=performance.now();const pts=new Map(),SC=opt.scene?lmScene(opt.scene):null;
+  let f=loop?0:(n-1)/2|0,z=1,px=0,py=0,dir=1,raf=0,lastA=0,g=null,t0=performance.now();const pts=new Map(),SC=null;
   const ok=im=>im&&im.complete&&im.naturalWidth>0,idx=()=>loop?((Math.round(f)%n)+n)%n:Math.max(0,Math.min(n-1,Math.round(f)));
   const src=k=>{if(sheet){if(!ok(SH))return null;const fw=SH.naturalWidth/6,fh=SH.naturalHeight/4;return [SH,(k%6)*fw,((k/6)|0)*fh,fw,fh];}const im=A[k];return ok(im)?[im,0,0,im.naturalWidth,im.naturalHeight]:null;};
   const req=()=>{if(!raf)raf=requestAnimationFrame(frame);};
@@ -13248,26 +13248,7 @@ function lmBuild(id){const sv=L3.anims;L3.anims=[];let G;try{
   else G=LM3[id]();
   try{lmDress(G,id);}catch(e){console.warn('lmDress',id,e);}
   G.userData.anims=(G.userData.anims||[]).concat(L3.anims);}finally{L3.anims=sv;}return G;}
-/* v496 랜드마크 3D 둘레: 하늘·먼 건물(돌리면 같이 돎)·땅·걸어 다니는 사람. 캔버스 2D라 가벼움 */
-const LMSC_T={yisunsin:'plaza',sejong:'plaza',gwanghwa:'plaza',geunjeong:'palace',sungnye:'palace',hwaseong:'palace',namsan:'park',cheom:'park',seokgul:'temple',gwangalli:'sea'};
-const LMSC_C={plaza:{sk:['#6f9fca','#bcd6e6','#f2e4c8'],far:'#7f93a4',far2:'#9eb0bd',gr:['#c9c3b4','#9f998b'],ed:'#7d776b',bld:1},palace:{sk:['#79a7cf','#c6dceb','#f4e6c6'],far:'#6f8f78',far2:'#8eab92',gr:['#d8c9a3','#b09f78'],ed:'#8a7b58',hill:1,bld:.5},park:{sk:['#6fa6d6','#c3e0ef','#eef3d6'],far:'#5f8a5c',far2:'#86a978',gr:['#8fbf6a','#5f8f45'],ed:'#4e7539',hill:1},temple:{sk:['#8fb3d6','#d4e2ea','#f1ead8'],far:'#5d7a70',far2:'#88a197',gr:['#a9b38f','#7f8a64'],ed:'#626b4a',hill:1},sea:{sk:['#3f7fbf','#a9d2ea','#f6e2bf'],far:'#6d8297',far2:'#93a7b8',gr:['#e7d7a8','#c4b07c'],ed:'#a38f5c',bld:1,sea:1}};
-function lmScene(id){const T=LMSC_C[LMSC_T[id]||'plaza'];let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  const B=Array.from({length:22},()=>({w:.025+rnd()*.05,h:.05+rnd()*(T.bld?.17:.06),c:rnd()<.5?T.far:T.far2}));
-  const P=Array.from({length:9},(_,i)=>({a:i/9*Math.PI*2+rnd()*.4,v:(rnd()<.5?-1:1)*(.08+rnd()*.07),r:.7+rnd()*.26,c:['#c0392b','#2e5d9a','#e0b84a','#3e8a5a','#f2f0ea','#6b4a8a','#d9763a','#333c48','#9a3a62'][i],h:['#2a1f18','#3a2a1c','#1c1c1c','#5a3a22'][i%4],p:rnd()*6}));
-  const person=(cx,x,y,s,p,tt)=>{const w=Math.sin(tt*6+p.p)*s*.22;cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x,y,s*.28,s*.08,0,0,7);cx.fill();
-    cx.strokeStyle='#2c2a33';cx.lineWidth=s*.12;cx.lineCap='round';cx.beginPath();cx.moveTo(x,y-s*.42);cx.lineTo(x-w,y);cx.moveTo(x,y-s*.42);cx.lineTo(x+w,y);cx.stroke();
-    cx.fillStyle=p.c;cx.beginPath();cx.roundRect?cx.roundRect(x-s*.17,y-s*.86,s*.34,s*.48,s*.08):cx.rect(x-s*.17,y-s*.86,s*.34,s*.48);cx.fill();
-    cx.fillStyle='#f0c9a0';cx.beginPath();cx.arc(x,y-s*1.0,s*.13,0,7);cx.fill();cx.fillStyle=p.h;cx.beginPath();cx.arc(x,y-s*1.04,s*.13,Math.PI,0);cx.fill();};
-  return {sky(cx,W,H,yaw){const g=cx.createLinearGradient(0,0,0,H*.84);T.sk.forEach((c,i)=>g.addColorStop(i/(T.sk.length-1),c));cx.fillStyle=g;cx.fillRect(0,0,W,H);
-      const hz=H*.66,off=((yaw/(Math.PI*2))%1+1)%1;if(T.hill){cx.fillStyle=T.far2;cx.beginPath();cx.moveTo(0,hz);for(let x=0;x<=W;x+=W/40){const u=x/W+off;cx.lineTo(x,hz-H*(.07+.05*Math.sin(u*Math.PI*6)+.03*Math.sin(u*Math.PI*14)));}cx.lineTo(W,hz+2);cx.lineTo(0,hz+2);cx.fill();}
-      let x0=-off*W*2;for(let r=0;r<2;r++)for(const b of B){const w=b.w*W,h=b.h*H*(T.bld?1:.6);if(x0+w>0&&x0<W){cx.fillStyle=b.c;cx.fillRect(x0,hz-h,w-1,h+2);if(T.bld&&h>H*.08){cx.fillStyle='rgba(255,240,200,.28)';for(let y=hz-h+H*.012;y<hz-H*.01;y+=H*.022)cx.fillRect(x0+w*.2,y,w*.5,H*.006);}}x0+=w*1.05;}
-      {const lg=cx.createLinearGradient(0,hz,0,H);lg.addColorStop(0,T.ed);lg.addColorStop(1,T.gr[1]);cx.fillStyle=lg;cx.fillRect(0,hz,W,H-hz);}if(T.sea){cx.fillStyle='#4f8fbf';cx.fillRect(0,hz,W,H*.12);cx.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<14;i++){const x=((i*.137+off*2)%1)*W;cx.fillRect(x,hz+H*(.02+(i%4)*.022),W*.05,H*.004);}}},
-    ground(cx,W,H,gy,yaw,tt,front){const rx=W*.5,ry=H*.1;if(!front){const g=cx.createLinearGradient(0,gy-ry,0,gy+ry);g.addColorStop(0,T.gr[0]);g.addColorStop(1,T.gr[1]);cx.fillStyle=g;cx.beginPath();cx.ellipse(W/2,gy,rx,ry,0,0,7);cx.fill();cx.strokeStyle=T.ed;cx.lineWidth=H*.006;cx.stroke();
-        cx.strokeStyle='rgba(255,255,255,.18)';cx.lineWidth=1;for(let i=1;i<4;i++){cx.beginPath();cx.ellipse(W/2,gy,rx*i/4,ry*i/4,0,0,7);cx.stroke();}
-        const sg=cx.createRadialGradient(W/2,gy,0,W/2,gy,rx*.42);sg.addColorStop(0,'rgba(0,0,0,.32)');sg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=sg;cx.beginPath();cx.ellipse(W/2,gy,rx*.42,ry*.45,0,0,7);cx.fill();}
-      const L=P.map(p=>{const a=p.a+tt*p.v-yaw;return {p,a,x:W/2+Math.cos(a)*rx*p.r*.92,y:gy+Math.sin(a)*ry*p.r*.92,s:H*.07*(1+Math.sin(a)*.18)};}).filter(o=>(Math.sin(o.a)>0)===!!front).sort((a,b)=>a.y-b.y);
-      for(const o of L)person(cx,o.x,o.y,o.s,o.p,tt);}};}
-function lmLive(el,id,cls='fos3cv'){if(LM3D[id]){el.style.display='grid';el.style.placeItems='center';ttLive(el,`assets/landmark/life_${id}.webp`,24,'f3tt',true,0,null,true,{scene:id});return true;}if(typeof THREE==='undefined'||!(LM3[id]||id.startsWith('land:')))return false;const w=el.clientWidth||360,h=el.clientHeight||300;const {ren,tok}=liveMount(el,w,h,cls);
+function lmLive(el,id,cls='fos3cv'){if(LM3D[id]){el.style.display='grid';el.style.placeItems='center';ttLive(el,`assets/landmark/life_${id}.webp`,24,'f3tt',true,0,null,true);return true;}if(typeof THREE==='undefined'||!(LM3[id]||id.startsWith('land:')))return false;const w=el.clientWidth||360,h=el.clientHeight||300;const {ren,tok}=liveMount(el,w,h,cls);
   const T=THREE,sc=new T.Scene(),M=lmBuild(id),C=M.userData.cam||{};sc.add(M);const bg=M.userData.bg,bgD=new T.Color(bg||'#a8d4f0'),bgN=new T.Color(C.nightBg||(bg?'#06080e':'#0b1430'));sc.background=bgD.clone();
   const hl=new T.HemisphereLight('#fff8ec',bg?'#3a2a20':'#5a6a5a',bg?.7:.8);sc.add(hl);const d=new T.DirectionalLight('#fff2d6',.85);d.position.set(-4,8,6);sc.add(d);const d2=new T.DirectionalLight('#bcd8ff',.35);d2.position.set(5,3,-5);sc.add(d2);const H0=hl.intensity;
   if(M.userData.glow){const pl=new T.PointLight('#ffd870',1.2,8);pl.position.set(0,2.5,2);sc.add(pl);}
@@ -17441,7 +17422,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=496;
+const GVER=497;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
