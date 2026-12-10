@@ -1295,7 +1295,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v505 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v506 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -13348,7 +13348,8 @@ function estateCityZoom(next){
 const GLBC={};let GLBL=null;function glbScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
 function glbLoader(){if(!GLBL)GLBL=(async()=>{if(typeof THREE==='undefined')throw new Error('no three');if(!THREE.GLTFLoader)await glbScript('assets/js/GLTFLoader.js');if(typeof MeshoptDecoder==='undefined')await glbScript('assets/js/meshopt_decoder.js');await MeshoptDecoder.ready;const L=new THREE.GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);return L;})();return GLBL;}
 function glbGet(url){if(location.protocol==='file:')return Promise.reject(new Error('file')); /* 파일로 열면(테스트) 모형 대신 원래 그림 */if(!GLBC[url])GLBC[url]=glbLoader().then(L=>new Promise((res,rej)=>L.load(url,g=>res(g.scene),null,rej)));GLBC[url].catch(()=>{delete GLBC[url];});return GLBC[url];}
-const EST_GLB={kr:{base:'assets/estate/3d/kr_lotte.glb'}},EST_3DS={kr:{base:'kr_lotte'}};
+const EST_GLB={kr:{base:'assets/estate/3d/kr_lotte.glb',front:'assets/estate/3d/kr_front.glb',rear:'assets/estate/3d/kr_rear.glb',side:'assets/estate/3d/kr_side.glb',stable:'assets/estate/3d/kr_stable.glb',lab:'assets/estate/3d/kr_lab.glb'}},EST_3DS={kr:{base:'kr_lotte',front:'kr_front',rear:'kr_rear',side:'kr_side',stable:'kr_stable',lab:'kr_lab'}};
+/* v506 시설별 모형 크기: H=최대 높이, ry=돌림(앞이 화면 쪽) */const EST_GLBCFG={front:{H:2.6,ry:-1.57-.35},rear:{H:4.4,ry:-1.57-.35},side:{H:1.5,ry:-1.57-.35},stable:{H:1.3,ry:-1.57-.35},lab:{H:1.6,ry:-1.57-.35}};
 function estateCapital3D(host){
  const T=THREE,city=STAGE;
  const cities={kr:{color:'#528eb6',lamp:'#8fdcff'},jp:{color:'#a18ba9',lamp:'#e5a8e9'},cn:{color:'#ae785b',lamp:'#ffd78e'}};
@@ -13359,7 +13360,7 @@ function estateCapital3D(host){
  const sky=new T.HemisphereLight('#eef6ff','#637867',.9),sun=new T.DirectionalLight('#fff3cf',1.35);
  sun.position.set(-8,14,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.035;
  Object.assign(sun.shadow.camera,{left:-9,right:11,top:10,bottom:-10,near:.5,far:38});
- scene.add(sky,sun);scene.background=new T.Color('#9ab4c8');scene.fog=new T.Fog('#9ab4c8',24,56);
+ scene.add(sky,sun);scene.background=new T.Color('#9ab4c8');scene.fog=new T.Fog('#9ab4c8',21,46); /* v506 먼 빌딩은 더 흐리게 */
  const materials=new Map(),emitters=new Set();
  function material(c,e=false){
    const key=c+e;if(!materials.has(key)){const [bc,gc]=String(c).split('|');const m=new T.MeshStandardMaterial({color:bc,roughness:.76,metalness:.1,emissive:e?(gc||bc):0,emissiveIntensity:0}); /* v446 '낮색|밤빛' 형식: 낮엔 흰색, 밤엔 다른 색으로 빛남 */materials.set(key,m);if(e)emitters.add(m);}return materials.get(key);
@@ -13781,11 +13782,11 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    for(let row=0;row<7;row++)for(let col=0;col<15;col++){
      const x=(col-7)*1.40,z=-7.03-row*2.25;
      if(Math.abs(x)<1.0||Math.abs(Math.abs(x)-5.37)<.5||Math.abs(Math.abs(x)-9.4)<.56)continue;
-     const v=rand(row*54+col+128),h=.55+v*(row<2?1.5:2.2+row*.35)+(Math.abs(x)<4&&row>2?.8:0),w=.79+v*.31,d=.73+rand(col+17)*.48;
+     const v=rand(row*54+col+128),h=row<2?.38+v*.55:.6+v*(1.3+row*.3)+(Math.abs(x)<4&&row>3?.5:0),w=.79+v*.31,d=.73+rand(col+17)*.48; /* v506 바로 뒤 두 줄은 낮게 → 가운데 시설이 돋보이게 */
      bld(x,z,w,d,h,row*15+col+1);
    }
    for(let i=0;i<12;i++){
-     const side=i%2?1:-1,z=-4.7+Math.floor(i/2)*1.67,x=side*(6.35+(i%3)*.34),h=.5+rand(i+312)*1.13;
+     const side=i%2?1:-1,z=-4.7+Math.floor(i/2)*1.67,x=side*(6.35+(i%3)*.34),h=.4+rand(i+312)*.7;
      bld(x,z,.82,.78,h,200+i);
    }
    /* v445 앞쪽 강변(한강·스미다강·북해 호수 느낌): 물·돌 둑·강변 산책로·다리 → 화면 아래 빈 땅을 채움 */
@@ -13836,6 +13837,11 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    o.position.set(p.x-(b.min.x+sz.x/2)*s,.06-b.min.y*s,p.z-(b.min.z+sz.z/2)*s);
    const count=[0,0,4,8,13,18,24,29,34,40,46][lv],f=lv>=10?1.05:lv<=1?.12:.13+.87*count/46,pl=new T.Plane(new T.Vector3(0,-1,0),.06+H*f);
    o.traverse(x=>{if(!x.isMesh)return;x.castShadow=x.receiveShadow=true;const mt=x.material.clone();if(mt.map)mt.map.encoding=T.LinearEncoding;mt.clippingPlanes=[pl];mt.clipShadows=true;mt.roughness=.7;x.material=mt;});
+   scene.add(o);glbObjs.push(o);}
+ function glbFit(m,p,lv,k,W,D){const c=EST_GLBCFG[k]||{},o=m.clone(true);o.rotation.y=c.ry??-1.92;o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),sz=b.getSize(new T.Vector3());
+   let s=Math.min(W*1.08/sz.x,D*1.4/sz.z,(c.H||2)/sz.y)*(.84+.16*Math.min(lv,10)/10);o.scale.setScalar(s);
+   o.position.set(p.x-(b.min.x+sz.x/2)*s,.06-b.min.y*s,p.z-(b.min.z+sz.z/2)*s);
+   o.traverse(x=>{if(!x.isMesh)return;x.castShadow=x.receiveShadow=true;const mt=x.material.clone();if(mt.map)mt.map.encoding=T.LinearEncoding;mt.roughness=.75;x.material=mt;});
    scene.add(o);glbObjs.push(o);}
  const pins=new Map([...host.querySelectorAll('.est-pin')].map(el=>[el.dataset.estPick,el]));
  const bubbles=new Map([...host.querySelectorAll('.est-bub')].map(el=>[el.dataset.estCollect,el]));
@@ -13888,7 +13894,9 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
      if(k==='base'){
        if(lv&&glbMod.base){box(g,1.68,.05,1.39,'#b3aaa0',0,.05,0);glbPlace(glbMod.base,p,lv);}else if(lv&&glbWait.base)box(g,1.68,.05,1.39,'#b3aaa0',0,.05,0); /* v505 새 모형 받는 동안 옛 타워를 잠깐 보여 주지 않음 */else tower(g,lv);
        if(lv===10)flare(g,cities[city].lamp,0,city==='jp'?6.3:5.6,.08,.62);
-     }else if(k==='stable')cargo(g,lv?Math.min(5,Math.ceil(lv/2)):0);
+     }else if(lv&&glbMod[k]){glbFit(glbMod[k],p,lv,k,width*(g.scale.x||1),(hero?1.21:.99)*(g.scale.x||1));}
+     else if(lv&&glbWait[k]){}
+     else if(k==='stable')cargo(g,lv?Math.min(5,Math.ceil(lv/2)):0);
      else if(k==='lab')research(g,lv?Math.min(5,Math.ceil(lv/3)):0);
      else if(k==='side')fourthLandmark(g,lv);
      else if(k==='front'||k==='rear')extraLandmark(g,lv,k);
@@ -13925,10 +13933,10 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
  function resize(){
    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
    if(w!==sizeW||h!==sizeH){sizeW=w;sizeH=h;ren.setSize(w,h,false);}
-   const a=w/h,half=Math.max(5.5,7.0/a)/estateZoom; /* v446 왼쪽·앞이 잘리지 않게 조금 넓게 */
+   const a=w/h,half=Math.max(4.9,6.2/a)/estateZoom; /* v506 가운데를 더 크게 */ /* v446 왼쪽·앞이 잘리지 않게 조금 넓게 */
    const mx=half*a*(estateZoom-.92)*1.1,my=half*(estateZoom-.92)*1.1;estatePan.x=Math.max(-mx,Math.min(mx,estatePan.x));estatePan.y=Math.max(-my,Math.min(my,estatePan.y));
    cam.left=-half*a+estatePan.x;cam.right=half*a+estatePan.x;cam.top=half+estatePan.y;cam.bottom=-half+estatePan.y;
-   cam.position.set(5.6,13.6,20.0);cam.lookAt(0,.90,-1.1); /* v446 정면에 가깝게 · 도시를 화면 가운데로 */cam.updateProjectionMatrix();cam.updateMatrixWorld();
+   cam.position.set(5.6,13.6,20.0);cam.lookAt(0,.90,-.2); /* v446 정면에 가깝게 · 도시를 화면 가운데로 */cam.updateProjectionMatrix();cam.updateMatrixWorld();
  }
  function update(){
    if(closed)return;
@@ -17439,7 +17447,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=505;
+const GVER=506;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
