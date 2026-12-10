@@ -697,6 +697,7 @@ nav.tabs button{font-size:12px}
 #gal .ehd{position:sticky;top:-22px;z-index:3;background:var(--panel);margin:-22px -18px 0;padding:22px 18px 8px;border-radius:20px 20px 0 0}.galx{width:100%;margin-top:12px}
 #gal{position:fixed;inset:0;z-index:56;background:rgba(5,7,8,.72);display:flex;align-items:flex-end;max-width:560px;margin:0 auto}#gal .dsheet{max-height:94vh;max-height:94dvh;overflow-y:auto}
 .galbody{display:grid;gap:14px}.g3{display:grid;grid-template-columns:46% 1fr;gap:8px;align-items:center;padding:8px;background:radial-gradient(ellipse at 30% 60%,#3a3430,#1e1a18);border-top:1px solid #4a4038}.g3 img{width:100%;height:auto;display:block}.g3t{display:grid;gap:4px}.g3t b{color:#f2e6c8;font-size:13px}.g3t span{font-size:11.5px;color:var(--mute)}.g3t button{justify-self:start;font-size:12px;height:auto;padding:7px 11px;white-space:nowrap}
+.f3tt .ttcv{display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y;cursor:grab}
 #fos3d{position:fixed;inset:0;z-index:72;background:rgba(5,7,8,.8);display:flex;align-items:flex-end;max-width:560px;margin:0 auto}#fos3d .dsheet{gap:10px}.f3wrap{position:relative;height:min(62dvh,420px);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#3e3630,#141210)}.f3wrap canvas{display:block;width:100%!important;height:100%!important;cursor:grab}.gxs{display:grid;gap:14px}.gx{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#1c2226}.gx svg{display:block;width:100%;height:auto}
 .gpl{padding:8px 12px 12px;display:grid;gap:3px;background:linear-gradient(#2a2420,#221d1a);border-top:3px solid #8a6a3a}.gpl b{font-size:15px;color:#f2e6c8}.gpl>span{font-size:11.5px;color:var(--mute)}.gpl em{font-style:normal;font-size:12px;color:var(--mute)}.gpl em.ok{color:var(--ok)}
 .vera{display:grid;gap:8px}.vhd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #8a6a3a;padding-bottom:4px}.vhd b{font-size:15px;color:#f2e6c8}.vhd span{font-size:11.5px;color:var(--mute)}
@@ -1313,7 +1314,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v491 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v492 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -3147,7 +3148,16 @@ const FOSPARTS={
   [['F','M165,12 Q170,3 181,5 L191,9 Q195,13 191,16 L178,18 Q167,18 165,12Z'],['L',[[170,17],[190,15]],1.6],['H',176,9,2.4,2.4],['H',185,8,1.7,1.2]]],
  haenam:()=>[[manP(30,62)],[pesP(64,38)],[manP(102,64)],[pesP(138,40)],[manP(176,62)]],
 };
-function fossilArt(f,got,hl,slab=true,mount=null){const parts=FOSPARTS[f.id](),BONE=mount?`url(#${mount})`:'#efe3c6',BO=mount?'#3a2a18':'#4a3a28',IMP='#6a5a44';let g='';
+/* v492 화석 3D(Tripo): 돌판 그림 한 장 · 부위별 사각형으로 잘라 모은 조각만 선명하게, 못 찾은 곳은 돌 자국처럼 흐리게, 방금 찾은 조각은 금빛.
+   ar = 그림 가로/세로, p = 부위 5개의 [x0,y0,x1,y1](그림 안 비율) · life = 복원 모습 회전 그림 있음 */
+const FOS3D={kcera:{ar:1.042,p:[[0,0,.27,1],[.27,0,.45,1],[.45,0,.63,1],[.63,.37,1,1],[.63,0,1,.37]],life:1}};
+function fossilArt3(f,got,hl){const D=FOS3D[f.id],u='f3'+(++UID),H=100,W=H*D.ar,X=100-W/2,src=`assets/fossil/${f.id}.webp`,R=(r)=>`<rect x="${(X+r[0]*W).toFixed(1)}" y="${(r[1]*H).toFixed(1)}" width="${((r[2]-r[0])*W).toFixed(1)}" height="${((r[3]-r[1])*H).toFixed(1)}"/>`;
+  const have=got.filter(i=>i>=0&&i<5);
+  return `<defs><filter id="${u}g"><feColorMatrix type="matrix" values=".25 .25 .25 0 .12  .22 .22 .22 0 .1  .18 .18 .18 0 .08  0 0 0 1 0"/></filter>${have.length?`<clipPath id="${u}c">${have.map(i=>R(D.p[i])).join('')}</clipPath>`:''}${hl>=0?`<clipPath id="${u}h">${R(D.p[hl])}</clipPath><filter id="${u}w" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#ffd56a" flood-opacity="1"/></filter>`:''}</defs>
+    <image href="${src}" x="${X.toFixed(1)}" y="0" width="${W.toFixed(1)}" height="${H}" filter="url(#${u}g)" opacity=".8"/>
+    ${have.length?`<image href="${src}" x="${X.toFixed(1)}" y="0" width="${W.toFixed(1)}" height="${H}" clip-path="url(#${u}c)"/>`:''}
+    ${hl>=0&&have.includes(hl)?`<g filter="url(#${u}w)"><image href="${src}" x="${X.toFixed(1)}" y="0" width="${W.toFixed(1)}" height="${H}" clip-path="url(#${u}h)"/></g>`:''}`;}
+function fossilArt(f,got,hl,slab=true,mount=null){if(FOS3D[f.id]&&slab&&!mount)return fossilArt3(f,got,hl); /* 방 액자(데이터 그림)는 옛 그림 */const parts=FOSPARTS[f.id](),BONE=mount?`url(#${mount})`:'#efe3c6',BO=mount?'#3a2a18':'#4a3a28',IMP='#6a5a44';let g='';
   if(slab){g+=`<path d="M6,14 Q4,6 16,5 L100,3 L186,6 Q196,8 195,20 L197,80 Q196,94 182,95 L100,97 L14,95 Q4,93 5,82Z" fill="#7d6e58" stroke="#3a2f22" stroke-width="1.5"/><path d="M14,16 Q20,10 60,11 L150,9 Q186,10 188,24 L189,76 Q186,88 160,88 L40,90 Q14,89 13,74Z" fill="#a28f72"/>`;
     for(let i=0;i<46;i++)g+=`<circle cx="${(10+hsh(i,7)*180).toFixed(1)}" cy="${(8+hsh(i,9)*84).toFixed(1)}" r="${(.5+hsh(i,3)*1.3).toFixed(1)}" fill="${hsh(i,5)<.5?'#8a7a60':'#b9a888'}"/>`;
     g+=`<path d="M8,40 L22,44 L30,41 M190,58 L176,62 L170,70 M120,95 L124,86" stroke="#5e5040" stroke-width="1" fill="none"/>`;}
@@ -10744,7 +10754,7 @@ function f3Scene(id){const T=THREE,sc=new T.Scene();sc.add(new T.HemisphereLight
   // museum plinth
   const pr=Math.max(sz.x,sz.z)*.5+.15;const pl=new T.Mesh(new T.CylinderGeometry(pr,pr*1.04,.18,48),new T.MeshPhongMaterial({color:'#4a423c',shininess:30}));pl.position.set(ctr.x,-.09,ctr.z);sc.add(pl);
   return {sc,model:m,ctr,R:Math.max(sz.x,sz.z,sz.y*1.7)};}
-function fosShot(id,w=480,h=300){const key=id+w+'x'+h;if(F3.shots[key]||typeof THREE==='undefined')return F3.shots[key]||null;try{
+function fosShot(id,w=480,h=300){if(FOS3D[id]&&FOS3D[id].life)return `assets/fossil/life_${id}_00.webp`;const key=id+w+'x'+h;if(F3.shots[key]||typeof THREE==='undefined')return F3.shots[key]||null;try{
   if(!s3Ren){s3Ren=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});s3Ren.setPixelRatio(1);}s3Ren.setSize(w,h,false);
   const S=f3Scene(id),cam=new THREE.PerspectiveCamera(30,w/h,.05,100),R=S.R;cam.position.set(S.ctr.x+R*.5,S.ctr.y+R*.42,S.ctr.z+R*1.55);cam.lookAt(S.ctr.x,S.ctr.y*.85,S.ctr.z);
   s3Ren.setClearColor(0,0);s3Ren.render(S.sc,cam);F3.shots[key]=s3Ren.domElement.toDataURL();S.sc.traverse(x=>{if(x.geometry)x.geometry.dispose();});}catch(e){F3.shots[key]=null;}return F3.shots[key];}
@@ -13258,7 +13268,7 @@ function lmLive(el,id,cls='fos3cv'){if(typeof THREE==='undefined'||!(LM3[id]||id
   const AN=M.userData.anims||[];let t=0;const step=()=>{const n0=L3.night;L3.night=nv;for(const f of AN)try{f(t);}catch(_){}L3.night=n0;hl.intensity=H0*(1-.62*nv);d.intensity=.85*(1-.8*nv);d2.intensity=.35*(1-.3*nv);sc.background.copy(bgD).lerp(bgN,nv);};
   const loop=now=>{if(!cv.isConnected||tok!==liveTok){if(M.userData.dispose)M.userData.dispose();else sc.traverse(x=>{if(x.geometry)x.geometry.dispose();});return;}if(!cv.offsetParent||document.hidden){last=now;setTimeout(()=>requestAnimationFrame(loop),250);return;}if(now-last<(PWR.saving?120:31)){requestAnimationFrame(loop);return;}const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;nv+=(nTgt-nv)*Math.min(1,dt*3);
     if(auto){if(C.sway!=null)yaw=(C.yaw??.5)+(reduceMotion?0:Math.sin(t*.4)*C.sway);else if(C.lim)yaw=Math.sin(t*.4)*C.lim*.8;else yaw+=dt*.3;}place();step();ren.render(sc,cam);requestAnimationFrame(loop);};requestAnimationFrame(loop);return true;}
-function fosLive(el,id){if(typeof THREE==='undefined')return false;const w=el.clientWidth||360,h=el.clientHeight||300;const {ren,tok}=liveMount(el,w,h,'fos3cv');
+function fosLive(el,id){if(FOS3D[id]&&FOS3D[id].life){el.style.display='grid';el.style.placeItems='center';ttLive(el,`assets/fossil/life_${id}_`,24,'f3tt',true,140);return true;}if(typeof THREE==='undefined')return false;const w=el.clientWidth||360,h=el.clientHeight||300;const {ren,tok}=liveMount(el,w,h,'fos3cv');
   const S=f3Scene(id),cam=new THREE.PerspectiveCamera(30,w/h,.05,100);let yaw=.4,pitch=.28,dist=S.R*1.7,auto=true,drag=null,last=performance.now();
   const place=()=>{cam.position.set(S.ctr.x+Math.sin(yaw)*Math.cos(pitch)*dist,S.ctr.y+Math.sin(pitch)*dist,S.ctr.z+Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(S.ctr);};
   const cv=el;cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};auto=false;cv.setPointerCapture(e.pointerId);});
@@ -14808,7 +14818,7 @@ function fossilExhibit(f){const u='bx'+(++UID),got=fosGot(f.id),n=got.length;let
   const bg=`<defs><linearGradient id="${u}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#fdf6e2"/><stop offset=".6" stop-color="#ecdcb6"/><stop offset="1" stop-color="#cdb486"/></linearGradient>
     <radialGradient id="${u}s" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="rgba(255,240,205,.32)"/><stop offset="1" stop-color="rgba(255,240,205,0)"/></radialGradient></defs>
     <rect width="240" height="150" fill="#232b30"/><path d="M0,0 H240 V128 H0Z" fill="url(#${u}s)"/><rect y="128" width="240" height="22" fill="#3a3430"/><path d="M0,128 H240" stroke="#5a5048" stroke-width="2"/>`;
-  if(TRACE[f.id]){art=`<path d="M40,132 L70,92 M200,132 L170,92" stroke="#2a2a2e" stroke-width="5"/><g transform="translate(26,26) scale(.94)">${fossilArt(f,got,-1,true)}</g><path d="M30,120 H210" stroke="#1a1a1e" stroke-width="3"/>`;}
+  if(TRACE[f.id]||FOS3D[f.id]){art=`<path d="M40,132 L70,92 M200,132 L170,92" stroke="#2a2a2e" stroke-width="5"/><g transform="translate(26,26) scale(.94)">${fossilArt(f,got,-1,true)}</g><path d="M30,120 H210" stroke="#1a1a1e" stroke-width="3"/>`;}
   else if(f.id==='eggnest'){art=`<path d="M36,128 V116 H204 V128Z" fill="#4a423c" stroke="#1a140f" stroke-width="1.5"/><path d="M40,116 H200 L196,112 H44Z" fill="#6a5e54"/><g transform="translate(12,34)">${fossilArt(f,got,-1,false,u)}</g>
       <path d="M50,114 Q50,40 120,38 Q190,40 190,114" fill="rgba(200,230,245,.12)" stroke="rgba(220,240,255,.55)" stroke-width="1.6"/><path d="M62,104 Q62,54 104,46" stroke="rgba(255,255,255,.45)" stroke-width="2.4" fill="none"/>`;}
   else{const rods=(MOUNT[f.id]||[]).map(([x,y])=>`<path d="M${x+20},${y+18} V${112}" stroke="#55595e" stroke-width="2.2"/><circle cx="${x+20}" cy="${y+18}" r="2" fill="#6a6e74"/>`).join('');
@@ -17417,7 +17427,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=491;
+const GVER=492;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
