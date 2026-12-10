@@ -1009,6 +1009,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 .est-capital-controls button{min-width:33px;min-height:33px;padding:4px 7px;border:1px solid #98b5b6;border-radius:6px;background:#213f44e9;color:#e7f4e9;font-size:11px}
 .est-capital-controls button[aria-pressed=true]{background:#e3c183;color:#28200f;border-color:#f2d698;font-weight:800}
 #estWorld .est-pin{width:28px;height:28px;transform:translate(-50%,-50%)}
+/* v515 남산타워가 안 가리게: 도시 이름·낮/밤/자동을 지도 아래 띠(강가)로 내림 · 고른 시설 이름표는 작게, 2.5초 뒤 흐려짐 */
+#landView .est-capital-head{display:none}
+.est-capital-controls{top:auto;bottom:8px;left:8px;right:8px;align-items:center}
+#landView .est-cl{display:block;margin:0;padding:5px 8px;border:1px solid #789a99;border-radius:7px;background:#213f44ef;color:#f3ebd6;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px #000a}
+.est-capital-controls button{min-width:30px;min-height:28px;padding:3px 6px}
+#estWorld .est-pin[aria-pressed=true]:not([data-active]){transform:translate(-50%,-50%)}
+#estWorld .est-pin[aria-pressed=true]:not([data-active]) span{padding:2px 7px;font-size:9.5px;border-radius:6px;animation:estTagFade 2.5s ease-out forwards}
+#estWorld .est-pin[aria-pressed=true] span:after{display:none}
+@keyframes estTagFade{0%,70%{opacity:1}100%{opacity:.4}}
 #estWorld .est-pin[aria-pressed=true],#estWorld .est-pin[data-active]{width:max-content;max-width:46%}
 #estWorld .est-pin:not(.est-pin-main):not([aria-pressed=true]):not([data-active]) span{min-width:13px;height:13px;font-size:8px;opacity:.84;animation:none}
 
@@ -1295,7 +1304,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v514 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v515 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -14193,8 +14202,8 @@ function estateSelect(k,focus=false){
 function renderLand(){
   estateState();if(estateTick())save();
   const el=$('#landView'),top=el.scrollTop;
-  el.innerHTML=`<div class="esthead est-capital-head"><div><h2>내 땅</h2><small id="estCityLevel"></small></div></div>
-    <div class="estmapw est-capital-map"><div id="estWorld" aria-label="수도 개발 지도"></div><div class="est-capital-controls"><div aria-label="조명 선택">${[['day','낮'],['night','밤'],['auto','자동']].map(([id,name])=>`<button type="button" data-est-light="${id}" aria-pressed="${estateLighting===id}">${name}</button>`).join('')}</div></div></div>
+  el.innerHTML=`<div class="esthead est-capital-head"><div><h2>내 땅</h2></div></div>
+    <div class="estmapw est-capital-map"><div id="estWorld" aria-label="수도 개발 지도"></div><div class="est-capital-controls"><small id="estCityLevel" class="est-cl"></small><div aria-label="조명 선택">${[['day','낮'],['night','밤'],['auto','자동']].map(([id,name])=>`<button type="button" data-est-light="${id}" aria-pressed="${estateLighting===id}">${name}</button>`).join('')}</div></div></div>
     <nav class="esttabs" aria-label="시설 선택"><div class="estcat" role="tablist">${EST_CATS.map(([c,n])=>`<button type="button" role="tab" data-est-cat="${c}" aria-selected="${estCat===c}">${n}</button>`).join('')}</div><div class="estcards" id="estCards"></div><div class="estqueue" role="status"><span id="estBuildClock"></span><span id="estStudyClock"></span></div></nav>
 `;
   estatePopEl();estateCityMount();estatePanel();estateRefresh();el.scrollTop=top;if(estPopOpen)estatePop(true);
@@ -17563,7 +17572,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=514;
+const GVER=515;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
