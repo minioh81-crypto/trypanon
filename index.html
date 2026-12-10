@@ -1314,7 +1314,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v492 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v493 · 2026-12-10</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -3150,7 +3150,7 @@ const FOSPARTS={
 };
 /* v492 화석 3D(Tripo): 돌판 그림 한 장 · 부위별 사각형으로 잘라 모은 조각만 선명하게, 못 찾은 곳은 돌 자국처럼 흐리게, 방금 찾은 조각은 금빛.
    ar = 그림 가로/세로, p = 부위 5개의 [x0,y0,x1,y1](그림 안 비율) · life = 복원 모습 회전 그림 있음 */
-const FOS3D={kcera:{ar:1.042,p:[[0,0,.27,1],[.27,0,.45,1],[.45,0,.63,1],[.63,.37,1,1],[.63,0,1,.37]],life:1}};
+const FOS3D={kcera:{ar:1.042,p:[[0,0,.27,1],[.27,0,.45,1],[.45,0,.63,1],[.63,.37,1,1],[.63,0,1,.37]],life:1},kano:{ar:1.193,p:[[0,0,.27,1],[.27,0,.45,1],[.45,0,.63,1],[.63,.37,1,1],[.63,0,1,.37]],life:1},puk:{ar:0.988,p:[[0,0,.27,1],[.27,0,.45,1],[.45,0,.63,1],[.63,.37,1,1],[.63,0,1,.37]],life:1},haenam:{ar:0.99,p:[[0,0,.2,1],[.2,0,.4,1],[.4,0,.6,1],[.6,0,.8,1],[.8,0,1,1]],life:1},goseong:{ar:1.004,p:[[0,0,.2,1],[.2,0,.4,1],[.4,0,.6,1],[.6,0,.8,1],[.8,0,1,1]],life:1},eggnest:{ar:0.958,p:[[0,0,.36,.55],[.36,0,.64,.55],[.64,0,1,.55],[0,.55,.5,1],[.5,.55,1,1]],life:1},ura:{ar:0.99,p:[[0,0,.2,1],[.2,0,.4,1],[.4,0,.6,1],[.6,0,.8,1],[.8,0,1,1]],life:1},cavebear:{ar:1.253,p:[[0,.45,.36,1],[0,0,.36,.45],[.36,0,.62,1],[.62,.45,1,1],[.62,0,1,.45]],life:1},whale:{ar:1.672,p:[[0,0,.22,1],[.22,0,.38,1],[.38,0,.58,1],[.58,0,.76,1],[.76,0,1,1]],life:1},gangchi:{ar:1.055,p:[[0,0,.2,1],[.2,0,.38,1],[.38,0,.6,1],[.6,.42,1,1],[.6,0,1,.42]],life:1},dolphin:{ar:1.677,p:[[0,0,.22,1],[.22,0,.38,1],[.38,0,.58,1],[.58,0,.76,1],[.76,0,1,1]],life:1},shell:{ar:1.376,p:[[0,0,.2,1],[.2,0,.4,1],[.4,0,.6,1],[.6,0,.8,1],[.8,0,1,1]],life:1}}; /* v493 한국 화석 12개 모두 */
 function fossilArt3(f,got,hl){const D=FOS3D[f.id],u='f3'+(++UID),H=100,W=H*D.ar,X=100-W/2,src=`assets/fossil/${f.id}.webp`,R=(r)=>`<rect x="${(X+r[0]*W).toFixed(1)}" y="${(r[1]*H).toFixed(1)}" width="${((r[2]-r[0])*W).toFixed(1)}" height="${((r[3]-r[1])*H).toFixed(1)}"/>`;
   const have=got.filter(i=>i>=0&&i<5);
   return `<defs><filter id="${u}g"><feColorMatrix type="matrix" values=".25 .25 .25 0 .12  .22 .22 .22 0 .1  .18 .18 .18 0 .08  0 0 0 1 0"/></filter>${have.length?`<clipPath id="${u}c">${have.map(i=>R(D.p[i])).join('')}</clipPath>`:''}${hl>=0?`<clipPath id="${u}h">${R(D.p[hl])}</clipPath><filter id="${u}w" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#ffd56a" flood-opacity="1"/></filter>`:''}</defs>
@@ -17427,7 +17427,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=492;
+const GVER=493;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
