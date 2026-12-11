@@ -1229,9 +1229,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 #hlDrillArt{z-index:2;pointer-events:none}
 #hlFieldTap{position:absolute;z-index:3;inset:0;width:100%;border:0;background:none;touch-action:manipulation;cursor:pointer}
 #hell .hldep,#hell #hlNx,#hell .hlboss-hud{z-index:4;pointer-events:none}
-.hlboss-hud{position:absolute;left:10px;right:10px;bottom:7px;display:grid;gap:4px;padding:6px 9px;border-radius:10px;border:1px solid #a85041;background:#1b0c13e8;color:#ffece0}
-.hlboss-hud div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}
-.hlboss-hud small{color:#edbbb0;font-size:11px}.hlboss-hud .hlbar i{background:linear-gradient(90deg,#ac3036,#ff8955)}
+.hlboss-hud{position:absolute;right:8px;top:10px;width:min(52%,230px);display:grid;gap:3px;padding:5px 8px;border-radius:9px;border:1px solid #a85041;background:#1b0c13cc;color:#ffece0} /* v522 보스 체력 바: 화면 위 오른쪽에 작게(보스를 안 가림) */
+.hlboss-hud .hlbar{height:5px}.hlboss-hud #hlBossName{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hlboss-hud div:first-child{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:12px}
+.hlboss-hud small{color:#edbbb0;font-size:10.5px;white-space:nowrap}.hlboss-hud .hlbar i{background:linear-gradient(90deg,#ac3036,#ff8955)}
 .hlboss-hud[data-phase="weak"]{border-color:#6df4c5}.hlboss-hud[data-phase="weak"] #hlBossCue{color:#99ffdc}
 .hltap-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:#2c1212;border:1px solid #5b2924;border-radius:10px;padding:7px 9px;color:#ffdcb4;font-size:12px}
 .hltap-panel .hlgo{min-height:42px;padding:6px 12px;margin:0;touch-action:manipulation;white-space:nowrap}
@@ -1329,7 +1330,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v521 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v522 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17597,7 +17598,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=521;
+const GVER=522;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -17806,9 +17807,9 @@ function careerTreeRender(){const o=$('#crTree');if(!o||o.hidden)return;const cu
 let hlArtId=0;
 /* v516 72악마 새 그림: AI로 그린 72장(assets/hell/dNN.webp, 배경 지움). stone=조각상(돌·청동빛), 봉인=검은 실루엣 */
 const hlArtUrl=n=>`assets/hell/d${String(n).padStart(2,'0')}.webp`;
-const HL_FM={stone:'0.25 0.45 0.09 0 0  0.22 0.41 0.08 0 0  0.18 0.34 0.07 0 0  0 0 0 1 0',
+const HL_FM={stone:'1.02 0.04 0 0 0.01  0.02 0.98 0.02 0 0  0 0.02 0.92 0 0  0 0 0 1 0', /* v522 조각상도 컬러(살짝 따뜻하게) */
   seal:'0 0 0 0 0.10  0 0 0 0 0.02  0 0 0 0 0.02  0 0 0 1 0'};
-function hlFilt(id,k){return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${HL_FM[k]}"/>${k==='stone'?'<feComponentTransfer><feFuncR type="linear" slope="1.3" intercept="-.05"/><feFuncG type="linear" slope="1.3" intercept="-.06"/><feFuncB type="linear" slope="1.3" intercept="-.07"/></feComponentTransfer>':''}</filter>`;}
+function hlFilt(id,k){return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${HL_FM[k]}"/>${k==='stone'?'<feComponentTransfer><feFuncR type="linear" slope="1.06" intercept="-.01"/><feFuncG type="linear" slope="1.06" intercept="-.01"/><feFuncB type="linear" slope="1.06" intercept="-.01"/></feComponentTransfer>':''}</filter>`;}
 function hlBossArt(n,stone=false){const id='hlm'+(++hlArtId);
   return `<svg viewBox="0 0 320 265" focusable="false" aria-hidden="true">${stone?`<defs>${hlFilt(id,'stone')}</defs>`:''}<ellipse cx="160" cy="248" rx="112" ry="13" fill="#000" opacity=".5"/><g class="hl-demon"><image href="${hlArtUrl(n)}" x="8" y="2" width="304" height="248" preserveAspectRatio="xMidYMax meet"${stone?` filter="url(#${id})"`:''}/>
     ${stone?'':`<path class="hl-weakmark" d="M171 121l-9 8 6 6-11 9 2 12" fill="none" stroke="#85ffde" stroke-width="4" stroke-linecap="round"/>`}</g></svg>`;
