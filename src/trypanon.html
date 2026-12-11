@@ -1304,7 +1304,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v515 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v516 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17572,7 +17572,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=515;
+const GVER=516;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -17778,148 +17778,15 @@ function careerTreeRender(){const o=$('#crTree');if(!o||o.hidden)return;const cu
    ${cur?`<button type="button" class="cr-btn cr-del ct-re" data-ctre ${S.money>=careerResetCost()?'':'disabled'}>↺ 직업 다시 고르기 · ${won(careerResetCost())}</button>`:''}</div>`;}
 
 /* 형태와 장식은 72종 시안 순서. 판금, 날개, 마법 효과를 겹쳐 모바일에서도 실루엣이 먼저 읽힌다. */
-const HL_DESIGNS=[
-  'king crown gold','rider crocodile jade','mage mirror violet','steed smoke ash','beast mane gold','drake frill gold',
-  'bird flame rust','mage antlers jade','rider crown gold','wheel sun gold','beast prism gold','beast feathers azure',
-  'rider horns gold','mage bow jade','rider banner ash','knight horns rust','serpent crystal jade','rider crystal gold',
-  'rider crocodile violet','beast horn gold','beast orbit ash','beast plume gold','knight flame rust','bird scroll ash',
-  'drake wings gold','drake three violet','bird scroll violet','knight wings rust','rider chains violet','leviathan fins azure',
-  'knight crystal jade','drake three gold','mage portals violet','steed lightning ash','drake feather ash','bird orbit gold',
-  'bird flame azure','bird lantern ash','bird towers azure','bird shard gold','drake lightning azure','mage fins azure',
-  'knight tower azure','bird steel azure','beast towers gold','mage lantern ash','beast cloak rust','beast flask jade',
-  'bird water azure','knight lantern rust','serpent three azure','beast orbit azure','bird water jade','drake horn azure',
-  'steed flame gold','mage crescent gold','beast mask ash','mage flame azure','rider orbit gold','beast clamp rust',
-  'beast flask rust','rider three azure','rider wings violet','beast crystal rust','bird feathers azure','rider lance ash',
-  'steed scroll violet','knight crown gold','star orbit rust','rider lightning azure','mage masks violet','serpent chains rust'
-].map(s=>s.split(' '));
-const HL_COLORS={
-  rust:['#ffa33e','#873125','#271518'],azure:['#8fe4ff','#31598c','#10192d'],violet:['#e8a3ff','#653d8e','#221735'],
-  gold:['#ffe08c','#9a652d','#352025'],jade:['#9cf6ce','#326b60','#152926'],ash:['#e7dce1','#666172','#25232c']
-};
 let hlArtId=0;
-function hlBossArt(n,stone=false){
-  const [shape,mark,tone]=HL_DESIGNS[n-1],id='hlm'+(++hlArtId),[lit,mid,dark]=stone?['#d2ccb4','#746b63','#292a2c']:HL_COLORS[tone];
-  const glow=stone?'#aab3ac':'#85ffde',edge='#140d17';
-  const path=(d,f,st=edge,w=3)=>`<path d="${d}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const poly=(pts,f,st=edge,w=3)=>`<polygon points="${pts}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  const circle=(x,y,r,f,st=edge,w=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${st}" stroke-width="${w}"/>`;
-  const move=(x,y,s,html)=>`<g transform="translate(${x} ${y}) scale(${s})">${html}</g>`;
-  const mirror=html=>html+`<g transform="translate(320 0) scale(-1 1)">${html}</g>`;
-  const armor=`url(#${id}a)`,shadow=`url(#${id}s)`;
-  const wing=mirror(path('M153 121 C118 60 51 26 20 55 Q49 69 54 101 L29 100 Q68 130 57 161 Q87 147 101 164 L91 189 Q139 179 161 151Z',shadow,mid,3)+path('M151 134 52 65 97 126 66 110 107 151 139 134','none',lit,2));
-  const facets=(x,y,w,h)=>poly(`${x},${y} ${x+w*.78},${y-h*.18} ${x+w},${y+h*.48} ${x+w*.54},${y+h} ${x+w*.08},${y+h*.64}`,armor,edge,2)
-    +path(`M${x+3} ${y+2}l${w*.68} ${-h*.12} -${w*.26} ${h*.60}z`,mid,lit,1);
-  /* v430 다시 그린 몸 부품: 사람형(갑옷·망토)·로브·짐승 머리·네발 짐승 — 근육·주름·발톱·송곳니까지 */
-  const head=(animal=false)=>animal?
-     path('M108 76 C104 58 118 44 140 46 C152 38 176 38 190 48 C206 52 222 66 228 82 C222 96 206 104 190 106 C178 118 156 122 140 112 C124 108 110 94 108 76Z',armor)
-    +path('M188 84 C200 86 214 84 226 80 C222 92 212 100 196 102Z',dark,edge,2)
-    +[192,200,208,216].map(x=>poly(`${x},${88} ${x+3},${96} ${x+6},${87}`,'#f4e6c8',edge,1)).join('')+[196,204,212].map(x=>poly(`${x},${101} ${x+3},${94} ${x+6},${101}`,'#f4e6c8',edge,1)).join('')
-    +poly('150,64 170,60 178,70 160,74',stone?dark:glow,edge,1.5)+path('M146 58 Q164 50 182 58','none',edge,3)
-    +path('M118 80 Q132 70 150 74 M124 94 Q140 100 160 98 M150 106 Q168 110 184 104','none',lit,1.6)
-    +path('M114 70 C100 60 98 44 108 34 C110 48 118 56 128 60Z',armor,lit,1.5)
-   :path('M132 62 C132 42 146 32 160 32 C174 32 188 42 188 62 L190 88 C184 104 172 114 160 116 C148 114 136 104 130 88Z',armor)
-    +path('M136 66 L156 72 L156 78 L138 76Z',stone?dark:glow,edge,1.5)+path('M184 66 L164 72 L164 78 L182 76Z',stone?dark:glow,edge,1.5)
-    +path('M160 40 L160 70','none',lit,2)+path('M142 92 Q160 100 178 92 L174 104 Q160 110 146 104Z',dark,edge,2)
-    +[146,152,158,164,170].map((x,i)=>poly(`${x},${94+i%2} ${x+3},${101} ${x+6},${94+i%2}`,'#f4e6c8',edge,.8)).join('')
-    +path('M134 56 Q146 46 160 44 Q174 46 186 56','none',lit,1.6);
-  const horns=mirror(path('M140 52 C116 44 104 22 112 0 C118 20 130 32 152 40Z',armor,lit,2)+path('M126 30 L118 26 M132 38 L122 36','none',edge,1.5));
-  const crown=poly('130,46 122,16 140,30 148,6 160,28 172,6 180,30 198,16 190,46',armor,lit,2)+circle(160,36,5,glow)+circle(140,40,3,lit,edge,1)+circle(180,40,3,lit,edge,1);
-  const robe=shape==='mage'||shape==='bird';
-  const cape=path('M120 100 C92 146 74 196 62 248 L84 238 L98 254 L118 240 L138 255 L160 242 L182 255 L202 240 L222 254 L236 238 L258 248 C246 196 228 146 200 100Z',shadow,edge,3)
-    +path('M110 140 Q96 196 86 236 M140 150 Q132 204 128 244 M180 150 Q188 204 192 244 M210 140 Q224 196 234 236','none',mid,2);
-  const coat=cape+(robe?
-     path('M128 104 Q160 92 192 104 C206 150 220 200 232 244 L88 244 C100 200 114 150 128 104Z',armor)
-    +path('M160 104 L160 244 M142 120 Q130 180 118 240 M178 120 Q190 180 202 240','none',edge,2)+path('M150 110 Q146 170 138 240 M170 110 Q174 170 182 240','none',lit,1.4)
-    +path('M124 150 L196 150 L198 160 L122 160Z',gold,edge,2)+circle(160,155,7,stone?lit:glow,edge,2)
-    +mirror(path('M128 104 C108 104 96 120 94 144 C92 164 96 184 104 196 L118 192 C114 170 116 146 132 128Z',shadow)+path('M96 190 C90 198 92 210 102 212 L116 206 L118 192Z',armor)+path('M100 212 L96 222 M106 212 L104 224 M112 210 L114 222','none',edge,2.5))
-    +path('M132 60 C132 30 188 30 188 60 L196 96 Q160 84 124 96Z',shadow,edge,3)
-   :path('M126 100 Q160 88 194 100 L200 150 Q160 172 120 150Z',armor)
-    +path('M140 112 Q160 106 180 112 M136 126 Q160 120 184 126 M138 140 Q160 136 182 140','none',edge,2)+path('M160 102 L160 158','none',lit,1.5)
-    +path('M122 150 L198 150 L198 164 L122 164Z',gold,edge,2)+poly('152,152 168,152 164,166 156,166','#fff2b0',edge,1.5)
-    +path('M122 162 L110 210 L134 202 L146 218 L160 204 L174 218 L186 202 L210 210 L198 162Z',shadow)+path('M134 166 L128 204 M160 166 L160 202 M186 166 L192 204','none',lit,1.6)
-    +mirror(path('M128 96 C108 84 88 92 84 116 C98 110 112 114 124 126Z',armor)+poly('100,92 92,70 108,88',lit,edge,1.5)+poly('114,88 112,66 122,86',lit,edge,1.5)
-      +path('M100 118 C94 132 92 148 96 162 L110 160 C108 146 110 132 116 122Z',shadow)+path('M92 160 L114 158 L118 186 L106 194 L92 186Z',armor)+path('M94 188 L88 200 M102 192 L100 206 M110 190 L114 204','none',edge,3)
-      +poly('140,200 130,240 108,252 154,252 160,206',armor)+path('M134 214 L150 216 M130 230 L152 232','none',lit,1.5)));
-  const feet=robe?'':mirror(poly('108,250 154,250 154,256 104,256',dark,edge,2));
-  const quadruped=path('M60 150 C62 124 92 112 124 116 C148 106 186 110 206 122 C226 134 234 156 226 176 L232 206 C236 222 240 236 232 244 L212 244 L210 226 L200 196 C188 186 166 186 148 190 L130 210 L120 244 L96 244 L100 222 L96 196 C84 196 70 190 62 176Z',shadow)
-    +path('M70 158 C84 148 112 146 130 156 C150 144 178 144 200 154','none',lit,2)+path('M80 176 C104 184 140 182 170 176','none',edge,2)
-    +[[90,128],[116,122],[142,120],[168,122],[192,130]].map(([x,y],i)=>poly(`${x},${y} ${x+10},${y-16-i%2*5} ${x+20},${y}`,armor,edge,2)).join('')
-    +path('M100 196 C104 208 104 222 100 236 M206 196 C210 210 214 226 222 238','none',lit,2)
-    +[[96,244],[120,244],[212,244],[232,244]].map(([x,y])=>path(`M${x-8} ${y}l-4 6 M${x-2} ${y}l0 7 M${x+4} ${y}l4 6`,'none','#f4e6c8',2.5)).join('')
-    +path('M62 160 C40 154 26 166 22 186 C34 178 44 180 50 190 C46 176 52 168 66 170Z',armor,lit,2);
-  let body='';
-  if(shape==='serpent'){
-    body=path('M88 199 C33 209 53 240 133 242 C236 245 280 222 255 196 C239 181 197 182 167 188 C111 202 89 216 124 219 C177 225 240 201 221 166 C206 138 135 151 117 126 C93 104 110 66 141 60', 'none',edge,49)
-      +path('M88 199 C33 209 53 240 133 242 C236 245 280 222 255 196 C239 181 197 182 167 188 C111 202 89 216 124 219 C177 225 240 201 221 166 C206 138 135 151 117 126 C93 104 110 66 141 60','none',shadow,39)
-      +[[73,198,35,27],[95,221,40,26],[141,221,43,23],[182,213,39,22],[215,197,41,24],[204,161,36,27],[170,153,37,24],[134,143,31,23],[109,121,29,26],[101,94,28,24],[112,70,31,22]].map(q=>facets(...q)).join('')
-      +path('M103 69 111 43 136 35 156 46 179 47 204 69 185 91 166 96 149 113 129 105 145 85 116 89Z',armor)+path('M143 84 166 79 191 71 171 93 147 107Z','#361a1b')+poly('169,63 185,65 173,74 161,68',lit)
-      +poly('184,74 177,89 173,80','#f5d8a5',edge,1)+path('M114 66 134 47 170 53 M122 78 146 63 163 61','none',lit,2)
-      +[[109,81],[123,83],[124,52],[149,47],[109,107],[122,115],[128,137],[151,154],[176,161],[199,168],[216,181],[246,211],[197,228],[164,236],[143,229],[112,231],[80,219]].map(([x,y],i)=>
-        path(`M${x} ${y}l${3+i%4} -3 3 4 5 -1`,'none',i%3?lit:edge,i%3?1:2)
-      ).join('')+poly('164,67 176,66 171,71',stone?dark:'#fff7b6',edge,1);
-  }else if(shape==='star'||shape==='wheel'){
-    const r=shape==='star'?64:50;
-    body=Array.from({length:shape==='star'?5:7},(_,i)=>`<g transform="rotate(${i*360/(shape==='star'?5:7)} 160 140)">${poly(`145,140 160,${140-r-31} 176,140 159,163`,armor,lit,2)}</g>`).join('')
-      +circle(160,140,r,'none',mid,10)+circle(160,140,shape==='star'?20:42,armor,lit,3)
-      +(shape==='wheel'?move(48,75,.68,head(true)):poly('160,119 176,139 160,161 144,139',glow));
-  }else if(shape==='king'){
-    body=mirror(path('M134 144 97 101 58 95 38 118 67 116 79 137 111 172 74 162 41 189 26 236 52 213 82 198 114 193 91 211 86 242 108 233 145 193Z',armor,lit,3))
-      +coat+move(14,37,.95,head())+move(3,68,.58,head(true))+move(166,76,.57,head(true))+crown
-      +path('M206 111 Q228 100 251 123 L242 140 219 144 200 130Z',armor)+circle(233,120,4,lit);
-  }else if(shape==='leviathan'){
-    body=path('M157 111Q92 61 14 88Q46 132 70 162Q96 134 120 159 L152 184Q178 190 199 156Q232 135 253 158Q272 122 307 91Q253 68 185 115Z',armor,lit,3)
-      +path('M160 161Q136 193 165 217T230 213Q252 186 218 173','none',mid,12)
-      +mirror(path('M158 138 47 98 99 135 125 128','none',lit,3))+poly('160,125 181,144 160,161 141,143',glow);
-  }else if(shape==='beast'||shape==='drake'||shape==='steed'||shape==='rider'){
-    body=(shape==='drake'?wing:'')+quadruped;
-    if(shape==='rider'){
-      body+=move(24,14,.68,coat+head()+horns)+move(99,89,.70,head(true));
-    }else{
-      body+=move(53,49,.87,head(true)+(shape==='beast'?horns:''));
-    }
-  }else{
-    body=(shape==='bird'||mark==='wings'||mark==='feathers'?wing:'')+feet+coat+head(shape==='bird')+(shape==='knight'?horns:'');
-  }
-  let adorn='';
-  if(mark==='crown'||mark==='horns'||mark==='frill')adorn=crown;
-  if(mark==='chains')adorn=path('M71 179 Q140 260 246 173','none',edge,14)
-    +Array.from({length:9},(_,i)=>`<ellipse cx="${75+i*20}" cy="${183+Math.sin(i/8*Math.PI)*45}" rx="12" ry="7" fill="none" stroke="${i%2?lit:mid}" stroke-width="4" transform="rotate(${i*14-56} ${75+i*20} ${183+Math.sin(i/8*Math.PI)*45})"/>`).join('');
-  if(mark==='masks')adorn=[86,124,190,229].map((x,i)=>move(x-160*.55,15+(i%2)*20,.55,head())).join('')
-    +path('M114 146q45-12 46 15q12-20 49-12v48q-38-10-49 6q-18-18-46-13Z',armor,lit,3);
-  if(mark==='lightning')adorn=path('M245 28 217 79 245 73 219 136 279 61 250 65 274 29Z',lit,mid,2);
-  if(mark==='mirror'||mark==='portals'||mark==='orbit'||mark==='sun'||mark==='crescent'){
-    adorn=`<ellipse cx="${mark==='mirror'?236:160}" cy="${mark==='mirror'?131:116}" rx="${mark==='mirror'?37:90}" ry="${mark==='mirror'?50:81}" fill="none" stroke="${lit}" stroke-width="3" opacity=".75"/>`+circle(245,103,8,lit,mid,2)+circle(84,75,5,lit,mid,2);
-  }
-  if(['shard','crystal','prism','flask','lantern','horn','bow','lance','clamp','tower','towers','banner'].includes(mark)){
-    adorn=path('M241 99 221 205','none',mid,7)+poly('238,75 264,94 255,125 225,116 217,95',armor,lit,2)+poly('242,86 253,98 241,115 229,101',glow,lit,1);
-  }
-  if(['feathers','feather','scroll','plume','steel','fins','water','flame','smoke','antlers','cloak'].includes(mark)){
-    adorn=Array.from({length:6},(_,i)=>path(`M${171+i*6} ${123+i*9}q${38+i*3} ${-80+i*11} ${75+i*4} ${-77+i*9}q-16 42 -58 61z`,armor,lit,1.2)).join('');
-  }
-  if(mark==='crocodile')adorn=move(114,142,.68,head(true));
-  if(mark==='three')adorn=move(22,42,.54,head(true))+move(163,45,.57,head(true));
-  if(mark==='mask'||mark==='mane')adorn=path('M133 76 114 91 129 120 149 130 181 121 198 90 173 79','none',lit,4);
-  const aura=stone?'':`<ellipse cx="160" cy="144" rx="128" ry="110" fill="url(#${id}g)"/><path d="M51 218q109-77 218 0M84 224q76-115 154-7" stroke="${lit}" fill="none" opacity=".26" stroke-width="2"/>`;
-  const plateau=stone?poly('71,249 85,232 232,232 250,249 235,260 86,260',armor,lit,3):'';
-  /* v430 보스 그림 퀄리티: 같은 몸을 세 번 겹쳐 그림 — ①몸 ②재질 무늬(비늘·갑옷판·옷감·깃털·털) ③빛(왼쪽 위 밝게·오른쪽 아래 어둡게) + 테두리 빛 */
-  const tex={serpent:'sc',drake:'sc',leviathan:'sc',knight:'pl',king:'pl',wheel:'pl',star:'pl',mage:'cl',bird:'fe',beast:'fu',steed:'fu',rider:'fu'}[shape]||'sc';
-  const only=(h,f)=>h.replace(/fill="(?!none)[^"]*"/g,`fill="${f}"`).replace(/stroke="[^"]*"/g,'stroke="none"');
-  const full=body+adorn,texL=only(full,`url(#${id}t)`),litL=only(full,`url(#${id}l)`),rimL=full.replace(/fill="[^"]*"/g,'fill="none"').replace(/stroke="[^"]*"/g,`stroke="${stone?'#fff6e0':lit}"`).replace(/stroke-width="[^"]*"/g,'stroke-width="7"');
-  const crack=stone?`<g stroke="#2a2622" stroke-width="1.6" fill="none" opacity=".75"><path d="M120 70l14 22-6 18 12 20"/><path d="M200 110l-10 26 8 14-6 30"/><path d="M90 190l24-6 10 16 22-4"/><path d="M170 60l-6 16 10 8"/></g>`:'';
-  const texDef=tex==='sc'?`<path d="M0 10Q7 0 14 10" fill="none" stroke="#000" stroke-opacity=".42" stroke-width="1.3"/><path d="M2 9Q7 3 12 9" fill="none" stroke="#fff" stroke-opacity=".22"/>`
-    :tex==='pl'?`<path d="M0 0H18V12H0Z" fill="none" stroke="#000" stroke-opacity=".35"/><circle cx="3" cy="3" r="1.1" fill="#fff" fill-opacity=".45"/><circle cx="15" cy="3" r="1.1" fill="#fff" fill-opacity=".45"/><path d="M1 11H17" stroke="#fff" stroke-opacity=".2"/>`
-    :tex==='cl'?`<path d="M0 18L18 0M-4 4L4 -4M14 22L22 14" stroke="#000" stroke-opacity=".28" stroke-width="1.1"/><path d="M0 9L9 0" stroke="#fff" stroke-opacity=".12"/>`
-    :tex==='fe'?`<path d="M0 12L7 2L14 12" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1.2"/><path d="M7 3V12" stroke="#fff" stroke-opacity=".22"/>`
-    :`<path d="M2 12q2-6 0-10M7 13q3-7 0-11M12 12q2-6 0-10" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.1"/><path d="M4 11q2-5 0-8" fill="none" stroke="#fff" stroke-opacity=".2"/>`;
-  const tsz=tex==='pl'?'18" height="12':tex==='cl'?'18" height="18':'14" height="12';
-  return `<svg viewBox="0 0 320 265" focusable="false" aria-hidden="true"><defs>
-    <pattern id="${id}t" width="${tsz}" patternUnits="userSpaceOnUse" patternTransform="rotate(${tex==='sc'?-8:0})">${texDef}</pattern>
-    <linearGradient id="${id}l" gradientUnits="userSpaceOnUse" x1="70" y1="30" x2="250" y2="250"><stop stop-color="#fff" stop-opacity="${stone?.4:.34}"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
-    <linearGradient id="${id}a" x2=".81" y2="1"><stop stop-color="${lit}"/><stop offset=".48" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
-    <linearGradient id="${id}s" x2=".9" y2="1"><stop stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient>
-    <radialGradient id="${id}g"><stop stop-color="${lit}" stop-opacity=".34"/><stop offset="1" stop-color="${lit}" stop-opacity="0"/></radialGradient>
-    </defs>${aura}${plateau}<ellipse cx="160" cy="246" rx="118" ry="14" fill="#000" opacity=".45"/><g class="hl-demon"><g opacity="${stone?.25:.32}">${rimL}</g>${body}${adorn}<g opacity=".6">${texL}</g><g>${litL}</g>${crack}
-    ${stone?'':`<path class="hl-weakmark" d="M199 151l-9 8 6 6-11 9 2 12" fill="none" stroke="${glow}" stroke-width="4" stroke-linecap="round"/>`}</g></svg>`;
+/* v516 72악마 새 그림: AI로 그린 72장(assets/hell/dNN.webp, 배경 지움). stone=조각상(돌·청동빛), 봉인=검은 실루엣 */
+const hlArtUrl=n=>`assets/hell/d${String(n).padStart(2,'0')}.webp`;
+const HL_FM={stone:'0.25 0.45 0.09 0 0  0.22 0.41 0.08 0 0  0.18 0.34 0.07 0 0  0 0 0 1 0',
+  seal:'0 0 0 0 0.10  0 0 0 0 0.02  0 0 0 0 0.02  0 0 0 1 0'};
+function hlFilt(id,k){return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${HL_FM[k]}"/>${k==='stone'?'<feComponentTransfer><feFuncR type="linear" slope="1.3" intercept="-.05"/><feFuncG type="linear" slope="1.3" intercept="-.06"/><feFuncB type="linear" slope="1.3" intercept="-.07"/></feComponentTransfer>':''}</filter>`;}
+function hlBossArt(n,stone=false){const id='hlm'+(++hlArtId);
+  return `<svg viewBox="0 0 320 265" focusable="false" aria-hidden="true">${stone?`<defs>${hlFilt(id,'stone')}</defs>`:''}<ellipse cx="160" cy="248" rx="112" ry="13" fill="#000" opacity=".5"/><g class="hl-demon"><image href="${hlArtUrl(n)}" x="8" y="2" width="304" height="248" preserveAspectRatio="xMidYMax meet"${stone?` filter="url(#${id})"`:''}/>
+    ${stone?'':`<path class="hl-weakmark" d="M171 121l-9 8 6 6-11 9 2 12" fill="none" stroke="#85ffde" stroke-width="4" stroke-linecap="round"/>`}</g></svg>`;
 }
 /* v426 지옥의 균열(테스트판): 게임을 켜둔 시간 30분 → 본공 화면의 블랙홀이 자라 열림 → 10분 동안 지옥을 판다(지금 본공 드릴 그대로)
    지옥 층마다 저항이 커지고, 내 보유 효과가 많을수록 '층 저항'도 커져 늘 버겁다 · 숙련(lvK)·주인공 레벨이 낮으면 굴착 효율이 낮다
@@ -18286,15 +18153,8 @@ function hlExit(timeUp){const w=$('#hell');const H=hlLoad();cancelAnimationFrame
    <div class="hlcd hlres"><small>이번 탐험</small><p><span>판 깊이</span><b>B${(H.from||0)+1} → B${H.boss?hlNextFloor():Math.floor(H.depth)+1}층</b></p><p><span>찾은 조각상</span><b style="color:#ffd25a">${f.length?f.map(n=>'No.'+n+' '+hlName(n)).join(', '):'없음'}</b></p><p><span>다음 균열</span><b>게임을 ${Math.round(HL_CHARGE/60)}분 켜두면</b></p></div>
    <div class="hlcd hlnote">판 깊이와 보스 체력은 저장돼요.</div><button type="button" class="hlgo gold" data-hl="close">본공으로 돌아가기</button></div>`;try{sfx('hlend');}catch(_){}}
 /* 72악마 조각상: 등급(하급·중급·상급·왕)마다 모양이 다르고, 번호마다 뿔·얼굴·자세가 조금씩 다르게 직접 그린 돌 조각상 */
-function hlStatue(n,got,sz){const t=hlTier(n),s=(n*37)%7,c=got?['#9a8070','#7a8aa0','#9a7aa8','#c8a050'][t]:'#2a1410',hi=got?['#d8c0a8','#b8d0f0','#e0c0ff','#ffe8a0'][t]:'#3a1e18',dk=got?['#5a4436','#3a4a60','#4a3a5a','#7a5a20'][t]:'#140806',ey=got?['#ff5a2a','#6ad8ff','#ff6ae0','#fff6a0'][t]:'#2a1410';
-  const horn=[`M-9 -30 Q-20 -44 -14 -52 Q-12 -42 -5 -34Z M9 -30 Q20 -44 14 -52 Q12 -42 5 -34Z`,`M-8 -31 Q-24 -36 -26 -48 Q-16 -42 -5 -35Z M8 -31 Q24 -36 26 -48 Q16 -42 5 -35Z`,`M-6 -33 L-10 -50 L-2 -36Z M6 -33 L10 -50 L2 -36Z`,`M-9 -30 Q-22 -30 -24 -40 Q-26 -50 -18 -54 Q-20 -44 -6 -34Z M9 -30 Q22 -30 24 -40 Q26 -50 18 -54 Q20 -44 6 -34Z`][s%4];
-  const wing=t>=1?`<path d="M-14 -14 Q-40 -34 -44 -6 Q-36 -12 -34 2 Q-26 -6 -20 4Z M14 -14 Q40 -34 44 -6 Q36 -12 34 2 Q26 -6 20 4Z" fill="${dk}" stroke="${hi}" stroke-width=".8" opacity="${t>=2?1:.85}"/>`:'';
-  const crown=t>=3?`<path d="M-10 -38 L-7 -46 L-3 -40 L0 -48 L3 -40 L7 -46 L10 -38Z" fill="#ffd25a" stroke="#fff3c0" stroke-width=".6"/>`:'';
-  const body=s%3===0?`<path d="M-15 -14 Q-18 6 -14 26 L14 26 Q18 6 15 -14 Q8 -20 0 -20 Q-8 -20 -15 -14Z" fill="${c}"/><path d="M0 -18 L0 26" stroke="${dk}" stroke-width="1.2" opacity=".6"/>`:s%3===1?`<path d="M-17 -12 Q-22 10 -18 26 L18 26 Q22 10 17 -12 Q0 -22 -17 -12Z" fill="${c}"/><path d="M-12 0 Q0 8 12 0" stroke="${dk}" stroke-width="1.4" fill="none"/>`:`<path d="M-13 -14 L-19 26 L19 26 L13 -14 Q0 -20 -13 -14Z" fill="${c}"/><path d="M-19 26 L-24 12 M19 26 L24 12" stroke="${c}" stroke-width="4"/>`;
-  const face=`<ellipse cx="0" cy="-26" rx="${9+s%2}" ry="10" fill="${c}"/><path d="M-7 -30 Q0 -26 7 -30" stroke="${dk}" stroke-width="1.2" fill="none"/>${s%2?'<path d="M-3 -18 L0 -14 L3 -18" fill="'+dk+'"/>':''}<circle cx="-3.5" cy="-27" r="1.6" fill="${ey}"/><circle cx="3.5" cy="-27" r="1.6" fill="${ey}"/>`;
-  const glow=got&&t>=2?`<ellipse cx="0" cy="-6" rx="30" ry="40" fill="${HL_TC[t]}" opacity=".18"/>`:'';
-  const wpn=got&&t>=2?(s%2?`<path d="M24 -36 L24 26" stroke="${hi}" stroke-width="2"/><path d="M18 -36 L24 -46 L30 -36 M24 -46 L24 -34" stroke="${hi}" stroke-width="2" fill="none"/>`:`<path d="M-25 -30 L-25 26" stroke="${hi}" stroke-width="2"/><circle cx="-25" cy="-33" r="4" fill="${ey}" opacity=".9"/>`):'',tail=got&&s%3===1?`<path d="M14 20 Q32 22 30 6 Q34 2 36 8" stroke="${c}" stroke-width="3" fill="none"/>`:'',sh=`<path d="M2 -18 Q14 -14 15 4 L16 26 L4 26Z" fill="#000" opacity=".18"/>`;
-  return `<svg width="${sz}" height="${Math.round(sz*1.2)}" viewBox="-48 -60 96 116" role="img" aria-label="${got?hlName(n)+' 조각상':'봉인된 조각상'}">${glow}${wing}${tail}${body}${sh}${wpn}<path d="M-15 -14 Q-24 -2 -22 12 M15 -14 Q24 -2 22 12" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"/>${face}<path d="${horn}" fill="${hi}" opacity=".95"/>${crown}<path d="M-6 -16 L6 -16" stroke="${hi}" stroke-width=".8" opacity=".6"/>
+function hlStatue(n,got,sz){const id='hls'+(++hlArtId);/* v516 조각상 = 그 악마 모양(돌빛) · 아직이면 검은 실루엣 */
+  return `<svg width="${sz}" height="${Math.round(sz*1.2)}" viewBox="-48 -60 96 116" role="img" aria-label="${got?hlName(n)+' 조각상':'봉인된 조각상'}"><defs>${hlFilt(id,got?'stone':'seal')}</defs>${got?'':`<ellipse cx="0" cy="-4" rx="34" ry="34" fill="#ff4a1a" opacity=".16"/>`}<image href="${hlArtUrl(n)}" x="-46" y="-58" width="92" height="85" preserveAspectRatio="xMidYMax meet" filter="url(#${id})"${got?'':' opacity=".92"'}/>
    <rect x="-26" y="26" width="52" height="10" rx="2" fill="${got?'#5a4030':'#1e0c08'}"/><rect x="-30" y="35" width="60" height="9" rx="2" fill="${got?'#3a2a20':'#160806'}"/><text x="0" y="42.5" text-anchor="middle" font-size="7" font-weight="800" fill="${got?'#ffe0b0':'#5a3a30'}">${n}</text></svg>`;}
 function hlCodex(){let o=$('#hlCodex');if(!o){o=document.createElement('div');o.id='hlCodex';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-hlx]')){o.hidden=true;return;}if(e.target.closest('[data-hlpx]')){const pp=o.querySelector('.hlcx-pop');if(pp)pp.remove();return;}
   const cb=e.target.closest('[data-hlct]');if(cb){const H=hlLoad(),n=+cb.dataset.hlct,i=H.ct.indexOf(n);if(i>=0)H.ct.splice(i,1);else if(H.ct.length>=3){toast('계약은 3개까지예요 · 다른 계약을 먼저 풀어 주세요');return;}else H.ct.push(n);hlSave();try{sfx('hlstrong');}catch(_){}hlCodexR();hlCxPop(n);return;}
