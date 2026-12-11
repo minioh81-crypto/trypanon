@@ -1355,7 +1355,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v523 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v524 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -14133,10 +14133,11 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
      const p=anchor[k],lv=estateLv(k);
      /* v509 표시는 부지 앞쪽 땅에 작게 — 건물을 가리지 않게 */const hp=EST_HERO_PLOTS.includes(k),y=.08;
      point.set(p.x,y,p.z+(k==='base'?2.0:hp?1.45:.85)*(lv?1:.6)).project(cam);
+     const px=((1+point.x)*50).toFixed(2),py=((1-point.y)*50).toFixed(2),pk=px+','+py;if(el._pk===pk)continue;el._pk=pk; /* v524 위치가 그대로면 건드리지 않음 */
      el.hidden=Math.abs(point.x)>1.03||Math.abs(point.y)>1.06;
-     el.style.setProperty('--x',((1+point.x)*50).toFixed(2));el.style.setProperty('--y',((1-point.y)*50).toFixed(2));
+     el.style.setProperty('--x',px);el.style.setProperty('--y',py);
      const bubble=bubbles.get(k);
-     if(bubble){bubble.style.setProperty('--x',((1+point.x)*50).toFixed(2));bubble.style.setProperty('--y',((1-point.y)*50).toFixed(2));}
+     if(bubble){bubble.style.setProperty('--x',px);bubble.style.setProperty('--y',py);}
    }
    ren.render(scene,cam);host.dataset.cityLight=estateLighting;ren.domElement.dataset.ready='true';
  }
@@ -14156,7 +14157,7 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    const working=Boolean(S.estate?.build);
    const fxOn=fxAnim.length&&!(reduceMotion||PWR.saving);
    if(!dirty&&!working&&!fxOn&&(estateLighting==='day'||((reduceMotion||PWR.saving)&&estateLighting==='night')))return;
-   if(!dirty&&t-last<(working?(PWR.saving?155:54):fxOn?70:145))return;
+   if(!dirty&&t-last<(working?(PWR.saving?155:54):fxOn?90:145))return; /* v524 분수·불빛은 초당 11장 */
    last=t;dirty=false;render(t);
  }
  const glows=new Set();
@@ -17640,7 +17641,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=523;
+const GVER=524;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18107,7 +18108,8 @@ function hlSwirl(w,h,o={}){const el=document.createElement('span');el.className=
   const fc=fx.getContext('2d'),P=[],sp=()=>({a:Math.random()*6.283,r:.9+Math.random()*.2,s:.5+Math.random()*.8,z:Math.random()});
   for(let i=0;i<(o.n??36);i++){const q=sp();q.r=.3+Math.random()*.8;P.push(q);}
   const frame=now=>{if(!el.isConnected){if(now-t0>3000){try{gl&&gl.getExtension('WEBGL_lose_context')?.loseContext();}catch(_){}return;}raf=requestAnimationFrame(frame);return;}
-    raf=requestAnimationFrame(frame);if(now-last<33||document.hidden||!el.offsetParent)return;const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000,b=o.boost||0,z=o.zoom||2.2;
+    if(document.hidden||!el.offsetParent){setTimeout(()=>{raf=requestAnimationFrame(frame);},400);return;} /* v524 안 보이면 0.4초마다만 확인 */
+    raf=requestAnimationFrame(frame);if(now-last<33)return;const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000,b=o.boost||0,z=o.zoom||2.2;
     if(ok){const A=w/h,IA=HLG_IA;gl.uniform2f(u.K,A<IA?A/IA:1,A<IA?1:IA/A);gl.uniform1f(u.t,t*(o.speed||1));gl.uniform1f(u.boost,b);gl.uniform1f(u.zoom,z);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
     const W=fx.width,H=fx.height,cx=W/2,cy=H/2,RR=W/2;fc.clearRect(0,0,W,H);fc.globalCompositeOperation='lighter';fc.lineCap='round';
     for(const q of P){const v=(1+b*3)*q.s*(o.speed||1);q.a+=dt*v*(.7+.25/(q.r+.05));q.r-=dt*v*.12*(.4+q.r);if(q.r<.3){Object.assign(q,sp());continue;}
@@ -18329,7 +18331,7 @@ function hlFxDraw(dc,W,Hh,battle,weak){const now=performance.now(),dt=Math.min(.
 function hlFound(n){const w=$('#hell');try{sfx('hlkill');}catch(_){}try{HLFX.dead={n,at:performance.now()};if(w&&!w.hidden&&!HLFX.p.some(q=>q.txt===HLFX_L[0]))hlFxHit(false,null,true),HLFX.p.push({k:'n',x:HLFX.tip[0],y:HLFX.tip[1]-30,vy:-60,life:1.2,t:0,txt:HLFX_L[0],c:'#ffd25a',sz:34});}catch(_){}if(!w||w.hidden){toast(`조각상 No.${n} ${hlName(n)} 획득`+(hlLoad().fragMsg?' · '+hlLoad().fragMsg:''));return;}
   const p=document.createElement('div');p.className='hlpop';p.innerHTML=`<div><div class="hl-relic">${hlBossArt(n,true)}</div><small>No.${n} · ${HL_TN[hlTier(n)]}</small><b>${hlName(n)} 조각상</b><span>${hlSL(n)>1?`+${hlSL(n)-1} 강화 · `:''}지옥 굴착력 +${+(hlOne(n,'hell')*100).toFixed(1)}%</span>${hlLoad().fragMsg?`<em class="hlfrag">${hlLoad().fragMsg}</em>`:''}<button type="button" class="hlgo" data-hl="pop">확인</button></div>`;setTimeout(()=>{w.appendChild(p);setTimeout(()=>p.remove(),4200);},700);}
 function hlExit(timeUp){const w=$('#hell');const H=hlLoad();cancelAnimationFrame(hlRaf);if(!w)return;
-  const f=H.found||[];w.innerHTML=`<div class="hlend"><div class="hlendh hlendfx"><i class="hlrays"></i><span class="hlend-sw"></span><i class="hlspk"></i></div><b>${timeUp?'균열이 닫혔어요':'균열에서 나왔어요'}</b>
+  const f=H.found||[];w.innerHTML=`<div class="hlend"><div class="hlendh hlendfx"><span class="hlend-sw"></span></div><b>${timeUp?'균열이 닫혔어요':'균열에서 나왔어요'}</b>
    <div class="hlcd hlres"><small>이번 탐험</small><p><span>판 깊이</span><b>B${(H.from||0)+1} → B${H.boss?hlNextFloor():Math.floor(H.depth)+1}층</b></p><p><span>찾은 조각상</span><b style="color:#ffd25a">${f.length?f.map(n=>'No.'+n+' '+hlName(n)).join(', '):'없음'}</b></p><p><span>다음 균열</span><b>게임을 ${Math.round(HL_CHARGE/60)}분 켜두면</b></p></div>
    <div class="hlcd hlnote">판 깊이와 보스 체력은 저장돼요.</div><button type="button" class="hlgo gold" data-hl="close">본공으로 돌아가기</button></div>`;{const sl=w.querySelector('.hlend-sw');if(sl)sl.replaceWith(hlSwirl(190,150,{cls:'hlend-v',zoom:1.7,speed:1.2,boost:.3}));}try{sfx('hlend');}catch(_){}}
 /* 72악마 조각상: 등급(하급·중급·상급·왕)마다 모양이 다르고, 번호마다 뿔·얼굴·자세가 조금씩 다르게 직접 그린 돌 조각상 */
