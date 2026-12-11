@@ -3053,3 +3053,30 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 지옥 시추 진입	Enter Hell Drilling	地獄採掘へ突入
 탭하면 빨려 들어가요	Tap to get pulled in	タップで吸い込まれます
 지옥의 균열	The Hell Rift	地獄の裂け目
+▲ 강화 가능	▲ Can upgrade	▲ 強化可能
+▲ 건설 가능	▲ Can build	▲ 建設可能
+✓ 완료 Lv.{}	✓ Done Lv.{}	✓ 完了 Lv.{}
+🏁 {} · 매장량을 다 뽑았어요 · 유전이 닫혔어요	🏁 {} · reserves exhausted · well closed	🏁 {} · 埋蔵量を掘り尽くしました · 油田を閉じました
+🏁 {} 유전이 다 말라 닫혔어요	🏁 {} ran dry and closed	🏁 {} が枯れて閉じました
+⛽ 시추가 끝나야 다음 탐사선을 보낼 수 있어요	⛽ Finish drilling before sending the next survey ship	⛽ 採掘が終わってから次の探査船を出せます
+📡 {} 탐사 결과부터 시추해 주세요	📡 Drill the {} survey result first	📡 まず{}の探査結果を採掘してください
+🔥·🌤 결과는 시추해 봐야 해요	🔥·🌤 results must be drilled	🔥·🌤 の結果は採掘してみましょう
+🧊 이 구획은 건너뛰었어요 · 다른 곳을 탐사해요	🧊 Skipped this block · survey another	🧊 この区画をスキップしました · 別の場所を探査しましょう
+🏁 고갈	🏁 Depleted	🏁 枯渇
+🏁 {} 유전은 매장량을 다 뽑아 닫혔어요.	🏁 The {} well ran out and closed.	🏁 {}の油田は掘り尽くして閉じました。
+시추가 끝나야 가능	After drilling ends	採掘終了後に可能
+{} 먼저 시추	Drill {} first	先に{}を採掘
+🧊 희박 · 이 구획 건너뛰고 다른 곳 탐사	🧊 Unlikely · skip and survey elsewhere	🧊 望み薄 · スキップして別の場所へ
+탐사 → 시추가 끝나야 다음 탐사선을 보낼 수 있어요	Survey → drill, then you can send the next ship	探査 → 採掘が終わると次の探査船を出せます
+⛏ 남은 매장량	⛏ Reserves left	⛏ 残り埋蔵量
+배럴 · 다 뽑아 받으면 유전이 닫혀요	bbl · the well closes once fully collected	バレル · 全部受け取ると油田は閉じます
+🚪 No.{} 봉인의 문	🚪 No.{} Sealed Gate	🚪 No.{} 封印の門
+문 {} / {}	Gate {} / {}	門 {} / {}
+드릴로 두드려 문을 깨면 보스가 나타나요	Pound the gate with your drill to reveal the boss	ドリルで門を叩き壊すとボスが現れます
+문 두드리기	Pound gate	門を叩く
+보스의 방	Boss chamber	ボスの間
+봉인의 문	Sealed Gate	封印の門
+흑암 지층	Black rock stratum	黒岩層
+적암 지층	Red rock stratum	赤岩層
+자수정 지층	Amethyst stratum	アメジスト層
+유황 지층	Sulfur stratum	硫黄層
