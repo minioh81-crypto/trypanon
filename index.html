@@ -1197,16 +1197,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 @keyframes hlbob{50%{transform:scale(1.05) rotate(-2deg)}}
 #bStage.hlwarp canvas{animation:hlwarp 1.1s ease-in-out infinite}@keyframes hlwarp{0%,100%{transform:none;filter:none}50%{transform:skewX(-2deg) scale(1.015);filter:hue-rotate(-25deg) saturate(1.3)}}
 #app.hlsuck{animation:hlsuck 1.6s cubic-bezier(.6,0,.9,.4) forwards}@keyframes hlsuck{0%{transform:none;filter:none}30%{transform:rotate(-30deg) scale(.9) skewX(-6deg);filter:hue-rotate(-30deg)}100%{transform:rotate(-540deg) scale(.02);filter:blur(6px) brightness(.3)}}
-/* v519 지옥 입구(구체 대신): 땅에 벌어진 타원형 균열 속에 지옥 블랙홀이 소용돌이침 */
-#hlOrb{filter:drop-shadow(0 0 14px rgba(255,110,30,.55))}#hlOrb .hlpt{animation:none!important}
-.hlpt{position:relative;display:block;border-radius:50%;overflow:hidden;background:#000 url(assets/hell/entry.webp) no-repeat;
-  box-shadow:0 0 0 2px #ffb05a,0 0 0 4px #5a1400,0 0 18px 4px #ff6a1a,inset 0 0 18px 6px #000;filter:grayscale(.55) brightness(.55);transition:filter .6s}
-.hlpt i,.hlpt b{position:absolute;inset:-25%;border-radius:50%;pointer-events:none}
-.hlpt i{background:conic-gradient(from 0deg,transparent 0 8%,#ffb05a88 12%,transparent 18% 33%,#ff6a1a99 40%,transparent 47% 62%,#ffd27a77 68%,transparent 75% 90%,#ff8a3a88 95%,transparent);mix-blend-mode:screen;animation:hlptR 5s linear infinite;-webkit-mask:radial-gradient(closest-side,transparent 52%,#000 64%,#000 88%,transparent);mask:radial-gradient(closest-side,transparent 52%,#000 64%,#000 88%,transparent)}
-.hlpt b{inset:0;background:radial-gradient(ellipse 50% 50% at 50% 50%,transparent 70%,#000a 100%)}
-@keyframes hlptR{to{transform:rotate(-360deg)}}
-#hlOrb.open .hlpt{filter:none;animation:hlptP 1.3s ease-in-out infinite!important}#hlOrb.open .hlpt i{animation-duration:1.5s}
-@keyframes hlptP{50%{box-shadow:0 0 0 2px #ffe2a8,0 0 0 4px #7a1a00,0 0 30px 8px #ff7a10,inset 0 0 18px 6px #000}}
+/* v520 지옥 입구: 테두리 없이 장면에 벌어진 균열 — 블랙홀 그림이 구멍 중심으로 빙글 돔(가장자리는 부드럽게 사라짐) */
+#hlOrb{filter:drop-shadow(0 0 10px rgba(255,100,20,.5))}#hlOrb .hlpt{animation:none!important}
+.hlpt{position:relative;display:block;overflow:hidden;filter:grayscale(.5) brightness(.6);transition:filter .6s;
+  -webkit-mask:radial-gradient(closest-side,#000 52%,#0008 74%,transparent 100%);mask:radial-gradient(closest-side,#000 52%,#0008 74%,transparent 100%)}
+.hlpt i{position:absolute;left:50%;top:50%;border-radius:50%;background:#000 url(assets/hell/entry.webp) no-repeat;animation:hlptR 14s linear infinite;will-change:transform}
+@keyframes hlptR{from{transform:translate(-50%,-50%) scaleY(.62) rotate(0)}to{transform:translate(-50%,-50%) scaleY(.62) rotate(-360deg)}}
+#hlOrb.open .hlpt{filter:none;animation:hlptP 1.3s ease-in-out infinite!important}#hlOrb.open .hlpt i{animation-duration:3.2s}
+@keyframes hlptP{50%{filter:brightness(1.25) saturate(1.2)}}
 /* v517 지옥 시추 진입 화면 */
 #hlGate{position:fixed;inset:0;z-index:9000;background:#000;overflow:hidden;color:#ffe6c8}
 #hlGate .hlg-sh{position:absolute;inset:0;will-change:transform}#hlGate canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#hlGate .hlg-fx{mix-blend-mode:screen;pointer-events:none}
@@ -1348,7 +1346,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v519 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v520 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17616,7 +17614,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=519;
+const GVER=520;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18036,8 +18034,8 @@ function hlOrb(){const st=$('#bStage');if(!st)return;const H=hlLoad();let o=$('#
   st.classList.toggle('hlwarp',!H.open&&HL_CHARGE-H.charge<=60);
   if(o.dataset.k===key)return;o.dataset.k=key;const rem=HL_CHARGE-H.charge,mm=String(Math.floor(rem/60)).padStart(2,'0'),ss=String(rem%60).padStart(2,'0');
   o.className=H.open?'open':'';const lab=H.open?'균열 열림 · 누르면 입장':`지옥의 균열 <b>${mm}:${ss}</b>`,tst=localStorage.getItem('tp-jptest')==='1'&&!H.open;
-  if(!o.querySelector('.hlvx')||o.dataset.t!==tst+'|'+H.open){o.dataset.t=tst+'|'+H.open;o.innerHTML=`<span class="hlol"></span><span class="hlvx hlpt"><i></i><b></b></span>${tst?'<i class="hlt" data-hltest>테스트: 바로 열기</i>':''}`;}
-  {const v=o.querySelector('.hlvx');v.style.width=sz+'px';v.style.height=Math.round(sz*.78)+'px';v.style.backgroundSize=(sz*1.35|0)+'px auto';v.style.backgroundPosition=`${(sz*(.5-.527*1.35))|0}px ${(sz*(.39-.556*1.35))|0}px`;o.querySelector('.hlol').innerHTML=lab;}
+  if(!o.querySelector('.hlvx')||o.dataset.t!==tst+'|'+H.open){o.dataset.t=tst+'|'+H.open;o.innerHTML=`<span class="hlol"></span><span class="hlvx hlpt"><i></i></span>${tst?'<i class="hlt" data-hltest>테스트: 바로 열기</i>':''}`;}
+  {const v=o.querySelector('.hlvx');v.style.width=sz+'px';v.style.height=Math.round(sz*.7)+'px';{const i=v.querySelector('i'),D=Math.round(sz*1.2),Wb=D*1.2,Hb=Wb*1.5/.62;i.style.width=i.style.height=D+'px';i.style.backgroundSize=`${Wb|0}px ${Hb|0}px`;i.style.backgroundPosition=`${(D/2-.527*Wb)|0}px ${(D/2-.362*Hb)|0}px`;}o.querySelector('.hlol').innerHTML=lab;}
   const t=o.querySelector('[data-hltest]');if(t)t.addEventListener('click',e=>{e.stopPropagation();const h=hlLoad();h.charge=HL_CHARGE-3;hlSave();toast('3초 뒤 균열이 열려요 (테스트)');});}
 /* v517 지옥 시추 진입 화면: 블랙홀 그림(assets/hell/entry.webp)을 WebGL로 소용돌이(안쪽일수록 빠름)·빨려드는 불티·맥동 빛·흔들림.
    [지옥 시추 진입] → 세게 돌며 블랙홀 속으로 확대 → 번쩍 → hlEnter. 창을 닫으면 WebGL·애니메이션 모두 정리 */
