@@ -1211,6 +1211,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 #hlGate .hlg-go small{display:block;font-size:.55em;letter-spacing:.04em;font-weight:700;opacity:.8}@keyframes hlgG{50%{box-shadow:0 0 0 2px #fff0c8 inset,0 0 36px #ff7a10,0 0 90px #ff3a00aa}}
 #hlGate .hlg-x{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px);width:38px;height:38px;border-radius:50%;border:1px solid #ffb98a66;background:#0009;color:#ffd9a0;font-size:17px;cursor:pointer;z-index:2}
 #hlGate.go .hlg-ti,#hlGate.go .hlg-go,#hlGate.go .hlg-x{opacity:0;pointer-events:none}
+#hlGate.auto .hlg-go,#hlGate.auto .hlg-x{display:none}#hlGate.auto .hlg-ti{opacity:1!important;transition:opacity .6s .9s}#hlGate.auto.go .hlg-ti{opacity:0!important}
 #hell{position:fixed;inset:0;z-index:85;max-width:560px;margin:0 auto;background:#120606;color:#f2e4da;display:flex;flex-direction:column;font-family:var(--f-body);overflow:hidden}#hell[hidden]{display:none}
 .hlhd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;border-bottom:1px solid #4a1a14;background:#1a0808}.hlhd>b{font-family:var(--f-kr);font-weight:400;font-size:20px;color:#ff7a4a}
 .hlbtn{font-size:13px;color:#e8c8b8;border:1px solid #5a2a20;border-radius:10px;padding:7px 11px;background:#1e0c0a}.hltm{font-family:var(--f-num);font-size:18px;color:#fff;background:#3a1410;border:1.5px solid #ff7a4a;border-radius:10px;padding:3px 9px}
@@ -1337,7 +1338,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v517 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v518 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17605,7 +17606,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=517;
+const GVER=518;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18020,7 +18021,7 @@ function hlHoleSVG(sz,spin){const id='bh'+Math.random().toString(36).slice(2,6);
   <path d="M-80 8 A80 18 0 0 0 80 8" fill="none" stroke="#fff6d8" stroke-width="2" opacity=".75"/></svg>`;}
 function hlOrb(){const st=$('#bStage');if(!st)return;const H=hlLoad();let o=$('#hlOrb');
   if(H.done||H.inn){if(o)o.hidden=true;st.classList.remove('hlwarp');return;}
-  if(!o){o=document.createElement('button');o.id='hlOrb';o.type='button';o.setAttribute('aria-label','지옥의 균열');st.appendChild(o);o.addEventListener('click',e=>{e.stopPropagation();const h=hlLoad();if(h.open)hlGate();else toast(`게임을 켜둔 시간이 ${Math.ceil((HL_CHARGE-h.charge)/60)}분 더 쌓이면 균열이 열려요`);});}
+  if(!o){o=document.createElement('button');o.id='hlOrb';o.type='button';o.setAttribute('aria-label','지옥의 균열');st.appendChild(o);o.addEventListener('click',e=>{e.stopPropagation();const h=hlLoad();if(h.open)hlGate(1);else toast(`게임을 켜둔 시간이 ${Math.ceil((HL_CHARGE-h.charge)/60)}분 더 쌓이면 균열이 열려요`);});}
   o.hidden=view!=='bore';const f=H.charge/HL_CHARGE,sz=Math.round(54+f*96),key=sz+'|'+H.open+'|'+Math.floor((HL_CHARGE-H.charge)/1);
   st.classList.toggle('hlwarp',!H.open&&HL_CHARGE-H.charge<=60);
   if(o.dataset.k===key)return;o.dataset.k=key;const rem=HL_CHARGE-H.charge,mm=String(Math.floor(rem/60)).padStart(2,'0'),ss=String(rem%60).padStart(2,'0');
@@ -18041,7 +18042,7 @@ void main(){vec2 uv=.5+(v-.5)*K;uv=C+(uv-C)/zoom;vec2 p=(uv-C)*vec2(1.,1.5);p.y/
  col+=col*vec3(1.,.55,.15)*smoothstep(.35,.9,lum)*(.25+.45*pu)*(1.+boost*2.);
  col+=vec3(1.,.5,.12)*exp(-pow((r-.205)*22.,2.))*(.35+.35*sin(t*5.)+boost*1.5);col*=mix(1.,0.,smoothstep(.2,.12,r)*boost);
  gl_FragColor=vec4(col,1.);}`;
-function hlGate(){if($('#hlGate'))return;const H=hlLoad();if(H.inn||H.done)return;
+function hlGate(auto){if($('#hlGate'))return; /* v518 auto=블랙홀 한 번 누르면 바로 빨려 들어감(진입 버튼 없이) */const H=hlLoad();if(H.inn||H.done)return;
   const g=document.createElement('div');g.id='hlGate';const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   g.innerHTML=`<div class="hlg-sh"><canvas class="hlg-gl"></canvas><canvas class="hlg-fx"></canvas></div><div class="hlg-vig"></div>
    <button type="button" class="hlg-x" aria-label="닫기">✕</button>
@@ -18061,12 +18062,13 @@ function hlGate(){if($('#hlGate'))return;const H=hlLoad();if(H.inn||H.done)retur
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
     for(const [k,vv] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,vv);
     gl.uniform2f(gl.getUniformLocation(pr,'C'),HLG_C[0],HLG_C[1]);for(const k of ['t','boost','zoom','K'])u[k]=gl.getUniformLocation(pr,k);gl.viewport(0,0,cv.width,cv.height);ok=true;
-   }catch(e){cv.style.background=`url(${HLG_IMG}) center/cover`;}};
+   }catch(e){cv.style.background=`url(${HLG_IMG}) center/cover`;}if(auto)go();};
+  if(auto){g.classList.add('auto');setTimeout(()=>{if(!img.complete)go();},1800);}
   const fc=fx.getContext('2d'),P=[],sp=()=>({a:Math.random()*6.283,r:.42+Math.random()*.25,s:.4+Math.random()*.8,z:Math.random(),b:Math.random()<.12});
   for(let i=0;i<(rm?40:150);i++){const q=sp();q.r=.2+Math.random()*.47;P.push(q);}
   const close=()=>{if(!alive)return;alive=false;cancelAnimationFrame(raf);removeEventListener('resize',fit);try{gl&&gl.getExtension('WEBGL_lose_context')?.loseContext();}catch(_){}g.remove();};
   const frame=now=>{if(!alive)return;const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
-    if(ent){const e=(now-ent)/1000;boost=Math.min(1,e/1.2);zoom=1+Math.pow(Math.max(0,e-.3),2.2)*2.6;fl.style.opacity=Math.max(0,Math.min(1,(e-1.35)*3))*(1-Math.max(0,e-1.7)*3);
+    if(ent&&now>=ent){const e=(now-ent)/1000;boost=Math.min(1,e/1.2);zoom=1+Math.pow(Math.max(0,e-.3),2.2)*2.6;fl.style.opacity=Math.max(0,Math.min(1,(e-1.35)*3))*(1-Math.max(0,e-1.7)*3);
       if(e>1.75&&!g.dataset.in){g.dataset.in=1;bk.style.opacity=1;hlEnter();setTimeout(close,450);}}
     if(ok){const k=cover();gl.uniform2f(u.K,k[0],k[1]);gl.uniform1f(u.t,t);gl.uniform1f(u.boost,boost);gl.uniform1f(u.zoom,zoom);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
     const kk=(rm?0:1.2+boost*9)*(.6+.4*Math.sin(t*7));shk.style.transform=`translate(${(Math.sin(t*37)*kk).toFixed(1)}px,${(Math.cos(t*29)*kk*.8).toFixed(1)}px)`;
@@ -18077,7 +18079,8 @@ function hlGate(){if($('#hlGate'))return;const H=hlLoad();if(H.inn||H.done)retur
     fc.globalCompositeOperation='source-over';raf=requestAnimationFrame(frame);};
   raf=requestAnimationFrame(frame);
   g.querySelector('.hlg-x').onclick=close;
-  g.querySelector('.hlg-go').onclick=()=>{if(ent)return;ent=performance.now();g.classList.add('go');try{sfx('levelup');}catch(_){}if(navigator.vibrate)navigator.vibrate([20,60,40,80,160]);};}
+  function go(){if(ent||!alive)return;ent=performance.now()+(auto?380:0);g.classList.add('go');try{sfx('levelup');}catch(_){}if(navigator.vibrate)navigator.vibrate([20,60,40,80,160]);}
+  g.querySelector('.hlg-go').onclick=go;}
 /* 빨려 들어감: 앱 화면이 블랙홀 쪽으로 소용돌이치며 작아짐 → 지옥 */
 function hlSuck(){const H=hlLoad();if(H.inn||H.done)return;const o=$('#hlOrb'),app=$('#app');const r=o?o.getBoundingClientRect():{left:innerWidth*.7,top:innerHeight*.6,width:80,height:80},ar=app.getBoundingClientRect();
   app.style.transformOrigin=`${r.left-ar.left+r.width/2}px ${r.top-ar.top+r.height/2}px`;app.classList.add('hlsuck');try{sfx('levelup');}catch(_){}if(navigator.vibrate)navigator.vibrate([20,60,40,80,120]);
