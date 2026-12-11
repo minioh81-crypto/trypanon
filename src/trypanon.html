@@ -1180,11 +1180,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 #app.hlsuck{animation:hlsuck 1.6s cubic-bezier(.6,0,.9,.4) forwards}@keyframes hlsuck{0%{transform:none;filter:none}30%{transform:rotate(-30deg) scale(.9) skewX(-6deg);filter:hue-rotate(-30deg)}100%{transform:rotate(-540deg) scale(.02);filter:blur(6px) brightness(.3)}}
 /* v520 지옥 입구: 테두리 없이 장면에 벌어진 균열 — 블랙홀 그림이 구멍 중심으로 빙글 돔(가장자리는 부드럽게 사라짐) */
 #hlOrb{filter:drop-shadow(0 0 10px rgba(255,100,20,.5))}#hlOrb .hlpt{animation:none!important}
+.hlsw{position:relative;display:block;overflow:hidden}.hlsw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.hlsw .hlsw-fx{mix-blend-mode:screen}.hlsw:not(.gl) .hlsw-gl{display:none}
+.hlsw-f{position:absolute;left:50%;top:50%;border-radius:50%;background:#000 url(assets/hell/entry.webp) no-repeat;animation:hlptR 8s linear infinite}.hlsw.gl .hlsw-f{display:none}
+.hlend-v{position:relative;z-index:1;-webkit-mask:radial-gradient(closest-side,#000 55%,#0008 78%,transparent 100%);mask:radial-gradient(closest-side,#000 55%,#0008 78%,transparent 100%);filter:drop-shadow(0 0 18px #ff6a1a88)}
 .hlpt{position:relative;display:block;overflow:hidden;filter:grayscale(.5) brightness(.6);transition:filter .6s;
-  -webkit-mask:radial-gradient(closest-side,#000 52%,#0008 74%,transparent 100%);mask:radial-gradient(closest-side,#000 52%,#0008 74%,transparent 100%)}
-.hlpt i{position:absolute;left:50%;top:50%;border-radius:50%;background:#000 url(assets/hell/entry.webp) no-repeat;animation:hlptR 14s linear infinite;will-change:transform}
+  -webkit-mask:radial-gradient(closest-side,#000 66%,#0009 84%,transparent 100%);mask:radial-gradient(closest-side,#000 66%,#0009 84%,transparent 100%)}
 @keyframes hlptR{from{transform:translate(-50%,-50%) scaleY(.62) rotate(0)}to{transform:translate(-50%,-50%) scaleY(.62) rotate(-360deg)}}
-#hlOrb.open .hlpt{filter:none;animation:hlptP 1.3s ease-in-out infinite!important}#hlOrb.open .hlpt i{animation-duration:3.2s}
+#hlOrb.open .hlpt{filter:none;animation:hlptP 1.3s ease-in-out infinite!important}
 @keyframes hlptP{50%{filter:brightness(1.25) saturate(1.2)}}
 /* v517 지옥 시추 진입 화면 */
 #hlGate{position:fixed;inset:0;z-index:9000;background:#000;overflow:hidden;color:#ffe6c8}
@@ -1246,7 +1248,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 .hlpn{display:grid;gap:7px;padding:9px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}.hlti{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.hlti div{padding:6px 8px;border-radius:10px;background:#241010;font-size:11px;color:#d8b0a0}.hlti b{display:block;font-size:15px;color:#fff;font-family:var(--f-num)}
 .hlcd{padding:8px 11px;border-radius:12px;background:#1e0c0a;border:1px solid #5a2418;font-size:12px;line-height:1.5;color:#e8cfc4}.hlcd small{color:#b89a8a;font-size:11px}.hlrow{display:flex;justify-content:space-between;gap:6px}.hlbar{height:6px;border-radius:3px;background:#3a1410;margin:4px 0}.hlbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c8321e,#ffb05a)}
 .hlnote{background:#1a0a08;border-color:#3a1810;font-size:11.5px;color:#d8b8a8}.hlcx{width:100%;padding:11px;font-weight:800;color:#ffb090;border-color:#c8502a}
-.hlintro{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at 50% 35%,#000 0,#000 60px,#2a0a3a 110px,#120606 70%);display:flex;align-items:flex-end;padding:18px}.hlintro>div{width:100%;display:grid;gap:12px;padding:14px;border-radius:14px;background:rgba(8,4,12,.9);border:1.5px solid #8a4ad8}.hlintro small{color:#d8b8ff}.hlintro p{margin:0;font-size:15px;line-height:1.65}
+.hlintro{position:absolute;inset:0;z-index:5;background:linear-gradient(#0000 40%,#000c 75%),#000 url(assets/hell/entry.webp) 52% 30%/cover no-repeat;display:flex;align-items:flex-end;padding:18px}.hlintro>div{width:100%;display:grid;gap:12px;padding:14px;border-radius:14px;background:rgba(8,4,12,.9);border:1.5px solid #8a4ad8}.hlintro small{color:#d8b8ff}.hlintro p{margin:0;font-size:15px;line-height:1.65}
 .hlgo{height:50px;border-radius:13px;background:linear-gradient(#ff7a3a,#c8321e);color:#fff;font-family:var(--f-kr);font-size:18px;width:100%}.hlgo.gold{background:linear-gradient(#ffd257,#e0a020);color:#2a1a00}
 .hlpop{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(10,2,2,.55);animation:hlpopin .3s ease-out}.hlpop>div{display:grid;justify-items:center;gap:5px;padding:16px 20px;border-radius:16px;background:#1e0c0a;border:2px solid #ffd25a;box-shadow:0 0 30px rgba(255,180,80,.4);text-align:center;max-width:290px}.hlpop small{color:#ff9a6a}.hlpop b{font-size:19px}.hlpop span{font-size:12.5px;color:#e8cfc4}.hlpop .hlgo{height:42px;font-size:16px;margin-top:4px}@keyframes hlpopin{from{transform:scale(.7);opacity:0}}
 .hlend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:radial-gradient(circle at 50% 28%,#3a1408,#120606 70%)}.hlend>b{font-family:var(--f-kr);font-weight:400;font-size:26px;color:#ff9a6a}.hlres{width:100%;box-sizing:border-box;display:grid;gap:6px;font-size:13.5px}.hlres p{margin:0;display:flex;justify-content:space-between;gap:8px}.hlres p b{text-align:right}.hlend .hlnote,.hlend .hlgo{width:100%;box-sizing:border-box}
@@ -1327,7 +1329,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v520 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v521 · 2026-12-11</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17595,7 +17597,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=520;
+const GVER=521;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18015,15 +18017,15 @@ function hlOrb(){const st=$('#bStage');if(!st)return;const H=hlLoad();let o=$('#
   st.classList.toggle('hlwarp',!H.open&&HL_CHARGE-H.charge<=60);
   if(o.dataset.k===key)return;o.dataset.k=key;const rem=HL_CHARGE-H.charge,mm=String(Math.floor(rem/60)).padStart(2,'0'),ss=String(rem%60).padStart(2,'0');
   o.className=H.open?'open':'';const lab=H.open?'균열 열림 · 누르면 입장':`지옥의 균열 <b>${mm}:${ss}</b>`,tst=localStorage.getItem('tp-jptest')==='1'&&!H.open;
-  if(!o.querySelector('.hlvx')||o.dataset.t!==tst+'|'+H.open){o.dataset.t=tst+'|'+H.open;o.innerHTML=`<span class="hlol"></span><span class="hlvx hlpt"><i></i></span>${tst?'<i class="hlt" data-hltest>테스트: 바로 열기</i>':''}`;}
-  {const v=o.querySelector('.hlvx');v.style.width=sz+'px';v.style.height=Math.round(sz*.7)+'px';{const i=v.querySelector('i'),D=Math.round(sz*1.2),Wb=D*1.2,Hb=Wb*1.5/.62;i.style.width=i.style.height=D+'px';i.style.backgroundSize=`${Wb|0}px ${Hb|0}px`;i.style.backgroundPosition=`${(D/2-.527*Wb)|0}px ${(D/2-.362*Hb)|0}px`;}o.querySelector('.hlol').innerHTML=lab;}
+  if(!o.querySelector('.hlvx')||o.dataset.t!==tst+'|'+H.open){o.dataset.t=tst+'|'+H.open;o.innerHTML=`<span class="hlol"></span><span class="hlvx-slot"></span>${tst?'<i class="hlt" data-hltest>테스트: 바로 열기</i>':''}`;}
+  {let v=o.querySelector('.hlvx');const hh=Math.round(sz*.72),op={boost:H.open?.25:0,speed:H.open?1:.35,zoom:1.3};if(!v){v=hlSwirl(sz,hh,Object.assign({cls:'hlvx hlpt'},op));o.querySelector('.hlvx-slot').replaceWith(v);}else v.hlSet(sz,hh,op);o.querySelector('.hlol').innerHTML=lab;}
   const t=o.querySelector('[data-hltest]');if(t)t.addEventListener('click',e=>{e.stopPropagation();const h=hlLoad();h.charge=HL_CHARGE-3;hlSave();toast('3초 뒤 균열이 열려요 (테스트)');});}
 /* v517 지옥 시추 진입 화면: 블랙홀 그림(assets/hell/entry.webp)을 WebGL로 소용돌이(안쪽일수록 빠름)·빨려드는 불티·맥동 빛·흔들림.
    [지옥 시추 진입] → 세게 돌며 블랙홀 속으로 확대 → 번쩍 → hlEnter. 창을 닫으면 WebGL·애니메이션 모두 정리 */
 const HLG_IMG='assets/hell/entry.webp',HLG_C=[540/1024,556/1536],HLG_IA=1024/1536;
-const HLG_FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform float t,boost,zoom;uniform vec2 C,K;
+const HLG_FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform float t,boost,zoom;uniform vec2 C,K,O;
 vec2 sw(vec2 p,float a,float pl){float s=sin(a),c=cos(a);p=mat2(c,-s,s,c)*p;return p*(1.+pl);}
-void main(){vec2 uv=.5+(v-.5)*K;uv=C+(uv-C)/zoom;vec2 p=(uv-C)*vec2(1.,1.5);p.y/=.62;float r=length(p);
+void main(){vec2 uv=.5+(v-.5)*K+O;uv=C+(uv-C)/zoom;vec2 p=(uv-C)*vec2(1.,1.5);p.y/=.62;float r=length(p);
  float disk=smoothstep(.58,.30,r)*smoothstep(.17,.25,r),spd=(.35+.55/(r*6.+.4))*(1.+boost*3.),P=3.2,ph=fract(t/P),ph2=fract(t/P+.5);
  vec2 q1=sw(p,-spd*ph*P*disk,.10*ph*disk),q2=sw(p,-spd*ph2*P*disk,.10*ph2*disk);
  vec2 u1=C+vec2(q1.x,q1.y*.62)/vec2(1.,1.5),u2=C+vec2(q2.x,q2.y*.62)/vec2(1.,1.5);
@@ -18031,6 +18033,35 @@ void main(){vec2 uv=.5+(v-.5)*K;uv=C+(uv-C)/zoom;vec2 p=(uv-C)*vec2(1.,1.5);p.y/
  col+=col*vec3(1.,.55,.15)*smoothstep(.35,.9,lum)*(.25+.45*pu)*(1.+boost*2.);
  col+=vec3(1.,.5,.12)*exp(-pow((r-.205)*22.,2.))*(.35+.35*sin(t*5.)+boost*1.5);col*=mix(1.,0.,smoothstep(.2,.12,r)*boost);
  gl_FragColor=vec4(col,1.);}`;
+/* v521 작은 블랙홀 소용돌이(본공 입구·지옥 나올 때·첫 안내): 진입 화면과 같은 WebGL 소용돌이를 블랙홀 중심으로 확대 + 빨려드는 불티.
+   30fps로 아끼고, 화면에서 빠지면(요소 사라짐) WebGL 정리. WebGL이 안 되면 CSS로 그림만 돌림 */
+function hlSwirl(w,h,o={}){const el=document.createElement('span');el.className='hlsw'+(o.cls?' '+o.cls:'');el.style.width=w+'px';el.style.height=h+'px';
+  el.innerHTML='<i class="hlsw-f"></i><canvas class="hlsw-gl"></canvas><canvas class="hlsw-fx"></canvas>';
+  const fb=el.firstChild,cv=el.children[1],fx=el.children[2],DPR=Math.min(2,devicePixelRatio||1);let gl=null,u={},ok=false,last=0,t0=performance.now(),raf=0;
+  el.hlSet=(nw,nh,op)=>{w=nw;h=nh;el.style.width=w+'px';el.style.height=h+'px';if(op)Object.assign(o,op);size();};
+  const size=()=>{for(const c of [cv,fx]){c.width=Math.round(w*DPR);c.height=Math.round(h*DPR);}if(gl)gl.viewport(0,0,cv.width,cv.height);
+    const D=Math.round(Math.max(w,h)*1.2),Wb=D*1.2,Hb=Wb*1.5/.62;fb.style.width=fb.style.height=D+'px';fb.style.backgroundSize=`${Wb|0}px ${Hb|0}px`;fb.style.backgroundPosition=`${(D/2-.527*Wb)|0}px ${(D/2-.362*Hb)|0}px`;};
+  size();
+  const img=new Image();img.src=HLG_IMG;img.onload=()=>{if(!el.isConnected&&!o.keep)return;try{gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!gl)throw 0;
+    const mk=(tp,src)=>{const x=gl.createShader(tp);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw 0;return x;};
+    const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,HLG_FS));gl.linkProgram(pr);gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+    for(const [k,vv] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,vv);
+    gl.uniform2f(gl.getUniformLocation(pr,'C'),HLG_C[0],HLG_C[1]);gl.uniform2f(gl.getUniformLocation(pr,'O'),HLG_C[0]-.5,HLG_C[1]-.5);
+    for(const k of ['t','boost','zoom','K'])u[k]=gl.getUniformLocation(pr,k);gl.viewport(0,0,cv.width,cv.height);ok=true;el.classList.add('gl');
+   }catch(_){gl=null;}};
+  const fc=fx.getContext('2d'),P=[],sp=()=>({a:Math.random()*6.283,r:.9+Math.random()*.2,s:.5+Math.random()*.8,z:Math.random()});
+  for(let i=0;i<(o.n??36);i++){const q=sp();q.r=.3+Math.random()*.8;P.push(q);}
+  const frame=now=>{if(!el.isConnected){if(now-t0>3000){try{gl&&gl.getExtension('WEBGL_lose_context')?.loseContext();}catch(_){}return;}raf=requestAnimationFrame(frame);return;}
+    raf=requestAnimationFrame(frame);if(now-last<33||document.hidden||!el.offsetParent)return;const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000,b=o.boost||0,z=o.zoom||2.2;
+    if(ok){const A=w/h,IA=HLG_IA;gl.uniform2f(u.K,A<IA?A/IA:1,A<IA?1:IA/A);gl.uniform1f(u.t,t*(o.speed||1));gl.uniform1f(u.boost,b);gl.uniform1f(u.zoom,z);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+    const W=fx.width,H=fx.height,cx=W/2,cy=H/2,RR=W/2;fc.clearRect(0,0,W,H);fc.globalCompositeOperation='lighter';fc.lineCap='round';
+    for(const q of P){const v=(1+b*3)*q.s*(o.speed||1);q.a+=dt*v*(.7+.25/(q.r+.05));q.r-=dt*v*.12*(.4+q.r);if(q.r<.3){Object.assign(q,sp());continue;}
+      const x=cx+Math.cos(q.a)*q.r*RR,y=cy+Math.sin(q.a)*q.r*RR*.62,al=Math.min(1,(q.r-.3)*4)*Math.min(1,(1.1-q.r)*4),sz=(1+q.z)*DPR,tx=-Math.sin(q.a)*sz*3,ty=Math.cos(q.a)*sz*3*.62;
+      fc.strokeStyle=`rgba(255,${150+q.z*90|0},${60+q.z*60|0},${al*.8})`;fc.lineWidth=sz;fc.beginPath();fc.moveTo(x-tx,y-ty);fc.lineTo(x,y);fc.stroke();}
+    fc.globalCompositeOperation='source-over';};
+  raf=requestAnimationFrame(frame);return el;}
 function hlGate(auto,from){if($('#hlGate'))return; /* v518 auto=블랙홀 한 번 누르면 바로 빨려 들어감(진입 버튼 없이) */const H=hlLoad();if(H.inn||H.done)return;
   const g=document.createElement('div');g.id='hlGate';const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   g.innerHTML=`<div class="hlg-sh"><canvas class="hlg-gl"></canvas><canvas class="hlg-fx"></canvas></div><div class="hlg-vig"></div>
@@ -18052,7 +18083,7 @@ function hlGate(auto,from){if($('#hlGate'))return; /* v518 auto=블랙홀 한 �
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
     for(const [k,vv] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,vv);
-    gl.uniform2f(gl.getUniformLocation(pr,'C'),HLG_C[0],HLG_C[1]);for(const k of ['t','boost','zoom','K'])u[k]=gl.getUniformLocation(pr,k);gl.viewport(0,0,cv.width,cv.height);ok=true;
+    gl.uniform2f(gl.getUniformLocation(pr,'C'),HLG_C[0],HLG_C[1]);gl.uniform2f(gl.getUniformLocation(pr,'O'),0,0);for(const k of ['t','boost','zoom','K'])u[k]=gl.getUniformLocation(pr,k);gl.viewport(0,0,cv.width,cv.height);ok=true;
    }catch(e){cv.style.background=`url(${HLG_IMG}) center/cover`;}if(auto)go();};
   if(auto){g.classList.add('auto');setTimeout(()=>{if(!img.complete)go();},1800);}
   const fc=fx.getContext('2d'),P=[],sp=()=>({a:Math.random()*6.283,r:.42+Math.random()*.25,s:.4+Math.random()*.8,z:Math.random(),b:Math.random()<.12});
@@ -18226,9 +18257,9 @@ function hlFxDraw(dc,W,Hh,battle,weak){const now=performance.now(),dt=Math.min(.
 function hlFound(n){const w=$('#hell');try{sfx('hlkill');}catch(_){}try{HLFX.dead={n,at:performance.now()};if(w&&!w.hidden&&!HLFX.p.some(q=>q.txt===HLFX_L[0]))hlFxHit(false,null,true),HLFX.p.push({k:'n',x:HLFX.tip[0],y:HLFX.tip[1]-30,vy:-60,life:1.2,t:0,txt:HLFX_L[0],c:'#ffd25a',sz:34});}catch(_){}if(!w||w.hidden){toast(`조각상 No.${n} ${hlName(n)} 획득`+(hlLoad().fragMsg?' · '+hlLoad().fragMsg:''));return;}
   const p=document.createElement('div');p.className='hlpop';p.innerHTML=`<div><div class="hl-relic">${hlBossArt(n,true)}</div><small>No.${n} · ${HL_TN[hlTier(n)]}</small><b>${hlName(n)} 조각상</b><span>${hlSL(n)>1?`+${hlSL(n)-1} 강화 · `:''}지옥 굴착력 +${+(hlOne(n,'hell')*100).toFixed(1)}%</span>${hlLoad().fragMsg?`<em class="hlfrag">${hlLoad().fragMsg}</em>`:''}<button type="button" class="hlgo" data-hl="pop">확인</button></div>`;setTimeout(()=>{w.appendChild(p);setTimeout(()=>p.remove(),4200);},700);}
 function hlExit(timeUp){const w=$('#hell');const H=hlLoad();cancelAnimationFrame(hlRaf);if(!w)return;
-  const f=H.found||[];w.innerHTML=`<div class="hlend"><div class="hlendh hlendfx"><i class="hlrays"></i>${hlVortexSVG(true)}<i class="hlspk"></i></div><b>${timeUp?'균열이 닫혔어요':'균열에서 나왔어요'}</b>
+  const f=H.found||[];w.innerHTML=`<div class="hlend"><div class="hlendh hlendfx"><i class="hlrays"></i><span class="hlend-sw"></span><i class="hlspk"></i></div><b>${timeUp?'균열이 닫혔어요':'균열에서 나왔어요'}</b>
    <div class="hlcd hlres"><small>이번 탐험</small><p><span>판 깊이</span><b>B${(H.from||0)+1} → B${H.boss?hlNextFloor():Math.floor(H.depth)+1}층</b></p><p><span>찾은 조각상</span><b style="color:#ffd25a">${f.length?f.map(n=>'No.'+n+' '+hlName(n)).join(', '):'없음'}</b></p><p><span>다음 균열</span><b>게임을 ${Math.round(HL_CHARGE/60)}분 켜두면</b></p></div>
-   <div class="hlcd hlnote">판 깊이와 보스 체력은 저장돼요.</div><button type="button" class="hlgo gold" data-hl="close">본공으로 돌아가기</button></div>`;try{sfx('hlend');}catch(_){}}
+   <div class="hlcd hlnote">판 깊이와 보스 체력은 저장돼요.</div><button type="button" class="hlgo gold" data-hl="close">본공으로 돌아가기</button></div>`;{const sl=w.querySelector('.hlend-sw');if(sl)sl.replaceWith(hlSwirl(190,150,{cls:'hlend-v',zoom:1.7,speed:1.2,boost:.3}));}try{sfx('hlend');}catch(_){}}
 /* 72악마 조각상: 등급(하급·중급·상급·왕)마다 모양이 다르고, 번호마다 뿔·얼굴·자세가 조금씩 다르게 직접 그린 돌 조각상 */
 function hlStatue(n,got,sz){const id='hls'+(++hlArtId);/* v516 조각상 = 그 악마 모양(돌빛) · 아직이면 검은 실루엣 */
   return `<svg width="${sz}" height="${Math.round(sz*1.2)}" viewBox="-48 -60 96 116" role="img" aria-label="${got?hlName(n)+' 조각상':'봉인된 조각상'}"><defs>${hlFilt(id,got?'stone':'seal')}</defs>${got?'':`<ellipse cx="0" cy="-4" rx="34" ry="34" fill="#ff4a1a" opacity=".16"/>`}<image href="${hlArtUrl(n)}" x="-46" y="-58" width="92" height="85" preserveAspectRatio="xMidYMax meet" filter="url(#${id})"${got?'':' opacity=".92"'}/>
