@@ -3049,3 +3049,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 이미 최고 레벨이에요	Already at max level	すでに最高レベルです
 🛣 도로 포장 Lv.{} · 내 땅 시설 효과 +{}%	🛣 Road paving Lv.{} · My Land effects +{}%	🛣 道路舗装 Lv.{} · マイランド効果 +{}%
 🏭 석유화학 단지 Lv.{} · 원유·제품 값 +{}%	🏭 Petrochemical Lv.{} · crude & product prices +{}%	🏭 石油化学団地 Lv.{} · 原油・製品価格 +{}%
+블랙홀이 열렸다 · {}분 동안 지옥을 판다	The black hole is open · dig Hell for {} min	ブラックホールが開いた · {}分間地獄を掘る
+지옥 시추 진입	Enter Hell Drilling	地獄採掘へ突入
+탭하면 빨려 들어가요	Tap to get pulled in	タップで吸い込まれます
+지옥의 균열	The Hell Rift	地獄の裂け目
