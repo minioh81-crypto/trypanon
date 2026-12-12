@@ -1375,7 +1375,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v541 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v542 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2296,7 +2296,7 @@ function cnEvFx(h,set){if(h==='qin'){// v337 병마용 군단 행진: 깃발 든
   if(h==='zhuge'){let g='';for(let i=0;i<14;i++){const y=20+(i*37)%110,d=(i*.21).toFixed(2);g+=`<g><animateTransform attributeName="transform" type="translate" values="-60 0;380 -30" dur="1.4s" begin="${d}s" repeatCount="indefinite"/><path d="M0,${y} L26,${y-2}" stroke="#5a3a1a" stroke-width="1.4"/><path d="M26,${y-2} l-5,-3 v6z" fill="#8a8a92"/><circle cx="2" cy="${y}" r="3" fill="#ff8a2a"><animate attributeName="r" values="2;4;2" dur=".3s" repeatCount="indefinite"/></circle></g>`;}
     for(let i=0;i<5;i++)g+=`<path d="M-40,${30+i*22} q40,-10 80,0 t80,0 t80,0 t80,0" stroke="#e8f4ff" stroke-width="1.4" fill="none" opacity=".5"><animateTransform attributeName="transform" type="translate" values="0 0;80 0" dur="${1.2+i*.2}s" repeatCount="indefinite"/></path>`;
     return `<svg class="jpvol" viewBox="0 0 320 140" aria-hidden="true">${g}</svg>`;}
-  if(h==='zheng')return `<svg class="jpvol" viewBox="0 0 320 140" aria-hidden="true">${[0,1,2].slice(0,set?3:1).map(i=>`<g transform="translate(0,${20+i*30}) scale(${.5-i*.08})"><g><animateTransform attributeName="transform" type="translate" values="-260 0;700 0" dur="${6+i}s" begin="${i*.4}s" fill="freeze"/><image href="assets/item/bao_side.webp" x="0" y="0" width="200" height="202" transform="translate(200,0) scale(-1,1)"/></g></g>`).join('')}</svg>`;
+  if(h==='zheng')/* v542 세 번째 배가 아래로 잘리던 것: 작은 배를 위(멀리)로, 큰 배를 아래(가까이) */return `<svg class="jpvol" viewBox="0 0 320 140" aria-hidden="true">${[0,1,2].slice(0,set?3:1).reverse().map(i=>`<g transform="translate(0,${24-i*12}) scale(${.5-i*.08})"><g><animateTransform attributeName="transform" type="translate" values="-260 0;700 0" dur="${6+i}s" begin="${i*.4}s" fill="freeze"/><image href="assets/item/bao_side.webp" x="0" y="0" width="200" height="202" transform="translate(200,0) scale(-1,1)"/></g></g>`).join('')}</svg>`;
   return `<svg class="jpvol" viewBox="0 0 320 140" aria-hidden="true"><g transform="translate(196,10) scale(.6)">${cnItemSVG('didong','ev')}</g>${[0,1,2,3].map(i=>`<circle cx="${202+[28,92,28,92][i]}" cy="${60+(i>1?26:0)}" r="3" fill="#ffd24a"><animate attributeName="cy" values="${60+(i>1?26:0)};${108}" dur="1s" begin="${i*.6}s" fill="freeze"/></circle>`).join('')}</svg>`;}
 let cnRoll=Date.now()+40000,cnPend=null;
 function playCnGen(h){const el=$('#yiEv'),I0=cnInfo(h),I=(t=>({...I0,t,up:t>0}))(evT(h,I0.t)),E=CNEV[h],left=Math.max(0,Math.ceil(((S.cnB&&S.cnB[h]||0)-Date.now())/1000));el.className='yiev'+(h==='zhuge'?' kim zhuge-event':h==='zhh'?' kim':'');
@@ -17760,7 +17760,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=541;
+const GVER=542;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
