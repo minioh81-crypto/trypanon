@@ -23,7 +23,7 @@ async def one(b,url,mode):
     for t in ['bore','craft','store','shop','invest','land','map','exp','map']:
         await pg.dispatch_event(f'nav.tabs [data-tab={t}]','click');await pg.wait_for_timeout(450)
     await pg.dispatch_event('#avatarBtn','click');await pg.wait_for_timeout(200)
-    for t in ['sex','hero','hair','hcol','eyes','skin','body','hat','outfit','item']:
+    for t in ['sex','hero','hair','hat','outfit','item']:
         await pg.dispatch_event(f'[data-t={t}]','click');await pg.wait_for_timeout(120)
     await pg.dispatch_event('#wClose','click');await pg.wait_for_timeout(200)
     print(f'{mode:6} fps {fps:5.1f} | expedition opened {expOpen} | errors {errs[:4] or "none"}')
