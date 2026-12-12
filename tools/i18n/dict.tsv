@@ -2933,6 +2933,7 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 유전마다 시간당 {}배럴	{} bbl/hr per field	油田ごとに毎時{}バレル
 유전마다 {}배럴까지 모아 둠	Stores up to {} bbl per field	油田ごとに{}バレルまで貯める
 강화는 세 나라가 같이 써요. 돈은 지금 나라의 돈으로 내요.	Upgrades are shared by all three countries. You pay with the current country's money.	強化は3か国共通。お金は今の国のお金で払う。
+강화는 세 나라가 같이 써요. 돈은 🛢 유전 자금(원유·제품을 팔아 모은 돈, 본 게임 돈과 따로)으로 내요.	Upgrades are shared by all three countries. You pay with the current country's money.	強化は3か国共通。お金は🛢油田資金（原油・製品を売って貯めたお金、本編のお金とは別）で払う。
 시추 중인 곳이 없어요. 🌊 탐사 탭에서 구획을 고르고 <b>⛽ 시추선 세우기</b>를 눌러요.	Nothing is being drilled. Pick a block in 🌊 Survey and tap <b>⛽ Set up drill rig</b>.	掘削中の場所はない。🌊探査タブで区画を選び<b>⛽掘削船を立てる</b>を押してね。
 📡 {} 탐사 결과: {} {}	📡 {} survey result: {} {}	📡 {} 探査結果: {} {}
 🛢️ 원유 발견! 유전 이름을 지어 주세요	🛢️ Oil found! Name your field	🛢️ 原油発見! 油田に名前を付けて
@@ -2989,6 +2990,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 1시간마다 바뀌어요 · 비쌀 때 🛢 유전 탭에서 원유를 팔면 이득 · 지금 1배럴 {}	Changes hourly · sell crude in 🛢 Fields when it's high · now {} per bbl	1時間ごとに変動 · 高い時に🛢油田タブで売るとお得 · 今1バレル{}
 정제 한 번 {}초	{}s per refine	精製1回{}秒
 강화는 세 나라가 같이 써요. 돈은 지금 나라의 돈으로 내요. Lv.1부터는 🧪 나프타(정유소)도 필요해요 · 보유 🧪 {}	Upgrades are shared by all three countries and paid with this country's money. From Lv.1 they also need 🧪 naphtha (refinery) · have 🧪 {}	強化は3か国共通・今の国のお金で払う。Lv.1からは🧪ナフサ（製油所）も必要 · 保有🧪{}
+강화는 세 나라가 같이 써요. 돈은 🛢 유전 자금(원유·제품을 팔아 모은 돈, 본 게임 돈과 따로)으로 내요. Lv.1부터는 🧪 나프타(정유소)도 필요해요 · 보유 🧪 {}	Upgrades are shared by all three countries and paid with 🛢 oil funds (earned by selling crude and products, separate from the main game's money). From Lv.1 they also need 🧪 naphtha (refinery) · have 🧪 {}	強化は3か国共通・🛢油田資金（原油・製品を売って貯めたお金、本編のお金とは別）で払う。Lv.1からは🧪ナフサ（製油所）も必要 · 保有🧪{}
 📈 지금 원유 값 ×{} · 🏭 정유 탭에서 휘발유·경유·나프타·아스팔트로 바꿀 수 있어요	📈 Crude price now ×{} · turn it into gasoline, diesel, naphtha and asphalt in 🏭 Refinery	📈 今の原油価格 ×{} · 🏭精製タブでガソリン・軽油・ナフサ・アスファルトに変えられる
 🛢 원유가 모자라요 · 10배럴에 1번 정제	🛢 Not enough crude · 10 bbl per refine	🛢 原油が足りない · 10バレルで1回精製
 🏭 정제 {}번 시작 · 한 번에 {}초	🏭 Started {} refines · {}s each	🏭 精製{}回開始 · 1回{}秒
@@ -3007,6 +3009,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 중국	China	中国
 기타	Other	その他
 강화는 세 나라가 같이 써요. 돈은 지금 나라의 돈으로 내요. Lv.5부터는 🧪 나프타도 필요해요(원유 10배럴 정제 → 나프타 2) · 보유 🧪 {}	Upgrades are shared by all three countries and paid with this country's money. From Lv.5 they also need 🧪 naphtha (refine 10 bbl crude → 2 naphtha) · have 🧪 {}	強化は3か国共通・今の国のお金で払う。Lv.5からは🧪ナフサも必要（原油10バレル精製→ナフサ2） · 保有🧪{}
+강화는 세 나라가 같이 써요. 돈은 🛢 유전 자금(원유·제품을 팔아 모은 돈, 본 게임 돈과 따로)으로 내요. Lv.5부터는 🧪 나프타도 필요해요(원유 10배럴 정제 → 나프타 2) · 보유 🧪 {}	Upgrades are shared by all three countries and paid with 🛢 oil funds (earned by selling crude and products, separate from the main game's money). From Lv.5 they also need 🧪 naphtha (refine 10 bbl crude → 2 naphtha) · have 🧪 {}	強化は3か国共通・🛢油田資金（原油・製品を売って貯めたお金、本編のお金とは別）で払う。Lv.5からは🧪ナフサも必要（原油10バレル精製→ナフサ2） · 保有🧪{}
 🏗 내 땅에 건설 중인 시설이 없어요 · 건설을 시작한 뒤 써요	🏗 Nothing is being built on your land · start a build first	🏗 マイランドで建設中の施設がない · 建設を始めてから使ってね
 ⬛ 아스팔트 10 → 🏗 내 땅 공사 {}분 단축	⬛ Asphalt 10 → 🏗 land construction {} min faster	⬛ アスファルト10 → 🏗 マイランド工事{}分短縮
 아스팔트 → 내 땅 공사	Asphalt → land construction	アスファルト → マイランド工事
@@ -3085,3 +3088,10 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 {} 도착!	Arrived in {}!	{}に到着!
 새 나라 · 이곳의 본공부터 뚫어 보세요	A new country · start by drilling the main bore here	新しい国 · まずはここの本坑を掘ってみましょう
 저장도 {} 것으로 바뀌었어요	Your save switched to {} too	セーブも{}のものに切り替わりました
+이 줄을 좌우로 밀면 옆 나라로 가요	Swipe this bar left or right to go to a neighboring country	このバーを左右にスワイプすると隣の国へ
+{} 원정으로 가기	Go to {} expedition	{}の遠征へ
+🔒 {}은(는) {} 원정에서 나와요 · 아직 잠겨 있어요	🔒 {} comes from the {} expedition · still locked	🔒 {}は{}遠征で手に入ります · まだロック中
+{}은(는) 원정에서 나오지 않는 재료예요	{} isn't found on expeditions	{}は遠征では手に入りません
+유전 자금이 모자라요 · 시추선 {} · 원유를 팔아 모아요	Not enough oil funds · rig {} · sell crude to earn	油田資金が足りません · 掘削船 {} · 原油を売って貯めましょう
+유전 자금이 모자라요 · {}	Not enough oil funds · {}	油田資金が足りません · {}
+🆘 유전 자금이 바닥나 시추선 1척 값을 지원받았어요	🆘 Oil funds ran out · you received one rig's worth of support	🆘 油田資金が尽きたので掘削船1隻分の支援を受けました
