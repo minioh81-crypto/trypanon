@@ -1355,7 +1355,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v528 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v529 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -7711,11 +7711,11 @@ $('#sSkip').addEventListener('click',endStory);
 
 // ---------------- wardrobe ----------------
 OPT.ahair=[{v:'none',n:'없음 (털)',p:0}].concat(OPT.hair.map(h=>Object.assign({},h)));
-let wDsk=null;const WT=[{k:'sex',n:'주인공'},{k:'hero',n:'특수 영웅'},{k:'dskin',n:'🤖 드릴 스킨'},{k:'hair',n:'헤어'},{k:'hcol',n:'헤어 색'},{k:'eyes',n:'눈 모양'},{k:'skin',n:'피부'},{k:'body',n:'체형'},{k:'hat',n:'모자'},{k:'outfit',n:'의상'},{k:'item',n:'소품'}];
+let wDsk=null;const WT=[{k:'sex',n:'주인공'},{k:'hero',n:'특수 영웅'},{k:'dskin',n:'🤖 드릴 스킨'},{k:'hair',n:'헤어'},{k:'hat',n:'모자'},{k:'outfit',n:'의상'},{k:'item',n:'소품'}];
 let wTab='outfit',wTry=null,wShip=false,wHorse=false;
-/* v528 옷장 수집 보너스: 산 꾸미기(헤어·색·눈·피부·체형·모자·의상·소품) 1개마다 본공·원정 굴착력 +0.5%(최대 +10%),
+/* v528 옷장 수집 보너스: 산 꾸미기(헤어·모자·의상·소품) 1개마다 본공·원정 굴착력 +0.5%(최대 +10%),
    한 종류를 전부 모으면 그 세트마다 원정 재료 +3% · 영웅을 써도 적용 · 하드 60% */
-const W_CATS=['hair','hcol','eyes','skin','body','hat','outfit','item'];let W_COLC=null;
+const W_CATS=['hair','hat','outfit','item']; /* v529 헤어 색·눈·피부·체형 탭은 뺌 */let W_COLC=null;
 function wardCol(){const sig=(S.own||[]).length+'|'+S.mode;if(W_COLC&&W_COLC.sig===sig)return W_COLC;const cats=[];let own=0,tot=0,full=0;
   for(const k of W_CATS){const L=(OPT[k]||[]).filter(o=>o.p>0),n=L.filter(o=>owns(k,o)).length;own+=n;tot+=L.length;if(L.length&&n===L.length)full++;cats.push({k,n,t:L.length});}
   const hk=S.mode==='hard'?.6:1;return W_COLC={sig,cats,own,tot,full,dig:Math.min(.1,own*.005)*hk,mat:full*.03*hk};}
@@ -17728,7 +17728,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=528;
+const GVER=529;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
