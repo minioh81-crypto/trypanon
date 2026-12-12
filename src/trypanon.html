@@ -1355,7 +1355,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v531 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v532 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2041,7 +2041,7 @@ const cnB=h=>isCN&&S.cnB&&S.cnB[h]>Date.now(),cnM=h=>cnB(h)?cnInfo(h).m:1,isCNo=
 const monOda=(x,y,s,f,st)=>`<g transform="translate(${x},${y}) scale(${s})">${[0,1,2,3,4].map(i=>`<ellipse cx="0" cy="-5.2" rx="3.6" ry="4.6" transform="rotate(${i*72})" fill="${f}" stroke="${st}" stroke-width=".6"/>`).join('')}<circle r="2.6" fill="${st}"/><circle r="1.2" fill="${f}"/></g>`;
 const monKuki=(x,y,s,f,st)=>`<g transform="translate(${x},${y}) scale(${s})"><circle r="3" fill="${f}" stroke="${st}" stroke-width=".6"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${(Math.cos(i*Math.PI/3)*6.4).toFixed(2)}" cy="${(Math.sin(i*Math.PI/3)*6.4).toFixed(2)}" r="2.3" fill="${f}" stroke="${st}" stroke-width=".6"/>`).join('')}</g>`;
 // chibi general (same frame as 이순신·김유신: face ~ (50,90), body 100–168)
-function jpGenSVG(c,o={}){const u='jg'+(++UID),ex=o.expr||'',up=o.pose==='raise',an=!!o.anim,ku=isKuki(c.sex),GR=c.sex==='kuki2'||c.sex==='oda2';
+function jpGenSVG(c,o={}){if(!o.old)return jpHeroImg(c,o,o.mw??152);const u='jg'+(++UID),ex=o.expr||'',up=o.pose==='raise',an=!!o.anim,ku=isKuki(c.sex),GR=c.sex==='kuki2'||c.sex==='oda2';
   // 구키: 햇볕에 그을린 넓은 얼굴·굵은 눈썹·짙은 수염(바다 사나이) / 오다: 하얗고 갸름한 얼굴·가늘고 날카로운 눈·가는 팔자수염
   const X=!!o.t3,AR=X&&!ku?'#7a808c':'#1c1a20',ARL=X&&!ku?'#c8ced8':X?'#2a3a6a':'#3a3644',G=X?'#ffd040':'#e8b030',GL='#fff0b0',GD='#8a5a12',CP=ku?(X?'#0e6a8a':'#5a2a86'):(X?'#d81a1a':'#b0201e'),CPD=ku?(X?'#06283a':'#2a0e48'):(X?'#600808':'#5a0a0a'),CORD='#c8242a',
     sk=ku?'#e2b088':'#f8dcc4',skL=ku?'#f4cca8':'#fff0e2',skE=ku?'#b8805a':'#e0b494',skD=ku?'#8a5a3a':'#b88a6a',HR='#16121a';
@@ -2195,7 +2195,7 @@ let kuRoll=Date.now()+30000,odRoll=Date.now()+75000,kuPend=false,odPend=false;
 /* v380 무한의 땅·터널 브레이커 창이 열려 있으면 나라 영웅 이벤트(영상·음성)는 미뤘다가 돌아오면 보여 줌 */const evBlock=()=>titleOn||window.__infOn||window.__tuOn||window.__oilOn;
 function playJpGen(k){const el=$('#yiEv'),ku=k==='ku',I0=ku?kuInfo():odInfo(),I=(t=>({...I0,t,up:t>0}))(evT(ku?'kuki':'oda',I0.t)),left=Math.max(0,Math.ceil(((ku?S.kuB:S.odB)-Date.now())/1000));
   el.className='yiev'+(ku?'':' kim');
-  el.innerHTML=`<div class="yirays"></div>${ku&&I.set?`<svg class="yiship" viewBox="-70 -16 380 216" aria-hidden="true">${tekkoSVG({id:'ev',fire:true})}</svg>`:''}<svg class="yifig" viewBox="-14 -8 140 182" aria-hidden="true">${jpGenSVG({sex:(ku?'kuki':'oda')+['','2','3'][I.t]},{pose:'raise',anim:true})}</svg>`
+  el.innerHTML=`<div class="yirays"></div>${ku&&I.set?`<svg class="yiship" viewBox="-70 -16 380 216" aria-hidden="true">${tekkoSVG({id:'ev',fire:true})}</svg>`:''}<svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${jpGenSVG({sex:(ku?'kuki':'oda')+['','2','3'][I.t]},{pose:'raise',anim:true})}</svg>`
    +(!ku?odaVolleySVG():'')
    +`<div class="yitxt"><b>${ku?'鐵甲船':'天下布武'}</b><span>${ku?(I.set?'철갑선 포문 일제 사격!':'구키 수군 출격!'):(I.set?'화승총 3단 사격!':'천하포무의 기세!')}</span><em>${ku?'본공·원정 굴착량':'육상 원정 재료'} +${Math.round((I.m-1)*100)}% · ${left}초</em></div>`;
   el.hidden=false;el.classList.remove('go','out');void el.offsetWidth;el.classList.add('go');if(!ku)odaVolleySnd();clearTimeout(playYi.t);clearTimeout(playYi.t2);playYi.t=setTimeout(()=>{yiHide();setTimeout(()=>{el.className='yiev';},700);},5200);}
@@ -5322,7 +5322,7 @@ function jangSky(big){
   </svg>`;}
 function playSup(k){const el=$('#yiEv'),jy=k==='jy',I0=jy?jyInfo():inoInfo(),I=(t=>({...I0,t,up:t>0}))(evT(jy?'jys':'ino',I0.t)),left=Math.max(0,Math.ceil(((jy?S.jyB:S.inoB)-Date.now())/1000));
   el.className='yiev sup '+(jy?'jy':'ino')+(I.up?' k2':'');
-  el.innerHTML=`<div class="yirays"></div>${jy?jangSky(I.t>=2):''}${jy&&I.t>=1&&I.set?`<div class="supit hc3" aria-hidden="true"></div>`:!jy&&I.set?`<svg class="supit" viewBox="0 0 200 200" aria-hidden="true">${supItemSVG('shoko','ev')}</svg>`:''}<svg class="yifig${jy?' yi3d':''}" viewBox="${jy?'-48 -26 196 204':'-14 -8 140 182'}" aria-hidden="true">${I.up&&!jy?yiHalo(true):''}${jy?jysSVG({sex:'jys'+['','2','3'][I.t]},{pose:'raise'}):inoSVG({sex:'ino'+['','2','3'][I.t]},{pose:'raise'})}</svg>`
+  el.innerHTML=`<div class="yirays"></div>${jy?jangSky(I.t>=2):''}${jy&&I.t>=1&&I.set?`<div class="supit hc3" aria-hidden="true"></div>`:!jy&&I.set?`<svg class="supit" viewBox="0 0 200 200" aria-hidden="true">${supItemSVG('shoko','ev')}</svg>`:''}<svg class="yifig${jy?' yi3d':''}" viewBox="-48 -26 196 204" aria-hidden="true">${I.up&&!jy?yiHalo(true):''}${jy?jysSVG({sex:'jys'+['','2','3'][I.t]},{pose:'raise'}):inoSVG({sex:'ino'+['','2','3'][I.t]},{pose:'raise'})}</svg>`
    +`<div class="yitxt"><b>${jy?'自擊漏':'測量'}</b><span>${jy?(I.set&&I.t>=1?'혼천의가 돌고 자격루가 울린다!':'자격루가 울린다!'):(I.set?'별을 재고, 한 걸음씩 측량!':'한 걸음씩 측량!')}</span><em>${jy?'본공 수입':'원정 재료'} +${Math.round((I.m-1)*100)}% · ${left}초</em></div>`;
   el.hidden=false;void el.offsetWidth;el.classList.add('go');clearTimeout(playYi.t);clearTimeout(playYi.t2);clearTimeout(playSup.voiceTimer);{const hc=el.querySelector('.hc3');if(hc)ttLive(hc,'assets/item/honc.webp',24,'hcspin',true,170,null,true,{auto:true,fitW:true,poster:'assets/item/honc_00.webp'});}
   if(jy){
@@ -6574,6 +6574,10 @@ function hvU(p){return p+(typeof UID!=='undefined'?++UID:Math.random().toString(
 // ---- 장영실: ★ 청록 단령 / ★★ 대호군: 붉은 단령 · 쌍학 흉배 · 금 서대 · 「自擊漏」 깃발 ----
 /* v484 장영실 ★1~3: Tripo 3D 모델 그림 */
 const JYS_AR=[0,.683,.751,.882];
+/* v532 일본 영웅(구키·오다·이노) ★1~3도 Tripo 3D 모델을 찍은 그림(assets/hero/kuki1~3·oda1~3·ino1~3.webp)으로 · 옛 SVG는 o.old로 남김 */
+const JPH_AR={kuki:[0,.678,.972,.82],oda:[0,.677,.612,.832],ino:[0,.597,.645,.786]};
+function jpHeroImg(c,o={},mw=0){const b=/^kuki/.test(c.sex)?'kuki':/^oda/.test(c.sex)?'oda':'ino',T=o.t3||/3$/.test(c.sex)?3:/2$/.test(c.sex)?2:1,A=JPH_AR[b][T];let H=T===3?194:T===2?186:178;if(mw&&H*A>mw)H=mw/A;const W=H*A,an=!!o.anim;
+  return `${o.noShadow?'':'<ellipse cx="50" cy="170" rx="34" ry="5" fill="#000" opacity=".22"/>'}<g>${an?`<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur="2.4s" repeatCount="indefinite"/>`:''}<image href="assets/hero/${b}${T}.webp?v=532" x="${(50-W/2).toFixed(1)}" y="${(171-H).toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" preserveAspectRatio="xMidYMax meet"/></g>`;}
 function jysSVG(c={},o={}){const T=o.t3||c.sex==='jys3'?3:c.sex==='jys2'?2:1,H=T===3?194:T===2?186:178,W=H*JYS_AR[T],an=!!o.anim;
   return `${o.noShadow?'':'<ellipse cx="50" cy="170" rx="34" ry="5" fill="#000" opacity=".22"/>'}<g>${an?`<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur="2.4s" repeatCount="indefinite"/>`:''}<image href="assets/hero/jys${T}.webp?v=484" x="${(50-W/2).toFixed(1)}" y="${171-H}" width="${W.toFixed(1)}" height="${H}" preserveAspectRatio="xMidYMax meet"/></g>`;}
 function jysSVGOld(c={},o={}){const up=c.sex==='jys2',u=hvU('jy'),sk='#f3cfae',skD='#b07a56',G='#f2c14e',GL='#ffe9a0',GD='#94621a',BK='#17141a';
@@ -6605,7 +6609,7 @@ function jysSVGOld(c={},o={}){const up=c.sex==='jys2',u=hvU('jy'),sk='#f3cfae',s
   <g transform="translate(0,-15)"><path d="M30,44 Q18,42 4,40 Q-5,42 4,47 Q18,48 30,48Z M70,44 Q82,42 96,40 Q105,42 96,47 Q82,48 70,48Z" fill="#14141a" stroke="#000" stroke-width="1"/><path d="M0,43 Q16,44 28,46 M100,43 Q84,44 72,46" stroke="rgba(255,255,255,.22)" stroke-width=".9" fill="none"/>
    <path d="M32,60 L33,28 Q50,19 67,28 L68,60Z" fill="url(#${u}s)" stroke="#000" stroke-width="1.2"/><path d="M14,72 C14,44 86,44 86,72 Q50,63 14,72Z" fill="url(#${u}s)" stroke="#000" stroke-width="1.3"/><path d="M24,57 Q40,49 56,49" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none" stroke-linecap="round"/>${o.t3?`<path d="M33,30 Q50,21 67,30 L67.6,40 Q50,33 32.4,40Z" fill="url(#${u}g)" stroke="${GD}" stroke-width=".9"/>${[38,44,50,56,62].map(x=>`<path d="M${x} ${x===50?24:26} V58" stroke="url(#${u}g)" stroke-width="1.6"/>`).join('')}<path d="M15,69 Q50,59 85,69 L85,72 Q50,62 15,72Z" fill="url(#${u}g)" stroke="${GD}" stroke-width=".8"/><path d="M2,44 Q16,45 28,47 M98,44 Q84,45 72,47" stroke="${G}" stroke-width="1.6" fill="none"/><path d="M22,44 L78,44" stroke="#e8f4ec" stroke-width="2.6" stroke-linecap="round"/><circle cx="21" cy="44" r="2.6" fill="#f4f8ee" stroke="#7aa88a" stroke-width=".7"/><circle cx="79" cy="44" r="2.6" fill="#f4f8ee" stroke="#7aa88a" stroke-width=".7"/><circle cx="50" cy="34" r="2.4" fill="#c8242a" stroke="${GD}" stroke-width=".6"/>`:up?`<path d="M16,68 Q50,60 84,68" stroke="${G}" stroke-width="1.3" fill="none"/>`:''}</g>`;}
 // ---- 이노 다다타카: ★ 남색 하오리 · 나침반 지팡이 · 상한의 / ★★ 가미시모(어깨 날개) · 금 문장 · 펼친 일본 지도 · 「測量」 깃발 ----
-function inoSVG(c={},o={}){const up=c.sex==='ino2',u=hvU('in'),sk='#f0c8a4',skD='#a8704e',G='#e8b84a',GL='#fff0b0',GD='#8a5a12',GY='#c4c4cc',GYD='#7a7a86';
+function inoSVG(c={},o={}){if(!o.old)return jpHeroImg(c,o,o.mw??152);const up=c.sex==='ino2',u=hvU('in'),sk='#f0c8a4',skD='#a8704e',G='#e8b84a',GL='#fff0b0',GD='#8a5a12',GY='#c4c4cc',GYD='#7a7a86';
   const N=o.t3?{a:'#ece6d6',d:'#a89e88',l:'#ffffff'}:up?{a:'#1a2c6a',d:'#0a1436',l:'#3a5ab0'}:{a:'#24345e',d:'#121a36',l:'#40528a'},HK=o.t3?'#2a3a7a':up?'#5a5a66':'#8a8a92',HKD=o.t3?'#121a40':up?'#2e2e36':'#4e4e56';
   const mon=(x,y,r)=>`<g transform="translate(${x},${y})"><circle r="${r}" fill="${up?G:'#f4f0e8'}" stroke="${up?GD:N.l}" stroke-width=".8"/>${[0,1,2,3].map(i=>`<ellipse cx="0" cy="${-r*.5}" rx="${r*.28}" ry="${r*.42}" fill="${up?N.d:N.a}" transform="rotate(${i*90})"/>`).join('')}<circle r="${r*.2}" fill="${up?N.d:N.a}"/></g>`;
   const quad=`<g transform="translate(90,124)"><path d="M0 0 L0 -21 A21 21 0 0 1 21 0Z" fill="rgba(232,184,74,.28)" stroke="url(#${u}g)" stroke-width="2.4" stroke-linejoin="round"/>${[1,2,3,4,5].map(i=>{const a=i*Math.PI/12;return `<path d="M${(Math.sin(a)*16.5).toFixed(1)} ${(-Math.cos(a)*16.5).toFixed(1)} L${(Math.sin(a)*21).toFixed(1)} ${(-Math.cos(a)*21).toFixed(1)}" stroke="${GD}" stroke-width="1.1"/>`}).join('')}<path d="M0 -21 L0 -27 M-2 -27 h4" stroke="url(#${u}g)" stroke-width="2"/><path d="M0 0 L9 15" stroke="#3a2a1a" stroke-width="1"/><path d="M9 15 l-2 4 h4z" fill="#3a2a1a"/></g>`;
@@ -8001,8 +8005,8 @@ function renderWard(){if(!WT.some(t=>t.k===wTab))wTab='outfit';
   else if(showShip&&L3OK){const st=$('#wStage');if(!st.querySelector('.ship3')){st.innerHTML='<div class="s3wrap" aria-label="'+(isJP?'철갑선':'거북선')+' 3D 미리보기 · 끌어서 돌려 보기"></div><span class="s3hint">'+(isJP?'끌어서 돌리기 · 두 손가락으로 확대·이동':'끌어서 돌리기 · 두 손가락으로 확대·이동')+'</span>';shipLive(st.querySelector('.s3wrap'));}}
   else if(showHrs)$('#wStage').innerHTML='<p class="wnote">🐎 신라 군마</p>';
   else if(!showShip&&wst.dataset.k==='h:'+JSON.stringify(c)){}
-  else if(!showShip&&(isYi(c.sex)||isKim(c.sex)||isJys(c.sex))){/* v490 3D 영웅 진열장: 그림 한 장(img) + CSS 후광(합성 레이어로 돌림). 같은 틀은 그대로 두고 그림만 바꿔서 잔상·깜빡임 없앰 */
-    const T=/3$/.test(c.sex)?3:/2$/.test(c.sex)?2:1,b=isYi(c.sex)?'yi':isKim(c.sex)?'kim':'jys',src=`assets/hero/${b}${T}.webp?v=${b==='jys'?484:482}`;let hs=wst.querySelector('.hstage');
+  else if(!showShip&&(isYi(c.sex)||isKim(c.sex)||isJys(c.sex)||isJG(c.sex)||isIno(c.sex))){/* v490 3D 영웅 진열장: 그림 한 장(img) + CSS 후광(합성 레이어로 돌림). 같은 틀은 그대로 두고 그림만 바꿔서 잔상·깜빡임 없앰 */
+    const T=/3$/.test(c.sex)?3:/2$/.test(c.sex)?2:1,b=isYi(c.sex)?'yi':isKim(c.sex)?'kim':isKuki(c.sex)?'kuki':isOda(c.sex)?'oda':isIno(c.sex)?'ino':'jys',src=`assets/hero/${b}${T}.webp?v=${b==='jys'?484:/^(kuki|oda|ino)$/.test(b)?532:482}`;let hs=wst.querySelector('.hstage');
     if(!hs){wst.innerHTML='<div class="hstage"><div class="hhalo"></div><div class="hglow"></div><img class="himg" alt="" draggable="false"><div class="hstars"></div></div>';hs=wst.firstChild;}
     hs.className='hstage t'+T+' '+b;const im=hs.querySelector('.himg');if(im.getAttribute('src')!==src){im.fetchPriority='high';im.src=src;} /* v498 바로 넣음(떼어 둔 그림 기다리다 안 뜨던 문제) */hs.querySelector('.hstars').textContent='★'.repeat(T);}
   else $('#wStage').innerHTML=showShip?`<svg viewBox="-70 -16 380 216" role="img" aria-label="${isJP?'철갑선':'거북선'} 미리보기" style="width:100%;max-width:440px">${isJP?tekkoSVG({id:'w',fire:true}):turtleSVG({id:'w'})}</svg>`:`<svg viewBox="${isYi(c.sex)||isKim(c.sex)||isJys(c.sex)?'-48 -26 196 204':'-30 -14 160 192'}" role="img" aria-label="주인공 미리보기">${wardHeroHalo(c.sex)}<ellipse cx="50" cy="168" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${charG(c)}</svg>`;
@@ -17728,7 +17732,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=531;
+const GVER=532;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -18610,6 +18614,7 @@ setTimeout(function warmTravel(){
   const idle=window.requestIdleCallback||(fn=>setTimeout(fn,60));
   idle(()=>{try{shipShot('q',640,380,{sea:false});hrsShot('q',480,360);}catch(e){}},{timeout:3000});
 /* v488 한국 영웅·소장품 3D 그림을 미리 풀어 둠(옷장에서 고를 때 깜빡임·잔상 줄이기) */
+if(isJPo)idle(()=>{try{['kuki','oda','ino'].forEach(b=>[1,2,3].forEach(t=>ttImg(`assets/hero/${b}${t}.webp?v=532`)));}catch(e){}},{timeout:6000}); /* v532 일본 영웅 그림 미리 받기 */
 if(!isJP&&!isCN)idle(()=>{try{if(location.protocol!=='file:')setTimeout(()=>{try{for(const k of ['base','front','rear','side'])if(EST_GLB.kr[k])glbGet(EST_GLB.kr[k]).catch(()=>{});}catch(_){}},4000); /* v505 내 땅 3D 모형 미리 받기 */['yi1','yi2','yi3','kim1','kim2','kim3','jys1','jys2','jys3','kimride','kimride3'].forEach(k=>ttImg(`assets/hero/${k}.webp${/^yi/.test(k)?'?v=482':/^jys/.test(k)?'?v=484':/^kim\d/.test(k)?'?v=482':''}`));['yisw_06','kimsw_06','turtle_06','turtle_side','horse_06','honc_00'].forEach(k=>ttImg(`assets/item/${k}.webp`));}catch(e){}},{timeout:6000});
 },5000);
 let lastF=0;function loop(t){pwrCheck();const minMs=PWR.saving?250:0;if(minMs&&t-lastF<minMs-4){requestAnimationFrame(loop);return;}lastF=t;try{frame(t);}catch(err){console.error(err);}requestAnimationFrame(loop);}
