@@ -1247,6 +1247,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
 #hlGate .hlg-x{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px);width:38px;height:38px;border-radius:50%;border:1px solid #ffb98a66;background:#0009;color:#ffd9a0;font-size:17px;cursor:pointer;z-index:2}
 #hlGate.go .hlg-ti,#hlGate.go .hlg-go,#hlGate.go .hlg-x{opacity:0;pointer-events:none}
 #hlGate.auto .hlg-go,#hlGate.auto .hlg-x{display:none}#hlGate.auto .hlg-ti{opacity:1!important;transition:opacity .6s .9s}#hlGate.auto.go .hlg-ti{opacity:0!important}
+/* v543 입구 안내 글: 위쪽에서 흐리게 → 아래쪽 진한 판 위에 또렷하게 */#hlGate.auto .hlg-ti{top:auto;bottom:calc(env(safe-area-inset-bottom) + 9%);left:6%;right:6%;padding:14px 10px 13px;border-radius:18px;background:rgba(12,2,0,.82);border:1.5px solid #ff7a2a;box-shadow:0 0 26px #ff3a0090,inset 0 0 18px #ff5a0030;transition:opacity .3s}#hlGate.auto .hlg-ti,#hlGate.auto.go .hlg-ti{opacity:1!important;z-index:2}#hlGate.auto .hlg-ti p{color:#fff3e0;font-weight:800;font-size:clamp(14px,4.2vw,19px);text-shadow:0 2px 4px #000,0 0 10px #ff5a0080}
 #hell{position:fixed;inset:0;z-index:85;max-width:560px;margin:0 auto;background:#120606;color:#f2e4da;display:flex;flex-direction:column;font-family:var(--f-body);overflow:hidden}#hell[hidden]{display:none}
 .hlhd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;border-bottom:1px solid #4a1a14;background:#1a0808}.hlhd>b{font-family:var(--f-kr);font-weight:400;font-size:20px;color:#ff7a4a}
 .hlbtn{font-size:13px;color:#e8c8b8;border:1px solid #5a2a20;border-radius:10px;padding:7px 11px;background:#1e0c0a}.hltm{font-family:var(--f-num);font-size:18px;color:#fff;background:#3a1410;border:1.5px solid #ff7a4a;border-radius:10px;padding:3px 9px}
@@ -1375,7 +1376,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v542 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v543 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17760,7 +17761,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=542;
+const GVER=543;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
