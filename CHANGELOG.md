@@ -4139,3 +4139,6 @@ ChatGPT Codex가 작업하고 Claude가 확인·수정해 출시했다.
 - 지도 항로: 중국 정화 보선과 일본 철갑선을 해안에서 더 멀리 항해하게. 한국 거북선은 이미 충분히 떨어져 있어 그대로.
 - 한국 지도 거북선도 철갑선처럼 포를 쏨(`mapBoom` 공통 함수).
 - 안 쓰는 `bronze_side.webp` 삭제.
+
+## 541 — 지도 청동 마차 떨림 버그 수정 (v541)
+- 중국 지도에서 청동 마차가 빠르게 좌우로 왔다 갔다 하던 버그 수정: 지도 CSS(`.mapwrap svg{overflow:visible}`)가 프레임 창(`frSheet`)의 잘라내기를 무시해 8프레임 그림띠 전체가 미끄러져 보였음 → 인라인 `style="overflow:hidden!important"`.

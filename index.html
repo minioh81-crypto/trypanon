@@ -1375,7 +1375,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v540 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v541 · 2026-12-12</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2232,7 +2232,7 @@ const CNEV={qin:{ic:'👑',big:'天下統一',t:'병마용 군단 출격!',ts:'�
   zheng:{ic:'⛵',big:'下西洋',t:'보선 함대 출항!',ts:'보선 함대가 지도를 가로질러요!',what:'해상 원정 굴착량'},zhh:{ic:'🐉',big:'地動儀',t:'지동의가 울린다!',ts:'지동의의 여덟 용이 구슬을 떨어뜨려요!',what:'원정 재료'}};
 // v337 병마용 병사(2D): 실제 병마용처럼 — 오른쪽으로 묶은 상투 · 콧수염 · 비늘 갑옷(징) · 어깨 갑편 · 무릎까지 오는 전포 · 각반 · 네모 신 · 창(극) + 붉은 술
 // o: {k:'spear'|'officer'|'archer', walk:true, d:지연, c:흙빛}
-/* v540 병마용 병사 Tripo 3D 걷기 8프레임 */const frSheet=(src,fw,fh,n,o,x,y,w,h)=>`<svg data-sw="${fw}" data-sh="${fh}" data-fn="${n}" data-fo="${o%n}" x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${(o%n)*fw} 0 ${fw} ${fh}" preserveAspectRatio="none" overflow="hidden"><image href="${src}" width="${fw*n}" height="${fh}"/></svg>`;
+/* v540 병마용 병사 Tripo 3D 걷기 8프레임 *//* v541 지도 CSS(.mapwrap svg overflow:visible)가 덮어써 그림띠 전체가 보이던 버그 → 인라인 style */const frSheet=(src,fw,fh,n,o,x,y,w,h)=>`<svg data-sw="${fw}" data-sh="${fh}" data-fn="${n}" data-fo="${o%n}" x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${(o%n)*fw} 0 ${fw} ${fh}" preserveAspectRatio="none" overflow="hidden" style="overflow:hidden!important"><image href="${src}" width="${fw*n}" height="${fh}"/></svg>`;
 const tcImg=(x,y,s,o)=>frSheet('assets/item/tcsol.webp',50,140,8,o,(x-9*s).toFixed(1),(y+15*s-62*s).toFixed(1),(22.1*s).toFixed(1),(62*s).toFixed(1));
 setInterval(()=>{if(document.hidden)return;const t=Math.floor(performance.now()/110);document.querySelectorAll('svg[data-sw]').forEach(e=>{const n=+e.dataset.fn,o=+e.dataset.fo||0,w=+e.dataset.sw;e.setAttribute('viewBox',`${((t+o)%n)*w} 0 ${w} ${e.dataset.sh}`);});},110);/* v540 프레임 그림 돌리기 */
 function tcSol(x,y,s=1,o={}){const k=o.k||'spear',c=o.c||'#b89a78',sh='#8a6e52',li='#d6bc98',ln='#5a4432',dk='#6e5640',u=o.u||'t',d=(o.d||0).toFixed(2),W=o.walk!==false,ofc=k==='officer';
@@ -17760,7 +17760,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=540;
+const GVER=541;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
