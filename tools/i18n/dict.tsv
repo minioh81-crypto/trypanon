@@ -3126,3 +3126,8 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 🚢 해상 원정 굴착 ×{} · {}분 남음	🚢 Sea expedition drilling ×{} · {} min left	🚢 海上遠征掘削 ×{} · 残り{}分
 🚢 경유 ×{} · {}분	🚢 Diesel ×{} · {} min	🚢 軽油 ×{} · {}分
 ⛽ 휘발유 ×{} · {}분	⛽ Gasoline ×{} · {} min	⛽ ガソリン ×{} · {}分
+경유 → 무한의 땅 드론 연료	Diesel → Infinite Land drone fuel	軽油 → 無限の地ドローン燃料
+🚚 무한의 땅 드론 효과 ×2 · {}분 남음	🚚 Infinite Land drone effects ×2 · {} min left	🚚 無限の地ドローン効果 ×2 · 残り{}分
+🚚 경유 연료 넣음 · 드론 효과 ×2 · {}분 남음	🚚 Diesel fueled · drone effects ×2 · {} min left	🚚 軽油給油済み · ドローン効果 ×2 · 残り{}分
+🚚 해양 유전 정유소에서 경유를 넣으면 10분 동안 드론 효과 ×2	🚚 Add diesel at the offshore refinery for drone effects ×2 for 10 min	🚚 海洋油田の製油所で軽油を入れると10分間ドローン効果 ×2
+🚚 경유가 모자라요 · {}개 필요	🚚 Not enough diesel · need {}	🚚 軽油が足りません · {}個必要
