@@ -1376,7 +1376,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v551 · 2026-12-13</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v552 · 2026-12-13</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -16794,6 +16794,11 @@ function olOpenWin(){olLoad();olBuild();const off=Math.min(OL_OFF,Math.max(0,(Da
     if(scan&&!OL.scan&&olTab==='sea')olRender();else if(OL.drill&&OL.drill.done&&!dd&&olTab==='drill')olRender();else olTick();if((sv+=dt)>5){sv=0;olSave();}},250);}
 function olClose(){window.__oilOn=0;clearInterval(olT);olT=null;if(OL)olSave();const w=$('#olWin');if(w)w.hidden=true;}
 /* 밖에 있어도 시추·탱크는 돌아감(다시 열 때 시간만큼 한꺼번에) */
+/* v552 세계 투어 한·일·중 카드: 평면 그림 대신 Tripo 3D 랜드마크(근정전·히메지성·만리장성) + 하늘 */
+const tour3d=(id,sky,sun,glow)=>`<defs><linearGradient id="t3S${id}" x1="0" y1="0" x2="0" y2="1">${sky.map((c,i)=>`<stop offset="${(i/(sky.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('')}</linearGradient><radialGradient id="t3G${id}" cx=".5" cy=".5"><stop offset="0" stop-color="${glow}" stop-opacity=".55"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#t3S${id})"/>${sun}${[[10,8],[26,14],[48,6],[62,12],[90,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".45" fill="#fff" opacity=".8"/>`).join('')}<ellipse cx="50" cy="96" rx="58" ry="16" fill="url(#t3G${id})"/><image href="assets/landmark/${id}.webp" x="2" y="22" width="96" height="76" preserveAspectRatio="xMidYMax meet"/>`;
+TOURART.kr=tour3d('geunjeong',['#141c44','#3a3a72','#a8607a','#f0a87a'],'<circle cx="80" cy="15" r="6" fill="#fff6dc"/><circle cx="80" cy="15" r="11" fill="#fff6dc" opacity=".14"/>','#ffd890');
+TOURART.jp=tour3d('himeji',['#2a2a6a','#6a4a8a','#e0806a','#f6c08a'],'<circle cx="24" cy="24" r="9" fill="#f04a2a"/><circle cx="24" cy="24" r="15" fill="#ff7a4a" opacity=".2"/>','#ffb070');
+TOURART.cn=tour3d('greatwall',['#4a1a2a','#9a3a3a','#e8784a','#f8c070'],'<circle cx="76" cy="22" r="8" fill="#ffe6a0"/><circle cx="76" cy="22" r="14" fill="#ffd070" opacity=".2"/>','#ffc070');
 const OILART=`<defs><linearGradient id="toS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc0ec"/><stop offset="1" stop-color="#d8eefa"/></linearGradient><linearGradient id="toW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2386cc"/><stop offset="1" stop-color="#0a3460"/></linearGradient></defs>
 <rect width="340" height="100" fill="url(#toS)"/><rect y="56" width="340" height="44" fill="url(#toW)"/><path d="M0 56 ${[...Array(18)].map((_,i)=>`Q${i*20+10} 53 ${i*20+20} 56`).join(' ')}" fill="none" stroke="#e8f6ff" stroke-width="1.4"/>
 <g transform="translate(170,56)"><rect x="-50" y="-4" width="6" height="30" fill="#8a9aa2"/><rect x="44" y="-4" width="6" height="30" fill="#8a9aa2"/><rect x="-56" y="-14" width="112" height="10" rx="2" fill="#c8503a"/><path d="M-12 -14 L0 -50 L12 -14" stroke="#eef2f4" stroke-width="3" fill="none"/><path d="M-9 -24 H9 M-6 -34 H6" stroke="#d8dde0" stroke-width="1.6"/><rect x="20" y="-28" width="30" height="14" fill="#eef2f4"/><circle cx="-36" cy="-20" r="7" fill="#2a2a2a" stroke="#ffd23a"/>
@@ -17788,7 +17793,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=551;
+const GVER=552;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
