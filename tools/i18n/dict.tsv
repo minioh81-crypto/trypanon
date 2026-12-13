@@ -3120,3 +3120,9 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 연습 {}/{}	Practice {}/{}	練習 {}/{}
 초록 칸에서 탭하면 한 층씩 · 금색은 완벽	Tap in the green zone to go down a floor · gold is perfect	緑ゾーンでタップで1階ずつ · 金はパーフェクト
 {}층까지 연습 → 그 뒤 층마다 난이도 무작위 · {}층마다 쉼터	Practice up to floor {} → then random difficulty each floor · rest stop every {} floors	{}階まで練習 → その後は階ごとに難易度ランダム · {}階ごとに休憩所
+휘발유 → 육상 원정 연료	Gasoline → Land expedition fuel	ガソリン → 陸上遠征燃料
+경유 → 해상 원정 연료	Diesel → Sea expedition fuel	軽油 → 海上遠征燃料
+⛽ 육상 원정 굴착 ×{} · {}분 남음	⛽ Land expedition drilling ×{} · {} min left	⛽ 陸上遠征掘削 ×{} · 残り{}分
+🚢 해상 원정 굴착 ×{} · {}분 남음	🚢 Sea expedition drilling ×{} · {} min left	🚢 海上遠征掘削 ×{} · 残り{}分
+🚢 경유 ×{} · {}분	🚢 Diesel ×{} · {} min	🚢 軽油 ×{} · {}分
+⛽ 휘발유 ×{} · {}분	⛽ Gasoline ×{} · {} min	⛽ ガソリン ×{} · {}分
