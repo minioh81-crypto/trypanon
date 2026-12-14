@@ -1379,7 +1379,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v566 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v567 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2814,7 +2814,8 @@ function robotCosmos(c,cx,cy,k,bw,t,gr,top,hip,L){c.save();const R=bw*1.55;
       for(let i=0;i<10;i++){const x=cx+(hsh(i,11)-.5)*R*2.6,y=top-30*k+hsh(i,13)*(hip-top+60*k),tw=.5+.5*Math.sin(t*4+i*1.7),s=(1.5+tw*2.4)*k;c.globalAlpha=.5+.5*tw;c.strokeStyle='#ffffff';c.lineWidth=.9*k;c.beginPath();c.moveTo(x-s,y);c.lineTo(x+s,y);c.moveTo(x,y-s);c.lineTo(x,y+s);c.stroke();}}
   }
   c.restore();}
-function drawRobot(c,cx,tipY,k,P,o){k*=.74;
+const KRSKZ={tiger:1.14,hwarang:1.1,gumiho:1.1,jeoseung:1.1,dokkaebi:1.1,yi:1.08};/* v567 한국 스킨이 중국·일본(넓은 모자·어깨) 옆에서 작아 보이던 것: 조금 키움 */
+function drawRobot(c,cx,tipY,k,P,o){k*=.74*(KRSKZ[o.skin||jpSkin()]||1);
   const D=drillDims(P,k),R={},t=o.t||0,spin=o.spin||0,dl=o.dl??S.dl,gr=Math.min(14,Math.max(1,dlGrade(dl))),skin=o.skin||jpSkin();
   const PAL=skin==='samurai'?JPTIER[gr-1]:SKINPAL[skin],[AR,DK,GD,T2,EY,PT]=PAL,stp=dlStep(dl),SC=ROBOFX[skin]||ROBOFX.samurai,FX=gr>=12?SC[0]:EY;
   const coneTop=tipY-D.cl,ringY=coneTop-D.rh,tw=D.bw*.74,th=D.bh*.9,hipY=ringY,torsoTop=hipY-th,hr=D.bw*.31,hy=torsoTop-hr*.72,helmTop=hy-hr*1.18,rodTop=o.rodTop??0;
@@ -5286,8 +5287,19 @@ const SONGS={
  inf:{bpm:78,root:45,prog:[[0,3,7],[1,5,8],[8,12,15],[7,11,14]],mel:[12,null,null,null,13,null,12,null, 10,null,null,null,8,null,7,null, 8,null,null,10,12,null,null,null, 11,null,null,null,null,null,null,null]},
  deep:{bpm:76,root:57,prog:[[0,3,7],[8,12,15],[5,8,12],[7,10,14]],mel:[12,null,15,14,12,null,10,null, 12,null,15,17,15,null,14,null, 8,null,12,10,8,null,7,null, 7,10,12,null,10,null,null,null],lead:'sine'}};
 function bgmStart(){if(SND.timer||!SND.ctx)return;SND.next=SND.ctx.currentTime+.1;SND.step=0;SND.timer=setInterval(bgmSched,90);}
-function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null;}}
-function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const hlw=document.getElementById('hell'),want=hlw&&!hlw.hidden?'hell':window.__tuOn?'tun':window.__oilOn?'oil':window.__infOn?'inf':(isCN?'c':isJP?'j':'')+((view==='bore'||(typeof exp!=='undefined'&&exp))?'deep':'field');if(want!==SND.song&&(SND.step%32===0||want==='hell'||SND.song==='hell'||want==='oil'||SND.song==='oil')){SND.song=want;SND.step=0;} /* v441 지옥 들어가고 나올 땐 마디를 기다리지 않고 바로 음악 전환 */
+function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null;}try{if(BGA&&!BGA.el.paused)BGA.el.pause();}catch(e){}}
+/* v567 배경음악 파일(ElevenLabs Music): 지도(나라별)·지옥·해양 유전·무한의 땅. 파일을 못 읽으면 예전처럼 코드로 만든 음악 */
+const BGMF={field:'bgm_kr',jfield:'bgm_jp',cfield:'bgm_cn',hell:'bgm_hell',oil:'bgm_oil',inf:'bgm_inf'},BGMX={},BGMV=.62;let BGA=null;
+function bgmFileStop(){const A=BGA;BGA=null;if(!A)return;try{const t=SND.ctx.currentTime;A.g.gain.cancelScheduledValues(t);A.g.gain.setTargetAtTime(0,t,.25);}catch(e){}setTimeout(()=>{try{A.el.pause();A.src.disconnect();A.el.removeAttribute('src');A.el.load();}catch(e){}},900);}
+function bgmFile(want){const f=BGMF[want];if(!f||BGMX[want]||!SND.ctx||typeof Audio==='undefined'){if(BGA)bgmFileStop();return false;}
+  if(BGA&&BGA.k===want){if(BGA.fail){BGMX[want]=1;bgmFileStop();return false;}if(BGA.el.paused)BGA.el.play().catch(()=>{});return BGA.ok;}
+  if(BGA)bgmFileStop();
+  try{const c=SND.ctx,el=new Audio(),g=c.createGain();el.src=`assets/sfx/${f}.mp3`;el.loop=true;el.preload='auto';g.gain.value=0;const src=c.createMediaElementSource(el);src.connect(g);g.connect(SND.bgmG);
+    const A=BGA={k:want,el,g,src,ok:false,fail:false};
+    el.addEventListener('playing',()=>{A.ok=true;try{const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(BGMV,t,.5);}catch(e){}});
+    el.addEventListener('error',()=>{if(!A.remote){A.remote=1;if(location.protocol==='file:'){A.fail=true;return;}el.crossOrigin='anonymous';el.src=`https://minioh81-crypto.github.io/trypanon/assets/sfx/${f}.mp3`;el.play().catch(()=>{});return;}A.fail=true;});/* 아티팩트(파일 한도)에선 공개 사이트 파일을 빌려 씀 */el.play().catch(()=>{});}catch(e){BGMX[want]=1;BGA=null;}
+  return false;}
+function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const hlw=document.getElementById('hell'),want=hlw&&!hlw.hidden?'hell':window.__tuOn?'tun':window.__oilOn?'oil':window.__infOn?'inf':(isCN?'c':isJP?'j':'')+((view==='bore'||(typeof exp!=='undefined'&&exp))?'deep':'field');if(bgmFile(want)){SND.song=want;SND.step=0;SND.next=Math.max(SND.next,c.currentTime+.05);return;}if(want!==SND.song&&(SND.step%32===0||want==='hell'||SND.song==='hell'||want==='oil'||SND.song==='oil')){SND.song=want;SND.step=0;} /* v441 지옥 들어가고 나올 땐 마디를 기다리지 않고 바로 음악 전환 */
   const sg=SONGS[SND.song],spb=60/sg.bpm/2;
   while(SND.next<c.currentTime+.35){const st=SND.step%32,bar=Math.floor(st/8),ch=sg.prog[bar],t=SND.next,B=SND.bgmG;
     if(SND.song==='tun'){const r=sg.root;// v366 터널 현장 음악: 공장 비트(킥 4박) + 쇠 모루 스네어 + 유압 쉭 + 톱니 베이스 + 신스 스탭 + 금관 리프
@@ -17946,7 +17958,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=566;
+const GVER=567;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
