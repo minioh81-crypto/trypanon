@@ -1360,7 +1360,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v564 · 2026-12-14</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v565 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -5204,7 +5204,7 @@ function cnVoices(){if(!yiVoices.length)yiLoadVoices();return yiVoices.filter(x=
 function cnVoice(k,delay=0){if(window.__infOn||window.__tuOn)return;if(CNVL[k]&&k!=='sg'){let t=0;try{t=hvoT(k,cnInfo(k).t);}catch(e){}if(hvoPlay('cn_'+k,t,delay))return;}const p=sndPref();if(!p.voice||!window.speechSynthesis||!CNVL[k])return;clearTimeout(cnVoice.t);cnVoice.t=setTimeout(()=>{try{const [txt,pi,ra]=CNVL[k],u=new SpeechSynthesisUtterance(txt),vs=cnVoices(),mv=vs.find(x=>/\bmale\b|Yunxi|Yunjian|Yunyang|Kangkang|Liang|Yu-shu/i.test(x.name+' '+(x.voiceURI||'')))||vs[0];
   u.lang='zh-CN';if(mv)u.voice=mv;u.pitch=pi;u.rate=ra;u.volume=1;SND.speaking=true;u.onend=u.onerror=()=>{SND.speaking=false;};speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}},delay);}
 /* v564 영웅 출현 음성(ElevenLabs, 등급별 대사): 나라별 음성 묶음 파일 assets/sfx/hvo_kr|jp|cn.mp3 + 구간표 HVO. 표가 없거나 파일이 없으면 예전 음성(녹음·TTS)으로 */
-const HVO=null/*HVO_TABLE*/,HVOB={};
+const HVO={"cn":{"qin":[[0,1.498],[1.748,1.836],[3.833,3.099]],"zheng":[[7.182,1.108],[8.54,1.596],[10.386,2.365]],"zhh":[[13.001,1.937],[15.188,2.084],[17.522,2.417]],"zhuge":[[20.188,3.215],[23.653,2.389],[26.293,2.528]]},"jp":{"ino":[[0,2.979],[3.229,3.207],[6.686,4.16]],"ku":[[11.096,2.029],[13.375,1.637],[15.262,2.868]],"od":[[18.38,0.992],[19.622,1.851],[21.723,3.437]]},"kr":{"jy":[[0,2.18],[2.43,2.379],[5.059,3.972]],"kim":[[9.281,2.028],[11.559,2.908],[14.717,5.281]],"yi":[[20.248,1.573],[22.07,1.607],[23.927,3.2]]}}/*HVO_TABLE*/,HVOB={};
 const hvoT=(b,t)=>{try{return evT(b,t);}catch(e){return t|0;}};
 function hvoBuf(c){const x=SND.ctx;return HVOB[c]||(HVOB[c]=fetch(`assets/sfx/hvo_${c}.mp3`).then(r=>{if(!r.ok)throw new Error('hvo');return r.arrayBuffer();}).then(ab=>new Promise((res,rej)=>x.decodeAudioData(ab,res,rej))).catch(e=>{HVOB[c]=null;throw e;}));}
 function hvoSlice(b,o,d){const x=SND.ctx,sr=b.sampleRate,s0=Math.max(0,Math.floor(o*sr)),n=Math.max(1,Math.min(b.length-s0,Math.ceil(d*sr))),nb=x.createBuffer(b.numberOfChannels,n,sr);for(let ch=0;ch<b.numberOfChannels;ch++)nb.getChannelData(ch).set(b.getChannelData(ch).subarray(s0,s0+n));return nb;}
@@ -17910,7 +17910,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=564;
+const GVER=565;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
