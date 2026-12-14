@@ -1360,7 +1360,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <button class="ghost" type="button" id="mInstall" hidden>📲 홈 화면에 아이콘 추가</button><p class="wnote" id="mInstNote" hidden style="white-space:pre-line;margin:0"></p>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v563 · 2026-12-14</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v564 · 2026-12-14</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -5197,13 +5197,20 @@ function yiPlayMp3(delay,getBuf){const c=SND.ctx;if(!c||c.state==='closed'||!win
 const JPV={ku:'assets/sfx/jp_ku.mp3',od:'assets/sfx/jp_od.mp3'},JPVB={};
 function jpVBuf(k){const c=SND.ctx;return JPVB[k]||(JPVB[k]=fetch(JPV[k]).then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))).catch(e=>{JPVB[k]=null;throw e;}));}
 function jpVoice(k,delay=0){if(window.__infOn||window.__tuOn)return;const p=sndPref();if(!p.voice||yiVoice.busy)return;sndInit();if(!SND.ctx)return;clearTimeout(jpVoice.t);
-  jpVoice.t=setTimeout(()=>{const od=k==='od';if(od&&p.sfx)kimDrums();jpVoice.t=setTimeout(()=>{if(!yiVoice.busy)yiPlayMp3(0,()=>jpVBuf(k));},od&&p.sfx?1350:0);},delay);}
+  jpVoice.t=setTimeout(()=>{const od=k==='od';if(od&&p.sfx)kimDrums();jpVoice.t=setTimeout(()=>{if(!yiVoice.busy&&!hvoPlay(od?'jp_od':'jp_ku',od?hvoT('oda',odInfo().t):hvoT('kuki',kuInfo().t),0))yiPlayMp3(0,()=>jpVBuf(k));},od&&p.sfx?1350:0);},delay);}
 // 중국 영웅 목소리: 기기의 중국어(zh-CN) 음성으로 대사 · 진시황 「天下一统，兵马俑，出击！」 등
 const CNVL={qin:['天下一统！兵马俑，出击！',.62,.86],zhuge:['东风已至，诸位，万箭齐发！',.9,.92],zheng:['扬帆起航，七下西洋！',.8,.9],zhh:['地动仪动了，西方有震！',.95,.95],sg:['桃园结义，同心协力！',.7,.9]};
 function cnVoices(){if(!yiVoices.length)yiLoadVoices();return yiVoices.filter(x=>/^zh|cmn/i.test(x.lang)&&!/HK|TW|yue/i.test(x.lang+x.name)).concat(yiVoices.filter(x=>/^zh/i.test(x.lang)));}
-function cnVoice(k,delay=0){if(window.__infOn||window.__tuOn)return;const p=sndPref();if(!p.voice||!window.speechSynthesis||!CNVL[k])return;clearTimeout(cnVoice.t);cnVoice.t=setTimeout(()=>{try{const [txt,pi,ra]=CNVL[k],u=new SpeechSynthesisUtterance(txt),vs=cnVoices(),mv=vs.find(x=>/\bmale\b|Yunxi|Yunjian|Yunyang|Kangkang|Liang|Yu-shu/i.test(x.name+' '+(x.voiceURI||'')))||vs[0];
+function cnVoice(k,delay=0){if(window.__infOn||window.__tuOn)return;if(CNVL[k]&&k!=='sg'){let t=0;try{t=hvoT(k,cnInfo(k).t);}catch(e){}if(hvoPlay('cn_'+k,t,delay))return;}const p=sndPref();if(!p.voice||!window.speechSynthesis||!CNVL[k])return;clearTimeout(cnVoice.t);cnVoice.t=setTimeout(()=>{try{const [txt,pi,ra]=CNVL[k],u=new SpeechSynthesisUtterance(txt),vs=cnVoices(),mv=vs.find(x=>/\bmale\b|Yunxi|Yunjian|Yunyang|Kangkang|Liang|Yu-shu/i.test(x.name+' '+(x.voiceURI||'')))||vs[0];
   u.lang='zh-CN';if(mv)u.voice=mv;u.pitch=pi;u.rate=ra;u.volume=1;SND.speaking=true;u.onend=u.onerror=()=>{SND.speaking=false;};speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}},delay);}
-function yiVoice(delay=0){if(window.__infOn||window.__tuOn)return;const p=sndPref();if(!p.voice)return;if(YIMP3&&SND.ctx&&yiPlayMp3(delay))return;yiSpeak(delay);}
+/* v564 영웅 출현 음성(ElevenLabs, 등급별 대사): 나라별 음성 묶음 파일 assets/sfx/hvo_kr|jp|cn.mp3 + 구간표 HVO. 표가 없거나 파일이 없으면 예전 음성(녹음·TTS)으로 */
+const HVO=null/*HVO_TABLE*/,HVOB={};
+const hvoT=(b,t)=>{try{return evT(b,t);}catch(e){return t|0;}};
+function hvoBuf(c){const x=SND.ctx;return HVOB[c]||(HVOB[c]=fetch(`assets/sfx/hvo_${c}.mp3`).then(r=>{if(!r.ok)throw new Error('hvo');return r.arrayBuffer();}).then(ab=>new Promise((res,rej)=>x.decodeAudioData(ab,res,rej))).catch(e=>{HVOB[c]=null;throw e;}));}
+function hvoSlice(b,o,d){const x=SND.ctx,sr=b.sampleRate,s0=Math.max(0,Math.floor(o*sr)),n=Math.max(1,Math.min(b.length-s0,Math.ceil(d*sr))),nb=x.createBuffer(b.numberOfChannels,n,sr);for(let ch=0;ch<b.numberOfChannels;ch++)nb.getChannelData(ch).set(b.getChannelData(ch).subarray(s0,s0+n));return nb;}
+function hvoPlay(key,t,delay=0){if(!HVO)return false;const i=key.indexOf('_'),c=key.slice(0,i),h=key.slice(i+1),e=HVO[c]&&HVO[c][h]&&HVO[c][h][Math.max(0,Math.min(2,t|0))];if(!e)return false;
+  if(window.__infOn||window.__tuOn)return true;const p=sndPref();if(!p.voice)return true;sndInit();if(!SND.ctx||yiVoice.busy)return true;return yiPlayMp3(delay,()=>hvoBuf(c).then(b=>hvoSlice(b,e[0],e[1])))||true;}
+function yiVoice(delay=0){if(window.__infOn||window.__tuOn)return;const p=sndPref();if(!p.voice)return;if(hvoPlay('kr_yi',hvoT('yi',yiInfo().t),delay))return;if(YIMP3&&SND.ctx&&yiPlayMp3(delay))return;yiSpeak(delay);}
 function yiSpeak(delay=0,LN){if(window.__infOn||window.__tuOn)return;const p=sndPref();if(!p.voice||!window.speechSynthesis)return;try{if(!yiVoices.length)yiLoadVoices();
   const v=yiPick(),male=yiIsMale(v);yiVoice.busy=true;
   // phones give speech and Web Audio one audio focus: fighting over it (resuming music mid-sentence) is what silenced the voice and left the music dead.
@@ -5375,7 +5382,7 @@ function kimDrums(){const c=SND.ctx;if(!c||c.state!=='running')return;const t=c.
     const n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*.09|0,c.sampleRate),d=b.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/d.length,2);
     n.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1100;const ng=c.createGain();ng.gain.value=.4;n.connect(f);f.connect(ng);ng.connect(SND.master);n.start(t+dt);});}
 function kimVoice(delay=0){if(window.__infOn||window.__tuOn)return;const p=sndPref();if(!p.voice||yiVoice.busy)return;clearTimeout(kimVoice.t);
-  kimVoice.t=setTimeout(()=>{if(p.sfx)kimDrums();kimVoice.t=setTimeout(()=>{if(!yiVoice.busy)yiSpeak(0,KIMLINES);},p.sfx?1350:0);},delay);}
+  kimVoice.t=setTimeout(()=>{if(p.sfx)kimDrums();kimVoice.t=setTimeout(()=>{if(!yiVoice.busy&&!hvoPlay('kr_kim',hvoT('kim',kimEvInfo().t),0))yiSpeak(0,KIMLINES);},p.sfx?1350:0);},delay);}
 function kimEvent(){const I=kimEvInfo();S.kimB=Date.now()+I.dur*1000;save();
   toast((I.set?'⚔🐎 '+I.name+' 기마 출격!':'⚔ '+I.name+' 출현!')+' 「삼국통일의 기세」 육상 원정 재료 +'+Math.round((I.m-1)*100)+'% · '+I.dur+'초');sfx('levelup');if(I.set)kimNeigh();kimVoice(I.set?1800:900);
   if(!evBlock()&&$('#yiEv').hidden)playKim();else kimPend=true;}
@@ -5419,7 +5426,7 @@ function playSup(k){const el=$('#yiEv'),jy=k==='jy',I0=jy?jyInfo():inoInfo(),I=(
     else speak();
   }
   playYi.t=setTimeout(yiHide,jy?7300:5200);}
-function supEvent(k){const jy=k==='jy',I=jy?jyInfo():inoInfo();if(jy)S.jyB=Date.now()+I.dur*1000;else S.inoB=Date.now()+I.dur*1000;save();sfx('levelup');if(!jy)supSnd(k);
+function supEvent(k){const jy=k==='jy',I=jy?jyInfo():inoInfo();if(jy)S.jyB=Date.now()+I.dur*1000;else S.inoB=Date.now()+I.dur*1000;save();sfx('levelup');if(!jy)supSnd(k);try{hvoPlay(jy?'kr_jy':'jp_ino',hvoT(jy?'jys':'ino',I.t),900);}catch(e){}
   toast((jy?'⏰ ':'🧭 ')+I.name+' 출현! '+(jy?'본공 수입':'원정 재료')+' +'+Math.round((I.m-1)*100)+'% · '+I.dur+'초');
   if(!evBlock()&&$('#yiEv').hidden)playSup(k);else supPend=k;}
 setInterval(()=>{const now=Date.now();
@@ -16062,8 +16069,8 @@ function natSwipeInit(){const br=$('.topbar .brand');if(!br||br.dataset.nsw)retu
   const FL={kr:FLAG_KR,jp:FLAG_JP,cn:`<svg viewBox="0 0 36 24" aria-hidden="true">${cnFlag(0,0,36,0)}</svg>`};
   const d=document.createElement('span');d.id='natDots';d.innerHTML='<b class="ar">‹</b>'+NAT_ORD.map(k=>`<i data-k="${k}">${FL[k]}</i>`).join('')+'<b class="ar">›</b>';br.appendChild(d);
   /* 처음 3번은 '밀어서 나라 이동' 말풍선 */
-  const hint=()=>{let n=0;try{n=+localStorage.getItem('tp-nathint')||0;}catch(_){}if(n>=3||view!=='map'||titleOn||$('#natHint')||['#hell','#infWin','#olWin','#ward','#gal','#ghub'].some(q=>{const e=$(q);return e&&!e.hidden;}))return;/* v557 지옥·무한·유전 창 위에는 안 띄움 */try{localStorage.setItem('tp-nathint',String(n+1));}catch(_){}
-    const r=br.getBoundingClientRect(),h=document.createElement('div');h.id='natHint';h.style.top=(r.bottom+8)+'px';h.innerHTML='<span class="hd">👆</span> 이 줄을 좌우로 밀면 옆 나라로 가요';document.body.appendChild(h);const off=()=>h.remove();h.onclick=off;setTimeout(off,5000);};
+  const hint=()=>{let n=0;try{n=+localStorage.getItem('tp-nathint')||0;}catch(_){}if(n>=3||view!=='map'||titleOn||$('#natHint')||['#hell','#infWin','#olWin','#ward','#gal','#ghub','#yiEv','#mgame'].some(q=>{const e=$(q);return e&&!e.hidden;}))return;/* v557 지옥·무한·유전 창 위에는 안 띄움 */try{localStorage.setItem('tp-nathint',String(n+1));}catch(_){}
+    const r=br.getBoundingClientRect(),h=document.createElement('div');h.id='natHint';h.style.top=(r.bottom+8)+'px';h.innerHTML='<span class="hd">👆</span> 이 줄을 좌우로 밀면 옆 나라로 가요';document.body.appendChild(h);const NH=['#hell','#infWin','#olWin','#ward','#gal','#ghub','#yiEv','#mgame'],iv=setInterval(()=>{if(view!=='map'||titleOn||NH.some(q=>{const e=$(q);return e&&!e.hidden;}))off();},250),off=()=>{clearInterval(iv);h.remove();};h.onclick=off;setTimeout(off,5000);};/* v564 안내가 떠 있는 동안 다른 창(지옥·마작·이벤트 등)이 열리면 바로 닫음 */
   setTimeout(hint,2500);
   const paint=()=>{document.body.classList.toggle('natsw',view==='map'&&!titleOn);d.querySelectorAll('i').forEach(i=>{i.classList.toggle('on',i.dataset.k===STAGE);i.classList.toggle('lk',!natOpenK(i.dataset.k));});};
   paint();setInterval(paint,700);
@@ -17903,7 +17910,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=563;
+const GVER=564;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
