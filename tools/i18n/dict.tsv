@@ -3282,3 +3282,10 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 ❌ 백업 코드가 아니에요. 전체를 빠짐없이 붙여 넣었는지 확인해 주세요.	❌ That's not a backup code. Make sure you pasted the whole thing.	❌ バックアップコードではありません。全部貼り付けたか確認してください。
 📥 백업을 불러왔어요 — 다시 시작해요	📥 Backup loaded — restarting	📥 バックアップを読み込みました — 再起動します
 ❌ 저장 공간이 모자라 불러오지 못했어요.	❌ Not enough storage to load it.	❌ 保存領域が足りず読み込めませんでした。
+🎁 모두 받기	🎁 Claim all	🎁 まとめて受け取る
+🎉 업적 {}단계 한꺼번에 받음!	🎉 Claimed {} achievement tiers at once!	🎉 実績{}段階をまとめて受け取り！
+⛏ 능력	⛏ Stats	⛏ 能力
+✨ 보유 효과 {}	✨ Bonuses {}	✨ 保有効果 {}
+🔧 부품	🔧 Parts	🔧 部品
+▸ 아직 못 얻은 효과 {}개	▸ {} bonuses not yet earned	▸ まだの効果 {}個
+▾ 아직 못 얻은 효과 {}개	▾ {} bonuses not yet earned	▾ まだの効果 {}個
