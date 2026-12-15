@@ -1065,7 +1065,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* v316: 아이폰이 �
 #estWorld .est-pin{width:28px;height:28px;transform:translate(-50%,-50%)}
 /* v523 건설 가능(초록 ▲) · 레벨업 완료(금색 ✓) 표시 */
 #estWorld .est-pin[data-can] span{border-color:#5cf09a;box-shadow:0 0 0 2px #3fe08a,0 0 10px #3fe08a}#estWorld .est-pin[data-can]::after{content:'▲';position:absolute;right:-5px;top:-6px;font-size:10px;line-height:1;color:#0b2a14;background:#5cf09a;border-radius:6px;padding:2px 3px;font-weight:900;animation:estUp 1.1s ease-in-out infinite}
-#estWorld .est-pin[data-done] span{color:#2a1a00;background:#ffd23a;border-color:#fff0b0;box-shadow:0 0 0 2px #ffd23a,0 0 12px #ffd23a}
+#estWorld .est-pin[data-occupied]:not([aria-pressed=true]):not([data-active]):not([data-can]):not([data-done]) span{font-size:0;min-width:7px;width:7px;height:7px;padding:0;opacity:.6;border-width:1px;box-shadow:none}/* v576 지어진 시설의 레벨 숫자는 고를 때만(화면이 덜 지저분하게) */
+.est-pin[data-done] span{color:#2a1a00;background:#ffd23a;border-color:#fff0b0;box-shadow:0 0 0 2px #ffd23a,0 0 12px #ffd23a}
 @keyframes estUp{50%{transform:translateY(-3px)}}
 .estcard[data-can]{border-color:#3fe08a!important;box-shadow:0 0 0 1px #3fe08a inset}.estcard[data-can] small{color:#6ff0a6;font-weight:800}.estcard[data-done]{border-color:#ffd23a!important;box-shadow:0 0 0 1px #ffd23a inset}.estcard[data-done] small{color:#ffd86a;font-weight:800}
 [data-est-cat][data-dot]{position:relative}[data-est-cat][data-dot]::after{content:'';position:absolute;right:10px;top:8px;width:8px;height:8px;border-radius:50%;background:#5cf09a;box-shadow:0 0 6px #5cf09a}
@@ -1409,7 +1410,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v575 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v576 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -1491,15 +1492,15 @@ const dlGrade=dl=>Math.ceil(dl/DSTEP),dlStep=dl=>(dl-1)%DSTEP+1,dlStyle=dl=>Math
 const dlName=dl=>GRADE_T[dlGrade(dl)-1]+' '+dlStep(dl);
 // ---- difficulty modes (balance targets, continuous play: 보통 ≈ 150h (1주), 하드 ≈ 480h (3주) — sim notes in CHANGELOG 32) ----
 const MODES={
- normal:{n:'보통',MAXLV:10,DLOPEN:50,LREQ:[1,1,6,16,26,36,46],Hmul:1.5,Hm:[1,0.08576,0.09996,0.1226,0.141,0.2377,1.02],vmul:[1,0.1659,0.442,0.5633,1.699,4.059,4.549],dlMul:1.07,dlGrow:1.2,expBase:100,expGrow:1.2,yf:3,inv:1,shop:1,chest:1,set:.35/* v568 유물 세트 효과 1 → .35 */,MAXLV2:15,DLOPEN2:80,LREQ2:[50,54,59,64,69,73],Hm2:[1.587,1.153,8.912,124.4,805.7,59090.0],vmul2:[3.639,7.748,58.42,196.4,2152,30000],p2:{base:50,lv:10,step:8},y2:1,
+ normal:{n:'보통',MAXLV:10,DLOPEN:50,LREQ:[1,1,6,16,26,36,46],Hmul:1.5,Hm:[1,0.1587,0.1849,0.2268,0.2608,0.4397,1.887],vmul:[1,0.1659,0.442,0.5633,1.699,4.059,4.549],dlMul:1.07,dlGrow:1.2,expBase:100,expGrow:1.2,yf:3,inv:1,shop:1,chest:1,set:.35/* v568 유물 세트 효과 1 → .35 */,MAXLV2:15,DLOPEN2:80,LREQ2:[50,54,59,64,69,73],Hm2:[2.936,2.133,16.49,230.1,1491.0,109300.0],vmul2:[3.639,7.748,58.42,196.4,2152,30000],p2:{base:50,lv:10,step:8},y2:1,
   fuel:[20,20,12],fs:[6,10,15],fc:[.01,.02,.04],RESC:[10,25,70,170,400,800,1400,2300,3500,5000,5000,5300,5600,5900,6200],MONC:[250,750,3000,8750,25000,75000,200000,500000,1125000,2250000,4200000,7500000,13000000,22000000,36000000]},
- hard:{n:'하드',MAXLV:20,DLOPEN:100,LREQ:[1,1,11,31,51,71,91],Hmul:10,Hm:[1,0.3595,0.3537,1.163,2.224,5.869,41.67],vmul:[1,0.4186,6.625,10.71,22.63,41.16,41.16],dlMul:1.06,dlGrow:1.115,expBase:200,expGrow:1.25,yf:2.5,inv:.5,shop:1.5,chest:.7,set:0.3,MAXLV2:26,DLOPEN2:140,LREQ2:[92,100,110,120,130,136],Hm2:[31.59,51.64,450.5,6565,51680,2219000],vmul2:[41.16,45.79,255.3,2553,21210,180000],p2:{base:100,lv:20,step:12},y2:2,fs:[5,8,12],fc:[.015,.03,.06],
+ hard:{n:'하드',MAXLV:20,DLOPEN:100,LREQ:[1,1,11,31,51,71,91],Hmul:10,Hm:[1,0.4925,0.4846,1.593,3.047,8.041,57.09],vmul:[1,0.4186,6.625,10.71,22.63,41.16,41.16],dlMul:1.06,dlGrow:1.115,expBase:200,expGrow:1.25,yf:2.5,inv:.5,shop:1.5,chest:.7,set:0.3,MAXLV2:26,DLOPEN2:140,LREQ2:[92,100,110,120,130,136],Hm2:[43.28,70.75,617.2,8994.0,70800.0,3040000.0],vmul2:[41.16,45.79,255.3,2553,21210,180000],p2:{base:100,lv:20,step:12},y2:2,fs:[5,8,12],fc:[.015,.03,.06],
   fuel:[30,30,18],RESC:[17,26,43,67,103,158,241,362,546,768,1071,1494,2081,2889,4021,5596,6400,7200,8000,8800,14000,15000,16000,17000,18000,19000],
   MONC:[300,900,2700,6600,15000,30000,57000,102000,174000,285000,450000,690000,1050000,1560000,2280000,3300000,4800000,6900000,9900000,14100000,19700000,27600000,38700000,54000000,76000000,106000000]}};
-/* v568 진행 시간 재조정(tools/balance-all.py, 켜 두기만·보유 효과 없음): 보통 1부 85h·2부 85h, 하드 1부 191h·2부 167h, 일본 388h·중국 391h(지층 단단함 ×0.78) */
+/* v576 투자 라운드까지 받는 것으로 다시 맞춤: 지층 단단함 보통 ×1.85·하드 ×1.37·일본·중국 ×1.38 */ /* v568 진행 시간 재조정(tools/balance-all.py, 켜 두기만·보유 효과 없음): 보통 1부 85h·2부 85h, 하드 1부 191h·2부 167h, 일본 388h·중국 391h(지층 단단함 ×0.78) */
 // 일본·중국: 하드급 한 판 · 숙련 Lv.140(무한 91~100 → 초월 → 창세 → 태초 → 우주 131~140, v392) · 부품 26단계. 지층 H·v는 LAY_JP 기본값에 Hm/vmul을 곱한 값
 MODES.jp={n:'일본',MAXLV:26,DLOPEN:140,MAXLV2:26,DLOPEN2:140,LREQ:[1,6,16,26,37,48,60,72,84],LREQ2:[94,104,114,124,132,138],Hmul:1,
-  Hm:[0.4166,1.848,1.185,7.312,16.66,65.73,21.36,24.08,98.9],vmul:[0.5482,1.037,1.624,6.737,10.59,45.59,14.87,16.37,26.32],Hm2:[263.9,485.7,4943.0,90560.0,409500.0,27990000.0],vmul2:[60.4,155.2,910,3407,5.878e+05,1.152e+05],p2:{base:999,lv:0,step:1},dlMul:1.06,dlGrow:1.115,expBase:200,expGrow:1.25,yf:2.5,inv:.5,shop:1.5,chest:.7,set:.3,y2:2,
+  Hm:[0.4166,2.55,1.635,10.09,22.99,90.71,29.48,33.23,136.5],vmul:[0.5482,1.037,1.624,6.737,10.59,45.59,14.87,16.37,26.32],Hm2:[364.2,670.3,6821.0,125000.0,565100.0,38630000.0],vmul2:[60.4,155.2,910,3407,5.878e+05,1.152e+05],p2:{base:999,lv:0,step:1},dlMul:1.06,dlGrow:1.115,expBase:200,expGrow:1.25,yf:2.5,inv:.5,shop:1.5,chest:.7,set:.3,y2:2,
   fuel:[30,30,18],fs:[5,8,12],fc:[.015,.03,.06],RESC:MODES.hard.RESC.slice(0,26),MONC:MODES.hard.MONC.slice(0,26)};
 const MD=()=>isJP?MODES.jp:MODES[S.mode]||MODES.normal;
 const dlMul=dl=>Math.pow(MD().dlMul,dl-1);
@@ -14088,13 +14089,16 @@ function ball(g,r,c,x,y,z){return mesh(g,new T.IcosahedronGeometry(r,0),c,x,y,z,
    if(!lv)return;
    if(key==='farm'){park(g,0,0,1.46,1.10,Math.max(4,lv));return;}
    const n=Math.min(4,Math.ceil(lv/3)),industrial=EST_EXTRACT.includes(key)||key==='forge';
-   const c=industrial?'#758e8d':key==='market'?'#9b867d':'#7f9dad';
-   box(g,1.08,.07,1.03,'#a7ad9e',0,.09,0);
+   const c=industrial?'#7f9a96':key==='market'?'#b09282':'#86a9bd';
+   /* v576 시설마다 띠·지붕 색을 달리해서 회색 빌딩이 똑같아 보이지 않게 + 모서리 나무 */const AC={market:'#e8735a',lab:'#2fb5a0',stable:'#f2b632',guards:'#d8504a',forge:'#e88a3a',museum:'#9a6ad0',care:'#3a8ad8',ridge:'#5aa86a',heritage:'#c0503a',g0:'#56c8a0',g1:'#f0a040',g2:'#5a9ae0',g3:'#d070a8'}[key]||'#e8b84a';
+   box(g,1.08,.07,1.03,'#b4b8a6',0,.09,0);
    for(let i=0;i<n;i++){
      const y=.21+i*.16,w=.81-i*.055;
-     fbox(g,w,.17,.77,industrial?'office':key==='market'?'res':'glass',c,0,y,0,i+key.length*13);box(g,w+.04,.036,.802,'#a7b5ae',0,y+.08,0);
+     fbox(g,w,.17,.77,industrial?'office':key==='market'?'res':'glass',c,0,y,0,i+key.length*13);box(g,w+.04,.036,.802,i===n-1?AC:'#c2c8bf',0,y+.08,0);
    }
-   roofKit(g,0,.21+n*.16-.08+.02,0,.6,.6,key.length*7);
+   box(g,.81-(n-1)*.055,.02,.77,AC,0,.21+n*.16-.08+.015,0);
+   roofKit(g,0,.21+n*.16-.08+.035,0,.6,.6,key.length*7);
+   for(const [tx,tz] of [[-.48,.44],[.48,.44]])parkTree(g,tx,tz,.55,key.length+tx*7);
    if(industrial){box(g,.38,.142,.017,'#4f626b',0,.171,.407);ball(g,.038,'#fcca88',.32,.28,.41);}
  }
  /* v508 정면 위에서 보는 세로 화면: 가로는 조금, 세로(앞뒤)는 크게 벌림 · 시설 크게(BS) */const BS=1.3,keys=Object.keys(EST_CITY_PLOTS).filter(estateWorks),anchor=EST_ZONE_PLOTS; /* v510 구역 배치(산 능선·광산 / 중심 광장 / 호수 / 공원 / 도심 / 산업 / 강변) */
@@ -18082,7 +18086,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=575;
+const GVER=576;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps

@@ -1,5 +1,5 @@
 """v568 전체 진행 시간 시뮬레이터(게임 함수 그대로): 한국 보통·하드(1부→2부), 일본, 중국.
-켜 두기만(톡톡·영웅 이벤트·부스터 없음) · 남는 돈으로 숙련(드릴 Lv)부터 올림 · 원정은 열린 곳 중 가장 높은 곳.
+켜 두기만(톡톡·영웅 이벤트·부스터 없음) · 투자 라운드는 조건 되면 받음(IR=0이면 안 받음) · 남는 돈으로 숙련(드릴 Lv)부터 올림 · 원정은 열린 곳 중 가장 높은 곳.
 보유 효과: none = 새로 시작 / all = 화석·유물·투자자·특수 영웅·장비·엔딩·칭호·랜드마크 모두 보유(내 땅·옷장·주인공 Lv은 제외).
 사용: python3 tools/balance-all.py kr normal none   (나라 kr/jp/cn, 모드 normal/hard, 보유 none/all)"""
 import asyncio,sys,json,os
@@ -11,16 +11,17 @@ JS=r"""window.__SIM=(o)=>{const dt=o.dt||60;if(o.set){const mk=isJP?'jp':S.mode;
   if(o.all){FOSSILS.forEach(f=>S.fos[f.id]=[0,1,2,3,4]);RELICS.forEach(r=>S.relic[r.id]=GR.length-1);INV.forEach(v=>S.inv[v.id]=1);
     S.own=o.own.slice();S.leg=o.own.slice();S.ends=Object.keys(ENDS);LANDMARKS.forEach(l=>S.lm[l.id]=[0,1,2,3,4]);}
   applyMode();const k0={bore:boreDps(),exp:(()=>{const r=REG.find(r=>isUnl(r));return r?expDps(r.id):0;})()};
-  let t=0,marks=[],lastL=-1,p1=null;const upTo=lv=>{PARTS.forEach(p=>{while(S.parts[p.id]<lv)S.parts[p.id]++;});};
+  let t=0,marks=[],lastL=-1,p1=null,irN=0;S.ir={};const upTo=lv=>{PARTS.forEach(p=>{while(S.parts[p.id]<lv)S.parts[p.id]++;});};
   const partCost=lv=>PARTS.reduce((a,p)=>{let c=0;for(let k=S.parts[p.id];k<lv;k++)c+=MONC[k]||0;return a+c;},0);
   const swap=()=>{p1={h:+(t/3600).toFixed(1),dl:S.dl};if(!o.p2)return false;S.depth=CORE;S.part=2;S.done=false;S.endDone=false;applyMode();lastL=-1;return true;};
   while(t<o.maxH*3600){boreAdvance(boreDps()*dt,false);if(!o.noExp){const rs=REG.filter(r=>isUnl(r));const r=rs.sort((a,b)=>b.un-a.un)[0];if(r){S.ex.active=r.id;exDamage(r,expDps(r.id)*dt,false);}}t+=dt;
     for(let g=0;g<5;g++){const nx=S.dl+1;if(nx>DLOPEN)break;const lv=dlPartReq(nx),c=dlCost(nx)+partCost(lv);if(S.money<c)break;S.money-=c;upTo(lv);S.dl=nx;}
+    if(o.ir){for(const d of IRND){let g=0;while(g++<3&&irReady(d)){S.money+=irAmt(d);S.ir[d.id]=(S.ir[d.id]||0)+1;irN++;}}}/* v576 투자 라운드도 받음(기본) */
     if(S.part!==2&&(S.done||S.depth>=CORE)){if(!swap())break;continue;}
     if(S.part===2&&S.done)break;
     const li=LAY.indexOf(layerAt(Math.min(S.depth,GOAL()-1)));if(li!==lastL){lastL=li;marks.push([S.part,li,+(t/3600).toFixed(1),S.dl]);}}
   const mk=isJP?'jp':S.mode,MM=MODES[mk];
-  return {req:[...MM.LREQ,...MM.LREQ2],cur:{Hm:MM.Hm,Hm2:MM.Hm2,vmul:MM.vmul,vmul2:MM.vmul2},nL:LAY.length,h:+(t/3600).toFixed(1),p1,dl:S.dl,done:S.done,depth:Math.round(S.depth),goal:GOAL(),marks,k0,mult:null};};
+  return {irN,ir:S.ir,req:[...MM.LREQ,...MM.LREQ2],cur:{Hm:MM.Hm,Hm2:MM.Hm2,vmul:MM.vmul,vmul2:MM.vmul2},nL:LAY.length,h:+(t/3600).toFixed(1),p1,dl:S.dl,done:S.done,depth:Math.round(S.depth),goal:GOAL(),marks,k0,mult:null};};
 
 window.__HELL=(o)=>{const H=hlLoad();Object.assign(H,{intro:1,done:0,got:[],sl:{},sc:{},found:[],depth:0,boss:null,gAt:0,gBroke:0,gHp:0,taps:0,rushEnd:0,ember:0});try{HL_SUMC={};}catch(_){}
   if(o.all){FOSSILS.forEach(f=>S.fos[f.id]=[0,1,2,3,4]);RELICS.forEach(r=>S.relic[r.id]=GR.length-1);INV.forEach(v=>S.inv[v.id]=1);S.own=o.own.slice();S.leg=o.own.slice();S.ends=Object.keys(ENDS);LANDMARKS.forEach(l=>S.lm[l.id]=[0,1,2,3,4]);}
@@ -54,5 +55,5 @@ async def run(stage,mode,simo):
     r=await pg.evaluate("o=>window.__SIM(o)",simo);r['mult']=m;await b.close();return r
 if __name__=='__main__':
   st,md,al=(sys.argv[1:]+['kr','normal','none'])[:3]
-  simo={'maxH':float(os.environ.get('MAXH',6000)),'dt':float(os.environ.get('DT',60)),'all':al=='all','p2':True,'hell':os.environ.get('HELL')=='1','tps':float(os.environ.get('TPS',3)),'maxS':int(os.environ.get('MAXS',1500)),'dl':int(os.environ.get('DL',0)),'hlv':int(os.environ.get('HLV',0)),'set':json.loads(os.environ.get('SET','null'))}
+  simo={'maxH':float(os.environ.get('MAXH',6000)),'dt':float(os.environ.get('DT',60)),'all':al=='all','p2':True,'hell':os.environ.get('HELL')=='1','tps':float(os.environ.get('TPS',3)),'maxS':int(os.environ.get('MAXS',1500)),'dl':int(os.environ.get('DL',0)),'hlv':int(os.environ.get('HLV',0)),'set':json.loads(os.environ.get('SET','null')),'ir':os.environ.get('IR','1')=='1'}
   print(json.dumps(asyncio.run(run(st,md,simo)),ensure_ascii=False))
