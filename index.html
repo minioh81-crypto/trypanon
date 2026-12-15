@@ -1423,7 +1423,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v582 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v583 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -5255,7 +5255,7 @@ function drillInit(){const c=SND.ctx;if(!c||DRL.g)return;const src=c.createBuffe
   const g=c.createGain();g.gain.value=0;[gGrit,gRum,gMot,gWh].forEach(n=>n.connect(g));g.connect(SND.sfxG);[src,mot,wh,lfo].forEach(n=>n.start());Object.assign(DRL,{g,mot,wh,gWh,lfo,bp});}
 function drillTick(){const c=SND.ctx;if(!c||c.state!=='running')return;drillInit();const p=sndPref(),t=c.currentTime;
   const act=p.sfx&&!titleOn&&!document.hidden&&((view==='bore'&&!exp&&!gateAt()&&!S.done)||(!!exp&&S.ex.active===exp.r.id)),bo=boostM()>1;
-  {const quiet=view==='bore'||!!exp;SND.bgmG.gain.setTargetAtTime(p.bgm&&!quiet?.75:0,t,.35);}
+  {const hw=document.getElementById('hell'),sp=(hw&&!hw.hidden)||window.__infOn||window.__oilOn||window.__tuOn,quiet=!sp&&(view==='bore'||!!exp);SND.bgmG.gain.setTargetAtTime(p.bgm&&!quiet&&!(typeof ENDMUS!=='undefined'&&ENDMUS.on)?.75:0,t,.35);}/* v583 지옥·유전·무한 창에선 본공 화면이 뒤에 있어도 음악을 끄지 않음(지옥 폭주 때 음악이 멈추던 것) */
   DRL.g.gain.setTargetAtTime(act?.32:0,t,.15);DRL.mot.frequency.setTargetAtTime(bo?78:48,t,.3);DRL.lfo.frequency.setTargetAtTime(bo?12:7,t,.3);DRL.gWh.gain.setTargetAtTime(act&&bo?.05:0,t,.2);DRL.wh.frequency.setTargetAtTime(900+Math.sin(t*3)*120,t,.1);
   // random stone knocks so it sounds like rock against steel, not just noise
   if(act&&Math.random()<(bo?.9:.65))noise({f:300+Math.random()*700,q:1.4,d:.03+Math.random()*.04,v:.1+Math.random()*.07,t:t+Math.random()*.1});
@@ -5660,7 +5660,7 @@ function drawPreview(dt){const r=pcv.getBoundingClientRect();if(!r.width)return;
   if(flash>0){flash=Math.max(0,flash-dt*.8);pc.fillStyle=`rgba(246,199,106,${flash*.35})`;pc.beginPath();pc.arc(W/2,tip-80,60+(1-flash)*120,0,7);pc.fill();
     if(Math.random()<flash)for(let i=0;i<3;i++)pParts.push({x:W/2+(Math.random()-.5)*80,y:tip-60-Math.random()*80,vx:(Math.random()-.5)*120,vy:-Math.random()*80,l:.8});}
   /* v416 강화가 높으면 드릴이 커져 위 글씨(무한 5 · Lv.95, 굴착력)를 덮고 머리가 잘렸다 → 글씨 아래(위 64px)와 폭 안에 맞춘다 */
-  let pk=Math.min(1.55,(H-30)/195,W/170);{const D0=drillDims(Q,pk),hi=D0.cl+D0.bh+D0.rh+D0.bw*1.05,wi=(D0.bw+2*D0.pw)*1.9,hb=D0.bh+D0.rh+D0.bw*1.05,f=Math.min(1,(tip-12)/hi,(tip-72)/hb,W*.9/wi);pk*=Math.max(.4,f);} /* v439 위 기둥(가운데 얇은 부분)은 글씨 사이로 올라가도 되게: 몸통만 글씨 아래 → 드릴이 다시 커짐 */
+  let pk=Math.min(1.55,(H-30)/195,W/170);{const D0=drillDims(Q,pk),hi=D0.cl+D0.bh+D0.rh+D0.bw*1.05,wi=(D0.bw+2*D0.pw)*1.9,hb=D0.bh+D0.rh+D0.bw*1.05,f=Math.min(1,(tip-12)/hi,(tip-72)/hb,W*.9/wi);pk*=Math.max(.4,f);{const sk=jpSkin();if(sk!=='base'&&sk!=='gold'){const z=.74*(KRSKZ[sk]||1),D1=drillDims(Q,pk),hi=D1.cl+D1.rh+D1.bh*.9+D1.bw*.31*1.9+D1.bw*.25,wi=D1.bw*1.5,g=Math.min(1/z,(tip-30)/hi,W*.92/wi);if(g>1)pk*=g;}}/* v583 스킨(로봇)은 기본 드릴보다 작게(.74) 그려져서 Lv.120대에서 몸통이 작아 보이던 것: 로봇 키로 다시 맞춰 키움(빛 무늬는 넘쳐도 됨) */} /* v439 위 기둥(가운데 얇은 부분)은 글씨 사이로 올라가도 되게: 몸통만 글씨 아래 → 드릴이 다시 커짐 */
   drawDrill(pc,W/2,tip,pk,Q,{t,spin:pSpin,rodTop:22,hl:p?.id});
   for(const q of pParts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt;}pParts=pParts.filter(q=>q.l>0);
   for(const q of pParts){pc.globalAlpha=q.l;pc.fillStyle='#f6c76a';pc.fillRect(q.x-1.5,q.y-1.5,3,3);}pc.globalAlpha=1;}
@@ -7781,8 +7781,9 @@ const STORY=[
 // 로봇 드릴은 캔버스 그림이라 한 번 그려서 PNG로 SVG에 넣음
 const robotPng=(dl=20,skin='samurai')=>{const k='rb'+dl+skin;robotPng.c=robotPng.c||{};if(robotPng.c[k])return robotPng.c[k];try{// v324: 넓은 스킨(구미호 꼬리·기본 드릴 등)이 양옆에서 잘리지 않게 → 큰 판에 그린 뒤 실제 크기를 재서 240×360 안에 맞춤
   const W2=520,H2=420,bx=W2/2,by=H2-8,big=document.createElement('canvas');big.width=W2;big.height=H2;const g2=big.getContext('2d');
-  drawDrill(g2,bx,by,2.3,{bit:5,housing:5,bearing:4,shock:3,sensor:4,heat:3,press:3,insul:3,cool:4,cable:3},{t:0,spin:0,rodTop:H2+50,dl,skin});
+  const PQ={bit:5,housing:5,bearing:4,shock:3,sensor:4,heat:3,press:3,insul:3,cool:4,cable:3};drawDrill(g2,bx,by,2.3,PQ,{t:0,spin:0,rodTop:H2+50,dl:Math.min(dl,70),skin});
   let x0=W2,y0=H2,x1=0;try{const d=g2.getImageData(0,0,W2,H2).data;for(let y=0;y<H2;y+=2)for(let x=0;x<W2;x+=2)if(d[(y*W2+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;}}catch(e){x0=bx-120;x1=bx+120;y0=by-352;}
+  if(dl>70){g2.clearRect(0,0,W2,H2);drawDrill(g2,bx,by,2.3,PQ,{t:0,spin:0,rodTop:H2+50,dl,skin});}/* v583 크기는 빛 무늬(후광·광선) 없는 몸통으로 재고, 그림은 지금 레벨로: Lv.100 넘으면 몸통이 작아지던 것 */
   const hw=Math.max(bx-x0,x1-bx)+4,f=Math.min(1,150/hw,350/Math.max(1,by-y0+4)),cv=document.createElement('canvas');cv.width=280;cv.height=360;const c=cv.getContext('2d');c.drawImage(big,140-bx*f,352-by*f,W2*f,H2*f);/* v581 한국 스킨(호랑이 꼬리·태극기)이 옆으로 넓어서 작게 줄어들던 것: 판을 넓히고 키 기준으로 맞춤 */robotPng.c[k]=cv.toDataURL();}catch(e){robotPng.c[k]='';}return robotPng.c[k];};
 const jpFlagS=(x,y,w)=>`<g transform="translate(${x},${y})"><rect width="${w}" height="${(w*2/3).toFixed(1)}" fill="#fff" stroke="#bbb" stroke-width=".5"/><circle cx="${w/2}" cy="${(w/3).toFixed(1)}" r="${(w*.2).toFixed(1)}" fill="#bc002d"/></g>`;
 const genIn=(sex,x,y,h,o={})=>`<svg x="${x}" y="${y}" width="${(h*140/182).toFixed(0)}" height="${h}" viewBox="-14 -8 140 182">${jpGenSVG({sex},Object.assign({anim:false},o))}</svg>`;
@@ -18130,7 +18131,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=582;
+const GVER=583;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
