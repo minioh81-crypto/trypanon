@@ -5347,15 +5347,16 @@ function bgmStart(){if(SND.timer||!SND.ctx)return;SND.next=SND.ctx.currentTime+.
 function bgmStop(){if(SND.timer){clearInterval(SND.timer);SND.timer=null;}try{if(BGA&&!BGA.el.paused)BGA.el.pause();}catch(e){}}
 /* v567 배경음악 파일(ElevenLabs Music): 지도(나라별)·지옥·해양 유전·무한의 땅. 파일을 못 읽으면 예전처럼 코드로 만든 음악 */
 const BGMF={field:'bgm_kr',jfield:'bgm_jp',cfield:'bgm_cn',hell:'bgm_hell',oil:'bgm_oil',inf:'bgm_inf'},BGMX={},BGMV=.62;let BGA=null;
+/* v581 지금 나라 음악 파일을 미리 받아 둠(첫 소리가 늦게 나던 것) */setTimeout(()=>{try{const f=isCN?'bgm_cn':isJP?'bgm_jp':'bgm_kr',l=document.createElement('link');l.rel='preload';l.as='audio';l.href=`assets/sfx/${f}.mp3`;document.head.appendChild(l);}catch(_){}},1500);
 function bgmFileStop(){const A=BGA;BGA=null;if(!A)return;try{const t=SND.ctx.currentTime;A.g.gain.cancelScheduledValues(t);A.g.gain.setTargetAtTime(0,t,.25);}catch(e){}setTimeout(()=>{try{A.el.pause();A.src.disconnect();A.el.removeAttribute('src');A.el.load();}catch(e){}},900);}
 function bgmFile(want){const f=BGMF[want];if(!f||BGMX[want]||!SND.ctx||typeof Audio==='undefined'){if(BGA)bgmFileStop();return false;}
-  if(BGA&&BGA.k===want){if(BGA.fail){BGMX[want]=1;bgmFileStop();return false;}if(BGA.el.paused)BGA.el.play().catch(()=>{});return BGA.ok;}
+  if(BGA&&BGA.k===want){if(BGA.fail||(!BGA.ok&&Date.now()-BGA.t0>9000)){BGMX[want]=1;bgmFileStop();return false;}if(BGA.el.paused)BGA.el.play().catch(()=>{});return true;}/* v581 파일을 읽는 동안(최대 9초)은 예전 음악을 틀지 않고 조용히 기다림 */
   if(BGA)bgmFileStop();
   try{const c=SND.ctx,el=new Audio(),g=c.createGain();el.src=`assets/sfx/${f}.mp3`;el.loop=true;el.preload='auto';g.gain.value=0;const src=c.createMediaElementSource(el);src.connect(g);g.connect(SND.bgmG);
-    const A=BGA={k:want,el,g,src,ok:false,fail:false};
+    const A=BGA={k:want,el,g,src,ok:false,fail:false,t0:Date.now()};
     el.addEventListener('playing',()=>{A.ok=true;try{const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(BGMV,t,.5);}catch(e){}});
-    el.addEventListener('error',()=>{if(!A.remote){A.remote=1;if(location.protocol==='file:'){A.fail=true;return;}el.crossOrigin='anonymous';el.src=`https://minioh81-crypto.github.io/trypanon/assets/sfx/${f}.mp3`;el.play().catch(()=>{});return;}A.fail=true;});/* 아티팩트(파일 한도)에선 공개 사이트 파일을 빌려 씀 */el.play().catch(()=>{});}catch(e){BGMX[want]=1;BGA=null;}
-  return false;}
+    el.addEventListener('error',()=>{A.t0=Date.now();if(!A.remote){A.remote=1;if(location.protocol==='file:'){A.fail=true;return;}el.crossOrigin='anonymous';el.src=`https://minioh81-crypto.github.io/trypanon/assets/sfx/${f}.mp3`;el.play().catch(()=>{});return;}A.fail=true;});/* 아티팩트(파일 한도)에선 공개 사이트 파일을 빌려 씀 */el.play().catch(()=>{});}catch(e){BGMX[want]=1;BGA=null;return false;}
+  return true;}
 function bgmSched(){const c=SND.ctx;if(!c||c.state!=='running')return;const hlw=document.getElementById('hell'),want=hlw&&!hlw.hidden?'hell':window.__tuOn?'tun':window.__oilOn?'oil':window.__infOn?'inf':(isCN?'c':isJP?'j':'')+((view==='bore'||(typeof exp!=='undefined'&&exp))?'deep':'field');if(bgmFile(want)){SND.song=want;SND.step=0;SND.next=Math.max(SND.next,c.currentTime+.05);return;}if(want!==SND.song&&(SND.step%32===0||want==='hell'||SND.song==='hell'||want==='oil'||SND.song==='oil')){SND.song=want;SND.step=0;} /* v441 지옥 들어가고 나올 땐 마디를 기다리지 않고 바로 음악 전환 */
   const sg=SONGS[SND.song],spb=60/sg.bpm/2;
   while(SND.next<c.currentTime+.35){const st=SND.step%32,bar=Math.floor(st/8),ch=sg.prog[bar],t=SND.next,B=SND.bgmG;
@@ -7782,7 +7783,7 @@ const robotPng=(dl=20,skin='samurai')=>{const k='rb'+dl+skin;robotPng.c=robotPng
   const W2=520,H2=420,bx=W2/2,by=H2-8,big=document.createElement('canvas');big.width=W2;big.height=H2;const g2=big.getContext('2d');
   drawDrill(g2,bx,by,2.3,{bit:5,housing:5,bearing:4,shock:3,sensor:4,heat:3,press:3,insul:3,cool:4,cable:3},{t:0,spin:0,rodTop:H2+50,dl,skin});
   let x0=W2,y0=H2,x1=0;try{const d=g2.getImageData(0,0,W2,H2).data;for(let y=0;y<H2;y+=2)for(let x=0;x<W2;x+=2)if(d[(y*W2+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;}}catch(e){x0=bx-120;x1=bx+120;y0=by-352;}
-  const hw=Math.max(bx-x0,x1-bx)+4,f=Math.min(1,116/hw,350/Math.max(1,by-y0+4)),cv=document.createElement('canvas');cv.width=240;cv.height=360;const c=cv.getContext('2d');c.drawImage(big,120-bx*f,352-by*f,W2*f,H2*f);robotPng.c[k]=cv.toDataURL();}catch(e){robotPng.c[k]='';}return robotPng.c[k];};
+  const hw=Math.max(bx-x0,x1-bx)+4,f=Math.min(1,150/hw,350/Math.max(1,by-y0+4)),cv=document.createElement('canvas');cv.width=280;cv.height=360;const c=cv.getContext('2d');c.drawImage(big,140-bx*f,352-by*f,W2*f,H2*f);/* v581 한국 스킨(호랑이 꼬리·태극기)이 옆으로 넓어서 작게 줄어들던 것: 판을 넓히고 키 기준으로 맞춤 */robotPng.c[k]=cv.toDataURL();}catch(e){robotPng.c[k]='';}return robotPng.c[k];};
 const jpFlagS=(x,y,w)=>`<g transform="translate(${x},${y})"><rect width="${w}" height="${(w*2/3).toFixed(1)}" fill="#fff" stroke="#bbb" stroke-width=".5"/><circle cx="${w/2}" cy="${(w/3).toFixed(1)}" r="${(w*.2).toFixed(1)}" fill="#bc002d"/></g>`;
 const genIn=(sex,x,y,h,o={})=>`<svg x="${x}" y="${y}" width="${(h*140/182).toFixed(0)}" height="${h}" viewBox="-14 -8 140 182">${jpGenSVG({sex},Object.assign({anim:false},o))}</svg>`;
 const ART_JP={
