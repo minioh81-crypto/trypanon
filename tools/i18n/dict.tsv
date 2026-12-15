@@ -3299,3 +3299,19 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 이 나라 영웅은 모두 ★3!	All heroes in this country are ★3!	この国の英雄はすべて★3！
 조각 10 → ✨ 정수 1	10 shards → ✨ 1 essence	かけら10 → ✨ エッセンス1
 ✨ 영웅의 정수 +1 ({}개)	✨ Hero essence +1 ({})	✨ 英雄のエッセンス +1({}個)
+🔨 영웅 강화	🔨 Hero upgrade	🔨 英雄強化
++1마다 작은 효과 · +6부터 실패 있음	Small boost per +1 · can fail from +6	+1ごとに小さな効果 · +6から失敗あり
++1 강화	+1 Upgrade	+1 強化
+한도 +{}	Cap +{}	上限 +{}
+최고	Max	最高
+★ 올리면 더	Raise ★ for more	★を上げるとさらに
+먼저 ★1을 열어야 강화할 수 있어요	Unlock ★1 first to upgrade	まず★1を開けると強化できます
+최고 단계 +15예요	Already at max +15	最高段階 +15です
+★{}로 올려야 더 강화할 수 있어요	Raise to ★{} to upgrade further	★{}に上げるとさらに強化できます
+🎖 영웅 조각이 모자라요 · {}/{}	🎖 Not enough hero shards · {}/{}	🎖 英雄のかけらが足りません · {}/{}
+✨ 강화 성공! {} +{}	✨ Upgrade success! {} +{}	✨ 強化成功！ {} +{}
+💥 강화 실패… 다음 확률 +{}%p	💥 Upgrade failed… next chance +{}%p	💥 強化失敗… 次の確率 +{}%p
+본공·원정 굴착력 +{}% → +{}% · 한도 +{}	Bore & expedition drilling +{}% → +{}% · cap +{}	本坑・遠征の掘削力 +{}% → +{}% · 上限 +{}
+육상 원정 재료 +{}% → +{}% · 한도 +{}	Land expedition materials +{}% → +{}% · cap +{}	陸上遠征の素材 +{}% → +{}% · 上限 +{}
+본공 수입 +{}% → +{}% · 한도 +{}	Bore income +{}% → +{}% · cap +{}	本坑の収入 +{}% → +{}% · 上限 +{}
+원정 굴착력 +{}% → +{}% · 한도 +{}	Expedition drilling +{}% → +{}% · cap +{}	遠征の掘削力 +{}% → +{}% · 上限 +{}
