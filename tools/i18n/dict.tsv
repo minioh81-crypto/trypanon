@@ -3131,3 +3131,88 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 🚚 경유 연료 넣음 · 드론 효과 ×2 · {}분 남음	🚚 Diesel fueled · drone effects ×2 · {} min left	🚚 軽油給油済み · ドローン効果 ×2 · 残り{}分
 🚚 해양 유전 정유소에서 경유를 넣으면 10분 동안 드론 효과 ×2	🚚 Add diesel at the offshore refinery for drone effects ×2 for 10 min	🚚 海洋油田の製油所で軽油を入れると10分間ドローン効果 ×2
 🚚 경유가 모자라요 · {}개 필요	🚚 Not enough diesel · need {}	🚚 軽油が足りません · {}個必要
+견습 시추사	Apprentice Driller	見習い掘削士
+숙련 시추사	Skilled Driller	熟練掘削士
+베테랑 시추사	Veteran Driller	ベテラン掘削士
+마스터 시추사	Master Driller	マスター掘削士
+전설의 시추사	Legendary Driller	伝説の掘削士
+코어 버스터	Core Buster	コアバスター
+전체	All	すべて
+시추	Drilling	掘削
+수집	Collection	収集
+지옥	Hell	地獄
+무한·유전	Infinite · Oil	無限 · 油田
+숨은 업적	Hidden achievement	隠し実績
+업적	Achievements	実績
+보기	View	見る
+✓ 완료	✓ Done	✓ 完了
+최고 등급!	Top rank!	最高ランク！
+업적 · {}	Achievements · {}	実績 · {}
+{}점 · 굴착력 +{}%	{} pts · Drilling +{}%	{}点 · 掘削力 +{}%
+받기 {}개	Claim {}	受取 {}
+🏆 업적 · {}	🏆 Achievements · {}	🏆 実績 · {}
+{}점	{} pts	{}点
++{}점	+{} pts	+{}点
+다음 등급 「{}」까지 {}점 · 업적 보너스: 본공·원정 굴착력 +{}% (200점마다 +1%, 최대 +5%)	Next rank “{}” in {} pts · Achievement bonus: bore & expedition drilling +{}% (+1% per 200 pts, max +5%)	次のランク「{}」まで{}点 · 実績ボーナス: 本坑・遠征の掘削力 +{}%(200点ごとに+1%、最大+5%)
+최고 등급! · 업적 보너스: 본공·원정 굴착력 +{}% (200점마다 +1%, 최대 +5%)	Top rank! · Achievement bonus: bore & expedition drilling +{}% (+1% per 200 pts, max +5%)	最高ランク！ · 実績ボーナス: 本坑・遠征の掘削力 +{}%(200点ごとに+1%、最大+5%)
+🏆 업적 달성! {}	🏆 Achievement unlocked! {}	🏆 実績達成！ {}
+🎉 {} {}단계!	🎉 {} tier {}!	🎉 {} {}段階！
+깊은 곳으로	Into the Deep	深みへ
+최고 깊이 {}km	Max depth {}km	最高深度 {}km
+핵 정복	Core Conqueror	核の征服者
+지구 핵에 닿은 나라 {}곳	Reach Earth's core in {} countries	地球の核に到達した国 {}か所
+지구 관통	Through the Earth	地球貫通
+반대편까지 뚫은 나라 {}곳	Drill through to the other side in {} countries	反対側まで掘り抜いた国 {}か所
+드릴 장인	Drill Artisan	ドリル職人
+최고 숙련 Lv.{}	Max mastery Lv.{}	最高熟練 Lv.{}
+부품 강화	Part Upgrades	部品強化
+부품 강화 {}번	Upgrade parts {} times	部品強化 {}回
+주인공 Lv.{}	Hero Lv.{}	主人公 Lv.{}
+원정 대장	Expedition Leader	遠征隊長
+원정 블록 {}개 깨기	Break {} expedition blocks	遠征ブロックを{}個壊す
+바다의 사나이	Man of the Sea	海の男
+바다 원정 블록 {}개 깨기	Break {} sea expedition blocks	海の遠征ブロックを{}個壊す
+개척자	Pioneer	開拓者
+열린 원정지 {}곳	Open {} expedition sites	開いた遠征地 {}か所
+화석 박사	Fossil Expert	化石博士
+완성한 화석 {}종	Complete {} fossils	完成した化石 {}種
+유물 수집가	Relic Collector	遺物コレクター
+모은 유물 {}점	Collect {} relics	集めた遺物 {}点
+랜드마크 완성	Landmark Builder	ランドマーク完成
+완성한 랜드마크 {}곳	Complete {} landmarks	完成したランドマーク {}か所
+이야기꾼	Storyteller	語り部
+본 엔딩 {}개	See {} endings	見たエンディング {}個
+영웅 모으기	Hero Gathering	英雄集め
+함께한 특수 영웅 {}명	Team up with {} special heroes	共にした特別英雄 {}人
+전설의 동료	Legendary Companions	伝説の仲間
+★3 영웅 {}명	{} ★3 heroes	★3英雄 {}人
+보물 창고	Treasure Vault	宝物庫
+특수 장비 {}개	Own {} special items	特別装備 {}個
+지옥 사냥꾼	Hell Hunter	地獄ハンター
+잡은 악마 {}종	Defeat {} kinds of demons	倒した悪魔 {}種
+악마 수집가	Demon Collector	悪魔コレクター
+악마 별 합계 {}개	Total demon stars {}	悪魔の星 合計{}個
+퇴마사	Exorcist	退魔師
+보스 처치 {}번	Defeat bosses {} times	ボス撃破 {}回
+끝없는 땅	Endless Land	果てなき大地
+무한의 땅 최고 {}층	Infinite Land best floor {}	無限の大地 最高{}階
+유전왕	Oil Baron	油田王
+찾은 유전 {}곳	Find {} oil wells	見つけた油田 {}か所
+석유 재벌	Oil Tycoon	石油財閥
+뽑은 원유 {}배럴	Pump {} barrels of crude	汲み上げた原油 {}バレル
+오락실 단골	Arcade Regular	ゲーセンの常連
+미니 게임 {}판	Play {} mini-games	ミニゲーム {}回
+캡슐 마니아	Capsule Maniac	カプセルマニア
+캡슐 뽑기 {}번	Pull capsules {} times	カプセルガチャ {}回
+타이밍 장인	Timing Master	タイミング職人
+드릴 타이밍 최고 {}층	Drill Timing best floor {}	ドリルタイミング 最高{}階
+개근상	Perfect Attendance	皆勤賞
+출석 {}일	Check in {} days	出席 {}日
+올빼미 시추사	Night Owl Driller	フクロウ掘削士
+새벽 2~4시에 시추하기	Drill between 2 and 4 a.m.	深夜2〜4時に掘削する
+세계 여행자	World Traveler	世界旅行者
+한국·일본·중국 모두 시작하기	Start Korea, Japan and China	韓国・日本・中国をすべて始める
+너무 깊이 팠다	Dug Too Deep	掘りすぎた
+「지구 멸망」 엔딩 보기	See the “Doomsday” ending	「地球滅亡」エンディングを見る
+억만장자	Billionaire	億万長者
+돈 1조 원 모으기	Save up ₩1 trillion	お金を1兆ウォン貯める
