@@ -1390,7 +1390,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v573 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v574 · 2026-12-15</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2456,7 +2456,16 @@ function drillDims(P,k){
   const bw=(78+2.2*P.housing)*k,bh=(46+1.8*P.press)*k,cl=(42+2.8*P.bit)*k,cw=bw*.72,
     rg=P.bearing?Math.min(3,Math.ceil(P.bearing/3.4)):0,rh=rg*6*k,rodW=(10+1*P.cable)*k,pw=P.heat?(5+.5*P.heat)*k:0;
   return{bw,bh,cl,cw,rg,rh,rodW,pw};}
-function drawDrill(c,cx,tipY,k,P,o){const r=drawDrill0(c,cx,tipY,k,P,o);if((o.skin||jpSkin())==='gold'){/* v573 황금 드릴: 반짝이는 별가루 */const t=(o.t||performance.now()/1000);c.save();for(let i=0;i<9;i++){const a=i*2.39+t*.35,rr=(28+(i*13)%46)*k,x=cx+Math.cos(a)*rr*.9,y=tipY-(40+(i*23)%120)*k+Math.sin(a*1.3)*8*k,tw=Math.max(0,Math.sin(t*3+i*1.7)),z=(2.2+2.8*tw)*k;if(tw<.15)continue;c.globalAlpha=.85*tw;c.fillStyle=i%3?'#fff6c0':'#ffffff';c.beginPath();c.moveTo(x,y-z*2);c.quadraticCurveTo(x,y,x+z*2,y);c.quadraticCurveTo(x,y,x,y+z*2);c.quadraticCurveTo(x,y,x-z*2,y);c.quadraticCurveTo(x,y,x,y-z*2);c.fill();}c.restore();}return r;}
+function goldBack(c,cx,tipY,k,P,o){/* v574 황금 드릴 뒤 장식: 숙련이 오를수록 화려해짐 — Lv.30 황금 날개 · Lv.60 큰 날개+도는 후광 고리 · Lv.100 빛줄기 */
+  const dl=o.dl??S.dl,D=drillDims(P,k),bodyTop=tipY-D.cl-D.rh-D.bh,cy=bodyTop+D.bh*.45,t=(o.t||performance.now()/1000);c.save();
+  if(dl>=100){c.translate(cx,cy);c.rotate(t*.25);for(let i=0;i<12;i++){c.rotate(Math.PI/6);const L=(120+18*Math.sin(t*2+i))*k,g=c.createLinearGradient(0,0,L,0);g.addColorStop(0,'rgba(255,230,140,.38)');g.addColorStop(1,'rgba(255,200,80,0)');c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.lineTo(L,-9*k);c.lineTo(L,9*k);c.closePath();c.fill();}c.restore();c.save();}
+  if(dl>=60){const rr=D.bw*.95;c.save();c.translate(cx,cy);c.scale(1,.42);c.rotate(t*.8);c.lineWidth=3.2*k;c.strokeStyle='rgba(255,214,90,.85)';c.setLineDash([9*k,6*k]);c.beginPath();c.arc(0,0,rr,0,7);c.stroke();c.setLineDash([]);c.lineWidth=1.2*k;c.strokeStyle='rgba(255,90,130,.7)';c.beginPath();c.arc(0,0,rr*1.12,0,7);c.stroke();for(let i=0;i<6;i++){const a=i*Math.PI/3;c.fillStyle=i%2?'#ff5a86':'#fff6c0';c.beginPath();c.arc(Math.cos(a)*rr,Math.sin(a)*rr,3.2*k,0,7);c.fill();}c.restore();}
+  if(dl>=30){const big=dl>=60?1.35:1,fl=Math.sin(t*2.2)*.08;for(const s of[-1,1]){c.save();c.translate(cx+s*D.bw*.42,cy-4*k);c.scale(s,1);c.rotate(-.25+fl);
+      for(let f=0;f<6;f++){const L=(58-f*6)*k*big,a=-.95+f*.28,g=c.createLinearGradient(0,0,Math.cos(a)*L,Math.sin(a)*L);g.addColorStop(0,'#c98a12');g.addColorStop(.6,'#ffd84a');g.addColorStop(1,'#fff6c8');c.fillStyle=g;c.strokeStyle='#8a5a08';c.lineWidth=.8*k;
+        c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(Math.cos(a-.12)*L*.6,Math.sin(a-.12)*L*.6,Math.cos(a)*L,Math.sin(a)*L);c.quadraticCurveTo(Math.cos(a+.18)*L*.55,Math.sin(a+.18)*L*.55,0,5*k);c.closePath();c.fill();c.stroke();}
+      c.restore();}}
+  c.restore();}
+function drawDrill(c,cx,tipY,k,P,o){if((o.skin||jpSkin())==='gold'){try{goldBack(c,cx,tipY,k,P,o);}catch(e){}}const r=drawDrill0(c,cx,tipY,k,P,o);if((o.skin||jpSkin())==='gold'){/* v573 황금 드릴: 반짝이는 별가루 */const t=(o.t||performance.now()/1000);c.save();for(let i=0;i<9;i++){const a=i*2.39+t*.35,rr=(28+(i*13)%46)*k,x=cx+Math.cos(a)*rr*.9,y=tipY-(40+(i*23)%120)*k+Math.sin(a*1.3)*8*k,tw=Math.max(0,Math.sin(t*3+i*1.7)),z=(2.2+2.8*tw)*k;if(tw<.15)continue;c.globalAlpha=.85*tw;c.fillStyle=i%3?'#fff6c0':'#ffffff';c.beginPath();c.moveTo(x,y-z*2);c.quadraticCurveTo(x,y,x+z*2,y);c.quadraticCurveTo(x,y,x,y+z*2);c.quadraticCurveTo(x,y,x-z*2,y);c.quadraticCurveTo(x,y,x,y-z*2);c.fill();}c.restore();}return r;}
 function drawDrill0(c,cx,tipY,k,P,o){const GOLD=(o.skin||jpSkin())==='gold';{const sk=o.skin||jpSkin();if(sk!=='base'&&sk!=='gold')return drawRobot(c,cx,tipY,k,P,Object.assign({},o,{skin:sk}));}
   if(GOLD){/* v570 황금 드릴(업적 「전설의 시추사」 보상): 기본 드릴 모양 + 황금빛 · 뒤에 은은한 후광 */const gy=tipY-(60+3*P.housing)*k,gr=c.createRadialGradient(cx,gy,4*k,cx,gy,95*k),a=.28+.08*Math.sin((o.t||0)*3);gr.addColorStop(0,`rgba(255,226,120,${a})`);gr.addColorStop(1,'rgba(255,200,60,0)');c.save();c.fillStyle=gr;c.fillRect(cx-100*k,gy-100*k,200*k,200*k);c.restore();}
   const D=drillDims(P,k),R={},t=o.t||0,spin=o.spin||0;
@@ -2581,7 +2590,7 @@ function drawDrill0(c,cx,tipY,k,P,o){const GOLD=(o.skin||jpSkin())==='gold';{con
       for(let i=0;i<=n;i++){const tt=.5+i/(n*2),px=x1+(x2-x1)*tt,py=y1+(y2-y1)*tt;c.lineTo(px+(i%2?3:-3)*k,py);}c.stroke();}
     R.shock={x:cx-D.bw*.5-ext,y:bodyBot-10*k,w:D.bw+ext*2,h:D.cl*.42+D.rh+12*k};}
   // bit (cone)
-  const bt=bitTier(P.bit),CONE=[['#c4cbcf','#7d868b'],['#a9bbd0','#5f7186'],['#8e9fb3','#4a5868'],['#d6fbff','#6fc9dd'],['#ffe39a','#c98a22']][bt];
+  const bt=GOLD?4:bitTier(P.bit),CONE=GOLD?['#fff4b0','#c07a0a']:[['#c4cbcf','#7d868b'],['#a9bbd0','#5f7186'],['#8e9fb3','#4a5868'],['#d6fbff','#6fc9dd'],['#ffe39a','#c98a22']][bt];/* v574 황금 드릴은 날(원뿔)도 금 */
   const cg=c.createLinearGradient(cx-D.cw/2,0,cx+D.cw/2,0);cg.addColorStop(0,CONE[0]);cg.addColorStop(1,CONE[1]);
   if(bt===4){c.fillStyle=`rgba(246,199,106,${.18+.08*Math.sin(t*3)})`;c.beginPath();c.arc(cx,coneTop+D.cl*.55,D.cw*.75,0,7);c.fill();}
   c.fillStyle=cg;c.beginPath();c.moveTo(cx-D.cw/2,coneTop);c.lineTo(cx+D.cw/2,coneTop);c.lineTo(cx,tipY);c.closePath();c.fill();
@@ -18054,7 +18063,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=573;
+const GVER=574;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
