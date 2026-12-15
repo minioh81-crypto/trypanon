@@ -3254,3 +3254,31 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 마지막! 이 선물 상자에는 출석 보상·오늘의 미션·미니 게임·🏆 업적이 있어요. 매일 들러 주세요.	Last one! This gift box has check-in rewards, daily missions, mini-games and 🏆 achievements. Drop by every day.	最後に！このギフト箱には出席報酬・今日のミッション・ミニゲーム・🏆実績があります。毎日のぞいてね。
 안내 끝! 🎉 첫 시추 기념으로 작은 선물을 드려요. 이제 지구의 핵까지 파 보세요! 안내는 메뉴의 「📘 안내 다시 보기」에서 다시 볼 수 있어요.	That's it! 🎉 Here's a small gift for your first dig. Now dig all the way to the Earth's core! You can replay this from “📘 Replay tutorial” in the menu.	案内はここまで！🎉 初掘削の記念に小さなプレゼントを。さあ地球の核まで掘ってみて！案内はメニューの「📘 チュートリアルをもう一度」で見られます。
 🎁 안내 완료 선물 {}	🎁 Tutorial gift {}	🎁 チュートリアル完了プレゼント {}
+✏️ 이름 바꾸기	✏️ Rename	✏️ 名前を変える
+🏅 기록실	🏅 Records	🏅 記録室
+📖 스토리 다시 보기	📖 Replay story	📖 ストーリーをもう一度
+설정	Settings	設定
+💾 저장 백업	💾 Save backup	💾 セーブのバックアップ
+초기화	Reset	リセット
+마지막 백업 {}	Last backup {}	最終バックアップ {}
+아직 백업 안 함	No backup yet	まだバックアップなし
+📤 백업 만들기	📤 Make backup	📤 バックアップを作る
+📥 백업 불러오기	📥 Load backup	📥 バックアップを読み込む
+저장 백업	Save backup	セーブのバックアップ
+백업 코드를 만드는 중…	Making backup code…	バックアップコードを作成中…
+아래 코드에 한국·일본·중국 진행, 무한의 땅, 해양 유전, 지옥, 업적, 설정이 모두 들어 있어요. 복사해서 메모장·카톡 나에게 보내기 등에 두거나 파일로 저장해 두세요.	This code holds your Korea, Japan and China progress, Infinite Land, offshore oil, Hell, achievements and settings. Copy it somewhere safe (notes, a message to yourself) or save it as a file.	このコードに韓国・日本・中国の進行、無限の大地、海洋油田、地獄、実績、設定がすべて入っています。メモ帳などにコピーするか、ファイルに保存してください。
+크기 {}KB · {} · v{}	Size {}KB · {} · v{}	サイズ {}KB · {} · v{}
+📋 코드 복사	📋 Copy code	📋 コードをコピー
+💾 파일로 저장	💾 Save as file	💾 ファイルに保存
+📋 백업 코드를 복사했어요	📋 Backup code copied	📋 バックアップコードをコピーしました
+코드 칸을 길게 눌러 직접 복사해 주세요	Long-press the code box to copy it yourself	コード欄を長押しして手動でコピーしてください
+백업을 만들지 못했어요. 다시 해 주세요.	Couldn't make the backup. Please try again.	バックアップを作れませんでした。もう一度お試しください。
+백업 코드를 붙여 넣거나 백업 파일을 고르세요. 지금 이 기기의 진행은 백업 내용으로 바뀌어요.	Paste a backup code or pick a backup file. Progress on this device will be replaced by the backup.	バックアップコードを貼り付けるか、ファイルを選んでください。この端末の進行はバックアップの内容に置き換わります。
+📂 파일 고르기	📂 Pick file	📂 ファイルを選ぶ
+불러오기	Load	読み込む
+한 번 더 누르면 바꿔요	Tap again to replace	もう一度押すと置き換えます
+✅ {} 백업 · v{} · {} 들어 있음	✅ Backup from {} · v{} · contains {}	✅ {}のバックアップ · v{} · {}を含む
+이 브라우저는 압축 코드를 못 열어요. 최신 브라우저로 해 주세요.	This browser can't open compressed codes. Please use an up-to-date browser.	このブラウザは圧縮コードを開けません。最新のブラウザでお試しください。
+❌ 백업 코드가 아니에요. 전체를 빠짐없이 붙여 넣었는지 확인해 주세요.	❌ That's not a backup code. Make sure you pasted the whole thing.	❌ バックアップコードではありません。全部貼り付けたか確認してください。
+📥 백업을 불러왔어요 — 다시 시작해요	📥 Backup loaded — restarting	📥 バックアップを読み込みました — 再起動します
+❌ 저장 공간이 모자라 불러오지 못했어요.	❌ Not enough storage to load it.	❌ 保存領域が足りず読み込めませんでした。
