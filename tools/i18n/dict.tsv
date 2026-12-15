@@ -3290,3 +3290,12 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 ▸ 아직 못 얻은 효과 {}개	▸ {} bonuses not yet earned	▸ まだの効果 {}個
 ▾ 아직 못 얻은 효과 {}개	▾ {} bonuses not yet earned	▾ まだの効果 {}個
 본공 보상(₩) +10% (해외 진출)	Bore rewards (₩) +10% (overseas expansion)	本坑報酬(₩) +10%(海外進出)
+🎖 영웅 조각 +1 (보유 {}개)	🎖 Hero shard +1 ({} owned)	🎖 英雄のかけら +1(所持{}個)
+🎖 영웅 조각 +1 (보유 {}개) · 옷장 영웅 칸에서 강화할 수 있어요!	🎖 Hero shard +1 ({} owned) · You can upgrade a hero in the Wardrobe!	🎖 英雄のかけら +1(所持{}個) · クローゼットの英雄タブで強化できます！
+🎖 영웅 조각 {}개 · 옷장에서 강화 ›	🎖 {} hero shards · Upgrade in Wardrobe ›	🎖 英雄のかけら{}個 · クローゼットで強化 ›
+영웅 조각 {}개	{} hero shards	英雄のかけら{}個
+지금 {}명 강화할 수 있어요 · 카드를 눌러 강화	{} heroes can be upgraded now · tap a card	今{}人強化できます · カードをタップ
+다음 강화까지 {}개 더 · 지옥 시추 보스에게서 나와요	{} more for the next upgrade · dropped by Hell bosses	次の強化まであと{}個 · 地獄掘削のボスから出ます
+이 나라 영웅은 모두 ★3!	All heroes in this country are ★3!	この国の英雄はすべて★3！
+조각 10 → ✨ 정수 1	10 shards → ✨ 1 essence	かけら10 → ✨ エッセンス1
+✨ 영웅의 정수 +1 ({}개)	✨ Hero essence +1 ({})	✨ 英雄のエッセンス +1({}個)
