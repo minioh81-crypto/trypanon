@@ -6,7 +6,7 @@ import asyncio,sys,json,os
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'tests'))
 from playwright.async_api import async_playwright
 from _common import page,prep,GL
-JS=r"""window.__SIM=(o)=>{const dt=o.dt||60;S.ex={active:null,dig:{}};S.unl=REG.filter(r=>r.un<=0).map(r=>r.id);S.res={};
+JS=r"""window.__SIM=(o)=>{const dt=o.dt||60;if(o.set){const mk=isJP?'jp':S.mode;Object.assign(MODES[mk],JSON.parse(JSON.stringify(o.set)));}S.ex={active:null,dig:{}};S.unl=REG.filter(r=>r.un<=0).map(r=>r.id);S.res={};
   S.fos={};S.relic={};S.inv={};S.leg=[];S.own=[];S.ends=[];S.lm={};S.dz=null;S.part=1;S.depth=0;S.dl=1;S.money=0;S.done=false;S.endDone=false;S.parts={};PARTS.forEach(p=>S.parts[p.id]=0);
   if(o.all){FOSSILS.forEach(f=>S.fos[f.id]=[0,1,2,3,4]);RELICS.forEach(r=>S.relic[r.id]=GR.length-1);INV.forEach(v=>S.inv[v.id]=1);
     S.own=o.own.slice();S.leg=o.own.slice();S.ends=Object.keys(ENDS);LANDMARKS.forEach(l=>S.lm[l.id]=[0,1,2,3,4]);}
@@ -19,7 +19,8 @@ JS=r"""window.__SIM=(o)=>{const dt=o.dt||60;S.ex={active:null,dig:{}};S.unl=REG.
     if(S.part!==2&&(S.done||S.depth>=CORE)){if(!swap())break;continue;}
     if(S.part===2&&S.done)break;
     const li=LAY.indexOf(layerAt(Math.min(S.depth,GOAL()-1)));if(li!==lastL){lastL=li;marks.push([S.part,li,+(t/3600).toFixed(1),S.dl]);}}
-  return {h:+(t/3600).toFixed(1),p1,dl:S.dl,done:S.done,depth:Math.round(S.depth),goal:GOAL(),marks,k0,mult:null};};
+  const mk=isJP?'jp':S.mode,MM=MODES[mk];
+  return {req:[...MM.LREQ,...MM.LREQ2],cur:{Hm:MM.Hm,Hm2:MM.Hm2,vmul:MM.vmul,vmul2:MM.vmul2},nL:LAY.length,h:+(t/3600).toFixed(1),p1,dl:S.dl,done:S.done,depth:Math.round(S.depth),goal:GOAL(),marks,k0,mult:null};};
 
 window.__HELL=(o)=>{const H=hlLoad();Object.assign(H,{intro:1,done:0,got:[],sl:{},sc:{},found:[],depth:0,boss:null,gAt:0,gBroke:0,gHp:0,taps:0,rushEnd:0,ember:0});try{HL_SUMC={};}catch(_){}
   if(o.all){FOSSILS.forEach(f=>S.fos[f.id]=[0,1,2,3,4]);RELICS.forEach(r=>S.relic[r.id]=GR.length-1);INV.forEach(v=>S.inv[v.id]=1);S.own=o.own.slice();S.leg=o.own.slice();S.ends=Object.keys(ENDS);LANDMARKS.forEach(l=>S.lm[l.id]=[0,1,2,3,4]);}
@@ -53,5 +54,5 @@ async def run(stage,mode,simo):
     r=await pg.evaluate("o=>window.__SIM(o)",simo);r['mult']=m;await b.close();return r
 if __name__=='__main__':
   st,md,al=(sys.argv[1:]+['kr','normal','none'])[:3]
-  simo={'maxH':float(os.environ.get('MAXH',6000)),'dt':float(os.environ.get('DT',60)),'all':al=='all','p2':True,'hell':os.environ.get('HELL')=='1','tps':float(os.environ.get('TPS',3)),'maxS':int(os.environ.get('MAXS',1500)),'dl':int(os.environ.get('DL',0)),'hlv':int(os.environ.get('HLV',0))}
+  simo={'maxH':float(os.environ.get('MAXH',6000)),'dt':float(os.environ.get('DT',60)),'all':al=='all','p2':True,'hell':os.environ.get('HELL')=='1','tps':float(os.environ.get('TPS',3)),'maxS':int(os.environ.get('MAXS',1500)),'dl':int(os.environ.get('DL',0)),'hlv':int(os.environ.get('HLV',0)),'set':json.loads(os.environ.get('SET','null'))}
   print(json.dumps(asyncio.run(run(st,md,simo)),ensure_ascii=False))
