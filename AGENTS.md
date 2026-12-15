@@ -12,6 +12,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/i18n/` — 영어·일본어 번역. `dict.tsv`(한국어\t영어\t일본어, `{}` = 숫자/이름 자리) → `python3 tools/i18n/build.py`
 - `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `endings.py`, `perf.py`. 결과는 `tools/tests/out/`(git 제외)
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
+- `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
 - `tools/balance-*.js`, `hard*.json`, `normal*.json` — 본편 밸런스 시뮬레이터
 - `tools/vendor/three.min.js` — three.js r128 오프라인 사본(테스트용; 게임은 cdnjs에서 불러옴)
@@ -33,6 +34,12 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
    - **금지:** 실제 사진, 남의 작품(그림·캐릭터·로고), 실존 동상·건물 사진을 베끼거나 AI로 바꾼 그림. 사진은 모양 참고만.
    - 이미지·3D 파일은 base64로 넣지 말고 `assets/` 폴더에 파일로 둔다(그림은 압축한 WebP, 3D는 GLB). 게임은 상대 경로로 불러온다.
    - 쓰는 AI 서비스의 상업적 이용 조건을 지킨다.
+
+9. **업데이트(출시)할 때마다 전체 점검**(2026-12-16 추가): `python3 tools/agent/check.py` 를 돌린다.
+   - 버그: 스모크(보통·하드) 페이지 오류 0, 남은 `console.log`/`debugger`/큰 base64 없음.
+   - 리소스: index.html·assets 크기, 큰 파일, 없는 assets 참조 0, 안 쓰는 assets 후보.
+   - 지연: CPU 4배 느린 휴대폰 조건에서 화면별 fps·긴 작업(30fps 미만 또는 300ms 넘는 긴 작업 = 느림).
+   - 결과를 사용자에게 짧게 알려 주고, 새로 생긴 문제는 그 자리에서 고치거나 할 일로 남긴다. 결과 파일: `tools/tests/out/check.txt`.
 
 ## 출시 순서
 ```
