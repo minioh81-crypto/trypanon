@@ -3300,7 +3300,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 조각 10 → ✨ 정수 1	10 shards → ✨ 1 essence	かけら10 → ✨ エッセンス1
 ✨ 영웅의 정수 +1 ({}개)	✨ Hero essence +1 ({})	✨ 英雄のエッセンス +1({}個)
 🔨 영웅 강화	🔨 Hero upgrade	🔨 英雄強化
-+1마다 작은 효과 · +6부터 실패 있음	Small boost per +1 · can fail from +6	+1ごとに小さな効果 · +6から失敗あり
++1마다 작은 효과 · +4부터 실패 있음 · +11부터 효과 1.5배	Small boost per +1 · can fail from +4 · ×1.5 effect from +11	+1ごとに小さな効果 · +4から失敗あり · +11から効果1.5倍
 +1 강화	+1 Upgrade	+1 強化
 한도 +{}	Cap +{}	上限 +{}
 최고	Max	最高
@@ -3326,7 +3326,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 🧩 무한 스킨 조각	🧩 Infinity skin shards	🧩 無限スキンのかけら
 보물 주머니 · 벽 발견물 · 암반층 돌파 · 원정에서 가끔 나와요. 조각은 하나로 모여요. 	Sometimes drops from treasure bags, wall finds, bedrock breaks and expeditions. All shards go into one pool. 	宝袋・壁の発見物・岩盤突破・遠征でたまに出ます。かけらは一つにまとまります。
 로 마음에 드는 영웅 스킨을 고르고, 남는 조각으로 스킨을 	 picks any hero skin you like; leftover shards upgrade skins 	で好きな英雄スキンを選び、残りのかけらでスキンを
- 강화해요(1단계마다 효과 +{}%, 실패하면 다음 확률 +{}%p). 	 (each level +{}% effect; a failure adds +{}%p to the next chance). 	 強化します(1段階ごとに効果 +{}%、失敗すると次の確率 +{}%p)。
+ 강화해요(1단계마다 효과 +{}%, +{}부터 +{}%, 실패하면 다음 확률 +{}%p). 	 (each level +{}% effect, from +{} it is +{}%; a failure adds +{}%p to the next chance). 	 強化します(1段階ごとに効果 +{}%、+{}から +{}%、失敗すると次の確率 +{}%p)。
  · 완성하면 본편에서도 모습과 효과를 쓸 수 있어요.	 · Once complete, its look and effect also work in the main game.	 · 完成すると本編でも見た目と効果を使えます。
 보유	Owned	保有
 최대 강화	Max level	最大強化
