@@ -3315,3 +3315,37 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 육상 원정 재료 +{}% → +{}% · 한도 +{}	Land expedition materials +{}% → +{}% · cap +{}	陸上遠征の素材 +{}% → +{}% · 上限 +{}
 본공 수입 +{}% → +{}% · 한도 +{}	Bore income +{}% → +{}% · cap +{}	本坑の収入 +{}% → +{}% · 上限 +{}
 원정 굴착력 +{}% → +{}% · 한도 +{}	Expedition drilling +{}% → +{}% · cap +{}	遠征の掘削力 +{}% → +{}% · 上限 +{}
+🧩 무한 스킨 조각 +{} ({}개)	🧩 Infinity skin shards +{} ({})	🧩 無限スキンのかけら +{} ({}個)
+🎉 무한 스킨 조각 {}개! 스킨 탭에서 원하는 영웅을 고르세요	🎉 {} Infinity skin shards! Pick a hero in the Skins tab	🎉 無限スキンのかけら{}個!スキンタブで好きな英雄を選ぼう
+🧩 조각이 모자라요 ({}/{})	🧩 Not enough shards ({}/{})	🧩 かけらが足りません ({}/{})
+✨ {} +{} 강화 성공! 효과 ×{}	✨ {} +{} upgrade success! Effect ×{}	✨ {} +{} 強化成功!効果 ×{}
+💥 강화 실패… 다음 확률 +{}%p	💥 Upgrade failed… next chance +{}%p	💥 強化失敗… 次の確率 +{}%p
+⛏️ 새 지층 · {}	⛏️ New stratum · {}	⛏️ 新しい地層 · {}
+{} {} 발견! 💰 {} · {} {}개	{} Found: {}! 💰 {} · {} ×{}	{} {}を発見!💰 {} · {} {}個
+톡!	Tap!	タップ!
+🧩 무한 스킨 조각	🧩 Infinity skin shards	🧩 無限スキンのかけら
+보물 주머니 · 벽 발견물 · 암반층 돌파 · 원정에서 가끔 나와요. 조각은 하나로 모여요. 	Sometimes drops from treasure bags, wall finds, bedrock breaks and expeditions. All shards go into one pool. 	宝袋・壁の発見物・岩盤突破・遠征でたまに出ます。かけらは一つにまとまります。
+로 마음에 드는 영웅 스킨을 고르고, 남는 조각으로 스킨을 	 picks any hero skin you like; leftover shards upgrade skins 	で好きな英雄スキンを選び、残りのかけらでスキンを
+ 강화해요(1단계마다 효과 +{}%, 실패하면 다음 확률 +{}%p). 	 (each level +{}% effect; a failure adds +{}%p to the next chance). 	 強化します(1段階ごとに効果 +{}%、失敗すると次の確率 +{}%p)。
+ · 완성하면 본편에서도 모습과 효과를 쓸 수 있어요.	 · Once complete, its look and effect also work in the main game.	 · 完成すると本編でも見た目と効果を使えます。
+보유	Owned	保有
+최대 강화	Max level	最大強化
+강화 +{}	Upgrade +{}	強化 +{}
+이 스킨 고르기	Pick this skin	このスキンを選ぶ
+🧩 {} · 성공 {}%	🧩 {} · {}% success	🧩 {} · 成功 {}%
+🧩 {}개	🧩 {}	🧩 {}個
+반짝이는 자갈	Shiny pebble	きらめく小石
+모래 조개	Sand shell	砂の貝
+석회 화석	Limestone fossil	石灰の化石
+화강암 결정	Granite crystal	花崗岩の結晶
+현무암 보석	Basalt gem	玄武岩の宝石
+흑요석 구슬	Obsidian bead	黒曜石の玉
+마그마 결정	Magma crystal	マグマの結晶
+푸른 수정	Blue crystal	青い水晶
+용암 진주	Lava pearl	溶岩の真珠
+운석 조각	Meteorite chip	隕石のかけら
+공룡 화석	Dinosaur fossil	恐竜の化石
+광맥 원석	Vein ore	鉱脈の原石
+어둠의 눈	Eye of darkness	闇の目
+시간의 모래	Sands of time	時の砂
+별의 파편	Star fragment	星のかけら
