@@ -3423,3 +3423,10 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 {} {} 완공! 심해 기지 Lv.{} · 본공·원정 굴착력 +{}%	{} {} complete! Deep-sea base Lv.{} · bore & expedition power +{}%	{} {}完成!深海基地 Lv.{} · 本坑・遠征の掘削力 +{}%
 🎖 수출 훈장이 모자라요 · {}/{}	🎖 Not enough medals · {}/{}	🎖 輸出勲章が足りません · {}/{}
 💰 유전 자금이 모자라요 · {}	💰 Not enough oil funds · {}	💰 油田資金が足りません · {}
+시추사 수첩 · Lv.{} 	Driller's Log · Lv.{} 	掘削士の手帳 · Lv.{} 
+현장 계약을 받으면 보상·경험치를 받아요	Take a field contract for rewards and XP	現場契約を受けると報酬と経験値がもらえます
+ · 완료!	 · Done!	 · 完了!
+ 진행 중	 in progress	 進行中
+보상 받기	Claim reward	報酬を受け取る
+새 계약	New contract	新しい契約
+ · 다음 「{}」까지 {}점	 · 「{}」 in {} pts	 · 次の「{}」まで{}点
