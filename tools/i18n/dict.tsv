@@ -3349,3 +3349,77 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 어둠의 눈	Eye of darkness	闇の目
 시간의 모래	Sands of time	時の砂
 별의 파편	Star fragment	星のかけら
+📦 계약	📦 Deals	📦 契約
+🌆 기지	🌆 Base	🌆 基地
+📦 오늘의 수출 계약 {}/{}	📦 Today's export deals {}/{}	📦 今日の輸出契約 {}/{}
+납품하면 유전 자금 	Deliver to earn oil funds 	納品すると油田資金 
+(그냥 파는 값의 2배 넘게)와 	(over twice the sale price) and 	(普通に売る2倍以上)と
+을 받아요. 훈장은 🌆 심해 기지 짓는 데 써요. 3건 모두 하면 훈장 +{}. 계약은 매일 바뀌어요.	. Medals build the 🌆 deep-sea base. Finish all 3 for +{} medals. Deals change daily.	をもらえます。勲章は🌆深海基地の建設に使います。3件すべてで勲章 +{}。契約は毎日変わります。
+🎖 수출 훈장	🎖 Export medals	🎖 輸出勲章
+🎖 보유 훈장 	🎖 Medals 	🎖 所持勲章 
+ · ✅ 오늘 보너스 받음	 · ✅ Today's bonus claimed	 · ✅ 今日のボーナス受取済み
+대형	Large	大型
+납품	Deliver	納品
+✅ 완료	✅ Done	✅ 完了
+원유는 🛢 유전 탭에서 받고, 제품은 🏭 정유 탭에서 만들어요	Collect crude in 🛢 Wells; make products in 🏭 Refinery	原油は🛢油田タブで受け取り、製品は🏭精油タブで作ります
+📦 {} {} 납품 완료! 💰 {} · 🎖 훈장 +{}	📦 Delivered to {} {}! 💰 {} · 🎖 Medals +{}	📦 {} {}に納品完了!💰 {} · 🎖 勲章 +{}
+ · 오늘 계약 모두 완료 🎖+{}	 · All deals done today 🎖+{}	 · 今日の契約すべて完了 🎖+{}
+일본	Japan	日本
+중국	China	中国
+미국	USA	アメリカ
+독일	Germany	ドイツ
+사우디	Saudi Arabia	サウジアラビア
+브라질	Brazil	ブラジル
+인도	India	インド
+호주	Australia	オーストラリア
+프랑스	France	フランス
+베트남	Vietnam	ベトナム
+🌆 심해 기지 Lv.{}/{} 	🌆 Deep-sea base Lv.{}/{} 	🌆 深海基地 Lv.{}/{} 
+본공·원정 굴착력 	Bore & expedition power 	本坑・遠征の掘削力 
+ (영구 · 세 나라 같이)	 (permanent · shared by all 3 countries)	 (永久 · 3か国共通)
+ · 하드·일본·중국은 ×{}	 · Hard/Japan/China ×{}	 · ハード・日本・中国は ×{}
+🏗 짓기	🏗 Build	🏗 建設
+완공하면 굴착력 +{}%	Completing adds +{}% power	完成すると掘削力 +{}%
+🎉 심해 도시 완성! 모든 단계를 지었어요.	🎉 Deep-sea city complete! Every stage is built.	🎉 深海都市完成!すべての段階を建てました。
+해저 정거장	Seabed station	海底ステーション
+산소 돔	Oxygen dome	酸素ドーム
+심해 연구실	Deep-sea lab	深海研究室
+잠수정 독	Submarine dock	潜水艇ドック
+심해 발전소	Deep-sea power plant	深海発電所
+수중 농장	Underwater farm	水中農場
+해저 정유 플랜트	Seabed refinery plant	海底精油プラント
+관측 타워	Observation tower	観測タワー
+거주 구역	Living quarters	居住区
+심해 도시	Deep-sea city	深海都市
+🏗 아직 아무것도 없어요	🏗 Nothing built yet	🏗 まだ何もありません
+태풍	Typhoon	台風
+유가 폭등	Oil price spike	原油価格高騰
+해적 출몰	Pirates!	海賊出没
+유전 생산 멈춤	Well production stopped	油田の生産停止
+원유·제품 값 ×{} · 지금 팔면 이득!	Crude & product prices ×{} · sell now!	原油・製品の値段 ×{} · 今売ればお得!
+그냥 두면 원유 15%를 잃어요	Ignore it and lose 15% of your crude	放っておくと原油の15%を失います
+{}분 남음	{} min left	残り{}分
+🔧 긴급 수리 {}	🔧 Emergency repair {}	🔧 緊急修理 {}
+🚓 경비선 {}	🚓 Patrol boat {}	🚓 警備船 {}
+🌀 태풍이 왔어요! 유전 생산이 멈췄어요 · 수리하면 바로 다시 돌아가요	🌀 A typhoon hit! Wells stopped · repair to restart now	🌀 台風が来ました!油田の生産が止まりました · 修理するとすぐ再開します
+📈 국제 유가 폭등! 30분 동안 원유·제품 값 ×2	📈 Oil prices spiked! Crude & products ×2 for 30 min	📈 国際原油価格が高騰!30分間 原油・製品の値段 ×2
+🏴‍☠️ 해적 출몰! 20분 안에 경비선을 보내세요	🏴‍☠️ Pirates! Send a patrol boat within 20 min	🏴‍☠️ 海賊出没!20分以内に警備船を送ろう
+🔧 긴급 수리 완료! 유전이 다시 돌아가요	🔧 Repaired! Wells are running again	🔧 緊急修理完了!油田が再び動きます
+🚓 경비선 출동! 해적을 쫓아냈어요 · 💰 {} · 🎖 훈장 +{}	🚓 Patrol sent! Pirates driven off · 💰 {} · 🎖 Medals +{}	🚓 警備船出動!海賊を追い払いました · 💰 {} · 🎖 勲章 +{}
+🏴‍☠️ 해적이 원유 {}배럴을 훔쳐 갔어요…	🏴‍☠️ Pirates stole {} barrels of crude…	🏴‍☠️ 海賊が原油{}バレルを盗んでいきました…
+✨ 새 매장층	✨ New deposit	✨ 新しい埋蔵層
+🌊 {}에 새 매장층 {}곳 발견! 다시 탐사해 보세요	🌊 {} new deposits found in {}! Survey again	🌊 {}に新しい埋蔵層{}か所発見!もう一度探査しよう
+🌊 해양 유전: 새 매장층 {}곳 발견!	🌊 Offshore oil: {} new deposits found!	🌊 海洋油田:新しい埋蔵層{}か所発見!
+⏳ 약 {}시간 뒤 새 매장층이 차올라요	⏳ New deposit refills in about {} h	⏳ 約{}時間後に新しい埋蔵層が満ちます
+ · 다 뽑은 구획은 24시간 뒤 다시 차올라요	 · Emptied blocks refill after 24 hours	 · 掘り尽くした区画は24時間後にまた満ちます
+🔁 {}회차	🔁 Round {}	🔁 {}周目
+🔁 {}회차 출항	🔁 Sail for round {}	🔁 {}周目へ出航
+여섯 바다를 한 바퀴 다 돌았어요. 	You've sailed all six seas. 	6つの海をひと回りしました。
+는 동해부터 다시 — 바다는 더 깊고 유전은 더 커요(매장량·생산 ×{}). 지금까지 찾은 유전은 계속 원유를 만들어요.	 starts again from the East Sea — deeper seas, bigger fields (reserves & output ×{}). Your existing wells keep producing.	は東海から再び — 海はより深く油田はより大きく(埋蔵量・生産 ×{})。今までの油田は原油を作り続けます。
+🔁 {}회차 시작! 동해부터 다시 · 바다 깊이 +{}% · 유전 매장량·생산 ×{}	🔁 Round {} begins! Back to the East Sea · seas +{}% deeper · reserves & output ×{}	🔁 {}周目スタート!東海から再び · 海の深さ +{}% · 埋蔵量・生産 ×{}
+수출 역군	Export hero	輸出の担い手
+수출 계약 {}건 완료	Complete {} export deals	輸出契約を{}件完了
+심해 기지 Lv.{}	Deep-sea base Lv.{}	深海基地 Lv.{}
+{} {} 완공! 심해 기지 Lv.{} · 본공·원정 굴착력 +{}%	{} {} complete! Deep-sea base Lv.{} · bore & expedition power +{}%	{} {}完成!深海基地 Lv.{} · 本坑・遠征の掘削力 +{}%
+🎖 수출 훈장이 모자라요 · {}/{}	🎖 Not enough medals · {}/{}	🎖 輸出勲章が足りません · {}/{}
+💰 유전 자금이 모자라요 · {}	💰 Not enough oil funds · {}	💰 油田資金が足りません · {}
