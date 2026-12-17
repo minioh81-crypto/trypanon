@@ -21,6 +21,13 @@ errs = [l for l in r.stdout.splitlines() if re.search(r'error|오류|Error', l)]
 say('[버그] 스모크: ' + (r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '출력 없음'))
 for l in errs[:8]: say('   ' + l[:200])
 
+# 1-2) 전체 훑기: 세 나라·하드에서 모든 탭·창·안내를 열고 눌러 보며 오류 수집
+r=run('timeout 800 python3 tools/tests/sweep.py',900)
+lines=[l for l in r.stdout.splitlines() if l.strip()]
+say('[버그] 전체 훑기: '+(lines[-1] if lines else '출력 없음'))
+for l in lines[:-1]:
+    if '오류' in l or l.startswith('   '):say('   '+l.strip()[:200])
+
 # 2) 코드 위험 패턴
 bad = []
 for m in re.finditer(r'console\.log\(', src): bad.append('console.log 남음 @' + str(src.count('\n', 0, m.start()) + 1))
