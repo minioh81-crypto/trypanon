@@ -17531,20 +17531,28 @@ function olPrune(){if(!OL)return 0;let n=0;for(let i=OL.wells.length-1;i>=0;i--)
 const olSea=()=>olSeaDef(OL.sea.k),olZn=i=>String.fromCharCode(65+Math.floor(i/3))+'-'+(i%3+1);
 const olU=()=>{try{return Math.max(150,mgUnit());}catch(e){return 300;}};
 const olRigCost=()=>Math.round(olU()*12/50)*50,olUpCost=k=>Math.round(olU()*({bit:6,pump:8,tank:5,ref:10}[k])*Math.pow(1.6,OL.lv[k])/50)*50,olUpNap=k=>k==='ref'||OL.lv[k]<5?0:OL.lv[k]-4; /* v473 나프타는 Lv.5부터 (레벨-4)개만 */
-const olSpd=()=>.8*(1+.15*OL.lv.bit),olTap=()=>.5*(1+.15*OL.lv.bit),olRate=()=>60*(1+.3*OL.lv.pump),olCap=()=>Math.round(300*(1+.5*OL.lv.tank)),olPrice=()=>Math.max(20,Math.round(olU()*.25*olMkNow()*(1+.05*(OL.lv.chem||0))*olEvP()));
+const olSpd=()=>.8*(1+.15*OL.lv.bit),olTap=()=>.5*(1+.15*OL.lv.bit),olPumpRate=()=>60*(1+.3*OL.lv.pump),olRate=()=>olPumpRate()*(1+.01*deepPlus(1)+.005*deepPlus(4)),olCap=()=>Math.round(300*(1+.5*OL.lv.tank)*(1+.02*deepPlus(8))),olPrice=()=>Math.max(20,Math.round(olU()*.25*olMkNow()*(1+.05*(OL.lv.chem||0))*olEvP()));
 function olLayAt(f){return OL_LAY.find(l=>f<=l.to)||OL_LAY[3];}
-function olRun(dt){if(!OL)return;const day=dayKey();if(OL.sday!==day){OL.sday=day;OL.scans=OL_SCAN;}if(!OL.ct||OL.ct.day!==day)olCtNew();
+function olRun(dt){if(!OL)return;
+  const now=Date.now(),end=OL.build?.end;
+  if(end&&end<=now){
+    const after=Math.min(dt,(now-end)/1000);
+    if(dt>after)olRunPart(dt-after);
+    deepSettle(now);olRunPart(after);olSave();
+  }else olRunPart(dt);
+}
+function olRunPart(dt){const day=dayKey();if(OL.sday!==day){OL.sday=day;OL.scans=OL_SCAN;}if(!OL.ct||OL.ct.day!==day)olCtNew();
   if(OL.scan&&Date.now()>=OL.scan.end){const z=OL.sea.z[OL.scan.z];z.sc=1;const i=OL.scan.z;OL.scan=null;OL.pend=i;if(olWinOn())olMsg(`📡 ${olZn(i)} 탐사 결과: ${OL_H[z.h].ic} ${OL_H[z.h].n}`);}
   const D=OL.drill;if(D&&!D.done){let left=dt;while(left>0&&D.d<D.need){const L=olLayAt(D.d/olB(D)),step=Math.min(left,(Math.min(D.need,L.to*olB(D))-D.d)/(olSpd()*L.k)+1e-6);D.d=Math.min(D.need,D.d+olSpd()*L.k*step);left-=step;}if(D.d>=D.need)olFinish();}
   if(D&&!D.done&&D.base&&D.d>=5000&&!D.m5){D.m5=1;if(olWinOn())olMsg('🛢 5,000m 통과! 아래에 큰 유전이 있을지도…',3600);}
   if(!olEvOn('storm'))for(const w of OL.wells){const add=Math.max(0,Math.min(olCap()-(w.tank||0),olRate()*(w.k||1)*dt/3600,w.left??1e12));w.tank=(w.tank||0)+add;if(w.left!=null)w.left=Math.max(0,w.left-add);}
   olEvTick();olRegen();if(olPrune())olSave();
-  if(OL.rf&&OL.rf.q>0){OL.rf.t+=dt;const T=olRefT();while(OL.rf.q>0&&OL.rf.t>=T){OL.rf.t-=T;OL.rf.q--;for(const x of OL_PR)OL.pr[x.k]+=x.y;}if(!OL.rf.q)OL.rf.t=0;}}
+  deepProducts(dt);}
 /* v470 2단계 · 🏭 정유소: 원유 10배럴 → (60초) → 휘발유 4 · 경유 3 · 나프타 2 · 아스팔트 1
    휘발유 = 본공 굴착 ×2(5분) · 경유 = 원정 굴착 ×1.3(10분) · 나프타 = 시추 장비 강화 재료 · 아스팔트 = 내 땅 공사 단축(v474) · 원유 값은 1시간마다 오르내림 */
 const OL_PR=[{k:'gas',n:'휘발유',ic:'⛽',y:2},{k:'die',n:'경유',ic:'🚚',y:2},/* v558 정제 한 번 휘발유 4→2 · 경유 3→2 */{k:'nap',n:'나프타',ic:'🧪',y:2},{k:'asp',n:'아스팔트',ic:'⬛',y:1}];
 /* v509 정유 제품도 팔 수 있음: 원유 10배럴 → 제품 10개가 원유값의 약 1.5배 */const olBigNeed=k=>(k==='pave'?40:30)*((OL.lv[k]||0)+1),OL_PPM={gas:1.6,die:1.5,nap:1.5,asp:1.1},olPPrice=k=>Math.max(30,Math.round(olPrice()*OL_PPM[k]));
-const olRefT=()=>60/(1+.25*OL.lv.ref),OL_GAS={n:15,m:1.5,min:10},OL_DIE={n:15,m:1.5,min:10},OL_DRF={n:15,min:10}/* v561 경유 15개 = 무한의 땅 드론 연료 10분 */ /* v560 휘발유 육상 원정 ×1.5 · 경유 해상 원정 ×1.5 */,OL_FXMAX=15/* v558 부스터 15개씩 · 최대 15분까지만 쌓임(전 60분) */,OL_ASPMIN=15;
+const olRefT=()=>60/(1+.25*OL.lv.ref)/(1+.005*deepPlus(4)),OL_GAS={n:15,m:1.5,min:10},OL_DIE={n:15,m:1.5,min:10},OL_DRF={n:15,min:10}/* v561 경유 15개 = 무한의 땅 드론 연료 10분 */ /* v560 휘발유 육상 원정 ×1.5 · 경유 해상 원정 ×1.5 */,OL_FXMAX=15/* v558 부스터 15개씩 · 최대 15분까지만 쌓임(전 60분) */,OL_ASPMIN=15;
 const olMk=h=>{const a=hsh(h,7771),b=Math.sin(h/5.3)*.18+Math.sin(h/1.7)*.06;return Math.max(.55,Math.min(1.6,1+b+(a-.5)*.3));};
 const olHour=()=>Math.floor(Date.now()/3600000),olMkNow=()=>olMk(olHour());
 /* v560 휘발유 = 육상 원정 · 경유 = 해상 원정 (저장 칸 이름 fx.bore/fx.exp는 그대로: bore=휘발유, exp=경유) */
@@ -17558,7 +17566,7 @@ const olCm=()=>Math.pow(1.5,(OL&&OL.cyc)||0),OL_REGEN=24*3600e3;
 const OL_CTC=[['🇯🇵','일본'],['🇨🇳','중국'],['🇺🇸','미국'],['🇩🇪','독일'],['🇸🇦','사우디'],['🇧🇷','브라질'],['🇮🇳','인도'],['🇦🇺','호주'],['🇫🇷','프랑스'],['🇻🇳','베트남']];
 function olCtNew(){const day=dayKey(),r=i=>hsh(+day.replace(/\D/g,'')||1,i),ks=['oil','gas','die','nap','asp'],L=[],used=new Set();
   for(let i=0;i<3;i++){let k=ks[Math.floor(r(i*5)*ks.length)];if(used.has(k))k=ks.find(x=>!used.has(x));used.add(k);const big=r(i*5+1)<.3,c=OL_CTC[Math.floor(r(i*5+2)*OL_CTC.length)];
-    const n=k==='oil'?Math.max(100,Math.round(olRate()*Math.max(1,OL.wells.length)*(big?5:3)/50)*50):Math.round((big?30:15)*(1+.25*(OL.lv.ref||0))*(.8+r(i*5+3)*.4)/5)*5;
+    const n=k==='oil'?Math.max(100,Math.round(olPumpRate()*Math.max(1,OL.wells.length)*(big?5:3)/50)*50):Math.round((big?30:15)*(1+.25*(OL.lv.ref||0))*(.8+r(i*5+3)*.4)/5)*5;
     L.push({k,n,c,big,m:big?2:1,done:0});}
   OL.ct={day,L,bonus:0};}
 const olCtUnit=k=>k==='oil'?olPrice():olPPrice(k),olCtRw=c=>Math.round(c.n*olCtUnit(c.k)*2.2),olCtHave=k=>k==='oil'?Math.floor(OL.oil):(OL.pr[k]|0),olCtName=k=>k==='oil'?['🛢','원유']:(P=>[P.ic,P.n])(OL_PR.find(x=>x.k===k));
@@ -17569,10 +17577,61 @@ function olCtGive(i){const c=OL.ct&&OL.ct.L[i];if(!c||c.done)return;if(olCtHave(
 /* ③ 심해 기지: 원유·제품·훈장으로 1~10단계 · 단계마다 본편 본공·원정 굴착력 +2%(하드·일본·중국 ×0.6) */
 const OL_BASE=[['🛰','해저 정거장'],['🫧','산소 돔'],['🔬','심해 연구실'],['🚤','잠수정 독'],['⚡','심해 발전소'],['🌱','수중 농장'],['🏭','해저 정유 플랜트'],['🗼','관측 타워'],['🏘','거주 구역'],['🌆','심해 도시']];
 const olBaseCost=L=>({oil:Math.round(500*Math.pow(L+1,1.6)/50)*50,pr:20*(L+1),med:2+2*L}),olBaseMd=()=>{try{return S.mode==='hard'||isJP?.6:1;}catch(_){return 1;}};
-function olBaseM(){try{const O=OL||olLoad();return 1+.02*(O.base||0)*olBaseMd();}catch(_){return 1;}}
-function olBaseUp(){const L=OL.base||0;if(L>=10)return olMsg('심해 도시 완성! 최고 단계예요');const c=olBaseCost(L);
-  if(OL.oil<c.oil)return olMsg(`🛢 원유가 모자라요 · ${Math.floor(OL.oil)}/${c.oil}`);if(OL_PR.some(x=>(OL.pr[x.k]|0)<c.pr))return olMsg(`⛽🚚🧪⬛ 제품이 각각 ${c.pr}개씩 필요해요`);if((OL.med||0)<c.med)return olMsg(`🎖 수출 훈장이 모자라요 · ${OL.med||0}/${c.med}`);
-  OL.oil-=c.oil;for(const x of OL_PR)OL.pr[x.k]-=c.pr;OL.med-=c.med;OL.base=L+1;try{achCnt('oilbase');}catch(_){}try{sfx('levelup');}catch(_){}olSave();const b=OL_BASE[L];olMsg(`${b[0]} ${b[1]} 완공! 심해 기지 Lv.${L+1} · 본공·원정 굴착력 +${(.02*(L+1)*olBaseMd()*100).toFixed(1)}%`,4200);olRender();}
+/* 기지 단계(base)는 기존 시설 수와 업적에 그대로 사용. 개별 레벨은 추가 강화만 저장. */
+const DEEP_CAP=[30,15,20,20,20,15,20,15,15,10];
+const DEEP_NAMES=['중앙 통제 기지','산소 돔','심해 연구소','잠수정 기지','해저 발전소','수중 농장','해저 정유소','관측 타워','거주 구역','심해 보호막'];
+const deepLv=i=>i<(OL?.base||0)?Math.max(1,Math.min(DEEP_CAP[i],OL.deep?.[i]|0)):0;
+const deepPlus=i=>Math.max(0,deepLv(i)-1);
+const deepLimit=i=>i===0?30:Math.min(DEEP_CAP[i],2+deepLv(0));
+const deepStorm=()=>1-.04*deepPlus(9);
+const deepSearch=()=>.01*deepPlus(7);
+function deepCost(i){
+ const n=deepLv(i)+1,first=n===1;
+ const oil=first?olBaseCost(i).oil:Math.round((40+3*n*n)*(i===0?1.3:1)/10)*10;
+ const unit=first?olBaseCost(i).pr:Math.ceil(oil/60);
+ const med=first?olBaseCost(i).med:n%5?0:Math.ceil(n/10);
+ const sec=Math.max(12,Math.round((first?12+8*i:12+2*n*n)*(1-.02*deepPlus(5))));
+ return {n,sec,med,oil,pr:OL_PR.map(x=>unit*(first?1:x.y))};
+}
+function deepCanPay(c){return OL.oil>=c.oil&&OL.med>=c.med&&OL_PR.every((x,j)=>OL.pr[x.k]>=c.pr[j]);}
+function deepBegin(i){
+ if(!Number.isInteger(i)||i<0||i>=10||OL.build||i>OL.base)return false;
+ const c=deepCost(i);
+ if(c.n>deepLimit(i)||!deepCanPay(c))return false;
+ OL.oil-=c.oil;OL.med-=c.med;OL_PR.forEach((x,j)=>OL.pr[x.k]-=c.pr[j]);
+ const start=Date.now();OL.build={i,n:c.n,start,end:start+c.sec*1000};
+ olSave();return true;
+}
+function deepSettle(now=Date.now()){
+ const q=OL?.build;if(!q||now<q.end)return false;
+ const {i,n}=q;delete OL.build;
+ if(n!==deepLv(i)+1||n>DEEP_CAP[i]||i>OL.base)return false;
+ if(n===1)OL.base++;
+ (OL.deep??={})[i]=n;
+ if(n===1)try{achCnt('oilbase');}catch(_){}
+ if(olWinOn()){try{sfx('levelup');}catch(_){}olMsg('✓ '+DEEP_NAMES[i]+' Lv.'+n);}
+ return true;
+}
+function olBaseM(){
+ try{const O=OL||olLoad(),q=O.build,ready=q&&q.end<=Date.now();
+ const stage=(O.base||0)+(ready&&q.n===1?1:0),lab=deepPlus(2)+(ready&&q.i===2&&q.n>1?1:0);
+ return 1+(.02*stage+.002*lab)*olBaseMd();}catch(_){return 1;}
+}
+function deepProducts(dt){
+ const rate=deepPlus(3)*2;
+ if(rate){const found=(OL.deepOil||0)+dt*rate/3600;OL.oil+=Math.floor(found);OL.deepOil=found%1;}
+ if(OL.rf&&OL.rf.q>0){
+  OL.rf.t+=dt;const T=olRefT();
+  while(OL.rf.q>0&&OL.rf.t>=T){
+   OL.rf.t-=T;OL.rf.q--;
+   const bonus=(OL.deepRef||0)+deepPlus(6);
+   OL.deepRef=bonus%100;
+   for(const x of OL_PR)OL.pr[x.k]+=x.y*(bonus>=100?2:1);
+  }
+  if(!OL.rf.q)OL.rf.t=0;
+ }
+}
+
 function olBaseSVG(L,T){const lit=(i,s)=>L>i?s:'';let o=`<svg viewBox="0 0 320 190" style="display:block;width:100%;border-radius:12px"><defs><linearGradient id="obsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a6e"/><stop offset="1" stop-color="#03121e"/></linearGradient><radialGradient id="obdm" cx=".4" cy=".3"><stop offset="0" stop-color="#bff4ff" stop-opacity=".7"/><stop offset="1" stop-color="#3ab8e0" stop-opacity=".25"/></radialGradient></defs><rect width="320" height="190" fill="url(#obsea)"/>`;
   for(let i=0;i<5;i++)o+=`<path d="M${40+i*60} 0 L${20+i*60} 190" stroke="#8ad8ff" stroke-width="10" opacity=".05"/>`;
   o+=`<path d="M0 160 Q60 148 120 156 T240 152 T320 158 V190 H0Z" fill="#2a2418"/><path d="M0 166 Q80 160 160 166 T320 164" stroke="#4a3e28" stroke-width="2" fill="none"/>`;
@@ -17593,9 +17652,9 @@ function olBaseSVG(L,T){const lit=(i,s)=>L>i?s:'';let o=`<svg viewBox="0 0 320 1
 /* ④ 사건: 2~4시간마다 하나 · 태풍(생산 멈춤 30분, 수리하면 바로 재개) · 유가 폭등(30분 값 ×2) · 해적(20분 안에 경비선 → 보상, 그냥 두면 원유 15% 잃음) */
 const OL_EV={storm:{ic:'🌀',n:'태풍',min:30},boom:{ic:'📈',n:'유가 폭등',min:30},pirate:{ic:'🏴‍☠️',n:'해적 출몰',min:20}};
 const olEvOn=k=>OL&&OL.ev&&OL.ev.k===k&&Date.now()<OL.ev.end,olEvP=()=>olEvOn('boom')?2:1,olEvCost=k=>Math.round(olRigCost()*(k==='storm'?.5:.3)/50)*50;
-function olEvTick(){const now=Date.now();if(OL.ev&&now>=OL.ev.end){const e=OL.ev;OL.ev=null;if(e.k==='pirate'&&!e.ok){const lost=Math.floor(OL.oil*.15);OL.oil-=lost;try{olWinOn()?olMsg(`🏴‍☠️ 해적이 원유 ${lost.toLocaleString()}배럴을 훔쳐 갔어요…`,3600):toast(`🏴‍☠️ 해적이 원유 ${lost.toLocaleString()}배럴을 훔쳐 갔어요`);}catch(_){}}OL.evNx=now+(2+Math.random()*2)*3600e3;olSave();}
+function olEvTick(){const now=Date.now();if(OL.ev&&now>=OL.ev.end){const e=OL.ev;OL.ev=null;if(e.k==='pirate'&&!e.ok){const lost=Math.floor(OL.oil*.15*deepStorm());OL.oil-=lost;try{olWinOn()?olMsg(`🏴‍☠️ 해적이 원유 ${lost.toLocaleString()}배럴을 훔쳐 갔어요…`,3600):toast(`🏴‍☠️ 해적이 원유 ${lost.toLocaleString()}배럴을 훔쳐 갔어요`);}catch(_){}}OL.evNx=now+(2+Math.random()*2)*3600e3;olSave();}
   if(!OL.evNx)OL.evNx=now+(1+Math.random())*3600e3;
-  if(!OL.ev&&now>=OL.evNx&&OL.wells.length){const ks=Object.keys(OL_EV),k=ks[Math.floor(Math.random()*ks.length)];OL.ev={k,end:now+OL_EV[k].min*60000,ok:0};OL.evNx=now+(2+Math.random()*2)*3600e3;olSave();
+  if(!OL.ev&&now>=OL.evNx&&OL.wells.length){const ks=Object.keys(OL_EV),k=ks[Math.floor(Math.random()*ks.length)];OL.ev={k,end:now+OL_EV[k].min*60000*(k==='storm'?deepStorm():1),ok:0};OL.evNx=now+(2+Math.random()*2)*3600e3;olSave();
     const m={storm:'🌀 태풍이 왔어요! 유전 생산이 멈췄어요 · 수리하면 바로 다시 돌아가요',boom:'📈 국제 유가 폭등! 30분 동안 원유·제품 값 ×2',pirate:'🏴‍☠️ 해적 출몰! 20분 안에 경비선을 보내세요'}[k];try{olWinOn()?olMsg(m,4200):toast(m,4200);}catch(_){}}}
 function olEvAct(){const e=OL.ev;if(!e||Date.now()>=e.end)return;const c=olEvCost(e.k);if(e.k==='boom')return;if(OL.cash<c)return olMsg(`💰 유전 자금이 모자라요 · ${won(c)}`);OL.cash-=c;
   if(e.k==='storm'){OL.ev=null;try{sfx('levelup');}catch(_){}olMsg('🔧 긴급 수리 완료! 유전이 다시 돌아가요',3000);}
@@ -17607,7 +17666,7 @@ function olEvBanner(){const e=OL.ev;if(!e||Date.now()>=e.end)return '';const d=O
   return `<div class="olcard olev ${e.k}" style="display:flex;align-items:center;gap:8px"><span style="font-size:26px">${d.ic}</span><div style="flex:1"><b>${d.n}</b> · ${left}분 남음<br><small>${tx}</small></div>${btn}</div>`;}
 /* ① 고갈 구획 재생: 24시간 지나면 새 매장층(70% 기름) */
 function olRegen(){const now=Date.now();let n=0;for(let i=0;i<OL.sea.z.length;i++){const q=OL.sea.z[i];if(q.st!=='dep')continue;if(!q.dt){q.dt=now;continue;}if(now-q.dt<OL_REGEN)continue;
-    const S0=olSea(),oil=Math.random()<.7,big=oil&&Math.random()<.4,x=Math.random();Object.assign(q,{oil,sz:oil?(big?'big':'small'):'',st:'',sc:0,dt:0,h:oil?(x<.6?'hot':x<.9?'warm':'cold'):(x<.1?'hot':x<.4?'warm':'cold'),dep:oil?(big?S0.d:Math.round(S0.d*(.4+Math.random()*.1)/100)*100):olDryDep(S0.d),rg:1});n++;}
+    const S0=olSea(),oil=Math.random()<.7+deepSearch(),big=oil&&Math.random()<.4,x=Math.random();Object.assign(q,{oil,sz:oil?(big?'big':'small'):'',st:'',sc:0,dt:0,h:oil?(x<.6?'hot':x<.9?'warm':'cold'):(x<.1?'hot':x<.4?'warm':'cold'),dep:oil?(big?S0.d:Math.round(S0.d*(.4+Math.random()*.1)/100)*100):olDryDep(S0.d),rg:1});n++;}
   if(n){olSave();try{olWinOn()?olMsg(`🌊 ${olSea().n}에 새 매장층 ${n}곳 발견! 다시 탐사해 보세요`,3600):toast(`🌊 해양 유전: 새 매장층 ${n}곳 발견!`);}catch(_){}}}
 
 function olExpM(rid){const sea=!!(rid&&regById(rid)&&regById(rid).t==='sea');return (olFxOn(sea?'exp':'bore')?(sea?OL_DIE.m:OL_GAS.m):1)*olBaseM();}
@@ -17660,7 +17719,7 @@ body.olOn #app{visibility:hidden} /* v558 유전 창 뒤 본편은 그리지 않
     const z=t.closest('[data-oz]');if(z){olSel=+z.dataset.oz;olRender();return;}
     const a=t.closest('[data-oa]');if(a&&!a.disabled)olAct(a.dataset.oa,a.dataset.ov);});
   W.addEventListener('pointerdown',e=>{if(olTab==='drill'&&OL.drill&&!OL.drill.done&&e.target.closest('#olBody')&&!e.target.closest('button,input')){e.preventDefault();olTapDrill();}});}
-function olAct(a,v){if(a==='ct')return olCtGive(+v);if(a==='base')return olBaseUp();if(a==='evact')return olEvAct();const sea=olSea();if(a==='tab'){olTab=v;olEdit=false;olRender();return;}
+function olAct(a,v){if(a==='ct')return olCtGive(+v);if(a==='base')return;if(a==='evact')return olEvAct();const sea=olSea();if(a==='tab'){olTab=v;olEdit=false;olRender();return;}
   if(a==='scan'){if(OL.scans<=0)return olMsg('오늘 탐사선을 다 썼어요 · 내일 다시 6회');if(OL.scan)return olMsg('탐사선이 이미 나가 있어요');
     /* v523 탐사 → 시추 → 다시 탐사: 한 번에 여러 곳을 탐사하지 못함 */
     if(OL.drill&&!OL.drill.done)return olMsg('⛽ 시추가 끝나야 다음 탐사선을 보낼 수 있어요');if(OL.pend!=null&&OL.sea.z[OL.pend]&&!OL.sea.z[OL.pend].st)return olMsg(`📡 ${olZn(OL.pend)} 탐사 결과부터 시추해 주세요`);const z=OL.sea.z[olSel];if(!z||z.sc||z.st)return;OL.scans--;OL.scan={z:olSel,end:Date.now()+OL_SCANT*1000};try{sfx('beep');}catch(e){}olSave();olRender();}
@@ -17857,7 +17916,7 @@ function olRender0(){if(!OL)return;const B=$('#olBody');if(!B)return;$('#olMoney
     B.innerHTML=U.map(u=>`<div class="olup"><span style="font-size:24px">${u.ic}</span><div><b>${u.n} Lv.${OL.lv[u.k]}</b><small>${u.d}</small></div><button type="button" data-oa="up" data-ov="${u.k}" ${OL.cash<olUpCost(u.k)||OL.pr.nap<olUpNap(u.k)?'disabled':''}>${won(olUpCost(u.k))}${olUpNap(u.k)?`<br><small style="font-weight:800">🧪 ${olUpNap(u.k)}</small>`:''}</button></div>`).join('')+`<div class="olcard" style="font-size:12px">강화는 세 나라가 같이 써요. 돈은 🛢 유전 자금(원유·제품을 팔아 모은 돈, 본 게임 돈과 따로)으로 내요. Lv.5부터는 🧪 나프타도 필요해요(원유 10배럴 정제 → 나프타 2) · 보유 🧪 ${OL.pr.nap}</div>`;}
   if(olTab==='ref'){const now=Date.now(),T=olRefT(),hs=[...Array(24)].map((_,i)=>olMk(olHour()-23+i)),mx=Math.max(...hs),mn=Math.min(...hs),pts=hs.map((v,i)=>`${(i*300/23).toFixed(1)},${(44-(v-mn)/Math.max(.01,mx-mn)*36).toFixed(1)}`).join(' '),up=hs[23]>=hs[22];
     const bl=k=>OL.fx[k]>now?`<b style="color:#5aff7a">켜짐 · ${Math.ceil((OL.fx[k]-now)/60000)}분</b>`:'<span style="opacity:.6">꺼짐</span>';
-    B.innerHTML=`<div class="olcard gold"><h3>🏭 정유소 Lv.${OL.lv.ref}</h3>🛢 원유 10배럴 → ${Math.round(T)}초 → ${OL_PR.map(x=>`${x.ic}${x.n} ${x.y}`).join(' · ')}
+    B.innerHTML=`<div class="olcard gold"><h3>🏭 정유소 Lv.${OL.lv.ref}</h3>🛢 원유 10배럴 → ${Math.round(T)}초 → ${OL_PR.map(x=>`${x.ic}${x.n} ${x.y}`).join(' · ')}${deepPlus(6)?' · +'+deepPlus(6)+'%':''}
         <div class="olrow" style="margin-top:8px"><button class="olbtn g" type="button" data-oa="ref" data-ov="1" ${OL.oil>=10?'':'disabled'}>10배럴 정제</button><button class="olbtn" type="button" data-oa="ref" data-ov="all" ${OL.oil>=10?'':'disabled'}>전부 정제 (${Math.floor(OL.oil/10)}번)</button></div>
         <div style="margin-top:6px;font-size:12px">보유 원유 ${Math.floor(OL.oil).toLocaleString()} · ${OL.rf.q?`정제 중 <b>${OL.rf.q}번</b> 남음 · 다음 <span data-olrf>${Math.ceil(T-OL.rf.t)}</span>초`:'쉬는 중'}</div>${OL.rf.q?`<div class="oltank"><i data-olrfb style="width:${(OL.rf.t/T*100).toFixed(1)}%"></i></div>`:''}</div>
       <div class="olprs">${OL_PR.map(x=>`<div><span>${x.ic}</span><b>${OL.pr[x.k].toLocaleString()}</b><small>${x.n}</small></div>`).join('')}</div>
