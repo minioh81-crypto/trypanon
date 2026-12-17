@@ -17985,10 +17985,10 @@ function deepMount(B){
  <div id="oddesc"></div><div id="odcost"></div><div class="odtrack"><div id="odbar"></div></div>
  <div class="odrow"><button id="odmenu">☰ 시설</button><button id="odstart"></button></div></div></div>`;
  const root=$('#olDeep'),el=k=>root.querySelector('#od'+k);
- let selected=OL.build?.i??(deepPicked<0?Math.min(OL.base,9):deepPicked),map=null,key='',prev='',stamp='',notice='';
+ let selected=OL.build?.i??(deepPicked<0?Math.min(OL.base,9):deepPicked),map=null,key='',prev='',stamp=null;
  const sec=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
  function show(i,focus=true){
-  selected=deepPicked=i;el('list').hidden=true;notice='';key='';map?.select(i,focus);update();
+  selected=deepPicked=i;el('list').hidden=true;key='';map?.select(i,focus);update();
  }
  function fallback(){
   map?.dispose();map=null;el('cv').hidden=el('view').hidden=el('turn').hidden=el('pin').hidden=true;el('flat').hidden=false;
@@ -17998,7 +17998,7 @@ function deepMount(B){
   const q=OL.build,i=selected,n=deepLv(i),cap=DEEP_CAP[i],c=deepCost(i),active=q?.i===i,progress=q?deepProgress(q):0;
   const state=Array.from({length:10},(_,j)=>deepLv(j)).join(',')+'|'+(q?.start||0);
   if(state!==prev){
-   if(prev&&stamp&&!q){notice=selected!==stamp.i?'':'✓ '+DEEP_NAMES[stamp.i]+' Lv.'+stamp.n;map?.reload();if(!map)fallback();}
+   if(prev&&stamp&&!q){map?.reload();if(!map)fallback();}
    prev=state;stamp=q||null;
    el('list').innerHTML=DEEP_NAMES.map((nm,j)=>`<button data-site="${j}">${OL_BASE[j][0]} ${nm}<br><b>${deepLv(j)?'Lv.'+deepLv(j):j===OL.base?'건설':'잠김'}</b></button>`).join('');
   }
@@ -18011,7 +18011,6 @@ function deepMount(B){
   el('pin').textContent=DEEP_NAMES[i]+(active?' · '+Math.floor(100*progress)+'%':' Lv.'+n);
   const step=active?['작업 구역 설치','골조 조립','수중 용접','외벽 설치','조명 점검'][Math.min(4,Math.floor(5*progress))]:'';
   el('desc').textContent=active?step+' · '+Math.floor(100*progress)+'% · '+sec(time):locked?DEEP_NAMES[OL.base]+' 건설 필요':!n?'완공 시 본공·원정 굴착력 +'+ +(2*olBaseMd()).toFixed(1)+'%':deepEffect(i,n)+(max?'':' → '+(i===0&&n<18?'Lv.'+(n+3)+' · ':'')+deepEffect(i,n+1).split(' ').pop());
-  if(notice&&!q&&stamp===null)el('pin').textContent=notice;
   const need=(ic,have,need,title)=>`<span title="${title}" class="${have<need?'odlow':''}">${ic} ${need.toLocaleString()}<small>${have>=100000?Math.floor(have/1000)+'k':Math.floor(have).toLocaleString()}</small></span>`;
   el('cost').innerHTML=q||max||locked?'':'<span class="odkey">필요<small>보유</small></span>'+need('🛢',OL.oil,c.oil,'원유')+OL_PR.map((p,j)=>need(p.ic,OL.pr[p.k],c.pr[j],p.n)).join('')+(c.med?need('🎖',OL.med,c.med,'수출 훈장'):'');
   el('bar').style.width=100*(q?progress:n/cap)+'%';
@@ -18023,7 +18022,7 @@ function deepMount(B){
  el('list').onclick=e=>{const b=e.target.closest('[data-site]');if(b)show(+b.dataset.site);};
  el('start').onclick=()=>{
   if(OL.build)return show(OL.build.i);
-  if(deepBegin(selected)){notice='';map?.reload();show(selected);try{sfx('select');}catch(_){}}
+  if(deepBegin(selected)){map?.reload();show(selected);try{sfx('select');}catch(_){}}
   else update();
  };
  const cv=el('cv');
@@ -18177,7 +18176,7 @@ function render(t){
  target.y-=half*105/H/Math.cos(ang);
  cam.position.copy(target).add(V(Math.sin(yaw)*Math.cos(ang),Math.sin(ang),Math.cos(yaw)*Math.cos(ang)).multiplyScalar(18));cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld();shaft.scale.set(width,half*2,1);
  let v=V(x,h+.25,z).project(cam),pin=$('pin'),py=(1-v.y)*H/2-10;
- pin.style.left=Math.min(W-78,Math.max(78,(1+v.x)*W/2))+'px';pin.style.top=Math.min(H-211,Math.max(107,py))+'px';pin.hidden=py<-10||Math.abs(v.x)>1.04;
+ pin.style.left=Math.min(W-78,Math.max(78,(1+v.x)*W/2))+'px';pin.style.top=Math.min(H-211,Math.max(107,py))+'px';pin.hidden=py<-10||Math.abs(v.x)>1.04||!document.getElementById('olMsg').hidden||!$('list').hidden;
  ring.position.set(x,.353,z);ring.scale.setScalar((idx===0?1.47:1.05)+.027*Math.sin(t*4));
  if(sub){sub.position.y=1.36+.08*Math.sin(t*2);sub.position.x=-1.25+.47*Math.sin(t*.53)}
  fish.position.set(-5+Math.sin(t*.17)*2,2.2+.29*Math.sin(t),-4);
