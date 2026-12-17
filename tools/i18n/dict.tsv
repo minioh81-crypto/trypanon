@@ -3439,3 +3439,5 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 현장 계약 · 경력 · 칭호	Field contracts · career · titles	現場契約・経歴・称号
 지도에서 산이나 바다를 눌러 원정을 시작해요. 아무 곳이나 고른 뒤 아래 「시추 시작」을 눌러 보세요.	Tap a mountain or sea on the map to start an expedition. Pick any spot, then tap 「Start drilling」 below.	地図で山か海をタップして遠征を始めます。好きな場所を選んで、下の「掘削開始」を押してみよう。
 해양 유전	Offshore Oil	海洋油田
+{} 공사 중 {}% · {}	Building {} {}% · {}	{}を工事中 {}% · {}
+{} 공사 중 {}%	Building {} {}%	{}を工事中 {}%
