@@ -46,7 +46,7 @@ async def run(what):
             await pg.goto(url);await pg.wait_for_timeout(1200)
         if what in('oil','all'):
             await pg.evaluate("__A.oil()");await pg.wait_for_timeout(800)
-            for t in ['sea','drill','wells','ref','up']:
+            for t in ['sea','drill','wells','ref','up','base']:
                 await pg.evaluate(f"__A.otab('{t}')");await pg.wait_for_timeout(700);await shot(pg,'oil_'+t)
             await pg.goto(url);await pg.wait_for_timeout(1200)
         if what=='hell':

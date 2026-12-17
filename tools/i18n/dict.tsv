@@ -3444,3 +3444,40 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 바로 가기	Shortcuts	ショートカット
 오른쪽 「바로 가기」를 누르면 ♾️ 무한의 땅 · 🛢 해양 유전 · 🌍 세계 투어 버튼이 펴져요. 다시 누르면 접혀서 지도를 가리지 않아요. 지금 한 번 눌러 볼까요?	Tap 「Shortcuts」 on the right to show ♾️ Infinite Land · 🛢 Offshore Oil · 🌍 World Tour. Tap again to fold them so they don't cover the map. Try it now!	右の「ショートカット」を押すと ♾️ 無限の地 · 🛢 海洋油田 · 🌍 世界ツアー のボタンが開きます。もう一度押すと閉じて地図を隠しません。押してみよう!
 지옥의 균열이 열렸어요 · 본공의 블랙홀을 누르면 들어가요	The Hell rift is open · tap the black hole in the Main Bore to enter	地獄の裂け目が開きました · 本坑のブラックホールを押すと入れます
+중앙 통제 기지	Command hub	中央司令基地
+심해 연구소	Deep-sea lab	深海研究所
+잠수정 기지	Sub dock	潜水艇基地
+해저 발전소	Power plant	海底発電所
+해저 정유소	Subsea refinery	海底製油所
+심해 보호막	Deep-sea shield	深海シールド
+심해 기지	Deep-sea base	深海基地
+← 탐사	← Explore	← 探査
+시설 확대	Zoom in	施設拡大
+전체 보기	Overview	全体表示
+자동 회전	Auto rotate	自動回転
+☰ 시설	☰ Sites	☰ 施設
+작업 구역 설치	Site setup	現場設営
+골조 조립	Framing	骨組み
+수중 용접	Underwater welding	水中溶接
+외벽 설치	Wall assembly	外壁工事
+조명 점검	Light check	照明点検
+강화 한도 Lv.{} · 탱크 +{}%	Level cap {} · tanks +{}%	上限 Lv.{} · タンク +{}%
+원유 생산 +{}%	Oil output +{}%	原油生産 +{}%
+자동 탐사 · 시간당 원유 +{}	Auto search · +{} oil/h	自動探査 · 原油 +{}/時
+생산·정제 속도 +{}%	Pump & refining speed +{}%	生産・精製速度 +{}%
+기지 공사 시간 −{}%	Base build time −{}%	基地工期 −{}%
+정유 제품 보너스 +{}%	Refined output +{}%	精製品ボーナス +{}%
+재생 구획 유전 확률 {}%	Oil chance on renewal {}%	再生時の油田確率 {}%
+유전 탱크 용량 +{}%	Oil tank capacity +{}%	油田タンク容量 +{}%
+태풍 시간·해적 피해 −{}%	Storm duration & theft −{}%	台風時間・海賊被害 −{}%
+그냥 두면 원유 {}%를 잃어요	Lose {}% of oil if ignored	放置すると原油を{}%失います
+Lv.{}/10 · 본공·원정 굴착력 +{}%	Lv.{}/10 · Bore & expedition +{}%	Lv.{}/10 · 本坑・遠征掘削力 +{}%
+완공 시 본공·원정 굴착력 +{}%	On completion · bore & expedition +{}%	完成時に本坑・遠征掘削力 +{}%
+재료 부족 · 필요 / 보유	Shortage · need / have	材料不足 · 必要 / 所持
+저장 실패 · 공사를 시작하지 않았어요	Save failed · construction not started	保存失敗 · 工事は未開始です
+중앙 통제 기지 Lv.{} 필요	Command hub Lv.{} needed	中央司令基地 Lv.{} が必要
+{} 건설 필요	Build {} first	{} を建設してください
+필요	Need	必要
+강화 · {}	Upgrade · {}	強化 · {}
+건설 · {}	Build · {}	建設 · {}
+{} · 공사 중 {}	{} · Building {}	{} · 工事中 {}
