@@ -1,10 +1,10 @@
 /* node tools/tests/deep-base.cjs */
 const assert=require('node:assert/strict'),src=require('node:fs').readFileSync(__dirname+'/../../src/trypanon.html','utf8');
 const part=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
-const code=part('const olBaseCost=', 'function deepProducts(')+part('function deepProducts(', '/* ④ 사건');
+const code=part('const olBaseCost=', 'function olBaseSVG(');
 const run=new Function('assert',`
 let OL,isJP=false,S={mode:'normal'};
-const OL_PR=['gas','die','nap','asp'].map((k,i)=>({k,y:i===3?1:2})),olRefT=()=>60,olSave=()=>{},olWinOn=()=>false,achCnt=()=>{};
+const OL_PR=['gas','die','nap','asp'].map((k,i)=>({k,y:i===3?1:2})),olRefT=()=>60,olSave=()=>true,olWinOn=()=>false,achCnt=()=>{};
 const fresh=base=>({base,oil:1e7,med:1e6,pr:{gas:1e6,die:1e6,nap:1e6,asp:1e6}});
 ${code}
 for(let stage=0;stage<=10;stage++){
