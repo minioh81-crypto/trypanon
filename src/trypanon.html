@@ -1318,7 +1318,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
 .hlpn{display:grid;gap:7px;padding:9px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}.hlti{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.hlti div{padding:6px 8px;border-radius:10px;background:#241010;font-size:11px;color:#d8b0a0}.hlti b{display:block;font-size:15px;color:#fff;font-family:var(--f-num)}/* v557 지옥 아래 칸을 줄임: 4칸 한 줄 + 효율·폭주를 한 판에 */.hlti.hl4{grid-template-columns:repeat(4,1fr);gap:5px}.hlti.hl4 div{padding:5px 6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hlti.hl4 b{font-size:13.5px}.hlmix .hlrow{font-size:11.5px}.hlmix .hlbar{height:5px;margin:2px 0 4px}.hlmix #hlEfs{font-size:10px;opacity:.75}#hlHfC.new{animation:hlHfN .5s 4 alternate;border:1px solid #8fe0ff}@keyframes hlHfN{to{background:#1e4a5a}}
 .hlcd{padding:8px 11px;border-radius:12px;background:#1e0c0a;border:1px solid #5a2418;font-size:12px;line-height:1.5;color:#e8cfc4}.hlcd small{color:#b89a8a;font-size:11px}.hlrow{display:flex;justify-content:space-between;gap:6px}.hlbar{height:6px;border-radius:3px;background:#3a1410;margin:4px 0}.hlbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c8321e,#ffb05a)}
 .hlnote{background:#1a0a08;border-color:#3a1810;font-size:11.5px;color:#d8b8a8}.hlcx{width:100%;padding:11px;font-weight:800;color:#ffb090;border-color:#c8502a}
-.hlintro{position:absolute;inset:0;z-index:5;background:linear-gradient(#0000 40%,#000c 75%),#000 url(assets/hell/entry.webp) 52% 30%/cover no-repeat;display:flex;align-items:flex-end;padding:18px}.hlintro>div{width:100%;display:grid;gap:12px;padding:14px;border-radius:14px;background:rgba(8,4,12,.9);border:1.5px solid #8a4ad8}.hlintro small{color:#d8b8ff}.hlintro p{margin:0;font-size:15px;line-height:1.65}
+.hlintro{position:absolute;inset:0;z-index:5;background:linear-gradient(#0000 40%,#000c 75%),#000 url(assets/hell/entry.webp) 52% 30%/cover no-repeat;display:flex;align-items:flex-end;padding:18px}.hlintro-sw{position:absolute!important;left:0;top:-12%;width:100%!important;height:100%!important;z-index:0;border-radius:0}.hlintro::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 45%,#000c 78%);pointer-events:none}.hlintro>div{position:relative;z-index:2;width:100%;display:grid;gap:12px;padding:14px;border-radius:14px;background:rgba(8,4,12,.9);border:1.5px solid #8a4ad8}.hlintro small{color:#d8b8ff}.hlintro p{margin:0;font-size:15px;line-height:1.65}
 .hlgo{height:50px;border-radius:13px;background:linear-gradient(#ff7a3a,#c8321e);color:#fff;font-family:var(--f-kr);font-size:18px;width:100%}.hlgo.gold{background:linear-gradient(#ffd257,#e0a020);color:#2a1a00}
 .hlpop{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(10,2,2,.55);animation:hlpopin .3s ease-out}.hlpop>div{display:grid;justify-items:center;gap:5px;padding:16px 20px;border-radius:16px;background:#1e0c0a;border:2px solid #ffd25a;box-shadow:0 0 30px rgba(255,180,80,.4);text-align:center;max-width:290px}.hlpop small{color:#ff9a6a}.hlpop b{font-size:19px}.hlpop span{font-size:12.5px;color:#e8cfc4}.hlpop .hlgo{height:42px;font-size:16px;margin-top:4px}@keyframes hlpopin{from{transform:scale(.7);opacity:0}}
 .hlend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:radial-gradient(circle at 50% 28%,#3a1408,#120606 70%)}.hlend>b{font-family:var(--f-kr);font-weight:400;font-size:26px;color:#ff9a6a}.hlres{width:100%;box-sizing:border-box;display:grid;gap:6px;font-size:13.5px}.hlres p{margin:0;display:flex;justify-content:space-between;gap:8px}.hlres p b{text-align:right}.hlend .hlnote,.hlend .hlgo{width:100%;box-sizing:border-box}
@@ -1404,7 +1404,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v602 · 2026-12-18</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v603 · 2026-12-18</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -5243,7 +5243,7 @@ function drillInit(){const c=SND.ctx;if(!c||DRL.g)return;const src=c.createBuffe
   const g=c.createGain();g.gain.value=0;[gGrit,gRum,gMot,gWh].forEach(n=>n.connect(g));g.connect(SND.sfxG);[src,mot,wh,lfo].forEach(n=>n.start());Object.assign(DRL,{g,mot,wh,gWh,lfo,bp});}
 function drillTick(){const c=SND.ctx;if(!c||c.state!=='running')return;drillInit();const p=sndPref(),t=c.currentTime;
   const act=p.sfx&&!titleOn&&!document.hidden&&((view==='bore'&&!exp&&!gateAt()&&!S.done)||(!!exp&&S.ex.active===exp.r.id)),bo=boostM()>1;
-  {const hw=document.getElementById('hell'),sp=(hw&&!hw.hidden)||window.__infOn||window.__oilOn||window.__tuOn,quiet=!sp&&(view==='bore'||!!exp);SND.bgmG.gain.setTargetAtTime(p.bgm&&!quiet&&!(typeof ENDMUS!=='undefined'&&ENDMUS.on)?.75:0,t,.35);}/* v583 지옥·유전·무한 창에선 본공 화면이 뒤에 있어도 음악을 끄지 않음(지옥 폭주 때 음악이 멈추던 것) */
+  {const hw=document.getElementById('hell'),sp=(hw&&!hw.hidden)||window.__infOn||window.__oilOn||window.__tuOn,quiet=!sp&&(view==='bore'||!!exp);SND.bgmG.gain.setTargetAtTime(p.bgm&&!quiet&&!(typeof ENDMUS!=='undefined'&&ENDMUS.on)?(typeof HLIV!=='undefined'&&HLIV?.18:.75):0,t,.35);}/* v583 지옥·유전·무한 창에선 본공 화면이 뒤에 있어도 음악을 끄지 않음(지옥 폭주 때 음악이 멈추던 것) */
   DRL.g.gain.setTargetAtTime(act?.32:0,t,.15);DRL.mot.frequency.setTargetAtTime(bo?78:48,t,.3);DRL.lfo.frequency.setTargetAtTime(bo?12:7,t,.3);DRL.gWh.gain.setTargetAtTime(act&&bo?.05:0,t,.2);DRL.wh.frequency.setTargetAtTime(900+Math.sin(t*3)*120,t,.1);
   // random stone knocks so it sounds like rock against steel, not just noise
   if(act&&Math.random()<(bo?.9:.65))noise({f:300+Math.random()*700,q:1.4,d:.03+Math.random()*.04,v:.1+Math.random()*.07,t:t+Math.random()*.1});
@@ -19412,7 +19412,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=602;
+const GVER=603;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -19993,11 +19993,11 @@ function hlOrb(){const st=$('#bStage');if(!st)return;const H=hlLoad();let o=$('#
 /* v517 지옥 시추 진입 화면: 블랙홀 그림(assets/hell/entry.webp)을 WebGL로 소용돌이(안쪽일수록 빠름)·빨려드는 불티·맥동 빛·흔들림.
    [지옥 시추 진입] → 세게 돌며 블랙홀 속으로 확대 → 번쩍 → hlEnter. 창을 닫으면 WebGL·애니메이션 모두 정리 */
 const HLG_IMG='assets/hell/entry.webp',HLG_C=[540/1024,556/1536],HLG_IA=1024/1536;
-const HLG_FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform float t,boost,zoom;uniform vec2 C,K,O;
+const HLG_FS=`precision highp float;varying vec2 v;uniform sampler2D T;uniform float t,boost,zoom,amp;uniform vec2 C,K,O;
 vec2 sw(vec2 p,float a,float pl){float s=sin(a),c=cos(a);p=mat2(c,-s,s,c)*p;return p*(1.+pl);}
 void main(){vec2 uv=.5+(v-.5)*K+O;uv=C+(uv-C)/zoom;vec2 p=(uv-C)*vec2(1.,1.5);p.y/=.62;float r=length(p);
  float disk=smoothstep(.58,.30,r)*smoothstep(.17,.25,r),spd=(.35+.55/(r*6.+.4))*(1.+boost*3.),P=3.2,ph=fract(t/P),ph2=fract(t/P+.5);
- vec2 q1=sw(p,-spd*ph*P*disk,.10*ph*disk),q2=sw(p,-spd*ph2*P*disk,.10*ph2*disk);
+ vec2 q1=sw(p,-spd*ph*P*disk*amp,.10*ph*disk*amp),q2=sw(p,-spd*ph2*P*disk*amp,.10*ph2*disk*amp);
  vec2 u1=C+vec2(q1.x,q1.y*.62)/vec2(1.,1.5),u2=C+vec2(q2.x,q2.y*.62)/vec2(1.,1.5);
  vec3 col=mix(texture2D(T,u1).rgb,texture2D(T,u2).rgb,abs(ph-.5)*2.);float lum=dot(col,vec3(.6,.35,.05)),pu=.5+.5*sin(t*3.4-r*14.);
  col+=col*vec3(1.,.55,.15)*smoothstep(.35,.9,lum)*(.25+.45*pu)*(1.+boost*2.);
@@ -20020,14 +20020,14 @@ function hlSwirl(w,h,o={}){hlSwGc();const el=document.createElement('span');el.c
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
     for(const [k,vv] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,vv);
     gl.uniform2f(gl.getUniformLocation(pr,'C'),HLG_C[0],HLG_C[1]);gl.uniform2f(gl.getUniformLocation(pr,'O'),HLG_C[0]-.5,HLG_C[1]-.5);
-    for(const k of ['t','boost','zoom','K'])u[k]=gl.getUniformLocation(pr,k);gl.viewport(0,0,cv.width,cv.height);ok=true;el.classList.add('gl');
+    for(const k of ['t','boost','zoom','K','amp'])u[k]=gl.getUniformLocation(pr,k);gl.viewport(0,0,cv.width,cv.height);ok=true;el.classList.add('gl');
    }catch(_){try{gl&&gl.getExtension('WEBGL_lose_context')?.loseContext();}catch(__){}gl=null;}};/* v598 실패해도 WebGL 정리 */
   const fc=fx.getContext('2d'),P=[],sp=()=>({a:Math.random()*6.283,r:.9+Math.random()*.2,s:.5+Math.random()*.8,z:Math.random()});
   for(let i=0;i<(o.n??36);i++){const q=sp();q.r=.3+Math.random()*.8;P.push(q);}
   const frame=now=>{if(!el.isConnected){if(now-t0>3000){try{gl&&gl.getExtension('WEBGL_lose_context')?.loseContext();}catch(_){}return;}raf=requestAnimationFrame(frame);return;}
     if(document.hidden||!el.offsetParent){setTimeout(()=>{raf=requestAnimationFrame(frame);},400);return;} /* v524 안 보이면 0.4초마다만 확인 */
     raf=requestAnimationFrame(frame);if(now-last<33)return;const dt=Math.min(.1,(now-last)/1000);last=now;const t=(now-t0)/1000,b=o.boost||0,z=o.zoom||2.2;
-    if(ok){const A=w/h,IA=HLG_IA;gl.uniform2f(u.K,A<IA?A/IA:1,A<IA?1:IA/A);gl.uniform1f(u.t,t*(o.speed||1));gl.uniform1f(u.boost,b);gl.uniform1f(u.zoom,z);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+    if(ok){const A=w/h,IA=HLG_IA;gl.uniform2f(u.K,A<IA?A/IA:1,A<IA?1:IA/A);gl.uniform1f(u.t,t*(o.speed||1));gl.uniform1f(u.boost,b);gl.uniform1f(u.zoom,z);gl.uniform1f(u.amp,o.amp??1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
     const W=fx.width,H=fx.height,cx=W/2,cy=H/2,RR=W/2;fc.clearRect(0,0,W,H);fc.globalCompositeOperation='lighter';fc.lineCap='round';
     for(const q of P){const v=(1+b*3)*q.s*(o.speed||1);q.a+=dt*v*(.7+.25/(q.r+.05));q.r-=dt*v*.12*(.4+q.r);if(q.r<.3){Object.assign(q,sp());continue;}
       const x=cx+Math.cos(q.a)*q.r*RR,y=cy+Math.sin(q.a)*q.r*RR*.62,al=Math.min(1,(q.r-.3)*4)*Math.min(1,(1.1-q.r)*4),sz=(1+q.z)*DPR,tx=-Math.sin(q.a)*sz*3,ty=Math.cos(q.a)*sz*3*.62;
@@ -20055,7 +20055,7 @@ function hlGate(auto,from){if($('#hlGate'))return; /* v518 auto=블랙홀 한 �
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
     for(const [k,vv] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,vv);
-    gl.uniform2f(gl.getUniformLocation(pr,'C'),HLG_C[0],HLG_C[1]);gl.uniform2f(gl.getUniformLocation(pr,'O'),0,0);for(const k of ['t','boost','zoom','K'])u[k]=gl.getUniformLocation(pr,k);gl.viewport(0,0,cv.width,cv.height);ok=true;
+    gl.uniform2f(gl.getUniformLocation(pr,'C'),HLG_C[0],HLG_C[1]);gl.uniform2f(gl.getUniformLocation(pr,'O'),0,0);for(const k of ['t','boost','zoom','K','amp'])u[k]=gl.getUniformLocation(pr,k);gl.viewport(0,0,cv.width,cv.height);ok=true;
    }catch(e){cv.style.background=`url(${HLG_IMG}) center/cover`;}if(auto)go();};
   if(auto){g.classList.add('auto');setTimeout(()=>{if(!img.complete)go();},1800);}
   const fc=fx.getContext('2d'),P=[],sp=()=>({a:Math.random()*6.283,r:.42+Math.random()*.25,s:.4+Math.random()*.8,z:Math.random(),b:Math.random()<.12});
@@ -20064,7 +20064,7 @@ function hlGate(auto,from){if($('#hlGate'))return; /* v518 auto=블랙홀 한 �
   const frame=now=>{if(!alive)return;const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
     if(ent&&now>=ent){const e=(now-ent)/1000;boost=Math.min(1,e/1.2);zoom=1+Math.pow(Math.max(0,e-.3),2.2)*2.6;fl.style.opacity=Math.max(0,Math.min(1,(e-1.35)*3))*(1-Math.max(0,e-1.7)*3);
       if(e>1.75&&!g.dataset.in){g.dataset.in=1;bk.style.opacity=1;hlEnter();setTimeout(close,450);}}
-    if(ok){const k=cover();gl.uniform2f(u.K,k[0],k[1]);gl.uniform1f(u.t,t);gl.uniform1f(u.boost,boost);gl.uniform1f(u.zoom,zoom);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+    if(ok){const k=cover();gl.uniform2f(u.K,k[0],k[1]);gl.uniform1f(u.t,t);gl.uniform1f(u.boost,boost);gl.uniform1f(u.zoom,zoom);gl.uniform1f(u.amp,1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
     const kk=(rm?0:1.2+boost*9)*(.6+.4*Math.sin(t*7));shk.style.transform=`translate(${(Math.sin(t*37)*kk).toFixed(1)}px,${(Math.cos(t*29)*kk*.8).toFixed(1)}px)`;
     const w=fx.width,h=fx.height,cw=cover(),R=w/cw[0],cx=w/2+(HLG_C[0]-.5)*R,cy=h/2+(HLG_C[1]-.5)*R*1.5;fc.clearRect(0,0,w,h);fc.globalCompositeOperation='lighter';fc.lineCap='round';
     for(const q of P){const v=(1+boost*4)*q.s;q.a+=dt*v*(.6+.18/(q.r+.05));q.r-=dt*v*.05*(1+q.r);if(q.r<.19){Object.assign(q,sp());continue;}
@@ -20084,10 +20084,16 @@ let hlRaf=0,hlT0=0;
 function hlWin(){let w=$('#hell');if(!w){w=document.createElement('section');w.id='hell';document.body.appendChild(w);
   w.addEventListener('click',e=>{const b=e.target.closest('[data-hl]');if(!b)return;e.stopPropagation();const a=b.dataset.hl;
     if(a==='exit'){if(b.dataset.armed){const H=hlLoad();H.inn=0;H.open=0;H.charge=0;H.end=0;H.lt=0;H.rushEnd=0;hlSave();hlExit(false);}else{b.dataset.armed=1;b.textContent='한 번 더: 균열 닫고 나가기';}}
-    else if(a==='tap')hlTap();else if(a==='codex')hlCodex();else if(a==='intro'){hlLoad().intro=1;hlSave();$('#hlIntro')?.remove();}
+    else if(a==='tap')hlTap();else if(a==='codex')hlCodex();else if(a==='intro'){hlLoad().intro=1;hlSave();try{hlIntroVoiceStop();}catch(_){}$('#hlIntro')?.remove();}
     else if(a==='stage'){const H=hlLoad();{H.stage=Math.min(5,(H.stage||0)+1);H.got=[];H.depth=0;H.done=0;H.boss=null;H.found=[];H.inn=0;H.open=0;H.charge=0;hlSave();toast(`지옥 ${H.stage+1}단계가 열렸어요 · 균열이 다시 차오릅니다`);}w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();try{sndApply();}catch(_){}}
     else if(a==='close'||a==='ward'){w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();try{sndApply();}catch(_){}if(a==='ward')setTimeout(()=>{try{openWard('hero');}catch(_){}},60);}else if(a==='pop')b.closest('.hlpop')?.remove();});}
   w.hidden=false;return w;}
+/* v603 균열 속 목소리 음성(assets/sfx/hell_intro.mp3): 입구 화면이 뜨면 0.6초 뒤 재생, 그동안 배경음악을 줄임. 「지옥으로 내려가기」를 누르면 멈춤 */
+let HLIV=null;
+function hlIntroVoiceStop(){const v=HLIV;HLIV=null;if(!v)return;try{v.s.stop();}catch(_){}try{const t=SND.ctx.currentTime;SND.bgmG.gain.cancelScheduledValues(t);SND.bgmG.gain.setTargetAtTime(sndPref().bgm?.75:0,t,.4);}catch(_){}}
+function hlIntroVoice(){try{const p=sndPref();if(p.voice===false||!SND.ctx)return;hlIntroVoiceStop();
+  fetch('assets/sfx/hell_intro.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(ab=>new Promise((ok,no)=>SND.ctx.decodeAudioData(ab,ok,no))).then(b=>{if(!$('#hlIntro')||HLIV)return;const c=SND.ctx,s=c.createBufferSource(),g=c.createGain(),t=c.currentTime+.6;
+    s.buffer=b;g.gain.value=1.1;s.connect(g);g.connect(c.destination);s.start(t);HLIV={s};try{SND.bgmG.gain.setTargetAtTime(.18,c.currentTime,.3);}catch(_){}s.onended=()=>{if(HLIV&&HLIV.s===s)hlIntroVoiceStop();};}).catch(()=>{});}catch(_){}}
 function hlOpenWin(){const w=hlWin(),H=hlLoad();try{sndApply();}catch(_){}
   w.innerHTML=`<div class="hlhd"><button type="button" class="hlbtn" data-hl="exit">← 나가기</button><b>지옥 시추</b><span class="hltm" id="hlTm">10:00</span></div>
    <div class="hlst"><canvas id="hlCv"></canvas><div id="hlBossArt" aria-hidden="true"></div><canvas id="hlDrillArt" aria-hidden="true"></canvas><button id="hlFieldTap" type="button" data-hl="tap" aria-label="드릴 터치"></button><div class="hldep"><b id="hlDep"></b><small id="hlLay"></small></div><div class="hlnx" id="hlNx"></div><div class="hlboss-hud" id="hlBossHud" hidden><div><b id="hlBossName"></b><small id="hlBossHP"></small></div><div class="hlbar"><i id="hlBossBar"></i></div><small id="hlBossCue"></small></div></div>
@@ -20095,6 +20101,7 @@ function hlOpenWin(){const w=hlWin(),H=hlLoad();try{sndApply();}catch(_){}
     <div class="hltap-panel hlmix"><div><div class="hlrow"><span>굴착 효율 <b id="hlEf"></b></span><small id="hlEfs"></small></div><div class="hlbar"><i id="hlEb"></i></div><div class="hlrow"><span>터치 폭주</span><small id="hlRushTxt"></small></div><div class="hlbar"><i id="hlRushBar"></i></div><small id="hlEfn" hidden></small></div><button class="hlgo" id="hlTapBtn" type="button" data-hl="tap">드릴 터치</button></div>
     <button type="button" class="hlcxcard" id="hlCxCard" data-hl="codex"></button></div>
    ${H.intro?'':`<div class="hlintro" id="hlIntro"><div><small>균열 속 목소리</small><p>「지구의 심장을 두드리는 자여… 너의 드릴이 우리의 문을 깨웠다. 아래로 와라. 일흔둘의 이름을 모두 되찾는다면 이 문은 다시 닫힐 것이다.」</p><button type="button" class="hlgo" data-hl="intro">지옥으로 내려가기</button></div></div>`}`;
+  {const it=$('#hlIntro');if(it){/* v603 입구 블랙홀이 소용돌이치며 움직임(정지 그림 → WebGL 소용돌이) */const W=it.clientWidth||innerWidth,Hh=it.clientHeight||innerHeight,sw=hlSwirl(W,Hh,{cls:'hlintro-sw',zoom:1.1,speed:.6,amp:.35,boost:.1,n:40});it.prepend(sw);try{hlIntroVoice();}catch(_){}}}
   hlT0=performance.now();let last=-Infinity;cancelAnimationFrame(hlRaf);const loop=now=>{hlDraw();if(now-last>=125){hlUi();last=now;}hlRaf=requestAnimationFrame(loop);};loop(hlT0);}
 /* v448 영웅 지원 공격: 착용한 특수 영웅이 20초마다 필살기 · 별이 많을수록 셈(★1 ×1 · ★2 ×1.5 · ★3 ×2) */
 const HL_SKILL={yi:'거북선 포격',kim:'화랑 돌격',jys:'신기전 일제 발사',kuki:'철갑선 포문',oda:'철포 삼단 사격',ino:'대지 측량 타격',qin:'병마용 돌격',zhuge:'연노 연사',zheng:'보선 함포',zhh:'지동의 진동'};
