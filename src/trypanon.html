@@ -1404,7 +1404,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v608 · 2026-12-18</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v609 · 2026-12-18</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -14208,15 +14208,15 @@ function oval(x,z,w,d,y,color){
  disk.scale.set(w,1,d);if(color==='#28a6ae')waterSurface(disk);
 }
 function street(points,w=.46,y=.025){
- const curve=new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,y,z)));
+ const curve=new T.CatmullRomCurve3(points.map(([x,z,yy])=>new T.Vector3(x,yy??y,z)));/* v609 세 번째 값 = 높이(다리 오르막) */
  const length=curve.getLength(),n=Math.ceil(length/.32);
  const vertices=[],indices=[];
  for(let i=0;i<=n;i++){
   const t=i/n,p=curve.getPointAt(t),v=curve.getTangentAt(t);
-  for(let side of [-1,1])vertices.push(p.x+side*v.z*w/2,y,p.z-side*v.x*w/2);
+  for(let side of [-1,1])vertices.push(p.x+side*v.z*w/2,p.y,p.z-side*v.x*w/2);
   const j=i*2;
   if(i)indices.push(j-2,j,j-1,j-1,j,j+1);
-  if(i%2===0)box(ground,.024,.008,.17,'#fcdda3',p.x,y+.008,p.z).rotation.y=Math.atan2(v.x,v.z);
+  if(i%2===0){const m=box(ground,.024,.008,.17,'#fcdda3',p.x,p.y+.008,p.z);m.rotation.y=Math.atan2(v.x,v.z);m.rotation.x=-Math.asin(Math.max(-1,Math.min(1,v.y)));}
  }
  const geo=new T.BufferGeometry();
  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();
@@ -14226,7 +14226,8 @@ function street(points,w=.46,y=.025){
   const car=group(scene);
   box(car,.105,.076,.22,choose(['#ff7338','#f4f8fa','#164fa2','#ffd55b']),0,.056,0);
   box(car,.091,.042,.117,'#abc6cd',0,.114,0);
-  cars.push({car,curve,t:random(),speed:(.45+random()*.3)/length});
+  /* v609 차끼리 서로 뚫고 지나가지 않게: 한 길의 차는 같은 속도·고르게 띄우고, 짝수 번째는 반대 차선으로 */
+  const nC=Math.ceil(length/5);cars.push({car,curve,t:(i+.5)/nC+random()*.05,speed:(i%2?-1:1)*.55/length});
  }
 }
 function blocks(x,z,cols,rows,height){
@@ -14364,14 +14365,18 @@ function seoul(){
  }
  for(let i=-34;i<=34;i++){
   const x=i*.32;
-  tree(x,bank(x)+1.78,0,.145);tree(x,bank(x)-1.83,0,.16);
+  /* v609 강변 나무: 다리 위에는 안 심고, 차도와 겹치지 않게 강 쪽으로 조금 당기고 작게 */
+  if(Math.abs(x+3.5)<.5||Math.abs(x-3.85)<.5)continue;
+  tree(x,bank(x)+1.69,0,.13);tree(x,bank(x)-1.71,0,.14);
  }
  street(path(2.25));street(path(-2.24));
  for(const x of [-3.5,3.85]){
-  const z=bank(x);
-  street([[x,z-2.24],[x,z+2.25]],.51,.12);
-  for(const dx of [-.24,.24])box(ground,.035,.067,4.48,'#faf3db',x+dx,.151,z);
-  for(const dz of [-1,1])cyl(ground,.088,.12,.14,'#b9bec0',x,.06,z+dz);
+  /* v609 다리를 물 위로 높여서(.12 → .34) 배가 다리 밑으로 지나가게 + 양 끝은 강변 도로 높이까지 경사로 · 난간은 물 위 구간만 · 교각 높게 */
+  const z=bank(x),H=.34;
+  street([[x,z-2.05,.027],[x,z-1.8,.12],[x,z-1.48,H],[x,z+1.48,H],[x,z+1.8,.12],[x,z+2.06,.027]],.46,.12);/* 양 끝은 강변 도로 안쪽 가장자리에서 멈춤(도로 밖으로 삐져나오지 않게) */
+  for(const dx of [-.23,.23])box(ground,.03,.06,3.0,'#faf3db',x+dx,H+.03,z);
+  box(ground,.5,.05,3.02,'#9aa3a8',x,H-.03,z);
+  for(const dz of [-.95,0,.95])cyl(ground,.07,.09,H,'#b9bec0',x,H/2,z+dz,8);
  }
  boat(path(0));boat(path(.65));
  const hill=(x,z)=>{
@@ -14630,7 +14635,7 @@ function beijing(){
   const u=((t*.001*item.speed+item.t)%1+1)%1;
   item.car.position.copy(item.curve.getPointAt(u));
   const v=item.curve.getTangentAt(u);item.car.rotation.y=Math.atan2(v.x,v.z)+(item.speed<0?Math.PI:0);
-  item.car.translateX(item.lane||.097);if(item.lane)item.car.rotation.x=-Math.asin(v.y)*Math.sign(item.speed);
+  item.car.translateX(item.lane||.097);item.car.rotation.x=-Math.asin(v.y)*Math.sign(item.speed);
  }
 
  }
@@ -19420,7 +19425,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=608;
+const GVER=609;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
