@@ -1404,7 +1404,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v607 · 2026-12-18</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v608 · 2026-12-18</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -1697,7 +1697,10 @@ const KEY=STAGES[STAGE].key;
 const DEFCHAR_={sex:'m',skin:0,hair:'short',hcol:0,eyes:'round',body:'normal',hat:'none',outfit:'track',item:'none',ship:'none'};
 const fresh=()=>({money:0,depth:0,dl:1,res:{},parts:{},unl:[],boost:{m:1,until:0},last:Date.now(),done:false,story:false,inv:{},invN:[],st:{exp:0,sea:0},char:Object.assign({},DEFCHAR_),own:[],ex:{active:null,dig:{}},relic:{},fos:{},lm:{}});
 let S=fresh();
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object'&&(typeof d.seg==='number'||typeof d.depth==='number'))S=Object.assign(S,d);}catch(e){}
+/* v608 저장 안정화: 본 저장이 깨졌으면(폰이 저장 중 꺼짐 등) 1분마다 만든 예비본(-bak)으로 되살림 · 숫자 칸에 숫자가 아닌 값·NaN이 들어 있으면 처음 값으로 */
+{const ok=d=>d&&typeof d==='object'&&(typeof d.seg==='number'||typeof d.depth==='number'),rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
+ let d=rd(KEY);if(!ok(d)&&localStorage.getItem(KEY)){const b=rd(KEY+'-bak');if(ok(b)){d=b;setTimeout(()=>{try{toast('저장이 깨져 있어 1분 전 예비본으로 되살렸어요',5000);}catch(_){}},1500);}}
+ if(ok(d)){const F=fresh();for(const k in F)if(typeof F[k]==='number'&&k in d&&!(typeof d[k]==='number'&&isFinite(d[k])))d[k]=F[k];S=Object.assign(S,d);}}
 // v321: 삭제된 중국 스킨(제갈량·장형)과 무료 기본이 된 정화를 샀다면 값을 돌려줌
 try{if(isCN&&Array.isArray(S.own)){let rf=0;for(const [id,p] of [['sk_zhuge',60000],['sk_zhh',150000],['sk_zheng',300000]])if(S.own.includes('dsk:'+id)){S.own=S.own.filter(x=>x!=='dsk:'+id);rf+=p;}if(['sk_zhuge','sk_zhh'].includes(S.krSkin))S.krSkin='sk_zheng';if(rf){S.money=(S.money||0)+rf;setTimeout(()=>{try{toast('🤖 없어진 드릴 스킨 값을 돌려드렸어요 · '+won(rf));}catch(e){}},2500);}}}catch(e){}
 // v336: 봉황(한국)·메카(일본)·조조(중국) 드릴 스킨 삭제 → 산 적 있으면 값 돌려줌 · 그 칸은 무한의 땅 영웅 드릴(이순신·오다·진시황)
@@ -1789,7 +1792,7 @@ const unShift=()=>{if(window.scrollX||window.scrollY)window.scrollTo(0,0);if(doc
 document.addEventListener('focusout',()=>setTimeout(unShift,60));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(unShift,60));addEventListener('orientationchange',()=>setTimeout(unShift,300));addEventListener('scroll',()=>{if(!document.activeElement||!/INPUT|TEXTAREA/.test(document.activeElement.tagName))unShift();},{passive:true});
 // 저장: 실패하면(저장 공간 부족 등) 한 번 알려 줌 · 같은 게임이 다른 창(탭)에서 새로 열리면 이 창은 저장을 멈춤(옛 창이 새 진행을 덮어써 되돌아가는 것 방지)
 let saveFail=0;const TAB_ID=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const save=()=>{if(saveLock)return;S.last=Date.now();S.tab=TAB_ID;try{localStorage.setItem(KEY,JSON.stringify(S));saveFail=0;}catch(e){if(!saveFail++)setTimeout(()=>{try{toast('⚠ 저장이 안 돼요 · 휴대폰 저장 공간이나 브라우저 설정(개인 정보 보호 모드)을 확인해 주세요',6000);}catch(_){}},0);}};
+const save=()=>{if(saveLock)return;S.last=Date.now();S.tab=TAB_ID;try{const js=JSON.stringify(S);localStorage.setItem(KEY,js);saveFail=0;if(Date.now()-(save.bk||0)>60000){save.bk=Date.now();try{localStorage.setItem(KEY+'-bak',js);}catch(_){}}}catch(e){if(!saveFail++)setTimeout(()=>{try{toast('⚠ 저장이 안 돼요 · 휴대폰 저장 공간이나 브라우저 설정(개인 정보 보호 모드)을 확인해 주세요',6000);}catch(_){}},0);}};
 function tabStale(){if(saveLock)return;saveLock=true;const d=document.createElement('div');d.className='stale';d.innerHTML='<div><b>다른 창에서 게임이 열렸어요</b><span>같은 게임이 두 곳에서 열려 있으면 오래된 창이 진행을 덮어써 깊이가 되돌아갈 수 있어요. 이 창은 저장을 멈췄어요.</span><button type="button">이 창에서 이어 하기</button></div>';d.querySelector('button').onclick=()=>{try{sessionStorage.setItem('tp-skip-title','1');}catch(e){}location.reload();};document.body.appendChild(d);}
 try{const bc=new BroadcastChannel('tp-'+KEY);bc.onmessage=m=>{if(m.data&&m.data.hi&&m.data.hi!==TAB_ID)tabStale();};bc.postMessage({hi:TAB_ID});}catch(e){addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{const t=JSON.parse(e.newValue).tab;if(t&&t!==TAB_ID)tabStale();}catch(_){}}});}
 
@@ -19405,7 +19408,7 @@ $('#storeList').addEventListener('click',e=>{const m=e.target.closest('[data-sm]
 // ---------------- menu / reset ----------------
 function resetGame(keepEnds){/* v592 「엔딩 기록까지 모두」 초기화는 세 나라·지옥·해양 유전·무한의 땅·업적·튜토리얼 저장까지 전부 지우고 새로 시작(설정·언어·백업 기록은 남김) */
   if(!keepEnds){try{const KEEP=new Set(['tp-lang','tp-auto','tp-vis','tp-bk-last','tp-skip-title','tp-ei','tp-jptest','tp-cntest','tp-stage']),ls=localStorage;for(const k of Object.keys(ls))if(/^(trypanon-|tp-)/.test(k)&&!KEEP.has(k))ls.removeItem(k);Storage.prototype.setItem=function(){};}catch(_){}try{sessionStorage.clear();}catch(_){}location.reload();return;}
-  const K=keepEnds?{ends:(S.ends||[]).slice(),records:(S.records||[]).slice(),hardOK:S.hardOK,lastRec:S.lastRec,career:careerResetRun()}:null;try{localStorage.removeItem(KEY)}catch(_){}S=fresh();if(K)Object.assign(S,K);save();
+  const K=keepEnds?{ends:(S.ends||[]).slice(),records:(S.records||[]).slice(),hardOK:S.hardOK,lastRec:S.lastRec,career:careerResetRun()}:null;try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-bak');}catch(_){}save.bk=0;S=fresh();if(K)Object.assign(S,K);save();
   exp=null;for(const id of ['exp','ward','deal','menu','story','room'])$('#'+id).hidden=true;
   bore.scroll=0;boreAcc=0;bMoneyAcc=0;bgPop=0;popQ=[];popT=0;selPart=null;sel='yanggu';
   renderAvatar();show('map');checkInvest();
@@ -19417,7 +19420,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=607;
+const GVER=608;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -19489,7 +19492,7 @@ $('#mTitle').addEventListener('click',()=>{$('#menu').hidden=true;titleOn=true;$
 $('#mStory').addEventListener('click',()=>{$('#menu').hidden=true;openStory();});
 /* v572 저장 백업: 한국·일본·중국·무한의 땅·해양 유전·지옥·업적·설정 등 이 게임의 저장(trypanon*, tp-*)을 한 줄 코드로 → 복사하거나 파일로 저장 · 다른 기기/브라우저에서 붙여 넣거나 파일을 골라 되살림 */
 const BK_PRE='TPB1.',BK_RAW='TPB0.';
-const bkKeys=()=>{const a=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith('trypanon')||k.startsWith('tp-'))&&k!=='tp-bk-last')a.push(k);}return a;};
+const bkKeys=()=>{const a=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith('trypanon')||k.startsWith('tp-'))&&k!=='tp-bk-last'&&!k.endsWith('-bak'))a.push(k);}return a;};
 const b64e=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
 const b64d=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;};
 async function bkMake(){try{save();}catch(e){}const k={};for(const x of bkKeys())k[x]=localStorage.getItem(x);const js=JSON.stringify({v:1,t:Date.now(),gv:GVER,k}),u=new TextEncoder().encode(js);

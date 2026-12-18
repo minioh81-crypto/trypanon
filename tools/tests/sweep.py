@@ -64,4 +64,4 @@ async def main():
     seen=[];[seen.append(e) for e in errs if e not in seen]
     for e in seen[:20]:print('  ',e)
     print('sweep errors',len(seen))
-asyncio.run(main())
+if __name__=="__main__":asyncio.run(main())

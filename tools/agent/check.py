@@ -21,12 +21,13 @@ errs = [l for l in r.stdout.splitlines() if re.search(r'error|오류|Error', l)]
 say('[버그] 스모크: ' + (r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '출력 없음'))
 for l in errs[:8]: say('   ' + l[:200])
 
-# 1-2) 전체 훑기: 세 나라·하드에서 모든 탭·창·안내를 열고 눌러 보며 오류 수집
-r=run('timeout 800 python3 tools/tests/sweep.py',900)
+# 1-2) 전체 훑기 + 안정성(stab.py): 실제처럼 http로 열고 세 나라·하드에서 모든 탭·창·안내를 눌러 봄
+#      + 없는 파일(404)·WebGL 남음·저장값 NaN·깨진/오래된 저장으로 켜기·막 누르기(4번×260회)
+r=run('timeout 1500 python3 tools/tests/stab.py',1600)
 lines=[l for l in r.stdout.splitlines() if l.strip()]
-say('[버그] 전체 훑기: '+(lines[-1] if lines else '출력 없음'))
+say('[버그] 전체 훑기·안정성: '+(lines[-1] if lines else '출력 없음'))
 for l in lines[:-1]:
-    if '오류' in l or l.startswith('   '):say('   '+l.strip()[:200])
+    if re.search(r'문제|오류|막 누르기',l) or l.startswith('   '):say('   '+l.strip()[:200])
 
 # 2) 코드 위험 패턴
 bad = []

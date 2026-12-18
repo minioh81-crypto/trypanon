@@ -10,7 +10,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `src/trypanon.html` — **게임 원본(여기만 고친다)**. `<style>` + 마크업 + `<script>` 한 덩어리(약 2만 줄, doctype/head 없음).
 - `index.html` — 배포용. 원본에서 만든다(직접 고치지 않음): `python3 tools/build-index.py src/trypanon.html index.html`
 - `tools/i18n/` — 영어·일본어 번역. `dict.tsv`(한국어\t영어\t일본어, `{}` = 숫자/이름 자리) → `python3 tools/i18n/build.py`
-- `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `endings.py`, `perf.py`. 결과는 `tools/tests/out/`(git 제외)
+- `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `stab.py`(안정성: http로 열어 훑기 + 없는 파일·WebGL 남음·NaN·깨진 저장·막 누르기), `endings.py`, `perf.py`. 결과는 `tools/tests/out/`(git 제외)
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
 - `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
@@ -36,7 +36,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
    - 쓰는 AI 서비스의 상업적 이용 조건을 지킨다.
 
 9. **업데이트(출시)할 때마다 전체 점검**(2026-12-16 추가): `python3 tools/agent/check.py` 를 돌린다.
-   - 버그: 스모크(보통·하드) 페이지 오류 0, **전체 훑기(`tools/tests/sweep.py`: 한국 보통·하드·일본·중국에서 모든 탭·창·무한의 땅·해양 유전·지옥·내 땅·안내를 열고 눌러 봄) 오류 0**, 남은 `console.log`/`debugger`/큰 base64 없음.
+   - 버그: 스모크(보통·하드) 페이지 오류 0, **전체 훑기·안정성(`tools/tests/stab.py`가 sweep.py 순서를 http로 돌림 + 없는 파일 0·떨어진 WebGL 0·저장값 NaN 0·깨진/30일 묵은 저장으로 켜도 오류 0·막 누르기 4×260회 오류 0 / 한국 보통·하드·일본·중국에서 모든 탭·창·무한의 땅·해양 유전·지옥·내 땅·안내를 열고 눌러 봄) 오류 0**, 남은 `console.log`/`debugger`/큰 base64 없음.
    - 3D(WebGL)를 새로 만들면 창을 닫거나 실패할 때 꼭 정리(`loseContext`/`dispose`). 폰은 동시에 쓸 수 있는 3D 수가 적다.
    - 리소스: index.html·assets 크기, 큰 파일, 없는 assets 참조 0, 안 쓰는 assets 후보.
    - 지연: CPU 4배 느린 휴대폰 조건에서 화면별 fps·긴 작업(30fps 미만 또는 300ms 넘는 긴 작업 = 느림).
