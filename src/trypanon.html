@@ -1404,7 +1404,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v600 · 2026-12-18</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v601 · 2026-12-18</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -4723,6 +4723,8 @@ const regById=id=>REG.find(x=>x.id===id);let SHIPR=null,HRSR=null,HRSFR=[];
 // Android GPUs (Samsung etc.) smear a large semi-transparent SVG layer whose opacity is animated into brown stripes:
 // there the tide is a plain swap between high and low water every 8 seconds on the base layer (no blending, no animated layer)
 var ANDROID=/Android/i.test(navigator.userAgent);if(ANDROID)document.documentElement.classList.add('android');
+/* v601 갤럭시 지도 깨짐(서해·양구 위 네모난 노이즈): 날씨 아이콘의 작은 움직임(SMIL 148개)이 지도 일부를 계속 다시 그리게 해서, 안드로이드 GPU가 그 근처 바다 타일을 저해상도(노이즈)로 남김. 안드로이드에선 지도 안 움직임을 멈춤(날씨 그림은 그대로 보임) */
+if(ANDROID||(navigator.userAgentData&&/Android/i.test(navigator.userAgentData.platform||''))){document.documentElement.classList.add('android');setInterval(()=>{try{for(const sv of document.querySelectorAll('#map svg'))if(sv.pauseAnimations&&!sv.animationsPaused()){sv.setCurrentTime(.8);sv.pauseAnimations();}}catch(_){}},700);}
 // (Android keeps a static high-water coastline: repainting that region made some GPUs leave a dark rectangle over the West Sea)
 // the map SVG keeps its aspect ratio, so on tall phones there is open sea below it: pin the °E labels to the bottom edge that is actually visible
 function mapLonFit(){const sv=document.getElementById('mapSvg');if(!sv)return;const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;const vb=sv.viewBox.baseVal,sc=Math.min(W/vb.width,H/vb.height),visH=H/sc,bottom=vb.y+vb.height/2+visH/2;
@@ -19410,7 +19412,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=600;
+const GVER=601;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
