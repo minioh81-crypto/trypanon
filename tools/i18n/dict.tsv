@@ -3494,3 +3494,17 @@ Lv.{}/10 · 본공·원정 굴착력 +{}%	Lv.{}/10 · Bore & expedition +{}%	Lv.
 🎖 영웅 조각 +1!	🎖 Hero shard +1!	🎖 英雄のかけら +1!
 🎖 드릴 타이밍 {}층에서 영웅 조각 +1 (보유 {}개)	🎖 Hero shard +1 at floor {} in Drill Timing (own {})	🎖 ドリルタイミング {}層で英雄のかけら +1（所持 {}個）
 🎖 {}층부터 층마다 {}% 확률로 영웅 조각(한 판 1개)	🎖 From floor {}, {}% chance per floor for a hero shard (1 per run)	🎖 {}層から各層 {}% の確率で英雄のかけら（1回につき1個）
+갑옷! 빠르게 연타해서 깨요 · 자동 공격 막힘	Armor! Tap fast to break it · auto attack blocked	鎧！連打で壊そう · 自動攻撃は無効
+약점이 떠요 · 빛나는 점을 눌러요	Weak spots! Tap the glowing points	弱点出現 · 光る点を押そう
+🛡 갑옷 깨기!	🛡 Break the armor!	🛡 鎧を壊せ！
+15번 빠르게 연타	Tap 15 times fast	15回すばやく連打
+✨ 약점 찾기!	✨ Find the weak spots!	✨ 弱点を探せ！
+빛나는 점을 눌러요	Tap the glowing points	光る点を押そう
+다음 보스<br>무작위	Next boss<br>random	次のボス<br>ランダム
+퍼펙트 판정 범위	Perfect window	パーフェクト判定幅
+석화 시간 줄임	Shorter petrify	石化時間短縮
+지옥 시간	Hell time	地獄の時間
+균열 충전 시간 줄임	Faster rift charge	裂け目チャージ短縮
+영웅 조각 확률	Hero shard chance	英雄のかけら確率
+지옥 불씨	Hell embers	地獄の火種
+무한의 땅·해양 유전 생산	Infinite Land · Offshore Oil output	無限の大地・海洋油田の生産
