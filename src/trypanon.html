@@ -1404,7 +1404,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v616 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v617 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -19432,7 +19432,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=616;
+const GVER=617;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -19820,20 +19820,21 @@ const hlName=n=>HL_NAMES[n-1]||'?';
 const hlSL=n=>Math.max(0,Math.min(6,(hlLoad().sl||{})[n]||0));
 const hlOne=(n,where)=>{const L=hlSL(n);if(!L)return 0;const v=HL_TP[hlTier(n)]*(1+.25*(L-1));if(where==='hell')return v;const sc=(hlLoad().sc||{})[n]||[];return v*(sc.includes(STAGE)?1:.3);};
 let HL_SUMC={};const hlSum=(where='hell')=>{const k=where+STAGE;if(HL_SUMC[k]!=null)return HL_SUMC[k];let a=0;for(let n=1;n<=72;n++)a+=hlOne(n,where);return HL_SUMC[k]=a;};
-const hlEssFx=()=>Math.min(.15,Math.floor(hlLoad().ess/10)*.005);
+const hlEssFx=()=>Math.min(.05,Math.floor(hlLoad().ess/10)*.002); /* v617 최대 15% → 5% (10개마다 +0.2%) */
 /* 조각상 효과: 지옥은 그대로, 본공·원정은 절반 · 하드·일본·중국 ×0.6 · 영웅의 정수(10개마다 +0.5%, 최대 +15%) */
-const hlFx=where=>where==='hell'?hlSum('hell'):hlSum('bore')*.5*(S.mode==='hard'?.6:1)+hlEssFx();
+const HL_BORE_K=.15; /* v617 조각상의 본공·원정 효과: 지옥 효과의 50% → 15% (드릴 본편이 너무 쉬워지지 않게) */
+const hlFx=where=>where==='hell'?hlSum('hell'):hlSum('bore')*HL_BORE_K*(S.mode==='hard'?.6:1)+hlEssFx();
 /* v448 악마 계약: 모은 조각상 3개까지 골라 끼우면 종류별 효과 (등급 하급 2%·중급 4%·상급 6%·왕 10%) */
-const HL_CT_K=['bore','exp','inc','hell'],HL_CT_N={bore:'본공 굴착력',exp:'원정 굴착력',inc:'본공 수입',hell:'지옥 굴착력'},HL_CT_V=[.02,.04,.06,.10];
+const HL_CT_K=['bore','exp','inc','hell'],HL_CT_N={bore:'본공 굴착력',exp:'원정 굴착력',inc:'본공 수입',hell:'지옥 굴착력'},HL_CT_V=[.02,.04,.06,.10],HL_CT_VB=[.01,.02,.03,.05]; /* v617 본공·원정·수입 계약은 절반 */
 const hlCtKind=n=>HL_CT_K[n%4];
-function hlCt(kind){try{const H=hlLoad();let v=0;for(const n of H.ct)if(hlSL(n)&&hlCtKind(n)===kind)v+=HL_CT_V[hlTier(n)];return v*(kind!=='hell'&&S.mode==='hard'?.6:1);}catch(_){return 0;}}
+function hlCt(kind){try{const H=hlLoad();let v=0;for(const n of H.ct)if(hlSL(n)&&hlCtKind(n)===kind)v+=(kind==='hell'?HL_CT_V:HL_CT_VB)[hlTier(n)];return v*(kind!=='hell'&&S.mode==='hard'?.6:1);}catch(_){return 0;}}
 function hlFxK(kind){try{return hlFx('bore')+hlCt(kind==='exp'?'exp':'bore');}catch(_){return 0;}}
 /* v615 악마 계열 고유 효과: 72마리를 8계열(9마리씩)로 나눠 기본 효과(지옥·본공·원정) 위에 계열마다 다른 효과를 더함 · 강화(+1)마다 25%씩 · 등급 세트(18마리 다 모음) 보너스 */
 const HL_SP_K=['perf','stone','time','charge','frag','ember','inc','res'];
 const HL_SP_N={perf:'퍼펙트 판정 범위',stone:'석화 시간 줄임',time:'지옥 시간',charge:'균열 충전 시간 줄임',frag:'영웅 조각 확률',ember:'지옥 불씨',inc:'본공 수입',res:'무한의 땅·해양 유전 생산'};
 const HL_SP_IC={perf:'🎯',stone:'🪨',time:'⏳',charge:'🌀',frag:'🎖',ember:'🔥',inc:'💰',res:'🛢'};
-const HL_SP_V={perf:[.03,.05,.08,.15],stone:[.03,.05,.08,.12],time:[2,3,5,8],charge:[.01,.02,.03,.05],frag:[.03,.05,.08,.15],ember:[.03,.05,.08,.15],inc:[.01,.02,.03,.05],res:[.01,.02,.03,.05]};
-const HL_SP_CAP={perf:.6,stone:.6,time:60,charge:.4,frag:.8,ember:1.5,inc:.3,res:.3};
+const HL_SP_V={perf:[.03,.05,.08,.15],stone:[.03,.05,.08,.12],time:[2,3,5,8],charge:[.01,.02,.03,.05],frag:[.03,.05,.08,.15],ember:[.03,.05,.08,.15],inc:[.005,.01,.015,.025],res:[.005,.01,.015,.025]}; /* v617 본편 쪽(수입·무한의 땅·유전) 절반 */
+const HL_SP_CAP={perf:.6,stone:.6,time:60,charge:.4,frag:.8,ember:1.5,inc:.1,res:.1};
 const HL_SET=[{k:'ember',v:.3},{k:'time',v:15},{k:'frag',v:.3},{k:'charge',v:.15}]; /* 하급·중급·상급·왕 18마리를 다 모으면 */
 const hlFam=n=>HL_SP_K[(n*5)%8];
 const hlSpFmt=(k,v)=>k==='time'?`+${Math.round(v)}초`:`${k==='stone'||k==='charge'?'−':'+'}${+(v*100).toFixed(1)}%`;
@@ -20360,15 +20361,15 @@ function hlCxPop(n){const o=$('#hlCodex');if(!o)return;o.querySelector('.hlcx-po
   p.innerHTML=`<button type="button" class="hlcx-pbg" data-hlpx aria-label="닫기"></button><div class="hlcx-pc"><button type="button" class="hlcx-px" data-hlpx aria-label="닫기">✕</button>
    <div class="hlcx-pa"><i class="hlcx-ray"></i><i class="hlcx-ring"></i><div class="hlcx-pimg${got?'':' sealed'}">${hlCxArt(n)}</div>${got?Array.from({length:14},(_,i)=>`<i class="hlcx-dust" style="--d:${(i*.37)%2.6}s;--x:${(i*41)%100}%"></i>`).join(''):'<i class="hlcx-chain"></i>'}</div>
    <small>No.${n} · ${HL_TN[t]}</small><b>${got||n===nx?hlName(n):'봉인된 조각상'}</b>
-   <p>${got?`${L>1?`<b class="hlpl2">+${L-1} 강화</b> · `:''}지옥 굴착력 +${+(hlOne(n,'hell')*100).toFixed(1)}% · 본공·원정 +${+(hlOne(n,'bore')*50).toFixed(2)}%${here?'':' (다른 나라에서 잡음 · 30%)'}`:n===nx?`다음 조각상 · B${hlNextFloor()}층 보스`:'아직 못 찾음'}</p>
+   <p>${got?`${L>1?`<b class="hlpl2">+${L-1} 강화</b> · `:''}지옥 굴착력 +${+(hlOne(n,'hell')*100).toFixed(1)}% · 본공·원정 +${+(hlOne(n,'bore')*100*HL_BORE_K).toFixed(2)}%${here?'':' (다른 나라에서 잡음 · 30%)'}`:n===nx?`다음 조각상 · B${hlNextFloor()}층 보스`:'아직 못 찾음'}</p>
    <p class="hlctx hlspx">${HL_SP_IC[hlFam(n)]} 고유 효과: ${HL_SP_N[hlFam(n)]} ${hlSpFmt(hlFam(n),got?hlSpOne(n):HL_SP_V[hlFam(n)][t])}</p>
-   ${got?`<p class="hlctx">⛓ 계약 효과: ${HL_CT_N[ck]} +${HL_CT_V[t]*100}%</p><button type="button" class="hlgo${inCt?'':' gold'}" data-hlct="${n}">${inCt?'계약 풀기':`악마 계약 (${H.ct.length}/3)`}</button>`:''}</div>`;
+   ${got?`<p class="hlctx">⛓ 계약 효과: ${HL_CT_N[ck]} +${(ck==='hell'?HL_CT_V:HL_CT_VB)[t]*100}%</p><button type="button" class="hlgo${inCt?'':' gold'}" data-hlct="${n}">${inCt?'계약 풀기':`악마 계약 (${H.ct.length}/3)`}</button>`:''}</div>`;
   o.appendChild(p);try{sfx(got?'hlend':'select');}catch(_){}}
 function hlCodexR(){const o=$('#hlCodex'),H=hlLoad(),sel=+o.dataset.sel,got=H.got.includes(sel),nx=-1;/* v616 보스가 무작위라 다음 조각상 표시 없음 */
   o.innerHTML=`<div class="hlcx-b"><div class="hlcx-t"><b>72악마 조각상${H.stage?` · <em class="hlstg">${H.stage+1}단계</em>`:''}</b><span>${H.got.length}/72</span><button type="button" data-hlx aria-label="닫기">✕</button></div>
    <div class="hlcx-tier">${HL_TN.map((x,i)=>`<span style="color:${HL_TC[i]}">${['72~55','54~37','36~19','18~1'][i]} ${x}<br><b>+${HL_TP[i]*100}%</b></span>`).join('')}</div>
    <div class="hlcx-g">${Array.from({length:72},(_,i)=>{const n=72-i,g=H.got.includes(n),L=hlSL(n);return `<button type="button" data-hln="${n}" class="${L?'g':''}${L&&!g?' old':''}${n===nx?' nx':''}${n===sel?' on':''}${H.ct.includes(n)?' ct':''}">${L?hlCxArt(n):n===nx?`<span class="hlcx-sil">${hlCxArt(n)}</span>`:''}<i>${n}</i>${L>1?`<em class="hlpl">+${L-1}</em>`:''}${H.ct.includes(n)?'<em class="hlctm">⛓</em>':''}</button>`;}).join('')}</div>
-   <div class="hlcx-d">${got?`<div class="hlcx-portrait">${hlBossArt(sel,true)}</div>`:hlStatue(sel,0,74)}<div><small>No.${sel} · ${HL_TN[hlTier(sel)]}</small><b>${got||sel===nx?hlName(sel):'봉인된 조각상'}</b><span>지옥 굴착력 +${+(HL_TP[hlTier(sel)]*100).toFixed(1)}% · 본공·원정 +${+(HL_TP[hlTier(sel)]*50).toFixed(2)}%</span><span class="hlspx">${HL_SP_IC[hlFam(sel)]} ${HL_SP_N[hlFam(sel)]} ${hlSpFmt(hlFam(sel),HL_SP_V[hlFam(sel)][hlTier(sel)])}</span><small>${got?'모음 · 효과 적용 중':sel===nx?`다음 조각상 · B${hlNextFloor()}층`:'아직 못 찾음'}</small></div></div>
+   <div class="hlcx-d">${got?`<div class="hlcx-portrait">${hlBossArt(sel,true)}</div>`:hlStatue(sel,0,74)}<div><small>No.${sel} · ${HL_TN[hlTier(sel)]}</small><b>${got||sel===nx?hlName(sel):'봉인된 조각상'}</b><span>지옥 굴착력 +${+(HL_TP[hlTier(sel)]*100).toFixed(1)}% · 본공·원정 +${+(HL_TP[hlTier(sel)]*100*HL_BORE_K).toFixed(2)}%</span><span class="hlspx">${HL_SP_IC[hlFam(sel)]} ${HL_SP_N[hlFam(sel)]} ${hlSpFmt(hlFam(sel),HL_SP_V[hlFam(sel)][hlTier(sel)])}</span><small>${got?'모음 · 효과 적용 중':sel===nx?`다음 조각상 · B${hlNextFloor()}층`:'아직 못 찾음'}</small></div></div>
    <p class="hlcx-n">지금 효과: 지옥 +${(hlFx('hell')*100).toFixed(1)}% · 본공·원정 +${(hlFx('bore')*100).toFixed(1)}%${S.mode==='hard'?' (하드 60%)':''} · 다른 나라에서 잡은 악마는 본공·원정 30%</p><div class="hlsps">${HL_SP_K.map(k=>`<span class="${hlSp(k)>0?'on':''}">${HL_SP_IC[k]} ${HL_SP_N[k]} <b>${hlSpFmt(k,hlSp(k))}</b></span>`).join('')}</div><p class="hlcx-n">🏅 등급 세트(18마리 다 모으면): ${HL_SET.map((x,t)=>`<b style="color:${HL_TC[t]}">${HL_TN[t]}${hlSetDone(t)?' ✓':''}</b> ${HL_SP_N[x.k]} ${hlSpFmt(x.k,x.v)}`).join(' · ')}<br>⛓ 악마 계약 ${H.ct.length}/3 · ✨ 영웅의 정수 ${H.ess}개(+${+(hlEssFx()*100).toFixed(1)}%) · 72마리를 다 잡으면 다음 단계(최대 6단계)</p></div>`;}
 /* 엔딩: 72개 조각상이 원을 이뤄 블랙홀을 봉인 */
 function hlEnding(){cancelAnimationFrame(hlRaf);const w=hlWin();
