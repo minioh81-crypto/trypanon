@@ -1423,7 +1423,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v628 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v629 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -18941,12 +18941,14 @@ function dtDraw(cv,now){const D=gh.dt,T=DTV.tex;if(!D||!T)return;const dt=Math.m
   if(D.rest){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,H-40,W,40);g.font='900 14px sans-serif';g.textAlign='center';g.fillStyle='#ffe9a0';g.fillText('⛺ 쉼터 · 화면이나 버튼을 누르면 다시 파요',W/2,H-15);}
 }
 function dtUI(){const D=gh.dt,b=$('#dtGo'),r=$('#dtRes'),rk=$('#dtRk');if(!b)return;
-  b.disabled=!D.on&&!dtReady();b.textContent=D.on?(D.rest?'⛺ 다시 파기!':'멈춰!'):dtReady()?(D.over?'다시 하기':'시작하기 · 무료'):`${dtLeft()} 뒤에 다시`;
+  b.disabled=!D.on&&!dtReady();const bt=D.on?(D.rest?'⛺ 다시 파기!':'멈춰!'):dtReady()?(D.over?'다시 하기':'시작하기 · 무료'):`${dtLeft()} 뒤에 다시`;if(b.dataset.h!==bt){b.dataset.h=bt;b.textContent=bt;}
   r.className='gcres'+(D.over&&D.st>0?' hit':'');
-  r.innerHTML=D.on?(D.rest?`<span><b>${D.st}층 쉼터</b> · 보호막을 얻었어요(한 번 놓쳐도 계속). 준비되면 다시 파기!</span>`:(()=>{const l=dtLv(D,D.st),L=DT_LV[l];return `<span><b>${D.st+1}층 ${DT_L[dtTy(D.st)].n}</b> · ${l<0?`연습 ${D.st+1}/${DT_EZ}`:`<b style="color:${L.c}">${L.n}</b>`}</span><span>초록 칸에서 탭 (금색 = 완벽)</span>`;})())
+  /* v629 1초마다 다시 그리면 이모지가 원래 글자 → 그림 아이콘으로 바뀌며 깜빡여서, 내용이 바뀔 때만 다시 그림 */
+  const setH=(el,h)=>{if(el&&el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}};
+  setH(r,D.on?(D.rest?`<span><b>${D.st}층 쉼터</b> · 보호막을 얻었어요(한 번 놓쳐도 계속). 준비되면 다시 파기!</span>`:(()=>{const l=dtLv(D,D.st),L=DT_LV[l];return `<span><b>${D.st+1}층 ${DT_L[dtTy(D.st)].n}</b> · ${l<0?`연습 ${D.st+1}/${DT_EZ}`:`<b style="color:${L.c}">${L.n}</b>`}</span><span>초록 칸에서 탭 (금색 = 완벽)</span>`;})())
     :D.over?(D.st>0?`<b>🏁 ${D.st}층까지 뚫었어요${D.rk===1&&D.st>0?' · 🏆 신기록!':D.rk?` · 내 기록 ${D.rk}위`:''}</b><span>얻은 것 합계: ${ghTxt(D.pay)}</span>`:'<b>아쉬워요</b><span>첫 층에서 막혔어요</span>')
-    :`<span>초록 칸에서 탭하면 한 층씩 · 금색은 완벽</span><span>${DT_EZ}층까지 연습 → 그 뒤 층마다 난이도 무작위 · ${DT_REST}층마다 쉼터</span><span>🎖 ${DT_HF_F}층부터 층마다 ${DT_HF_P*100}% 확률로 영웅 조각(한 판 1개)</span>`;
-  if(rk&&!D.on)rk.innerHTML=dtRankHTML(D.over?D.rk:0); /* v471 하는 중에도 랭킹을 그대로 둬서 화면이 튀지 않게 */}
+    :`<span>초록 칸에서 탭하면 한 층씩 · 금색은 완벽</span><span>${DT_EZ}층까지 연습 → 그 뒤 층마다 난이도 무작위 · ${DT_REST}층마다 쉼터</span><span>🎖 ${DT_HF_F}층부터 층마다 ${DT_HF_P*100}% 확률로 영웅 조각(한 판 1개)</span>`);
+  if(rk&&!D.on)setH(rk,dtRankHTML(D.over?D.rk:0)); /* v471 하는 중에도 랭킹을 그대로 둬서 화면이 튀지 않게 */}
 function dtStart(){if(!gh||!dtReady())return;msnAdd('mg');try{localStorage.setItem('tp-dtnext',String(Date.now()+DT_CD*60000));}catch(e){}save();gh.dt=dtNew();const D=gh.dt;D.best=(dtRank()[0]||{}).f||0;D.on=true;gh.busy=1;DTV.cam=null;DTV.p=[];DTV.dy=null;DTV.txt=[];DTV.crack=[];DTV.bounce=0;dtUI();dtSnd('go');setTimeout(()=>{if(D.on)dtHum(true,0);},350);ghBadge();
   let last=performance.now();const loop=now=>{if(!gh||!gh.dt||gh.dt!==D||!D.on)return;const dt=Math.min(.05,(now-last)/1000);last=now;
     if(!D.rest){const vm=dtLv(D,D.st)===3?1+.35*Math.sin(now/1000*2.6+D.st):1; /* v559 하드 층만 빛이 빨라졌다 느려졌다(전엔 맨틀·핵마다) */
@@ -19630,7 +19632,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=628;
+const GVER=629;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
