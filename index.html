@@ -1423,7 +1423,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v621 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v622 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -19581,7 +19581,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=621;
+const GVER=622;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -20355,7 +20355,7 @@ function hlCxCard(H){const el=document.getElementById('hlCxCard');if(!el)return;
   const slots=[0,1,2].map(i=>{const n=H.ct[i];return n?`<span class="hlslot on" style="--tc:${HL_TC[hlTier(n)]}">${hlCxArt(n)}<i>${n}</i></span>`:'<span class="hlslot"><b>+</b></span>';}).join('');
   const ctx=Object.keys(cs).length?Object.entries(cs).map(([k,x])=>`<em>${HL_CT_N[k]} +${+(x*100).toFixed(1)}%</em>`).join(''):'<em class="off">조각상을 계약하면 효과가 붙어요</em>';
   el.innerHTML=`<div class="hlslots">${slots}</div><div class="hlcxi"><b>⛓ 악마 계약 ${H.ct.length}/3</b><div class="hlctl">${ctx}</div><small>🗿 조각상 ${H.got.length}/72${H.stage?` · ${H.stage+1}단계`:''} · 지옥 +${(hlFx('hell')*100).toFixed(1)}% · 본공·원정 +${(hlFx('bore')*100).toFixed(1)}%${H.ess?` · ✨정수 ${H.ess}`:''}</small></div><span class="hlcxgo">도감·계약 ›</span>`;}
-function hlUi(){const H=hlLoad(),q=s=>document.getElementById(s);if(!q('hlTm'))return;try{hlAlly(H);}catch(_){}try{hlCxCard(H);}catch(_){}
+function hlUi(){const H=hlLoad(),q=s=>document.getElementById(s);if(!q('hlTm'))return;/* v622 영웅 지원 공격(20초마다 필살기) 삭제 */try{hlCxCard(H);}catch(_){}
   const m=Math.floor(H.left/60),s=H.left%60;q('hlTm').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   const b=hlAtBoss(H),now=Date.now(),rush=Math.max(0,H.rushEnd-now);q('hlDep').textContent=`지옥 B${b||hlGateUp(H)?hlNextFloor():Math.floor(H.depth)+1}층`;q('hlLay').textContent=(b?'보스의 방':hlGateUp(H)?'봉인의 문':['흑암 지층','유황 지층','적암 지층','자수정 지층'][Math.min(3,Math.floor(hlSegP(H)*4))])+' · 끝없이 이어짐';
   q('hlPw').textContent=fmtN(boreDps()*hlEff());q('hlRs').textContent='×'+hlResist().toFixed(1);q('hlGot').textContent=H.got.length+'/72';{const hf=H.hfU||0,c=q('hlHfC');if(q('hlHf'))q('hlHf').textContent=hf;if(c)c.classList.toggle('new',Date.now()-(H.fragAt||0)<4000);}
