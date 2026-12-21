@@ -1423,7 +1423,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v622 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v623 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -19581,7 +19581,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=622;
+const GVER=623;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -19983,7 +19983,7 @@ const HL_SP_K=['perf','stone','time','charge','frag','ember','inc','res'];
 const HL_SP_N={perf:'퍼펙트 판정 범위',stone:'석화 시간 줄임',time:'지옥 시간',charge:'균열 충전 시간 줄임',frag:'영웅 조각 확률',ember:'지옥 불씨',inc:'본공 수입',res:'무한의 땅·해양 유전 생산'};
 const HL_SP_IC={perf:'🎯',stone:'🪨',time:'⏳',charge:'🌀',frag:'🎖',ember:'🔥',inc:'💰',res:'🛢'};
 const HL_SP_V={perf:[.03,.05,.08,.15],stone:[.03,.05,.08,.12],time:[2,3,5,8],charge:[.01,.02,.03,.05],frag:[.03,.05,.08,.15],ember:[.03,.05,.08,.15],inc:[.005,.01,.015,.025],res:[.005,.01,.015,.025]}; /* v617 본편 쪽(수입·무한의 땅·유전) 절반 */
-const HL_SP_CAP={perf:.6,stone:.6,time:60,charge:.4,frag:.8,ember:1.5,inc:.1,res:.1};
+const HL_SP_CAP={perf:.6,stone:.6,time:60,charge:.2,/* v623 충전 줄임 상한 40→20% (다 모아도 8분) */frag:.8,ember:1.5,inc:.1,res:.1};
 const HL_SET=[{k:'ember',v:.3},{k:'time',v:15},{k:'frag',v:.3},{k:'charge',v:.15}]; /* 하급·중급·상급·왕 18마리를 다 모으면 */
 const hlFam=n=>HL_SP_K[(n*5)%8];
 const hlSpFmt=(k,v)=>k==='time'?`+${Math.round(v)}초`:`${k==='stone'||k==='charge'?'−':'+'}${+(v*100).toFixed(1)}%`;
