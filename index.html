@@ -1423,7 +1423,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v620 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v621 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -13695,7 +13695,7 @@ function estateCapital3D(host){
  scene.add(sky,sun);scene.background=new T.Color('#9ab4c8');scene.fog=new T.Fog('#9ab4c8',21,46); /* v506 먼 빌딩은 더 흐리게 */
  const materials=new Map(),emitters=new Set();
  function material(c,e=false){
-   const key=c+e;if(!materials.has(key)){const [bc,gc]=String(c).split('|');const m=new T.MeshStandardMaterial({color:bc,roughness:.76,metalness:.1,emissive:e?(gc||bc):0,emissiveIntensity:0}); /* v446 '낮색|밤빛' 형식: 낮엔 흰색, 밤엔 다른 색으로 빛남 */m.color.convertSRGBToLinear();m.emissive.convertSRGBToLinear();if(!e&&!/glass|#fff/i.test(c)){m.map=estGrain();}materials.set(key,m);if(e)emitters.add(m);}return materials.get(key);
+   const key=c+e;if(!materials.has(key)){const [bc,gc]=String(c).split('|');const m=new T.MeshStandardMaterial({color:bc,roughness:.76,metalness:.1,emissive:e?(gc||bc):0,emissiveIntensity:0}); /* v446 '낮색|밤빛' 형식: 낮엔 흰색, 밤엔 다른 색으로 빛남 */m.color.convertSRGBToLinear();m.emissive.convertSRGBToLinear();/* v620 재질 결(estGrain)은 폰에서 30% 느려져서 뺌 */materials.set(key,m);if(e)emitters.add(m);}return materials.get(key);
  }
  /* v620 내 땅 건물 디테일: ① 재질에 은은한 결(돌·콘크리트 얼룩·판 줄눈) ② 건물 모서리 얇은 윤곽선 ③ 건물 밑 바닥 그림자(접지감) */
  let GRAIN=null;function estGrain(){if(GRAIN)return GRAIN;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,128,128);
@@ -13706,8 +13706,12 @@ function estateCapital3D(host){
    const grd=g.createLinearGradient(0,0,0,128);grd.addColorStop(0,'rgba(255,255,255,0)');grd.addColorStop(1,'rgba(90,90,90,.16)');g.fillStyle=grd;g.fillRect(0,0,128,128);
    GRAIN=new T.CanvasTexture(c);GRAIN.encoding=T.sRGBEncoding;GRAIN.anisotropy=4;return GRAIN;}
  const EDGE_M=new T.LineBasicMaterial({color:'#2a2622',transparent:true,opacity:.34});
- function estEdges(g){const add=[];g.traverse(o=>{if(o.isMesh&&!o.material.emissiveIntensity&&o.material.isMeshStandardMaterial&&!o.userData.noEdge&&!(o.parent&&o.parent.userData.motion))add.push(o);});
-   for(const o of add){try{const ln=new T.LineSegments(new T.EdgesGeometry(o.geometry,32),EDGE_M);ln.position.copy(o.position);ln.quaternion.copy(o.quaternion);ln.scale.copy(o.scale);ln.raycast=()=>{};o.parent.add(ln);}catch(_){}}}
+ /* 윤곽선은 시설마다 따로 그리면 느려서(그리기 수백 번) 도시 전체를 선 하나로 합침 */
+ let EDGE_P=[];const EDGE_V=new T.Vector3();
+ function estEdges(g,root){g.updateWorldMatrix(true,true);const inv=new T.Matrix4().copy(root.matrixWorld).invert(),m=new T.Matrix4();
+   g.traverse(o=>{if(!(o.isMesh&&o.material.isMeshStandardMaterial&&!o.material.emissiveIntensity&&!o.userData.noEdge&&!(o.parent&&o.parent.userData.motion)))return;
+     try{const eg=new T.EdgesGeometry(o.geometry,32),pa=eg.attributes.position;m.multiplyMatrices(inv,o.matrixWorld);for(let i=0;i<pa.count;i++){EDGE_V.fromBufferAttribute(pa,i).applyMatrix4(m);EDGE_P.push(EDGE_V.x,EDGE_V.y,EDGE_V.z);}eg.dispose();}catch(_){}});}
+ function estEdgesDone(root){if(!EDGE_P.length)return;const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(EDGE_P,3));const ln=new T.LineSegments(geo,EDGE_M);ln.raycast=()=>{};ln.matrixAutoUpdate=false;root.add(ln);EDGE_P=[];}
  let BLOB=null;function estBlob(g,w){if(!BLOB){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,4,32,32,32);gr.addColorStop(0,'rgba(20,24,18,.55)');gr.addColorStop(.6,'rgba(20,24,18,.25)');gr.addColorStop(1,'rgba(20,24,18,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);BLOB=new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false});}
    const m=new T.Mesh(new T.PlaneGeometry(w,w),BLOB);m.rotation.x=-Math.PI/2;m.position.y=.006;m.renderOrder=-1;m.raycast=()=>{};g.add(m);}
  function group(p,x=0,y=0,z=0){const g=new T.Group();g.position.set(x,y,z);p.add(g);return g;}
@@ -14878,8 +14882,9 @@ function beijing(){
          for(let n=0;n<lv;n++)box(g,.034,.046,.042,'#ffbd65',((n+.5)/EST_SITE[k][0]-.5)*.91,.104,.512,true);
        }
      }
-     bake(g);if(lv)try{estEdges(g);estBlob(g,(k==='base'?2.4:hero?2.5:1.7));}catch(_){}pickModels.set(g,k);
+     bake(g);if(lv)try{estEdges(g,district);estBlob(g,(k==='base'?2.4:hero?2.5:1.7));}catch(_){}pickModels.set(g,k);
    }
+   try{estEdgesDone(district);}catch(_){}
    ren.shadowMap.needsUpdate=true;lightStep=-1;
  }
  function syncSite(){
@@ -19576,7 +19581,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=620;
+const GVER=621;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
