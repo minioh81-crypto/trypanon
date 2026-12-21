@@ -1423,7 +1423,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v626 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v627 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2273,7 +2273,7 @@ function tekkoSVG(o={}){if(!o.old&&isJPo)return jpItImg('tekko',-70,-16,380,216)
    ${o.fire?[0,1,2,3,4,5].map(i=>`<g transform="translate(${-8+i*44},121)"><circle r="7" fill="#ffd56a" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.08;.3;1" dur="1.6s" begin="${i*.12}s" repeatCount="indefinite"/><animate attributeName="r" values="3;12;16" dur="1.6s" begin="${i*.12}s" repeatCount="indefinite"/></circle><circle cx="-16" r="10" fill="#d8d2cc" opacity="0"><animate attributeName="opacity" values="0;.8;0" dur="1.6s" begin="${i*.12+.1}s" repeatCount="indefinite"/><animate attributeName="cx" values="-6;-30" dur="1.6s" begin="${i*.12+.1}s" repeatCount="indefinite"/></circle></g>`).join(''):''}`;}
 // 출현 이벤트: 구키 = 철갑선 포문 일제 사격 → 본공·원정 굴착량 ↑ / 오다 = 화승총 3단 사격 → 육상 원정 재료 ↑
 let kuRoll=Date.now()+30000,odRoll=Date.now()+75000,kuPend=false,odPend=false;
-/* v380 무한의 땅·터널 브레이커 창이 열려 있으면 나라 영웅 이벤트(영상·음성)는 미뤘다가 돌아오면 보여 줌 */const evBlock=()=>titleOn||window.__infOn||window.__tuOn||window.__oilOn;
+/* v380 무한의 땅·터널 브레이커 창이 열려 있으면 나라 영웅 이벤트(영상·음성)는 미뤘다가 돌아오면 보여 줌 */const evBlock=()=>titleOn||window.__infOn||window.__tuOn||window.__oilOn||(()=>{const h=document.getElementById('hell'),g=document.getElementById('hlGate');return !!(h&&!h.hidden)||!!(g&&!g.hidden);})(); /* v627 지옥 시추·균열 입구 화면에서도 영웅 출현 이벤트(필살기 영상·음성)는 미뤘다가 나온 뒤에 */
 function playJpGen(k){const el=$('#yiEv'),ku=k==='ku',I0=ku?kuInfo():odInfo(),I=(t=>({...I0,t,up:t>0}))(evT(ku?'kuki':'oda',I0.t)),left=Math.max(0,Math.ceil(((ku?S.kuB:S.odB)-Date.now())/1000));
   el.className='yiev'+(ku?'':' kim');
   const SH=I.set&&I.t>=1;/* v537 한국처럼 등급별: ★ 영웅만 · ★★+소장품 · ★★★+소장품 강화 */el.innerHTML=`<div class="yirays"></div>${ku&&SH?(I.t>=2?yiFleetHTML('assets/item/tekko_side.webp','tk'):`<img class="yiship" src="assets/item/tekko_side.webp" alt="">`):''}<svg class="yifig yi3d" viewBox="-48 -26 196 204" aria-hidden="true">${jpGenSVG({sex:(ku?'kuki':'oda')+['','2','3'][I.t]},{pose:'raise',anim:true})}</svg>`
@@ -19630,7 +19630,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=626;
+const GVER=627;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
