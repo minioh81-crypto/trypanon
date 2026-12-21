@@ -1423,7 +1423,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v618 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v619 · 2026-12-21</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -8584,7 +8584,7 @@ function estateBuildMats(k){
 }
 const estateMatsOk=k=>estateBuildMats(k).every(([r,n])=>(S.res[r]||0)>=n);
 /* v523 지금 바로 건설·강화할 수 있는지(돈·재료·잠김·공사 중 확인) */
-const estCanBuild=k=>{try{const e=estateState();return !e.build&&!!EST_SITE[k]&&estateWorks(k)&&!estateLock(k)&&S.money>=estatePrice(k)&&estateMatsOk(k);}catch(_){return false;}},estDone=k=>!!estateState().done?.[k];
+const estCanBuild=k=>{try{const e=estateState();return !e.build&&!!EST_SITE[k]&&estateWorks(k)&&!estateLock(k)&&S.money>=estatePrice(k)&&estateMatsOk(k);}catch(_){return false;}},estNew=k=>!!estateState().done?.[k],estDone=k=>estateLv(k)>0&&estateLock(k)==='최대 레벨'; /* v619 「완료」는 최대 레벨일 때만 · 공사가 막 끝난 알림은 estNew */
 function estateBuild(k,now=Date.now()){
   const e=estateState();estateTick(now);
   if(e.build||!EST_SITE[k]||estateLock(k))return false;
@@ -15253,10 +15253,10 @@ function estateBubbles(){
 function estateTabsSync(){
   const box=$('#estCards');if(!box)return;const q=estateState().build;
   const keys=Object.keys(estatePlots()).filter(k=>estCatOf(k)===estCat&&estateWorks(k));
-  const all=Object.keys(estatePlots()).filter(estateWorks),cats={};for(const k of all)if(q?.k!==k&&(estCanBuild(k)||estDone(k)))cats[estCatOf(k)]=1;
+  const all=Object.keys(estatePlots()).filter(estateWorks),cats={};for(const k of all)if(q?.k!==k&&(estCanBuild(k)||estNew(k)))cats[estCatOf(k)]=1;
   $('#landView').querySelectorAll('[data-est-cat]').forEach(b=>b.toggleAttribute('data-dot',!!cats[b.dataset.estCat]));
-  const sig=estCat+'|'+estatePick+'|'+keys.map(k=>k+estateLv(k)+(q?.k===k)+!!estateLock(k)+estCanBuild(k)+estDone(k)).join(',');if(box.dataset.sig===sig)return;box.dataset.sig=sig;
-  box.innerHTML=keys.map(k=>{const lv=estateLv(k),locked=!!estateLock(k)&&!lv,can=q?.k!==k&&estCanBuild(k),dn=q?.k!==k&&estDone(k),st=q?.k===k?'공사 중':dn?'✓ 완료 Lv.'+lv:can?(lv?'▲ 강화 가능':'▲ 건설 가능'):lv?'Lv.'+lv:locked?'잠김':'빈 부지';
+  const sig=estCat+'|'+estatePick+'|'+keys.map(k=>k+estateLv(k)+(q?.k===k)+!!estateLock(k)+estCanBuild(k)+estDone(k)+estNew(k)).join(',');if(box.dataset.sig===sig)return;box.dataset.sig=sig;
+  box.innerHTML=keys.map(k=>{const lv=estateLv(k),locked=!!estateLock(k)&&!lv,can=q?.k!==k&&estCanBuild(k),dn=q?.k!==k&&estDone(k),st=q?.k===k?'공사 중':dn?'✓ 완료 Lv.'+lv:can?(lv?'▲ 강화 가능':'▲ 건설 가능'):lv?(estateLock(k)?'Lv.'+lv:'Lv.'+lv+' · 강화'):locked?'잠김':'빈 부지';
     return `<button type="button" class="estcard" data-est-pick="${k}" aria-pressed="${k===estatePick}"${locked?' data-locked':''}${q?.k===k?' data-active':''}${!lv&&!locked?' data-open':''}${can?' data-can':''}${dn?' data-done':''}><i>${EST_ICON[k]}</i><b>${estatePlotName(k)}</b><small>${st}</small></button>`;}).join('');
   box.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   $('#landView').querySelectorAll('[data-est-cat]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.estCat===estCat)));
@@ -19554,7 +19554,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=618;
+const GVER=619;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
