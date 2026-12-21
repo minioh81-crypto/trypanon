@@ -3490,3 +3490,7 @@ Lv.{}/10 · 본공·원정 굴착력 +{}%	Lv.{}/10 · Bore & expedition +{}%	Lv.
  · 지금 누르면 석화!	 · tapping now petrifies you!	 · 今押すと石化！
 지금 누르면 석화!	Tap now = petrified!	今押すと石化！
 퍼펙트!	PERFECT!	パーフェクト!
+1시간마다 다시 열려요	Reopens every hour	1時間ごとに再開
+🎖 영웅 조각 +1!	🎖 Hero shard +1!	🎖 英雄のかけら +1!
+🎖 드릴 타이밍 {}층에서 영웅 조각 +1 (보유 {}개)	🎖 Hero shard +1 at floor {} in Drill Timing (own {})	🎖 ドリルタイミング {}層で英雄のかけら +1（所持 {}個）
+🎖 {}층부터 층마다 {}% 확률로 영웅 조각(한 판 1개)	🎖 From floor {}, {}% chance per floor for a hero shard (1 per run)	🎖 {}層から各層 {}% の確率で英雄のかけら（1回につき1個）
