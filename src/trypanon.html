@@ -1409,7 +1409,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v637 · 2026-12-22</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v638 · 2026-12-22</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2474,8 +2474,10 @@ const bitTier=l=>l===0?0:l<4?1:l<7?2:l<10?3:4;
 const SPARK=['#ffd38a','#cfe2ff','#ffe9a8','#a8f0ff','#ffd56a'];
 
 let view='map',sel='yanggu',exp=null,selPart=null,flash=0;document.body.classList.add('dzview');
-function toastF(k,m){toast(m);const t=$('#toast');if(t)t.innerHTML=FLAG(k,13)+' '+t.innerHTML;}// 국기 그림을 앞에 붙인 알림(윈도우에서 국기 이모지가 KR·JP·CN 글자로 보이는 것 방지)
-function toast(m){if(window.__infOn||window.__tuOn)return;/* 무한의 땅 창이 열려 있으면 본 게임 알림(날씨 등)은 띄우지 않음 */const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1900);}
+function toastF(k,m){if(toast(m)===false)return;const t=$('#toast');if(t)t.innerHTML=FLAG(k,13)+' '+t.innerHTML;}// 국기 그림을 앞에 붙인 알림(윈도우에서 국기 이모지가 KR·JP·CN 글자로 보이는 것 방지)
+/* v638 지옥 시추·균열 입구·악마 도감·지옥 효과 창이 열려 있으면 본편 알림은 띄우지 않음(지옥 알림은 hlToast로만) */const hlOpenAny=()=>['hell','hlGate','hlCodex','hlFxDlg'].some(i=>{const e=document.getElementById(i);return e&&!e.hidden;});
+function hlToast(m){toast.hl=1;try{toast(m);}finally{toast.hl=0;}}
+function toast(m){if(window.__infOn||window.__tuOn||(!toast.hl&&hlOpenAny()))return false;/* 무한의 땅 창이 열려 있으면 본 게임 알림(날씨 등)은 띄우지 않음 */const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,1900);}
 
 // ---------------- drill drawing (changes with every part level) ----------------
 function drillDims(P,k){
@@ -19672,7 +19674,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=637;
+const GVER=638;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -20164,7 +20166,7 @@ function hlHeroDrop(H,n){
   H.pity=0;
   if(!pool.length&&hlHeroes().every(v=>henLv(v)>=15)){H.ess++;H.fragMsg=`✨ 영웅의 정수 +1 (${H.ess}개 · 본공·원정 +${+(hlEssFx()*100).toFixed(1)}%)`;return;}
   H.hfU=(H.hfU||0)+1;const can=hlHeroes().some(v=>hlHeroTier(v)<3&&hlHeroNeed(v)<=H.hfU);
-  H.fragMsg=`🎖 영웅 조각 +1 (보유 ${H.hfU}개)${can?' · 옷장 영웅 칸에서 강화할 수 있어요!':''}`;H.fragAt=Date.now();setTimeout(()=>{try{toast(H.fragMsg,4200);}catch(_){}},900);/* v557 영웅 조각 얻으면 알림 + 아래 칸 반짝 */
+  H.fragMsg=`🎖 영웅 조각 +1 (보유 ${H.hfU}개)${can?' · 옷장 영웅 칸에서 강화할 수 있어요!':''}`;H.fragAt=Date.now();setTimeout(()=>{try{hlToast(H.fragMsg,4200);}catch(_){}},900);/* v557 영웅 조각 얻으면 알림 + 아래 칸 반짝 */
 }
 function hlBossDamage(H,b,n,won){
   b.hp=Math.max(0,b.hp-n);
@@ -20413,7 +20415,7 @@ function hlWin(){let w=$('#hell');if(!w){w=document.createElement('section');w.i
   w.addEventListener('click',e=>{const b=e.target.closest('[data-hl]');if(!b)return;e.stopPropagation();const a=b.dataset.hl;
     if(a==='exit'){if(b.dataset.armed){const H=hlLoad();H.chT=Date.now();hlKingFlee(H);H.inn=0;H.open=0;H.charge=0;H.end=0;H.lt=0;H.rushEnd=0;hlSave();hlExit(false);}else{b.dataset.armed=1;b.textContent='한 번 더: 균열 닫고 나가기';}}
     else if(a==='tap')hlTap();else if(a==='codex')hlCodex();else if(a==='vo')hlVoToggle();else if(a==='fx')hlFxOpen();else if(a==='intro'){hlLoad().intro=1;hlSave();try{hlIntroVoiceStop();}catch(_){}$('#hlIntro')?.remove();}
-    else if(a==='stage'){const H=hlLoad();{H.stage=Math.min(5,(H.stage||0)+1);H.got=[];H.depth=0;H.done=0;H.boss=null;H.found=[];H.inn=0;H.open=0;H.charge=0;H.chT=Date.now();hlSave();toast(`지옥 ${H.stage+1}단계가 열렸어요 · 균열이 다시 차오릅니다`);}w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();try{sndApply();}catch(_){}}
+    else if(a==='stage'){const H=hlLoad();{H.stage=Math.min(5,(H.stage||0)+1);H.got=[];H.depth=0;H.done=0;H.boss=null;H.found=[];H.inn=0;H.open=0;H.charge=0;H.chT=Date.now();hlSave();hlToast(`지옥 ${H.stage+1}단계가 열렸어요 · 균열이 다시 차오릅니다`);}w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();try{sndApply();}catch(_){}}
     else if(a==='close'||a==='ward'){w.hidden=true;cancelAnimationFrame(hlRaf);hlOrb();try{sndApply();}catch(_){}if(a==='ward')setTimeout(()=>{try{openWard('hero');wardGuard();}catch(_){}},60);}else if(a==='pop')b.closest('.hlpop')?.remove();});}
   w.hidden=false;return w;}
 /* v603 균열 속 목소리 음성(assets/sfx/hell_intro.mp3): 입구 화면이 뜨면 0.6초 뒤 재생, 그동안 배경음악을 줄임. 「지옥으로 내려가기」를 누르면 멈춤 */
@@ -20463,7 +20465,7 @@ function hlFxOpen(tab){let o=$('#hlFxDlg');if(!o){o=document.createElement('div'
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-hfx]')){o.hidden=true;return;}const t=e.target.closest('[data-hft]');if(t){o.dataset.t=t.dataset.hft;hlFxR();return;}const c=e.target.closest('[data-hcp]');if(c)hlCtTog(+c.dataset.hcp);});}
   o.hidden=false;o.dataset.t=tab||o.dataset.t||'sum';hlFxR();}
 /* v630 계약 탭: 계약한 카드를 누르면 바로 해제, 아래 조각상을 누르면 바로 계약 */
-function hlCtTog(n){const H=hlLoad(),i=H.ct.indexOf(n);if(i>=0)H.ct.splice(i,1);else if(!hlSL(n))return;else if(H.ct.length>=3){toast('계약이 꽉 찼어요 · 위 카드를 눌러 하나 풀어 주세요');return;}else H.ct.push(n);hlSave();try{sfx(i>=0?'select':'hlstrong');}catch(_){}const o=$('#hlFxDlg'),b=o&&o.querySelector('.hfx-s'),st=b?b.scrollTop:0;hlFxR();const b2=o&&o.querySelector('.hfx-s');if(b2)b2.scrollTop=st;const c=$('#hlCodex');if(c&&!c.hidden)hlCodexR();}
+function hlCtTog(n){const H=hlLoad(),i=H.ct.indexOf(n);if(i>=0)H.ct.splice(i,1);else if(!hlSL(n))return;else if(H.ct.length>=3){hlToast('계약이 꽉 찼어요 · 위 카드를 눌러 하나 풀어 주세요');return;}else H.ct.push(n);hlSave();try{sfx(i>=0?'select':'hlstrong');}catch(_){}const o=$('#hlFxDlg'),b=o&&o.querySelector('.hfx-s'),st=b?b.scrollTop:0;hlFxR();const b2=o&&o.querySelector('.hfx-s');if(b2)b2.scrollTop=st;const c=$('#hlCodex');if(c&&!c.hidden)hlCodexR();}
 function hlFxR(){const o=$('#hlFxDlg');if(!o)return;const H=hlLoad(),tb=o.dataset.t,P=v=>`+${+(v*100).toFixed(1)}%`,hard=S.mode==='hard';
   const it=(ic,n,v,sub='')=>`<div class="st-i"><span class="ic">${ic}</span><div><span>${n}</span><b>${v}</b>${sub?`<small class="hfx-sub">${sub}</small>`:''}</div></div>`;
   const tile=(ic,v,n,cl)=>`<div class="st-t ${cl}"><span class="ic">${ic}</span><b>${v}</b><span>${n}</span></div>`;
@@ -20595,7 +20597,7 @@ const HLFX={p:[],shake:0,flash:0,warn:0,last:0,tip:[0,0],hp:null,acc:0,auto:0};
 function hlFxRushStart(nt){const [x,y]=HLFX.tip,R=Math.random;for(let i=0;i<60;i++){const a=R()*6.28,v=200+R()*260;HLFX.p.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,life:.5+R()*.5,t:0,c:i%3?'#ff7a2a':'#ffe08a'});}
   HLFX.p.push({k:'w',x,y,life:.8,t:0,m:240,c:'#ff6a1a'},{k:'w',x,y,life:.6,t:.1,m:160,c:'#ffd25a'});if(!nt)HLFX.p.push({k:'n',x:HLFX.tip[0],y:HLFX.tip[1]-60,vy:-40,life:1.4,t:0,txt:HLFX_L[2],c:'#ff8a3a',sz:40});HLFX.shake=18;HLFX.flash=.8;HLFX.rf=1;}
 const HLFX_J=(()=>{try{const L=localStorage.getItem('tp-lang')||'ko';return L==='en'?['PERFECT!','GOOD','MISS · boss heals','PETRIFIED!','ARMOR BROKEN!','Armor held · boss heals','Missed spots · boss heals','WEAK SPOT!','It fled!','DODGED!','Endured the gaze!','SEAL BROKEN!','Seal failed · boss heals','FAKE! Petrified']:L==='ja'?['パーフェクト!','グッド','ミス · ボス回復','石化!','鎧破壊!','鎧が耐えた · ボス回復','弱点を逃した · ボス回復','弱点命中!','逃げられた!','回避!','目をやり過ごした!','封印破壊!','封印失敗 · ボス回復','偽物! 石化']:['퍼펙트!','굿','빗나감 · 보스 회복','석화!','갑옷 파괴!','갑옷 버팀 · 보스 회복','약점 놓침 · 보스 회복','약점 명중!','달아났다!','회피!','눈을 견뎠다!','봉인 파괴!','봉인 실패 · 보스 회복','가짜! 석화'];}catch(_){return['퍼펙트!','굿','빗나감 · 보스 회복','석화!','갑옷 파괴!','갑옷 버팀 · 보스 회복','약점 놓침 · 보스 회복','약점 명중!','달아났다!','회피!','눈을 견뎠다!','봉인 파괴!','봉인 실패 · 보스 회복','가짜! 석화'];}})();
-function hlFxEsc(n){try{hlFxWord(8,'#ff9a6a');}catch(_){}setTimeout(()=>{try{toast(`😈 No.${n} ${hlName(n)}이(가) 달아났어요 · 계속 파서 다음 보스층으로`,3800);}catch(_){}},300);}
+function hlFxEsc(n){try{hlFxWord(8,'#ff9a6a');}catch(_){}setTimeout(()=>{try{hlToast(`😈 No.${n} ${hlName(n)}이(가) 달아났어요 · 계속 파서 다음 보스층으로`,3800);}catch(_){}},300);}
 function hlFxWord(i,c,ex=''){const [x,y]=HLFX.tip;HLFX.p.push({k:'n',x:x-60,y:y-110,vy:-50,life:1.2,t:0,txt:HLFX_J[i]+ex,c,sz:i===0?30:i===3?28:22});}
 function hlFxHit(strong,dmg,kill,rush){if(rush&&!strong&&!kill){HLFX.shake=Math.max(HLFX.shake,7);}
   const [x,y]=HLFX.tip,P=HLFX.p,R=Math.random;
@@ -20624,7 +20626,7 @@ function hlFxDraw(dc,W,Hh,battle,weak){const now=performance.now(),dt=Math.min(.
   dc.restore();
   const sh=HLFX.shake;HLFX.shake=Math.max(0,sh-dt*40);const ox=sh?(Math.random()-.5)*sh:0,oy=sh?(Math.random()-.5)*sh*.6:0,tr=sh?`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px)`:'';
   for(const id of['hlBossArt','hlCv']){const e=document.getElementById(id);if(e&&e.style.transform!==tr)e.style.transform=tr;}}
-function hlFound(n){const w=$('#hell');try{sfx('hlkill');}catch(_){}try{HLFX.dead={n,at:performance.now()};if(w&&!w.hidden&&!HLFX.p.some(q=>q.txt===HLFX_L[0]))hlFxHit(false,null,true),HLFX.p.push({k:'n',x:HLFX.tip[0],y:HLFX.tip[1]-30,vy:-60,life:1.2,t:0,txt:HLFX_L[0],c:'#ffd25a',sz:34});}catch(_){}if(!w||w.hidden){toast(`조각상 No.${n} ${hlName(n)} 획득`+(hlLoad().fragMsg?' · '+hlLoad().fragMsg:''));return;}
+function hlFound(n){const w=$('#hell');try{sfx('hlkill');}catch(_){}try{HLFX.dead={n,at:performance.now()};if(w&&!w.hidden&&!HLFX.p.some(q=>q.txt===HLFX_L[0]))hlFxHit(false,null,true),HLFX.p.push({k:'n',x:HLFX.tip[0],y:HLFX.tip[1]-30,vy:-60,life:1.2,t:0,txt:HLFX_L[0],c:'#ffd25a',sz:34});}catch(_){}if(!w||w.hidden){hlToast(`조각상 No.${n} ${hlName(n)} 획득`+(hlLoad().fragMsg?' · '+hlLoad().fragMsg:''));return;}
   const p=document.createElement('div');p.className='hlpop';p.innerHTML=`<div><div class="hl-relic">${hlBossArt(n,true)}</div><small>No.${n} · ${HL_TN[hlTier(n)]}</small><b>${hlName(n)} 조각상</b><span>${hlSL(n)>1?`+${hlSL(n)-1} 강화 · `:''}지옥 굴착력 +${+(hlOne(n,'hell')*100).toFixed(1)}%</span>${hlLoad().fragMsg?`<em class="hlfrag">${hlLoad().fragMsg}</em>`:''}<button type="button" class="hlgo" data-hl="pop">확인</button></div>`;setTimeout(()=>{w.appendChild(p);setTimeout(()=>p.remove(),4200);},700);}
 function hlExit(timeUp){const w=$('#hell');const H=hlLoad();cancelAnimationFrame(hlRaf);if(!w)return;
   const f=H.found||[];w.innerHTML=`<div class="hlend"><div class="hlendh hlendfx"><span class="hlend-sw"></span></div><b>${timeUp?'균열이 닫혔어요':'균열에서 나왔어요'}</b>
@@ -20635,7 +20637,7 @@ function hlStatue(n,got,sz){const id='hls'+(++hlArtId);/* v516 조각상 = 그 �
   return `<svg width="${sz}" height="${Math.round(sz*1.2)}" viewBox="-48 -60 96 116" role="img" aria-label="${got?hlName(n)+' 조각상':'봉인된 조각상'}"><defs>${hlFilt(id,got?'stone':'seal')}</defs>${got?'':`<ellipse cx="0" cy="-4" rx="34" ry="34" fill="#ff4a1a" opacity=".16"/>`}<image href="${hlArtUrl(n)}" x="-46" y="-58" width="92" height="85" preserveAspectRatio="xMidYMax meet" filter="url(#${id})"${got?'':' opacity=".92"'}/>
    <rect x="-26" y="26" width="52" height="10" rx="2" fill="${got?'#5a4030':'#1e0c08'}"/><rect x="-30" y="35" width="60" height="9" rx="2" fill="${got?'#3a2a20':'#160806'}"/><text x="0" y="42.5" text-anchor="middle" font-size="7" font-weight="800" fill="${got?'#ffe0b0':'#5a3a30'}">${n}</text></svg>`;}
 function hlCodex(){let o=$('#hlCodex');if(!o){o=document.createElement('div');o.id='hlCodex';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-hlx]')){o.hidden=true;return;}if(e.target.closest('[data-hfxo]')){hlFxOpen(e.target.closest('[data-hfxo]').dataset.hfxo||undefined);return;}if(e.target.closest('[data-hlpx]')){const pp=o.querySelector('.hlcx-pop');if(pp)pp.remove();return;}
-  const cb=e.target.closest('[data-hlct]');if(cb){const H=hlLoad(),n=+cb.dataset.hlct,i=H.ct.indexOf(n);if(i>=0)H.ct.splice(i,1);else if(H.ct.length>=3){toast('계약은 3개까지예요 · 다른 계약을 먼저 풀어 주세요');return;}else H.ct.push(n);hlSave();try{sfx('hlstrong');}catch(_){}hlCodexR();hlCxPop(n);return;}
+  const cb=e.target.closest('[data-hlct]');if(cb){const H=hlLoad(),n=+cb.dataset.hlct,i=H.ct.indexOf(n);if(i>=0)H.ct.splice(i,1);else if(H.ct.length>=3){hlToast('계약은 3개까지예요 · 다른 계약을 먼저 풀어 주세요');return;}else H.ct.push(n);hlSave();try{sfx('hlstrong');}catch(_){}hlCodexR();hlCxPop(n);return;}
   const b=e.target.closest('[data-hln]');if(b){o.dataset.sel=b.dataset.hln;hlCodexR();hlCxPop(+b.dataset.hln);}});}
   o.hidden=false;o.dataset.sel=o.dataset.sel||String(hlLoad().got.slice(-1)[0]||72);hlCodexR();}
 /* v442 악마 도감: 칸에도 조각상 그림, 누르면 큰 팝업으로 조각상 + 빛·먼지 효과 */
