@@ -3442,7 +3442,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 {} 공사 중 {}% · {}	Building {} {}% · {}	{}を工事中 {}% · {}
 {} 공사 중 {}%	Building {} {}%	{}を工事中 {}%
 바로 가기	Shortcuts	ショートカット
-오른쪽 「바로 가기」를 누르면 ♾️ 무한의 땅 · 🛢 해양 유전 · 🌍 세계 투어 버튼이 펴져요. 다시 누르면 접혀서 지도를 가리지 않아요. 지금 한 번 눌러 볼까요?	Tap 「Shortcuts」 on the right to show ♾️ Infinite Land · 🛢 Offshore Oil · 🌍 World Tour. Tap again to fold them so they don't cover the map. Try it now!	右の「ショートカット」を押すと ♾️ 無限の地 · 🛢 海洋油田 · 🌍 世界ツアー のボタンが開きます。もう一度押すと閉じて地図を隠しません。押してみよう!
+오른쪽 「바로 가기」를 누르면 ♾️ 무한의 땅 · 🛢 해양 유전 · 🌍 세계 투어 · 😈 악마 도감 버튼이 펴져요. 다시 누르면 접혀서 지도를 가리지 않아요. 지금 한 번 눌러 볼까요?	Tap 「Shortcuts」 on the right to show ♾️ Infinite Land · 🛢 Offshore Oil · 🌍 World Tour · 😈 Demon Codex. Tap again to fold them so they don't cover the map. Try it now!	右の「ショートカット」を押すと ♾️ 無限の地 · 🛢 海洋油田 · 🌍 世界ツアー · 😈 悪魔図鑑 のボタンが開きます。もう一度押すと閉じて地図を隠しません。押してみよう!
 지옥의 균열이 열렸어요 · 본공의 블랙홀을 누르면 들어가요	The Hell rift is open · tap the black hole in the Main Bore to enter	地獄の裂け目が開きました · 本坑のブラックホールを押すと入れます
 중앙 통제 기지	Command hub	中央司令基地
 심해 연구소	Deep-sea lab	深海研究所
@@ -3523,3 +3523,58 @@ Lv.{}/10 · 본공·원정 굴착력 +{}%	Lv.{}/10 · Bore & expedition +{}%	Lv.
 강타 피해	Strike damage	強打ダメージ
 효과	Effects	効果
 능력	Ability	能力
+악마 도감	Demons	悪魔図鑑
+드릴이 자동으로 공격 중 · 회피 {}%	Drill attacking · dodge {}%	ドリル自動攻撃中 · 回避 {}%
+악마의 눈!	Demon's Eye!	悪魔の目!
+손을 떼고 기다리세요 · 누르면 석화	Hands off! Tapping petrifies you	手を離して待とう · 押すと石化
+악마의 눈! 손을 떼고 기다리세요 · 누르면 석화	Demon's Eye! Hands off or be petrified	悪魔の目! 手を離して待とう · 押すと石化
+봉인 순서!	Seal Order!	封印の順番!
+1부터 4까지 차례로	Tap 1 to 4 in order	1から4まで順番に
+봉인 순서! 1부터 4까지 차례로 눌러요	Seal Order! Tap 1 to 4 in order	封印の順番! 1から4まで順に押そう
+가짜 약점! 붉은 링은 누르지 마세요	Fake! Don't tap the red ring	偽の弱点! 赤いリングは押さないで
+판 깊이와 보스 체력은 저장돼요 · 왕(18~1)은 못 잡으면 달아나요	Depth and boss HP are saved · Kings (18~1) flee if not beaten	深度とボスHPは保存 · 王(18~1)は倒せないと逃げます
+👑 No.{} {}이(가) 달아났어요 · 다음 균열에서 다시 파 내려가 새 보스를 만나요	👑 No.{} {} fled · dig down again next rift to meet a new boss	👑 No.{} {}が逃げました · 次の亀裂で掘り進めて新しいボスへ
+계약이 꽉 찼어요 · 위 카드를 눌러 하나 풀어 주세요	Pacts are full · tap a card above to release one	契約がいっぱい · 上のカードを押して解除してください
+빈 칸	Empty	空き
+아래 조각상을 누르면 바로 계약	Tap a statue below to make a pact	下の彫像を押すとすぐ契約
+조각상 고르기	Choose a statue	彫像を選ぶ
+보스를 잡으면 여기에 조각상이 모여요	Beat bosses to collect statues here	ボスを倒すとここに彫像が集まります
+⛓ 악마 계약 {}/3 · 고르기·해제 ›	⛓ Demon Pact {}/3 · choose / release ›	⛓ 悪魔契約 {}/3 · 選ぶ·解除 ›
+조각상을 누르면 효과를 볼 수 있어요 · 72마리를 다 잡으면 다음 단계(최대 6단계)	Tap a statue for its effect · beat all 72 for the next stage (max 6)	彫像を押すと効果を確認 · 72体すべて倒すと次の段階(最大6)
+행운 카드	Lucky Cards	幸運カード
+🎴 행운 카드	🎴 Lucky Cards	🎴 幸運カード
+오늘의 목표	Daily Goals	今日の目標
+📋 오늘의 목표	📋 Daily Goals	📋 今日の目標
+하나를 골라요 · 남은 카드 {}장	Pick one · {} cards left	1枚選ぼう · 残り{}枚
+남은 카드가 없어요	No cards left	カードがありません
+{}분 뒤 한 장 · 암반층을 뚫어도 한 장	Next card in {} min · or break a bedrock layer	{}分後に1枚 · 岩盤層突破でも1枚
+불꽃 드릴	Blaze Drill	炎のドリル
+3분 동안 굴착 속도 3배	Dig ×3 for 3 min	3分間 掘削速度3倍
+시간 점프	Time Jump	時間ジャンプ
+10분치를 바로 파요	Dig 10 min instantly	10分ぶんをすぐ掘る
+금화 상자	Coin Chest	金貨の箱
+15분치 수입을 바로	15 min of income now	15分ぶんの収入
+재료 상자	Material Box	素材の箱
+원정 재료 두 가지	Two expedition materials	遠征素材を2種類
+순풍	Tailwind	追い風
+나간 탐사대를 1시간 앞당겨요	Teams return 1h sooner	探査隊を1時間早める
+운명의 상자	Box of Fate	運命の箱
+절반은 40분치 수입 · 절반은 3분치	50%: 40 min income · 50%: 3 min	半分は40分ぶん · 半分は3分ぶん
+스킨 조각	Skin Shard	スキンの欠片
+무한 스킨 조각 1개	1 Infinite skin shard	無限スキンの欠片1個
+🔥 3분 동안 굴착 3배!	🔥 Dig ×3 for 3 min!	🔥 3分間 掘削3倍!
+🚀 {} 더 팠어요!	🚀 Dug {} more!	🚀 {}掘りました!
+🧭 탐사대가 1시간 빨라졌어요	🧭 Teams are 1h faster	🧭 探査隊が1時間早まりました
+🎉 대박! 💰 {}	🎉 Jackpot! 💰 {}	🎉 大当たり! 💰 {}
+😅 꽝에 가까워요 · 💰 {}	😅 Almost a dud · 💰 {}	😅 ほぼハズレ · 💰 {}
+🧩 스킨 조각을 찾았어요!	🧩 Found a skin shard!	🧩 スキンの欠片を発見!
+행운 카드 3장 쓰기	Use 3 lucky cards	幸運カードを3枚使う
+보물·발견물 5개 줍기	Pick up 5 treasures or finds	宝·発見物を5個拾う
+원정 탐사 3번 받기	Collect 3 expeditions	遠征探査を3回受け取る
+강화 2번 하기	Upgrade 2 times	強化を2回する
+폭주 2번 터뜨리기	Trigger Overdrive 2 times	暴走を2回発動
+🎁 5개 모두 완료	🎁 All 5 done	🎁 5個すべて達成
+🧩 스킨 조각 3개 + 🎴 행운 카드 2장	🧩 3 skin shards + 🎴 2 lucky cards	🧩 スキンの欠片3個 + 🎴 幸運カード2枚
+목표마다 10분치 수입 + 원정 재료 · 매일 0시에 새로 바뀌어요	Each goal: 10 min income + materials · resets daily at midnight	目標ごとに10分ぶんの収入+遠征素材 · 毎日0時に更新
+🎁 오늘의 목표 모두 완료! 🎴 카드 2장	🎁 All daily goals done! 🎴 2 cards	🎁 今日の目標すべて達成! 🎴 カード2枚
+📋 목표 달성! 💰 {} · {}	📋 Goal reached! 💰 {} · {}	📋 目標達成! 💰 {} · {}
