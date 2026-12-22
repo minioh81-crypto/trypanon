@@ -4117,3 +4117,19 @@ Lv.5부터	from Lv.5	Lv.5から
 🔒 {} 원정지는 B{}층에 닿으면 열려요	🔒 The {} site opens at B{}	🔒 {}の遠征地はB{}層で開きます
 ← 드론 강화로 돌아가기	← Back to drone upgrades	← ドローン強化に戻る
 ← 드릴 강화로 돌아가기	← Back to drill upgrades	← ドリル強化に戻る
+✨ 다시 차오름	✨ Refilled	✨ 再び満ちた
+구획은 다 뽑은 뒤 24시간이 지나 다시 차오른 곳이에요. 다시 탐사하고 시추하면 돼요.	was emptied, and has refilled after 24 hours. Survey and drill it again.	は掘り尽くしてから24時間が過ぎ、再び満ちた区画です。もう一度探査して掘りましょう。
+기름이 있을 확률 {}%	Chance of oil {}%	石油がある確率 {}%
+🌊 {}의 다 뽑은 구획 {}곳이 다시 차올랐어요! 다시 탐사해 보세요	🌊 {}: {} emptied blocks have refilled! Survey them again	🌊 {}の掘り尽くした区画{}か所が再び満ちました! もう一度探査しましょう
+🌊 해양 유전: 다 뽑은 구획 {}곳이 다시 차올랐어요!	🌊 Offshore oil: {} emptied blocks have refilled!	🌊 海洋油田: 掘り尽くした区画{}か所が再び満ちました!
+🗿 모은 조각상 {}/72 효과	🗿 Effect of statues {}/72	🗿 集めた彫像 {}/72 の効果
+🗿 모은 조각상 {}/72 · {}단계 효과	🗿 Effect of statues {}/72 · Stage {}	🗿 集めた彫像 {}/72 · {}段階の効果
+본공·원정 굴착력	Bore·Exp. power	本坑·遠征 掘削力
+조각 1개 · 대운이면 2개	1 shard · 2 with great luck	欠片1個 · 大吉なら2個
+🌟 대운! 스킨 조각 2개!	🌟 Great luck! 2 skin shards!	🌟 大吉! スキンの欠片2個!
+🌟 대운! 목표 모두 완료 · 스킨 조각 2개!	🌟 Great luck! All goals done · 2 skin shards!	🌟 大吉! 目標すべて達成 · スキンの欠片2個!
+🎁 오늘의 목표 모두 완료! 🎴 카드 1장	🎁 All daily goals done! 🎴 1 card	🎁 今日の目標すべて達成! 🎴 カード1枚
+🧩 스킨 조각 1개(대운 10%면 2개) + 🎴 행운 카드 1장	🧩 1 skin shard (10% luck: 2) + 🎴 1 lucky card	🧩 スキンの欠片1個(大吉10%で2個) + 🎴 幸運カード1枚
+🛡 보호막 ×{}	🛡 Shield ×{}	🛡 シールド ×{}
+보호막 +1 (모두 {}개) · 숨 고르고 다시!	Shield +1 (total {}) · catch your breath!	シールド+1 (合計{}個) · ひと息ついて再開!
+· 보호막 +1 → 모두 {}개. 하나마다 한 번 놓쳐도 계속! 준비되면 다시 파기!	· Shield +1 → {} in total. Each forgives one miss! Dig again when ready!	· シールド+1 → 合計{}個。1個につき1回ミスしても続行! 準備ができたら再開!
