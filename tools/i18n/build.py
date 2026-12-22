@@ -22,7 +22,7 @@ $('#mLang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]')
 if(UILANG!=='ko'){(()=>{const li=UILANG==='en'?1:2,en=li===1,HG=/[가-힣]/,D=new Map(),PAT=[],SUB=[];
   const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   for(const l of __DATA__.split('\n')){const p=l.split('\t'),k=p[0],v=p[li];if(!v)continue;
-    if(k.includes('{}')){const lits=k.split('{}');const longest=lits.filter(x=>HG.test(x)).reduce((a,b)=>b.length>a.length?b:a,'');if(longest.trim().length<2)continue;PAT.push({re:new RegExp('^\\s*'+lits.map(x=>esc(x)).join('([\\s\\S]*?)')+'\\s*$'),lit:longest.trim(),v,n:lits.join('').length});}
+    if(k.includes('{}')){const lits=k.split('{}');const longest=lits.filter(x=>HG.test(x)).reduce((a,b)=>b.length>a.length?b:a,'');if(longest.trim().length<2&&!/^[가-힣] /.test(k))continue;PAT.push({re:new RegExp('^\\s*'+lits.map(x=>esc(x)).join('([\\s\\S]*?)')+'\\s*$'),lit:longest.trim(),v,n:lits.join('').length});}
     else{D.set(k,v);if(k.length>=3&&HG.test(k))SUB.push([k,v]);}}
   PAT.sort((a,b)=>b.n-a.n);SUB.sort((a,b)=>b[0].length-a[0].length);
   const C=new Map(),RUN=/[가-힣][가-힣0-9 ·]*[가-힣]|[가-힣]/g;

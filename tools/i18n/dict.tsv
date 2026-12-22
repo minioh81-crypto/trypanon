@@ -2143,8 +2143,8 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 중국으로 가기 · 세계 투어 3막	Go to China · World Tour Act 3	中国へ行く・ワールドツアー第3幕
 중국편 마지막 선택	China · final choice	中国編・最後の選択
 일본편 마지막 선택	Japan · final choice	日本編・最後の選択
-♾️ 무한의 땅	♾️ Endless Land	♾️ 無限の地
-무한의 땅	Endless Land	無限の地
+♾️ 무한의 땅	♾️ Infinite Land	♾️ 無限の地
+무한의 땅	Infinite Land	無限の地
 끝없이 파 내려가기	Dig forever	果てしなく掘り進む
 🔒 일본편 엔딩 후	🔒 After a Japan ending	🔒 日本編エンディング後
 ← 나가기	← Exit	← 出る
@@ -3194,7 +3194,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 악마 별 합계 {}개	Total demon stars {}	悪魔の星 合計{}個
 퇴마사	Exorcist	退魔師
 보스 처치 {}번	Defeat bosses {} times	ボス撃破 {}回
-끝없는 땅	Endless Land	果てなき大地
+끝없는 땅	Infinite Land	果てなき大地
 무한의 땅 최고 {}층	Infinite Land best floor {}	無限の大地 最高{}階
 유전왕	Oil Baron	油田王
 찾은 유전 {}곳	Find {} oil wells	見つけた油田 {}か所
@@ -3591,3 +3591,526 @@ Lv.{}/10 · 본공·원정 굴착력 +{}%	Lv.{}/10 · Bore & expedition +{}%	Lv.
 지옥 +{}%	Hell +{}%	地獄 +{}%
 본공·원정 +{}%	Bore·Exp. +{}%	本坑·遠征 +{}%
 ✨ 정수 {}	✨ Essence {}	✨ 精髄 {}
+균열 열림 · 누르면 입장	Rift open · tap to enter	亀裂が開いた · 押して入場
+보통 모드 1부·2부를 모두 끝내면 열려요	Finish Normal Mode Parts 1 and 2 to unlock	ノーマルモード第1部·第2部をクリアすると開きます
+← 목록	← List	← 一覧
+드릴 스킨	Drill skins	ドリルスキン
+오늘의 특가 −40%	Today's deals −40%	本日の特価 −40%
+기초 공사	Foundation work	基礎工事
+{} · 도시 Lv.{}	{} · City Lv.{}	{} · 都市 Lv.{}
+{} · 시간당 {}개 ·	{} · {} per hour ·	{} · 1時間に{}個 ·
+주간 상자	Weekly box	週間ボックス
+끝없이 내려가며 몇 층까지 가나 도전 · {}분마다 1판	How deep can you go? · 1 game every {} min	どこまで潜れるか挑戦 · {}分ごとに1回
+화면을 톡톡 누르면 더 빨리 파요	Tap the screen to dig faster	画面をトントン押すと速く掘れます
+보물! 톡	Treasure! Tap	お宝! タップ
+폭주 게이지	Overdrive gauge	暴走ゲージ
+최고 B{}층 · 암반 돌파 {}	Best B{} · Bedrock broken {}	最高 B{}層 · 岩盤突破 {}
+B{}층 · {} · 경도 ×{}	B{} · {} · Hardness ×{}	B{}層 · {} · 硬度 ×{}
+무한 드릴 Mk.{} · {}	Infinite Drill Mk.{} · {}	無限ドリル Mk.{} · {}
+♾️ 끝이 없는 땅이에요. 한 층은 {}m, 1~10층은 쉽게 내려가고, 11층부터 갈수록 땅이 가파르게 단단해져요. 10층마다 땅 전체가	♾️ A land without end. Each layer is {}m. Layers 1–10 are easy; from layer 11 the ground hardens fast. Every 10 layers the whole ground becomes a	♾️ 終わりのない地です。1層は{}m、1~10層は楽に進み、11層からどんどん硬くなります。10層ごとに地面全体が
+끝이 없는 땅이에요. 한 층은 {}m, 1~10층은 쉽게 내려가고, 11층부터 갈수록 땅이 가파르게 단단해져요. 10층마다 땅 전체가	A land without end. Each layer is {}m. Layers 1–10 are easy; from layer 11 the ground hardens fast. Every 10 layers the whole ground becomes a	終わりのない地です。1層は{}m、1~10層は楽に進み、11層からどんどん硬くなります。10層ごとに地面全体が
+이 되어 경보가 울려요(톡톡이 2.5배 세요).	and an alarm sounds (taps hit ×2.5).	になり警報が鳴ります(タップが2.5倍)。
+화면을 계속 톡톡 눌러	Keep tapping to fill the	画面を押し続けて
+를 채우면 10초 동안 굴착 속도가 2배!	— then dig ×2 for 10 seconds!	をためると10秒間 掘削速度2倍!
+강화 레벨 합 5마다 드릴이	Every 5 total upgrade levels your drill	強化レベル合計5ごとにドリルが
+진화	evolves	進化
+해 몸집이 커지고, 비트는 10레벨마다 재질이 바뀌어요.	and grows bigger; the bit changes material every 10 levels.	して大きくなり、ビットは10レベルごとに材質が変わります。
+🔧 강화에서 드릴을 키우고, 🗺️ 원정에서 강화 재료를 모으세요. 더 깊이 내려갈수록 새 원정지가 열려요.	Grow your drill in 🔧 Upgrade and gather materials in 🗺️ Expedition. New sites open as you go deeper.	🔧 強化でドリルを育て、🗺️ 遠征で素材を集めましょう。深く潜るほど新しい遠征地が開きます。
+강화에서 드릴을 키우고, 🗺️ 원정에서 강화 재료를 모으세요. 더 깊이 내려갈수록 새 원정지가 열려요.	Upgrade grows your drill; 🗺️ Expedition gathers materials. New sites open as you go deeper.	強化でドリルを育て、🗺️ 遠征で素材を集めましょう。深く潜るほど新しい遠征地が開きます。
+창을 닫아도 최대 8시간까지 계속 파요.	Digging continues for up to 8 hours after you close this.	閉じても最大8時間まで掘り続けます。
+🏆 새 칭호 「{}」 · {}	🏆 New title "{}" · {}	🏆 新しい称号「{}」 · {}
+새 칭호 「{}」 · {}	New title "{}" · {}	新しい称号「{}」 · {}
+흙과 자갈	Dirt & Gravel	土と砂利
+사암	Sandstone	砂岩
+석회암	Limestone	石灰岩
+맨틀 암석	Mantle Rock	マントル岩石
+수정 동굴	Crystal Cave	水晶洞窟
+마그마 강	Magma River	マグマの川
+운석 지대	Meteor Zone	隕石地帯
+고대 화석층	Ancient Fossil Bed	古代化石層
+빛나는 광맥	Shining Vein	輝く鉱脈
+암흑 지층	Dark Stratum	暗黒の地層
+시간의 지층	Stratum of Time	時間の地層
+무한의 심연	Infinite Abyss	無限の深淵
+강철 비트	Steel Bit	鋼鉄ビット
+텅스텐 비트	Tungsten Bit	タングステンビット
+다이아 비트	Diamond Bit	ダイヤビット
+플라스마 비트	Plasma Bit	プラズマビット
+별빛 비트	Starlight Bit	星明かりビット
+플라스마 모터	Plasma Motor	プラズマモーター
+초저온 냉각기	Cryo Cooler	超低温冷却機
+광물 수집기	Mineral Collector	鉱物コレクター
+굴착 속도 · 관문 층 저항 ↓	Drill speed · gate resistance ↓	掘削速度 · 関門層の抵抗 ↓
+굴착 속도 · 관문 층 저항 ↓ {}	Drill speed · gate resistance ↓ {}	掘削速度 · 関門層の抵抗 ↓ {}
+캐는 돈	Mining income	掘削収入
+캐는 돈 ×{} → ×{}	Mining income ×{} → ×{}	掘削収入 ×{} → ×{}
+철광석	Iron ore	鉄鉱石
+구리	Copper	銅
+자수정	Amethyst	紫水晶
+운석철	Meteoric iron	隕鉄
+마그마석	Magma stone	マグマ石
+별가루	Stardust	星くず
+✨ Mk 이정표 · 지금 Mk.{}	✨ Mk milestones · now Mk.{}	✨ Mkマイルストーン · 現在 Mk.{}
+Mk 이정표 · 지금 Mk.{}	Mk milestones · now Mk.{}	Mkマイルストーン · 現在 Mk.{}
+Mk 5마다 굴착 → 원정 재료 → 금화 순으로 +1%, Mk 20마다 셋 다 +1% 더 · 끝없이 쌓여요	Every 5 Mk: +1% to digging → expedition materials → gold in turn; every 20 Mk +1% to all three · stacks forever	Mk5ごとに掘削→遠征素材→金貨の順に+1%、Mk20ごとに3つとも+1% · 無限に累積
+지금: 굴착 +{}% · 원정 재료 +{}% · 금화 +{}% · 다음 이정표 Mk.{} (레벨 합 {})	Now: digging +{}% · expedition materials +{}% · gold +{}% · next milestone Mk.{} (total Lv {})	現在: 掘削 +{}% · 遠征素材 +{}% · 金貨 +{}% · 次は Mk.{} (レベル合計 {})
+레벨 8마다 더 깊은 재료가 필요해지고, 앞 단계 재료도 함께 들어가요. 흑요석 이상 지역을 열었으면 그중 가장 높은 재료가 보강재로 조금 더 들어가요.	Every 8 levels needs a deeper material plus the earlier ones. Once obsidian or deeper sites are open, a little of the highest material is needed too.	8レベルごとにより深い素材が必要になり、前の素材も使います。黒曜石以上の地域を開くと、一番上の素材も少し必要です。
+🔁 재료 교환소	🔁 Material exchange	🔁 素材交換所
+재료 교환소	Material exchange	素材交換所
+🔁 {} {}개를 {}에 샀어요	🔁 Bought {} ×{} for {}	🔁 {}を{}個 {}で買いました
+🛠️ 드론 정비소	🛠️ Drone workshop	🛠️ ドローン整備所
+드론을 끝없이 강화해요. 효과는 작지만 계속 쌓이고, 수집 드론은 금화만, 공중 채굴 드론은 마그마석·천문 의장 드론은 별가루를 레벨마다 함께 써요(아직 못 가는 지역이면 열린 가장 높은 재료). 10레벨마다 등급(동 → 은 → 금 → 무지개)이 올라가요.	Upgrade drones without limit. Effects are small but keep stacking. The collector uses only gold; the mining drone also uses magma stone and the astral drone stardust (or your highest open material). Every 10 levels raises the grade (bronze → silver → gold → rainbow).	ドローンを無限に強化できます。効果は小さくても積み重なります。収集ドローンは金貨のみ、空中採掘ドローンはマグマ石、天文儀ドローンは星くずも使います(未開放なら開放済みの最上位素材)。10レベルごとに等級(銅→銀→金→虹)が上がります。
+수집 드론	Collector drone	収集ドローン
+레벨마다 금화 +{}% · 원정 재료 +{}%	Per level: gold +{}% · expedition materials +{}%	レベルごとに金貨 +{}% · 遠征素材 +{}%
+레벨마다 굴착 +{}% · 원정 재료 +{}%	Per level: digging +{}% · expedition materials +{}%	レベルごとに掘削 +{}% · 遠征素材 +{}%
+레벨마다 굴착 +{}% · 암반층 저항 −{}%(최대 −{}%)	Per level: digging +{}% · bedrock resistance −{}% (max −{}%)	レベルごとに掘削 +{}% · 岩盤層の抵抗 −{}%(最大 −{}%)
+레벨마다 {}{}	Per level: {}{}	レベルごとに {}{}
+{} {} Lv.{} · 레벨마다 {}	{} {} Lv.{} · per level {}	{} {} Lv.{} · レベルごとに {}
+· 암반층 저항 −{}%	· bedrock resistance −{}%	· 岩盤層の抵抗 −{}%
+· 암반층 저항 −0.5%(최대 −25%)	· bedrock resistance −0.5% (max −25%)	· 岩盤層の抵抗 −0.5%(最大 −25%)
+지금: 아직 강화 전	Now: not upgraded yet	現在: 強化前
+아직 강화 전	not upgraded yet	強化前
+아래 드론 상점에서 사서 출동시키면 강화할 수 있어요	Buy it in the drone shop below and send it out to upgrade it	下のドローンショップで買って出動させると強化できます
+쌍 프로펠러 · 붉은 등롱 · 금 집게의 자수정에서 보라 레이저 (8초 쏘고 2초 쉼) · 보물 주머니 자동 줍기	Twin propellers · red lanterns · violet laser from an amethyst claw (8s on, 2s off) · picks up treasure for you	双プロペラ · 赤い灯籠 · 金の爪の紫水晶から紫レーザー(8秒照射·2秒休み) · 宝袋を自動回収
+금빛 혼천의 고리 7겹 · 푸른 보주에서 불꽃처럼 타는 파란 레이저 (6초 쏘고 4초 쉼)	Seven golden armillary rings · blazing blue laser from a blue orb (6s on, 4s off)	金色の渾天儀の輪7重 · 青い宝珠から炎のような青レーザー(6秒照射·4秒休み)
+효과: 굴착 +{}% · 원정 재료 +{}% · 폭주 +3초	Effect: digging +{}% · expedition materials +{}% · Overdrive +3s	効果: 掘削 +{}% · 遠征素材 +{}% · 暴走 +3秒
+· 폭주 +3초	· Overdrive +3s	· 暴走 +3秒
+구매	Buy	購入
+💰 {}이 필요해요	💰 You need {}	💰 {}が必要です
+🛸 {} 출동! 시추 화면에서 함께 일해요	🛸 {} is out! It works with you on the Drill screen	🛸 {} 出動! 掘削画面で一緒に働きます
+무한 시추탑 · B{}	Infinite Rig · B{}	無限掘削塔 · B{}
+안개 봉우리	Misty Peak	霧の峰
+붉은 계단밭	Red Terraces	赤い段々畑
+돌기둥 숲	Stone Pillar Forest	石柱の森
+잠든 불의 산	Sleeping Fire Mountain	眠れる火の山
+보랏빛 화구	Violet Crater	紫の火口
+별이 떨어진 고원	Fallen Star Plateau	星が落ちた高原
+끓는 바다 굴뚝	Boiling Sea Vents	煮えたぎる海の煙突
+끝없는 해구	Endless Trench	果てなき海溝
+구름 위에 떠 있는 화강암 봉우리. 바위 틈에서 철광석이 반짝인다.	A granite peak above the clouds. Iron ore glints in the cracks.	雲の上に浮かぶ花崗岩の峰。岩の隙間で鉄鉱石が光る。
+누가 일궜는지 모를 붉은 흙 계단. 흙 속에 구리 알갱이가 섞여 있다.	Red earth terraces built by no one knows who. Copper grains hide in the soil.	誰が耕したか分からない赤土の段々畑。土に銅の粒が混じる。
+하늘을 찌르는 돌기둥 사이로 투명한 석영 결정이 자란다.	Clear quartz grows between pillars that pierce the sky.	天を突く石柱の間に透明な石英が育つ。
+눈 덮인 화산. 옛 용암이 식어 까만 흑요석이 되었다.	A snowy volcano. Old lava cooled into black obsidian.	雪をかぶった火山。古い溶岩が冷えて黒曜石になった。
+거대한 칼데라 안쪽 벽에 자수정 동굴이 열려 있다.	An amethyst cave opens in the wall of a giant caldera.	巨大カルデラの内壁に紫水晶の洞窟が開いている。
+오래전 운석이 떨어진 자리. 검은 운석철이 흩어져 있다.	Where a meteor fell long ago. Black meteoric iron lies scattered.	昔、隕石が落ちた場所。黒い隕鉄が散らばる。
+바다 밑에서 마그마가 솟는다. 굳은 마그마석이 굴뚝에 붙어 있다.	Magma rises from the seabed. Magma stone clings to the vents.	海底からマグマが湧く。固まったマグマ石が煙突に付いている。
+빛이 닿지 않는 바다 골짜기. 바닥에 별가루가 반짝인다는 소문이 있다.	A sea valley no light reaches. Rumor says stardust glitters at the bottom.	光の届かない海の谷。底で星くずが光るという噂がある。
+🔒 안개에 덮여 있어요	🔒 Covered in mist	🔒 霧に覆われています
+본공(무한 시추탑)이	When the bore (Infinite Rig) reaches	本坑(無限掘削塔)が
+에 닿으면 안개가 걷혀요 · 캐는 재료: {} {}	the mist clears · material: {} {}	に届くと霧が晴れます · 採れる素材: {} {}
+({} {}개 있음)	({} {} owned)	({} {}個所持)
+🎒 탐사 완료 · {} {}개 받기	🎒 Done · collect {} ×{}	🎒 探査完了 · {} {}個を受け取る
+🧭 탐사 중 ·	🧭 Exploring ·	🧭 探査中 ·
+⚡ 급행으로 바로 불러오기	⚡ Express return now	⚡ 急行ですぐ呼び戻す
+· 최고 B51층에서 3팀으로 늘어요	· 3 teams once you reach B51	· 最高B51層で3チームに増えます
+🧭 탐사대 {}/{}팀 출동 중{}	🧭 {}/{} teams out{}	🧭 探査隊 {}/{}チーム出動中{}
+🏕️ 캠프 Lv.{}	🏕️ Camp Lv.{}	🏕️ キャンプ Lv.{}
+{} {} · 분당 약	{} {} · per min about	{} {} · 1分あたり約
+🏕️ 캠프 강화 → Lv.{}	🏕️ Upgrade camp → Lv.{}	🏕️ キャンプ強化 → Lv.{}
+캐는 양 +25%	Yield +25%	採取量 +25%
+{} · 최고 층이 깊을수록 ↑ · 2시간 이상은 +15%	{} · more with depth ↑ · +15% for 2h or longer	{} · 最高層が深いほど ↑ · 2時間以上は +15%
+드론	Drone	ドローン
+🧭 탐사대가 모두 나가 있어요 ({}/{}) · 돌아온 팀을 먼저 받으세요	🧭 All teams are out ({}/{}) · collect finished ones first	🧭 探査隊は全員出動中 ({}/{}) · 戻った隊を先に受け取ってください
+🧭 탐사대가 모두 나가 있어요 ({}/{})	🧭 All teams are out ({}/{})	🧭 探査隊は全員出動中 ({}/{})
+🧭 {}으로 탐사대 출발 · {} 뒤 돌아와요	🧭 Team sent to {} · back in {}	🧭 {}へ探査隊出発 · {}後に戻ります
+🎒 {} 탐사 완료 · {} {}개	🎒 {} explored · {} ×{}	🎒 {} 探査完了 · {} {}個
+🏕️ {} 캠프 Lv.{} · 캐는 양 +25%	🏕️ {} camp Lv.{} · yield +25%	🏕️ {} キャンプ Lv.{} · 採取量 +25%
+🎒 {}팀 탐사 완료 ·	🎒 {} teams back ·	🎒 {}チーム探査完了 ·
+드릴 모습 고르기	Choose drill look	ドリルの姿を選ぶ
+🤖 드릴 모습:	🤖 Drill look:	🤖 ドリルの姿:
+살아 있는	living	生きている
+몸통	body	胴体
+보물 주머니 · 벽 발견물 · 암반층 돌파 · 원정에서 가끔 나와요. 조각은 하나로 모여요.	Sometimes found in treasure bags, wall finds, bedrock breaks and expeditions. All shards go into one pool.	宝袋·壁の発見物·岩盤層突破·遠征でたまに出ます。欠片は1つにまとまります。
+로 마음에 드는 영웅 스킨을 고르고, 남는 조각으로 스킨을	unlock the hero skin you like; spare shards can enhance skins	で好きな英雄スキンを選び、余った欠片でスキンを
+강화해요(1단계마다 효과 +10%, +8부터 +15%, 실패하면 다음 확률 +5%p).	(each step +10% effect, +15% from +8; a failure adds +5%p to the next try).	強化します(1段階ごとに効果+10%、+8から+15%、失敗すると次の確率+5%p)。
+무한 전용	Infinite only	無限専用
+· 완성하면 본편에서도 모습과 효과를 쓸 수 있어요.	· once complete, its look and effect also work in the main game.	· 完成すると本編でも姿と効果を使えます。
+{} · 효과: {} · 본편 {}	{} · Effect: {} · Main game {}	{} · 効果: {} · 本編 {}
+본공 굴착력 +3%	bore power +3%	本坑掘削力 +3%
+금화(본공 수입) +3%	gold (bore income) +3%	金貨(本坑収入) +3%
+보물 주머니!	Treasure bag!	宝袋!
+🎁 보물 주머니! 💰 {} · {} {}개	🎁 Treasure bag! 💰 {} · {} ×{}	🎁 宝袋! 💰 {} · {} {}個
+₩{} · {} {}개	₩{} · {} ×{}	₩{} · {} {}個
+⚡ 폭주! 10초 동안 굴착 속도 2배	⚡ Overdrive! Dig ×2 for 10s	⚡ 暴走! 10秒間 掘削速度2倍
+⚡ 폭주 ×2	⚡ Overdrive ×2	⚡ 暴走 ×2
+🪨 B{} 「{}」 돌파! 💰 {}{}	🪨 B{} "{}" broken! 💰 {}{}	🪨 B{}「{}」突破! 💰 {}{}
+🪨 B{} 「{}」 돌파!	🪨 B{} "{}" broken!	🪨 B{}「{}」突破!
+⚠ 경보 · B{} {} · 남은 두께	⚠ Alarm · B{} {} · left	⚠ 警報 · B{} {} · 残りの厚さ
+B{} · ⚠ 암반층 · {}	B{} · ⚠ Bedrock · {}	B{} · ⚠ 岩盤層 · {}
+새 지층 · {}	New stratum · {}	新しい地層 · {}
+⏳ 자리를 비운 {}분 동안 {} 더 파고 {}을 벌었어요	⏳ While away for {} min you dug {} and earned {}	⏳ 離れていた{}分で{}掘り、{}を稼ぎました
+🔒 일본편 엔딩을 하나 보면 ♾️ 무한의 땅이 열려요	🔒 See one Japan ending to open ♾️ Infinite Land	🔒 日本編のエンディングを1つ見ると ♾️ 無限の地が開きます
+🔒 일본편 엔딩을 하나 보면 ♾️ 무한의 땅이 열려요 · 세 나라 땅이 뒤섞인 미지의 대륙을 끝없이 파 내려가요	🔒 See one Japan ending to open ♾️ Infinite Land · dig forever through an unknown continent where three lands mix	🔒 日本編のエンディングを1つ見ると ♾️ 無限の地が開きます · 三国の地が混ざった未知の大陸を果てしなく掘り進みます
+단단한 암반	Hard Bedrock	硬い岩盤
+화강암 골렘의 등	Granite Golem's Back	花崗岩ゴーレムの背
+흑요석 거인의 심장	Obsidian Giant's Heart	黒曜石の巨人の心臓
+잠든 용의 비늘	Sleeping Dragon's Scales	眠れる竜の鱗
+수정 여왕의 왕관	Crystal Queen's Crown	水晶の女王の冠
+마그마 거북의 등딱지	Magma Turtle's Shell	マグマ亀の甲羅
+운석 핵	Meteor Core	隕石の核
+고대 화석 왕	Ancient Fossil King	古代化石の王
+빛나는 광맥의 수호석	Guardian Stone of the Shining Vein	輝く鉱脈の守護石
+암흑 거석	Dark Megalith	暗黒の巨石
+시간의 톱니	Cog of Time	時の歯車
+심연의 문	Gate of the Abyss	深淵の門
+단단한 화강암반	Hard Granite Bedrock	硬い花崗岩盤
+흑요석 암반	Obsidian Bedrock	黒曜石の岩盤
+현무암 장벽	Basalt Wall	玄武岩の壁
+강철 같은 규암층	Steel-hard Quartzite	鋼のような珪岩層
+수정 암반	Crystal Bedrock	水晶の岩盤
+용암이 굳은 암반	Hardened Lava Bedrock	溶岩が固まった岩盤
+운석 핵 암반	Meteor-core Bedrock	隕石核の岩盤
+고대 화석 암반	Ancient Fossil Bedrock	古代化石の岩盤
+빛나는 광맥 암반	Shining Vein Bedrock	輝く鉱脈の岩盤
+암흑 암반	Dark Bedrock	暗黒の岩盤
+시간의 암반	Bedrock of Time	時間の岩盤
+심연의 암반	Abyssal Bedrock	深淵の岩盤
+첫 암반 돌파자	First Rockbreaker	最初の岩盤突破者
+지하 탐험가	Underground Explorer	地底探検家
+원정대장	Expedition Leader	遠征隊長
+동굴 개척자	Cave Pioneer	洞窟の開拓者
+★ 심연의 드릴러	★ Abyss Driller	★ 深淵のドリラー
+화강암 파괴자	Granite Breaker	花崗岩の破壊者
+용암 사냥꾼	Lava Hunter	溶岩ハンター
+수정 채굴꾼	Crystal Miner	水晶の採掘者
+광맥 추적자	Vein Tracker	鉱脈の追跡者
+★ 무한 드릴러	★ Infinite Driller	★ 無限のドリラー
+마그마 기수	Magma Rider	マグマの騎手
+운석 수집가	Meteor Collector	隕石コレクター
+고대의 발굴자	Ancient Excavator	古代の発掘者
+★ 지구의 심장	★ Heart of the Earth	★ 地球の心臓
+빛의 광부	Miner of Light	光の鉱夫
+암흑의 개척자	Dark Pioneer	暗黒の開拓者
+시간의 탐험가	Time Explorer	時間の探検家
+차원의 드릴러	Dimension Driller	次元のドリラー
+★ 시간을 뚫은 자	★ Piercer of Time	★ 時を貫いた者
+무한의 {}단	Infinite Rank {}	無限の{}段
+🏆 칭호 효과 (모두 겹쳐 적용)	🏆 Title effects (all stack)	🏆 称号の効果 (すべて重複)
+칭호 효과 (모두 겹쳐 적용)	Title effects (all stack)	称号の効果 (すべて重複)
+획득	Earned	獲得
+B{}층 도달 · {}	Reach B{} · {}	B{}層到達 · {}
+굴착 +{}% · 돈 +{}% · 원정 재료 +{}%	digging +{}% · money +{}% · expedition materials +{}%	掘削 +{}% · お金 +{}% · 遠征素材 +{}%
+돈 +{}%	money +{}%	お金 +{}%
+10층마다 작은 칭호(+3%), 50층마다 ★ 큰 칭호, 200층부터는 20층마다 '무한의 n단'이 끝없이 생겨요. 효과는 모두 겹치고 무한의 땅 안에서만 적용돼요.	A small title (+3%) every 10 layers, a ★ big title every 50, and from 200 an "Infinite Rank n" every 20 layers forever. All stack, only inside Infinite Land.	10層ごとに小さな称号(+3%)、50層ごとに★大きな称号、200層からは20層ごとに「無限のn段」が続きます。効果はすべて重複し、無限の地の中だけで有効です。
+5개 모두 완료	All 5 done	5個すべて達成
+😅 꽝에 가까워요 ·	😅 Almost a dud ·	😅 ほぼハズレ ·
+탐사	Survey	探査
+유전	Wells	油田
+정유	Refine	精製
+탐사선 {}/{}	Survey ships {}/{}	探査船 {}/{}
+유전 {}/{}	Wells {}/{}	油田 {}/{}
+마름	Dry	枯れ
+고갈	Spent	枯渇
+구획을 눌러 고르세요. 📡 탐사선을 보내면	Tap a block to choose. Send a 📡 survey ship to learn	区画を押して選んでください。📡 探査船を送ると
+구획을 눌러 고르세요.	Tap a block to choose.	区画を押して選んでください。
+탐사선을 보내면	Send a survey ship to learn	探査船を送ると
+으로 알려 줘요. 힌트일 뿐이라	. It is only a hint, so	で教えてくれます。ヒントなので
+끝까지 시추해야	drill to the bottom	最後まで掘ると
+기름이 있는지 알 수 있어요.	to know if there is oil.	石油があるか分かります。
+시추 중인 곳이 없어요. 🌊 탐사 탭에서 구획을 고르고	Nothing is being drilled. Pick a block in 🌊 Survey and tap	掘削中の場所がありません。🌊 探査タブで区画を選び
+시추 중인 곳이 없어요.	Nothing is being drilled.	掘削中の場所がありません。
+탐사 탭에서 구획을 고르고	Pick a block in the Survey tab and tap	探査タブで区画を選び
+시추선 세우기	Place drill ship	掘削船を置く
+를 눌러요.	.	を押します。
+탐사하러 가기	Go survey	探査に行く
+보유 원유 {}배럴	{} barrels of crude	所持原油 {}バレル
+원유 {}배럴	{} barrels of crude	原油 {}バレル
+📈 지금 원유 값 ×{} ·	📈 Crude price now ×{} ·	📈 現在の原油価格 ×{} ·
+정유 탭에서 휘발유·경유·나프타·아스팔트로 바꿀 수 있어요	You can turn it into gasoline, diesel, naphtha or asphalt in the Refine tab	精製タブでガソリン·軽油·ナフサ·アスファルトに変えられます
+아직 유전이 없어요.	No wells yet.	まだ油田がありません。
+탐사에서 기름을 찾아 보세요!	Find oil in Survey!	探査で石油を見つけましょう!
+🛢 원유 10배럴 → {}초 → {}{}	🛢 10 barrels crude → {}s → {}{}	🛢 原油10バレル → {}秒 → {}{}
+원유 10배럴 → {}초 →	10 barrels crude → {}s →	原油10バレル → {}秒 →
+⛽ {}개 쓰기	⛽ Use {}	⛽ {}個使う
+🚚 {}개 쓰기	🚚 Use {}	🚚 {}個使う
+{}개 쓰기	Use {}	{}個使う
+드론 효과 ×2 · {}분 · {}	Drone effect ×2 · {} min · {}	ドローン効果 ×2 · {}分 · {}
+드론 효과 ×2 · {}분 ·	Drone effect ×2 · {} min ·	ドローン効果 ×2 · {}分 ·
+강화 탭에서 시추 장비 강화 재료로 써요	Used in the Upgrade tab for drilling gear	強化タブで掘削装備の強化素材に使います
+석유화학 단지 Lv.{}/{}	Petrochemical Complex Lv.{}/{}	石油化学コンビナート Lv.{}/{}
+정유 제품 팔기	Sell refined products	精製品を売る
+1시간마다 바뀌어요 · 비쌀 때	Changes hourly · when high,	1時間ごとに変わります · 高いときに
+유전 탭에서 원유를 팔면 이득 · 지금 1배럴 ₩{}	sell crude in the Wells tab · now ₩{} per barrel	油田タブで原油を売るとお得 · 現在1バレル ₩{}
+강화는 세 나라가 같이 써요. 돈은	Upgrades are shared by all three lands. Paid with	強化は三国共通です。お金は
+유전 자금(원유·제품을 팔아 모은 돈, 본 게임 돈과 따로)으로 내요. Lv.5부터는	oil funds (from selling crude and products, separate from main money). From Lv.5 you also need	油田資金(原油·製品を売ったお金、本編のお金とは別)で払います。Lv.5からは
+나프타도 필요해요(원유 10배럴 정제 → 나프타 2) · 보유	naphtha (refine 10 barrels → 2 naphtha) · owned	ナフサも必要です(原油10バレル精製 → ナフサ2) · 所持
+납품하면 유전 자금	Delivery pays oil funds	納品すると油田資金
+(그냥 파는 값의 2배 넘게)와	(over 2× the normal price) and an	(普通に売る値段の2倍以上)と
+수출 훈장	Export Medal	輸出勲章
+🎖 보유 훈장	🎖 Medals owned	🎖 所持勲章
+보유 훈장	Medals owned	所持勲章
+원유는	Crude comes from	原油は
+유전 탭에서 받고, 제품은	the Wells tab; products are made in	油田タブで受け取り、製品は
+정유 탭에서 만들어요	the Refine tab	精製タブで作ります
+{} {}이(가) 모자라요 · {}/{}	Not enough {} {} · {}/{}	{} {}が足りません · {}/{}
+· 오늘 계약 모두 완료 🎖+2	· all contracts done today 🎖+2	· 今日の契約すべて完了 🎖+2
+🏴‍☠️ 해적이 원유 {}배럴을 훔쳐 갔어요	🏴‍☠️ Pirates stole {} barrels of crude	🏴‍☠️ 海賊が原油{}バレルを盗みました
+그냥 두면 원유	If ignored, you lose	放っておくと原油の
+%를 잃어요	% of your crude	%を失います
+{}가 모자라요 · {}개 필요	Not enough {} · need {}	{}が足りません · {}個必要
+📡 탐사 중…	📡 Surveying…	📡 探査中…
+🛢 {} 내 유전 보러 가기	🛢 {} See my wells	🛢 {} 自分の油田を見る
+🕳 {}은 마른 구멍이었어요. 다른 구획을 골라 보세요.	🕳 {} was a dry hole. Try another block.	🕳 {}は空井戸でした。別の区画を選んでください。
+여섯 바다를 한 바퀴 다 돌았어요.	You have been around all six seas.	6つの海を一周しました。
+⛏ 저절로 초당 {}m ·	⛏ Auto {}m/s ·	⛏ 自動で毎秒{}m ·
+화면 아무 곳이나 톡톡	tap anywhere	画面をどこでもタップ
+한 번에 {}m · 암염층은 단단해요 · 끝까지 파야 결과를 알아요	{}m per tap · rock salt is hard · dig to the end to see the result	1回{}m · 岩塩層は硬い · 最後まで掘ると結果が分かります
+작은 유전 ·	Small well ·	小さな油田 ·
+정제 중	Refining	精製中
+· ✅ 오늘 보너스 받음	· ✅ today's bonus received	· ✅ 今日のボーナス受取済み
+배럴	barrels	バレル
+강화 한도 Lv.	Upgrade cap Lv.	強化上限 Lv.
+생산·정제 속도 +	Production & refining speed +	生産·精製速度 +
+기지 공사 시간 −	Base build time −	基地の工事時間 −
+정유 제품 보너스 +	Refined product bonus +	精製品ボーナス +
+재생 구획 유전 확률	Oil chance in renewed blocks	再生区画の油田確率
+유전 탱크 용량 +	Well tank capacity +	油田タンク容量 +
+태풍 시간·해적 피해 −	Typhoon time & pirate loss −	台風時間·海賊被害 −
+완공 시 본공·원정 굴착력 +	When complete: bore & expedition power +	完成時 本坑·遠征掘削力 +
+{} · 끝없이 이어짐	{} · goes on forever	{} · 果てしなく続く
+무작위	Random	ランダム
+층 저항	Resistance	層の抵抗
+조각상	Statues	彫像
+굴착 효율	Dig efficiency	掘削効率
+본공 드릴 {}/초 기준	Based on bore {}/s	本坑ドリル {}/秒が基準
+숙련 ×{} · 주인공 Lv.{} → 둘 다 올릴수록 효율이 올라가요	Mastery ×{} · Hero Lv.{} → raise both for more efficiency	熟練 ×{} · 主人公 Lv.{} → 両方上げるほど効率アップ
+합산	Total	合計
+고유	Unique	固有
+계약	Pacts	契約
+하급	Lesser	下級
+중급·	Mid·	中級·
+왕	King	王
+하급·중급·상급·왕	Lesser · Mid · Greater · King	下級·中級·上級·王
+하급·중급·상급·왕 · 50마리 못 얻으면 확정	Lesser · Mid · Greater · King · guaranteed after 50 misses	下級·中級·上級·王 · 50体出なければ確定
+석화 시간	Petrify time	石化時間
+균열 충전	Rift charge	亀裂の充填
+{}분마다	Every {} min	{}分ごと
+하급 ({}~{})	Lesser ({}~{})	下級 ({}~{})
+중급 ({}~{})	Mid ({}~{})	中級 ({}~{})
+상급 ({}~{})	Greater ({}~{})	上級 ({}~{})
+왕 ({}~{})	King ({}~{})	王 ({}~{})
+하급 {}/{}	Lesser {}/{}	下級 {}/{}
+중급 {}/{}	Mid {}/{}	中級 {}/{}
+상급 {}/{}	Greater {}/{}	上級 {}/{}
+왕 {}/{}	King {}/{}	王 {}/{}
+{}~{} 하급	{}~{} Lesser	{}~{} 下級
+{}~{} 중급	{}~{} Mid	{}~{} 中級
+{}~{} 상급	{}~{} Greater	{}~{} 上級
+{}~{} 왕	{}~{} King	{}~{} 王
+No.{} · 하급	No.{} · Lesser	No.{} · 下級
+No.{} · 중급	No.{} · Mid	No.{} · 中級
+No.{} · 상급	No.{} · Greater	No.{} · 上級
+No.{} · 왕	No.{} · King	No.{} · 王
+1마리 지옥 +{}% · 본공·원정 +{}%	Each: Hell +{}% · Bore·Exp. +{}%	1体 地獄 +{}% · 本坑·遠征 +{}%
+강화(+1)마다 25%씩 더 · 다른 나라에서 잡은 악마는 본공·원정 30%	+25% per enhancement (+1) · demons beaten in another land give 30% to bore·exp.	強化(+1)ごとに25%増 · 他の国で倒した悪魔は本坑·遠征30%
+{}마리 · 최대 {}	{} owned · max {}	{}体 · 最大 {}
+등급 세트 (18마리 다 모으면)	Tier sets (collect all 18)	等級セット (18体すべて集めると)
+10개마다 +0.2% · 최대 5% · 영웅을 다 ★3로 만든 뒤 조각 10개 → 정수 1	+0.2% per 10 · max 5% · after all heroes are ★3, 10 shards → 1 essence	10個ごとに+0.2% · 最大5% · 英雄をすべて★3にした後、欠片10個 → 精髄1
+72악마 조각상	72 Demon Statues	72悪魔の彫像
+{} 조각상	{} statue	{}の彫像
+봉인된 조각상	Sealed statue	封印された彫像
+아직 못 찾음	Not found yet	まだ見つけていません
+지옥 굴착력 +{}% · 본공·원정 +{}% (다른 나라에서 잡음 · 30%)	Hell power +{}% · Bore·Exp. +{}% (beaten in another land · 30%)	地獄掘削力 +{}% · 本坑·遠征 +{}% (他の国で討伐 · 30%)
+(다른 나라에서 잡음 · 30%)	(beaten in another land · 30%)	(他の国で討伐 · 30%)
+🎯 고유 효과: {}	🎯 Unique effect: {}	🎯 固有効果: {}
+⏱ 고유 효과: {}	⏱ Unique effect: {}	⏱ 固有効果: {}
+고유 효과: {}	Unique effect: {}	固有効果: {}
+하드·일본·중국은 본공·원정 효과 60%	Hard, Japan and China: bore·exp. effects 60%	ハード·日本·中国は本坑·遠征効果60%
+균열이 닫혔어요	The rift has closed	亀裂が閉じました
+균열에서 나왔어요	You left the rift	亀裂から出ました
+다음 조각상 · B{}층 보스	Next statue · boss on B{}	次の彫像 · B{}層のボス
+72개의 조각상이 원을 이뤄 블랙홀을 봉인한다	72 statues form a circle and seal the black hole	72の彫像が円をなしブラックホールを封印する
+(최고 단계 반복)	(repeating max stage)	(最高段階の繰り返し)
+72악마가 다시 깨어나요 · 보스 체력 ×{} · 다시 잡을 때마다 조각상 +1 강화(효과 +25%, 최대 +5) · 영웅 조각도 계속 나와요	The 72 demons awaken again · boss HP ×{} · each rematch win enhances the statue +1 (+25% effect, max +5) · hero shards keep dropping	72悪魔が再び目覚めます · ボスHP ×{} · 再び倒すたび彫像+1強化(効果+25%、最大+5) · 英雄の欠片も出続けます
+Lv.5부터	from Lv.5	Lv.5から
+약점	Weak spot	弱点
+필살기	Ultimate	必殺技
+보스를 잡으면 나오는 영웅 조각 · 지옥 밖에서도 옷장 영웅 칸에서 언제든 강화	Hero shards drop from bosses · enhance any time in the wardrobe's Heroes tab	ボスを倒すと出る英雄の欠片 · 地獄の外でも衣装の英雄欄でいつでも強化
+· 옷장 영웅 칸에서 강화할 수 있어요!	· you can enhance in the wardrobe's Heroes tab!	· 衣装の英雄欄で強化できます!
+테스트: 바로 열기	Test: open now	テスト: すぐ開く
+새로 시작해요 (드릴 Lv.1, 부품 0). 한국·일본 기록은 그대로 남고 언제든 돌아갈 수 있어요.	Start fresh (drill Lv.1, no parts). Your Korea and Japan progress stays and you can return any time.	新しく始めます(ドリルLv.1、部品0)。韓国·日本の記録はそのまま残り、いつでも戻れます。
+중국 진행으로 이어서 해요. 다른 나라 진행은 그대로 저장돼요.	Continue your China progress. Other lands stay saved.	中国の続きから始めます。他の国の進行はそのまま保存されます。
+3막 · 중국으로	Act 3 · To China	第3幕 · 中国へ
+중국으로 출발	Depart for China	中国へ出発
+무한 탑	Infinite Tower	無限の塔
+보통 / ⚔ 하드 모드 고르기 ·	Choose Normal / ⚔ Hard Mode ·	ノーマル / ⚔ ハードモードを選ぶ ·
+2부 시작 때 상태로 · 드릴 Lv.{} · 부품 Lv.{}+	As at the start of Part 2 · drill Lv.{} · parts Lv.{}+	第2部開始時の状態で · ドリル Lv.{} · 部品 Lv.{}+
+1부 클리어 기본 상태로 2부부터	Start Part 2 with a basic Part 1 clear	第1部クリアの基本状態で第2部から
+{} · 2부 엔딩 모으기	{} · collect Part 2 endings	{} · 第2部エンディング集め
+내 단계 보기	See my stage	自分の段階を見る
+단계까지	to the next stage	段階まで
+남쪽 바다에서 북상해요	Moving north from the southern sea	南の海から北上します
+상륙	landfall	上陸
+· {}초 동안 태풍이 지나가는 곳마다 원정 피해 (바다 최대 −55%, 육상 최대 −35%) · 예상 경로는 지도에 점선	· for {}s expeditions suffer along its path (sea up to −55%, land up to −35%) · dotted line on the map	· {}秒間、台風が通る所の遠征に被害(海 最大−55%、陸 最大−35%) · 予想進路は地図の点線
+🏜️ 황사 · {} 부근{} ·	🏜️ Dust storm · near {}{} ·	🏜️ 黄砂 · {}付近{} ·
+🌊 황허 홍수 · {}{} ·	🌊 Yellow River flood · {}{} ·	🌊 黄河の洪水 · {}{} ·
+각성	Awakening	覚醒
+진급	Promotion	昇進
+▲ 지금 {}할 수 있어요!	▲ {} available now!	▲ 今{}できます!
+다음 진급 Lv.{}	Next promotion Lv.{}	次の昇進 Lv.{}
+진급 트리	Promotion tree	昇進ツリー
+✨ 각성 완료 · 효과 ×1.25	✨ Awakened · effect ×1.25	✨ 覚醒完了 · 効果 ×1.25
+✨ 각성하기 (효과 ×1.25)	✨ Awaken (effect ×1.25)	✨ 覚醒する (効果 ×1.25)
+🔒 Lv.100에서 4차 직업 효과 ×1.25	🔒 At Lv.100, 4th job effect ×1.25	🔒 Lv.100で4次職の効果 ×1.25
+🔒 4차 직업 뒤 Lv.100	🔒 Lv.100 after the 4th job	🔒 4次職の後 Lv.100
+고유 기술 · {}	Unique skill · {}	固有スキル · {}
+🎖 {}(으)로 진급	🎖 Promoted to {}	🎖 {}に昇進
+🔒 주인공 Lv.{}부터	🔒 From hero Lv.{}	🔒 主人公 Lv.{}から
+↺ 직업 다시 고르기 · {}	↺ Choose job again · {}	↺ 職業を選び直す · {}
+홋카이도 동쪽 앞바다	Off eastern Hokkaido	北海道東方沖
+효고 남부	Southern Hyogo	兵庫県南部
+휴가나다	Hyuga-nada Sea	日向灘
+쓰촨 원촨	Wenchuan, Sichuan	四川 汶川
+쓰촨 루산	Lushan, Sichuan	四川 蘆山
+쓰촨 주자이거우	Jiuzhaigou, Sichuan	四川 九寨溝
+윈난 루뎬	Ludian, Yunnan	雲南 魯甸
+칭하이 위수	Yushu, Qinghai	青海 玉樹
+간쑤 둥샹	Dongxiang, Gansu	甘粛 東郷
+허베이 탕산	Tangshan, Hebei	河北 唐山
+신장 허톈	Hotan, Xinjiang	新疆 ホータン
+티베트 니앙칭	Nyenchen, Tibet	チベット ニェンチェン
+하이난	Hainan	海南
+광둥	Guangdong	広東
+광시	Guangxi	広西
+푸젠	Fujian	福建
+장쑤	Jiangsu	江蘇
+산둥	Shandong	山東
+푸젠 남부	Southern Fujian	福建南部
+타클라마칸	Taklamakan	タクラマカン
+간쑤	Gansu	甘粛
+네이멍구	Inner Mongolia	内モンゴル
+황해	Yellow Sea	黄海
+한반도	Korean Peninsula	朝鮮半島
+허베이	Hebei	河北
+앞바다	coast	沖
+간쑤 란저우	Lanzhou, Gansu	甘粛 蘭州
+닝샤 인촨	Yinchuan, Ningxia	寧夏 銀川
+허난 정저우	Zhengzhou, Henan	河南 鄭州
+산둥 지난	Jinan, Shandong	山東 済南
+산시 허커우	Hekou, Shanxi	山西 河口
+남중국해	South China Sea	南シナ海
+윈난	Yunnan	雲南
+파친코	Pachinko	パチンコ
+장자제	Zhangjiajie	張家界
+화산(華山)	Mt. Hua	華山
+구이린	Guilin	桂林
+난링 산맥	Nanling Mountains	南嶺山脈
+황토	Loess	黄土
+바얀오보	Bayan Obo	バヤンオボー
+희토류	Rare earths	レアアース
+쿤룬산	Kunlun Mountains	崑崙山
+옥	Jade	玉
+차이다무 분지	Qaidam Basin	ツァイダム盆地
+암염	Rock salt	岩塩
+둥촨	Dongchuan	東川
+황산	Huangshan	黄山
+단샤산	Mt. Danxia	丹霞山
+우타이산	Mt. Wutai	五台山
+다위 광산	Dayu Mine	大余鉱山
+주무랑마(에베레스트)	Qomolangma (Everest)	チョモランマ(エベレスト)
+선후 해역	Shenhu Area	神狐海域
+동중국해 열수구	East China Sea Vents	東シナ海熱水噴出孔
+남중국해 해분	South China Sea Basin	南シナ海盆
+태산 기슭 시추 기지	Mt. Tai drilling base	泰山のふもとの掘削基地
+산둥 태산 기슭에서 25억 년 된 땅을 뚫고 지구 중심을 지나, 반대편 아르헨티나 팜파스까지 뚫습니다. 굴착 속도는 드릴 굴착력으로 정해지고, 앱을 닫아도 최대 1시간(내 땅에 집을 지으면 더 길게)까지 계속 팝니다.	From the foot of Mt. Tai in Shandong, drill through 2.5-billion-year-old rock, past the Earth's core, to the Pampas of Argentina on the far side. Speed depends on drill power, and digging continues for up to 1 hour after you close the app (longer once you build a house on My Land).	山東の泰山のふもとから25億年前の大地を貫き、地球の中心を越えて反対側のアルゼンチンのパンパまで掘り抜きます。掘削速度はドリルの掘削力で決まり、アプリを閉じても最大1時間(マイランドに家を建てるとさらに長く)掘り続けます。
+시즈오카 후지산 기슭에서 지구 중심에 맨틀 안정 장치를 놓고, 그대로 반대편 남대서양 해저까지 뚫습니다. 굴착 속도는 드릴 굴착력으로 정해지고, 앱을 닫아도 최대 1시간(내 땅에 집을 지으면 더 길게)까지 계속 팝니다.	From the foothills of Mt. Fuji in Shizuoka, place a mantle stabiliser at the Earth's core and drill on to the South Atlantic seabed on the far side. Speed depends on drill power, and digging continues for up to 1 hour after you close the app (longer once you build a house on My Land).	静岡の富士山のふもとから地球の中心にマントル安定装置を置き、そのまま反対側の南大西洋の海底まで掘り抜きます。掘削速度はドリルの掘削力で決まり、アプリを閉じても最大1時間(マイランドに家を建てるとさらに長く)掘り続けます。
+연약권 (상부 맨틀) · 지구 중심까지 {}km	Asthenosphere (upper mantle) · {}km to the core	アセノスフェア(上部マントル) · 地球の中心まで{}km
+연약권 (상부 맨틀)	Asthenosphere (upper mantle)	アセノスフェア(上部マントル)
+육상 원정 · {}	Land expedition · {}	陸上遠征 · {}
+날씨({})	Weather ({})	天気({})
+땅을 깊이 팔수록 새 투자자가 찾아와요. 누적 투자금 {}	The deeper you dig, the more investors come. Raised so far: {}	深く掘るほど新しい投資家がやって来ます。累計投資額 {}
+땅을 깊이 팔수록 새 투자자가 찾아와요. 누적 투자금 {} · 하드 모드는 혜택 60%	The deeper you dig, the more investors come. Raised so far: {} · Hard Mode perks 60%	深く掘るほど新しい投資家がやって来ます。累計投資額 {} · ハードモードは特典60%
+바알	Bael	バアル
+아가레스	Agares	アガレス
+바사고	Vassago	ウァサゴ
+사미기나	Samigina	ガミジン
+마르바스	Marbas	マルバス
+발레포르	Valefor	ウァレフォル
+아몬	Amon	アモン
+바르바토스	Barbatos	バルバトス
+파이몬	Paimon	パイモン
+부에르	Buer	ブエル
+구시온	Gusion	グシオン
+시트리	Sitri	シトリー
+벨레트	Beleth	ベレト
+레라예	Leraje	レラジェ
+엘리고스	Eligos	エリゴス
+제파르	Zepar	ゼパル
+보티스	Botis	ボティス
+바틴	Bathin	バティン
+살로스	Sallos	サレオス
+푸르손	Purson	プルソン
+마락스	Marax	モラクス
+이포스	Ipos	イポス
+아임	Aim	アイム
+나베리우스	Naberius	ナベリウス
+글라시아 라볼라스	Glasya-Labolas	グラシャラボラス
+부네	Bune	ブネ
+로노베	Ronove	ロノウェ
+베리트	Berith	ベリト
+아스타로트	Astaroth	アスタロト
+포르네우스	Forneus	フォルネウス
+포라스	Foras	フォラス
+아스모데우스	Asmodeus	アスモデウス
+가프	Gaap	ガープ
+푸르푸르	Furfur	フルフル
+마르코시아스	Marchosias	マルコシアス
+스톨라스	Stolas	ストラス
+페넥스	Phenex	フェネクス
+할파스	Halphas	ハルファス
+말파스	Malphas	マルファス
+라움	Raum	ラウム
+포칼로르	Focalor	フォカロル
+베파르	Vepar	ウェパル
+사브낙	Sabnock	サブナック
+샥스	Shax	シャックス
+비네	Vine	ヴィネ
+비프론스	Bifrons	ビフロンス
+부알	Vual	ウヴァル
+하겐티	Haagenti	ハーゲンティ
+크로켈	Crocell	クロケル
+푸르카스	Furcas	フルカス
+발람	Balam	バラム
+알로케스	Alloces	アロケル
+카임	Caim	カイム
+무르무르	Murmur	ムルムル
+오로바스	Orobas	オロバス
+그레모리	Gremory	グレモリー
+오세	Ose	オセ
+아미	Amy	アミー
+오리아스	Orias	オリアス
+바풀라	Vapula	ウァプラ
+자간	Zagan	ザガン
+발락	Valac	ウァラク
+안드라스	Andras	アンドラス
+하우레스	Flauros	フラウロス
+안드레알푸스	Andrealphus	アンドレアルフス
+키마리스	Kimaris	キマリス
+암두시아스	Amdusias	アムドゥシアス
+벨리알	Belial	ベリアル
+데카라비아	Decarabia	デカラビア
+세에레	Seere	セーレ
+단탈리온	Dantalion	ダンタリオン
+안드로말리우스	Andromalius	アンドロマリウス
+🎖 영웅 조각 +1 (보유 {}개){}	🎖 Hero shard +1 (owned {}){}	🎖 英雄の欠片 +1 (所持{}個){}
+게임을 켜둔 시간이 {}분 더 쌓이면 균열이 열려요	The rift opens after {} more min of play	あと{}分プレイすると亀裂が開きます
+3초 뒤 균열이 열려요 (테스트)	Rift opens in 3s (test)	3秒後に亀裂が開きます (テスト)
+블랙홀이 열렸다 · {}분{} 동안 지옥을 판다{}	The black hole is open · dig Hell for {} min{}{}	ブラックホールが開いた · {}分{}間 地獄を掘る{}
+한 번 더: 균열 닫고 나가기	Tap again: close the rift and leave	もう一度: 亀裂を閉じて出る
+지옥 {}단계가 열렸어요 · 균열이 다시 차오릅니다	Hell stage {} is open · the rift is recharging	地獄{}段階が開きました · 亀裂が再び満ちていきます
+{}번 빠르게 연타	Tap {} times fast	{}回すばやく連打
+· 지금 누르면 석화!	· tap now and you petrify!	· 今押すと石化!
+😈 No.{} {}이(가) 달아났어요 · 계속 파서 다음 보스층으로	😈 No.{} {} fled · keep digging to the next boss floor	😈 No.{} {}が逃げました · 掘り進めて次のボス層へ
+조각상 No.{} {} 획득{}	Statue No.{} {} acquired{}	彫像 No.{} {} 獲得{}
+이번 탐험	This run	今回の探検
+판 깊이	Depth dug	掘った深さ
+찾은 조각상	Statues found	見つけた彫像
+다음 균열	Next rift	次の亀裂
+계약은 3개까지예요 · 다른 계약을 먼저 풀어 주세요	Up to 3 pacts · release another one first	契約は3つまで · 先に他の契約を解除してください
+봉인 완료	Seal Complete	封印完了
+일흔둘의 조각상이 원을 이루자, 마지막 1번 바알이 말했다.	When the seventy-two statues formed a circle, the last one, No.1 Bael, spoke.	七十二の彫像が円をなすと、最後の1番バアルが言った。
+「드릴을 멈추지 않는 자여, 이 문은 너의 것이다.」	"You who never stop the drill, this gate is yours."	「ドリルを止めぬ者よ、この門はお前のものだ。」
+균열은 작은 빛이 되어 사라지고, 드릴은 다시 지구로 돌아왔다.	The rift faded into a small light, and the drill returned to Earth.	亀裂は小さな光となって消え、ドリルは再び地球へ戻った。
+영원히 남는 것	What remains forever	永遠に残るもの
+지상으로 돌아가기	Return to the surface	地上へ戻る
+한 현장에 굴착력 +{}% · 작업 시간 15분	Power +{}% at one site · 15 min of work	1つの現場に掘削力 +{}% · 作業時間15分
