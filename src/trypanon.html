@@ -1420,7 +1420,7 @@ body.natsw #natDots{display:flex}body.natsw .topbar .brand{padding-bottom:21px}
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v646 · 2026-12-22</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v647 · 2026-12-23</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -14148,18 +14148,19 @@ function apartment(x,z,h,w,d){
  if(random()<.52)tree(x+.36,z+.33,g.position.y,.115);
 }
 const reflection=new T.WebGLRenderTarget(lowG?128:256,lowG?192:384);
-const mirrorCam=new T.OrthographicCamera();
+const mirrorCam=new T.OrthographicCamera(),capCam=new T.OrthographicCamera(),capV=new T.Vector3(),CAPM=1.4;
 const clip=new T.Plane(new T.Vector3(0,1,0),-.068);
 const sea=new T.ShaderMaterial({
- uniforms:{reflection:{value:reflection.texture},clock:{value:0},dusk:{value:0}},
+ uniforms:{reflection:{value:reflection.texture},clock:{value:0},dusk:{value:0},cap:{value:new T.Matrix4()}},
  side:T.DoubleSide,
  vertexShader:`
+ uniform mat4 cap;/* v647 반사를 찍은 순간의 카메라: 물 위 자리에 고정 */
  varying vec3 world;
  varying vec4 screen;
  void main(){
   world=(modelMatrix*vec4(position,1.)).xyz;
-  screen=projectionMatrix*viewMatrix*vec4(world,1.);
-  gl_Position=screen;
+  screen=cap*vec4(world,1.);
+  gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
  }`,
  fragmentShader:`
  varying vec3 world;
@@ -14185,15 +14186,19 @@ const sea=new T.ShaderMaterial({
 function waterSurface(obj){
  water.add(obj);obj.material=sea;obj.castShadow=false;obj.receiveShadow=false;
 }
+ /* v647 반사는 화면보다 1.4배 넓게 찍어 둠. 지금 화면이 그 안에 있으면 끄는 동안 다시 찍지 않아도 됨 */
+ function capOk(){cam.updateMatrixWorld();for(const [x,y] of [[-1,-1],[1,1]]){capV.set(x,y,0).unproject(cam).applyMatrix4(sea.uniforms.cap.value);if(Math.abs(capV.x)>1.01||Math.abs(capV.y)>1.01)return false;}return true;}
  function reflect(t,moving){
   sea.uniforms.clock.value=t*.001;
   sea.uniforms.dusk.value=lightStep/40;
   if(!mirrorDirty)return;
-   if(moving){dirty=true;return;}/* v645 손가락으로 끄는 동안은 물 반사를 미룸(도시를 두 번 그리던 것) */
+   if(moving&&!orbit&&capOk()){dirty=true;return;}/* v645 끄는 동안은 반사를 미룸 · v647 단, 넉넉히 찍어 둔 자리를 벗어나거나 돌려 볼 때는 새로 찍음 */
   mirrorDirty=false;
   mirrorCam.copy(cam);mirrorCam.layers.set(0);
   mirrorCam.position.y*=-1;
   if(orbit){const p=orbit.target;mirrorCam.lookAt(p.x,-p.y,p.z);}else mirrorCam.lookAt(0,-.4,-1.05);
+  {const mx=(cam.left+cam.right)/2,my=(cam.top+cam.bottom)/2,hw=(cam.right-cam.left)/2*CAPM,hh=(cam.top-cam.bottom)/2*CAPM;mirrorCam.left=capCam.left=mx-hw;mirrorCam.right=capCam.right=mx+hw;mirrorCam.top=capCam.top=my+hh;mirrorCam.bottom=capCam.bottom=my-hh;
+   capCam.near=cam.near;capCam.far=cam.far;capCam.updateProjectionMatrix();cam.updateMatrixWorld();sea.uniforms.cap.value.multiplyMatrices(capCam.projectionMatrix,cam.matrixWorldInverse);}
   const top=mirrorCam.top;
   mirrorCam.top=-mirrorCam.bottom;mirrorCam.bottom=-top;mirrorCam.updateProjectionMatrix();
   water.visible=false;ren.clippingPlanes=[clip];
@@ -15356,7 +15361,7 @@ function updateSite(value,reduced){
    const zk=1+Math.max(0,estateZoom-1)*.5,pr=+Math.min(pwrDpr(),lowG?1.5:2,(lowG?1:1.25)*zk).toFixed(2);
    if(pr!==ren.getPixelRatio()){ren.setPixelRatio(pr);sizeW=0;}
    if(w!==sizeW||h!==sizeH){sizeW=w;sizeH=h;ren.setSize(w,h,false);}
-   {const rk=Math.min(2,zk),rw=Math.round((lowG?128:256)*rk),rh=Math.round((lowG?192:384)*rk);if(reflection.width!==rw)reflection.setSize(rw,rh);
+   {const rk=Math.min(2,zk),rw=Math.round((lowG?128:256)*rk*CAPM),rh=Math.round((lowG?192:384)*rk*CAPM);if(reflection.width!==rw)reflection.setSize(rw,rh);
     const sm=!lowG&&estateZoom>=1.6?2048:1024;if(sun.shadow.mapSize.x!==sm){sun.shadow.mapSize.set(sm,sm);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}ren.shadowMap.needsUpdate=true;}}
    mirrorDirty=true;stillDirty=true;
     if(orbit){
@@ -19921,7 +19926,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=646;
+const GVER=647;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
