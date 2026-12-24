@@ -750,7 +750,7 @@
 🔨 표시 = 지금 제작할 수 있는 부품 {}개 · 	🔨 = {} parts you can craft now · 	🔨 = 今作れる部品{}個・
 🔨 제작 가능한 부품 {}개 · 눌러서 아래 제작으로	🔨 {} parts ready to craft · tap to jump down	🔨 製作できる部品{}個・タップで下へ
 애니 눈	Anime eyes	アニメの目
-애니 뾰족 머리	Anime spiky hair	アニメのツンツン髪
+뾰족 머리	Anime spiky hair	アニメのツンツン髪
 ★ 구키 요시타카	★ Kuki Yoshitaka	★ 九鬼嘉隆
 ★★ 구키 수군 대장	★★ Kuki Navy Commander	★★ 九鬼水軍の大将
 ★ 오다 노부나가	★ Oda Nobunaga	★ 織田信長
@@ -2243,7 +2243,7 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 이순신 쌍 장검 3D · 끌어서 돌려 보기	Admiral Yi's twin swords 3D · drag to rotate	李舜臣の双長剣の3D・ドラッグで回転
 김유신 환두대도 3D · 끌어서 돌려 보기	Kim Yu-sin's ring-pommel sword 3D · drag to rotate	金庾信の環頭大刀の3D・ドラッグで回転
 끌어서 돌리기 · 두 손가락으로 확대·이동	Drag to rotate · pinch to zoom and move	ドラッグで回転・2本指で拡大・移動
-10·50·200개씩 교환해요. 초반에는 단가가 낮고 대량 교환은 더 저렴해요.	Trade in packs of 10, 50 or 200. Early prices are lower and bulk trades cost less per unit.	10・50・200個単位で交換できます。序盤は単価が低く、まとめ買いでさらに安くなります。
+50·200개씩 교환해요. 초반에는 단가가 낮고 대량 교환은 더 저렴해요.	Trade in packs of 50 or 200. Early prices are lower and bulk trades cost less per unit.	50・200個単位で交換できます。序盤は単価が低く、まとめ買いでさらに安くなります。
  · 세 단계 모두라 2배	 · all three tiers, so ×2	 · 3段階すべてで2倍
  · 세 단계 모두 모으면 2배	 · collect all three tiers for ×2	 · 3段階すべて集めると2倍
 부품 강화 재료	part upgrade materials	部品強化の材料
@@ -4167,3 +4167,5 @@ Lv.5부터	from Lv.5	Lv.5から
 🦺 시추·탐험	🦺 Drilling & exploration	🦺 掘削・探検
 📜 옛 시대	📜 Old times	📜 昔の時代
 👕 옷장에서 빠진 것의 값을 돌려드렸어요 · {}	👕 Refunded items removed from the wardrobe · {}	👕 衣装部屋から外れた品の代金を返しました・{}
+군산	Gunsan	群山
+여수	Yeosu	麗水
