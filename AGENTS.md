@@ -13,6 +13,8 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `stab.py`(안정성: http로 열어 훑기 + 없는 파일·WebGL 남음·NaN·깨진 저장·막 누르기), `endings.py`, `perf.py`. 결과는 `tools/tests/out/`(git 제외)
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
 - `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
+- `tools/agent/walk.py` — 눈으로 보는 점검(실제로 눌러 보고 화면 모음 찍기)
+- `tools/map-bake.py` — 지도 땅·바다 그림 굽기(`assets/map/`)
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
 - `tools/balance-*.js`, `hard*.json`, `normal*.json` — 본편 밸런스 시뮬레이터
 - `tools/vendor/three.min.js` — three.js r128 오프라인 사본(테스트용; 게임은 cdnjs에서 불러옴)
@@ -41,6 +43,8 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
    - 리소스: index.html·assets 크기, 큰 파일, 없는 assets 참조 0, 안 쓰는 assets 후보.
    - 지연: CPU 4배 느린 휴대폰 조건에서 화면별 fps·긴 작업(30fps 미만 또는 300ms 넘는 긴 작업 = 느림).
    - 결과를 사용자에게 짧게 알려 주고, 새로 생긴 문제는 그 자리에서 고치거나 할 일로 남긴다. 결과 파일: `tools/tests/out/check.txt`.
+
+10. **출시 전에 화면을 눈으로도 점검**(2026-12-24 추가, 사용자 요청): `python3 tools/agent/walk.py` 를 돌려 세 나라 화면 모음(`tools/tests/out/walk_*.png`)을 **직접 열어 본다**. 오류 0이어도 가려진 글씨·안 움직이는 화면·빈 화면이 없는지 확인. 새로 넣은 기능은 "껐다 켠 뒤 두 번째로 열었을 때"도 꼭 본다(v650 내 땅 그림이 화면을 덮은 사고).
 
 ## 출시 순서
 ```
