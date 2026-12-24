@@ -48,7 +48,7 @@ if(UILANG!=='ko'){(()=>{const li=UILANG==='en'?1:2,en=li===1,HG=/[가-힣]/,D=ne
   const walk=root=>{if(root.nodeType===3){tnode(root);return;}if(root.nodeType!==1||root.tagName==='SCRIPT'||root.tagName==='STYLE')return;el(root);
     const w=document.createTreeWalker(root,5,null);let x;while((x=w.nextNode())){if(x.nodeType===3)tnode(x);else el(x);}
     if(root.querySelector&&root.querySelector('.ptags'))requestAnimationFrame(()=>fitTags(root));};
-  document.documentElement.lang=UILANG;document.title=tr(document.title);walk(document.body);
+  document.documentElement.lang=UILANG;document.title=tr(document.title);{/* v667 위 「나라」 버튼이 나라(奈良)로 번역되던 것 */const s=document.querySelector('#tourBtn small');if(s&&UILANG!=='ko')s.textContent=UILANG==='ja'?'国':'Country';}walk(document.body);
   const TL=en?{map:'Map',bore:'Bore',exp:'Trips',craft:'Craft',store:'Items',shop:'Book',invest:'Invest',land:'Land'}:{map:'地図',bore:'本坑',exp:'遠征',craft:'製作',store:'倉庫',shop:'図鑑',invest:'投資',land:'土地'};document.querySelectorAll('nav.tabs [data-tab]').forEach(t=>{const n=[...t.childNodes].find(x=>x.nodeType===3&&x.data.trim());if(n&&TL[t.dataset.tab])n.data=TL[t.dataset.tab];});
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk(m.target);else if(m.type==='attributes')el(m.target);else for(const n of m.addedNodes)walk(n);}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
   // canvas-drawn words (bore/expedition scenes, 3D signs) go through the same translator

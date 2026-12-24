@@ -98,7 +98,7 @@
 엔딩 수집	Endings collected	エンディング収集
 옷장	Wardrobe	クローゼット
 투자자	Investors	投資家
-투자 받기	Take investment	投資を受ける
+투자 받기	Accept	受け取る
 투자 라운드	Funding round	投資ラウンド
 투자 유치	Raise funds	投資誘致
 투자 제안 도착	Investment offer!	投資提案到着
@@ -3166,7 +3166,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 아침 5~7시에 시추하기	Drill between 5 and 7 a.m.	朝5〜7時に掘削する
 업적 사냥꾼	Achievement Hunter	実績ハンター
 업적 단계 50개 받기	Claim 50 achievement tiers	実績の段階を50個受け取る
-📘 안내 다시 보기	📘 Replay tutorial	📘 チュートリアルをもう一度
+📘 안내 다시 보기	📘 Replay tutorial	📘 チュートリアル
 현장 반장	Site Foreman	現場監督
 좋아요!	Sounds good!	いいね！
 시작!	Let's go!	スタート！
@@ -3184,7 +3184,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 🎁 안내 완료 선물 {}	🎁 Tutorial gift {}	🎁 チュートリアル完了プレゼント {}
 ✏️ 이름 바꾸기	✏️ Rename	✏️ 名前を変える
 🏅 기록실	🏅 Records	🏅 記録室
-📖 스토리 다시 보기	📖 Replay story	📖 ストーリーをもう一度
+📖 스토리 다시 보기	📖 Replay story	📖 ストーリー再生
 설정	Settings	設定
 💾 저장 백업	💾 Save backup	💾 セーブのバックアップ
 초기화	Reset	リセット
@@ -3642,7 +3642,7 @@ Mk 5마다 굴착 → 원정 재료 → 금화 순으로 +1%, Mk 20마다 셋 �
 살아 있는	living	生きている
 몸통	body	胴体
 보물 주머니 · 벽 발견물 · 암반층 돌파 · 원정에서 가끔 나와요. 조각은 하나로 모여요.	Sometimes found in treasure bags, wall finds, bedrock breaks and expeditions. All shards go into one pool.	宝袋·壁の発見物·岩盤層突破·遠征でたまに出ます。欠片は1つにまとまります。
-로 마음에 드는 영웅 스킨을 고르고, 남는 조각으로 스킨을	unlock the hero skin you like; spare shards can enhance skins	で好きな英雄スキンを選び、余った欠片でスキンを
+로 마음에 드는 영웅 스킨을 고르고, 남는 조각으로 스킨을	 unlock the hero skin you like; spare shards can enhance skins	で好きな英雄スキンを選び、余った欠片でスキンを
 강화해요(1단계마다 효과 +10%, +8부터 +15%, 실패하면 다음 확률 +5%p).	(each step +10% effect, +15% from +8; a failure adds +5%p to the next try).	強化します(1段階ごとに効果+10%、+8から+15%、失敗すると次の確率+5%p)。
 무한 전용	Infinite only	無限専用
 · 완성하면 본편에서도 모습과 효과를 쓸 수 있어요.	· once complete, its look and effect also work in the main game.	· 完成すると本編でも姿と効果を使えます。
@@ -4211,3 +4211,11 @@ Lv.5부터	from Lv.5	Lv.5から
 바늘이 금색 칸에 올 때 화면을 톡!	Tap when the needle hits gold!	針が金色に来たらタップ!
 첫 {}층 보상까지 {}층	First floor {} reward in {} floors	初の{}階報酬まで{}階
 ♾️ {} Mk.{} · {}	♾️ {} Mk.{} · {}	♾️ {} Mk.{} · {}
+분당 {}m	{}m/min	毎分{}m
+내 유전	My field	保有油田
+아직 기록 없음 · 첫 기록을 세워 보세요!	No records yet · set your first!	まだ記録なし · 最初の記録を！
+동 등급	Bronze	銅等級
+은 등급	Silver	銀等級
+금 등급	Gold	金等級
+무지개 등급	Rainbow	虹等級
+무지개 {} 등급	Rainbow {}	虹{}等級

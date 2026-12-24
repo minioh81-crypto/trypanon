@@ -1,4 +1,4 @@
-"""옛 영웅 성전 1분 원정 어림 계산(v666 바늘 타이밍): 솜씨(누르는 시간 오차)·영웅의 힘별 도착 층과 하루 5번 조각. 규칙은 src의 tmHP/tmPass/tmZone/tmHit/tmHurt"""
+"""옛 영웅 성전 1분 원정 어림 계산(v666 바늘 타이밍): 솜씨(누르는 시간 오차)·영웅의 힘별 도착 층과 하루 3번 조각. 규칙은 src의 tmHP/tmPass/tmZone/tmHit/tmHurt"""
 import random
 SK={'초보':(.085,.65),'보통':(.055,.78),'잘함':(.034,.88),'달인':(.022,.95)}
 H=lambda f:(1.9+.26*f)*(2.2 if f%10==0 else 1)
@@ -28,4 +28,4 @@ if __name__=='__main__':
                 if f>=10:g+=dry>=5 or random.random()<.1
                 if f>=20:g+=random.random()<.2
                 sh+=g;dry=0 if g else dry+(f>=10)
-            print(f'  {k}: 평균 {sum(F)/len(F):.1f}층 · 10층 {sum(x>=10 for x in F)/30:.0f}% · 20층 {sum(x>=20 for x in F)/30:.0f}% · 30층 {sum(x>=30 for x in F)/30:.0f}% · 하루 5번 조각 {sh/600:.1f}개')
+            print(f'  {k}: 평균 {sum(F)/len(F):.1f}층 · 10층 {sum(x>=10 for x in F)/30:.0f}% · 20층 {sum(x>=20 for x in F)/30:.0f}% · 30층 {sum(x>=30 for x in F)/30:.0f}% · 하루 3번 조각 {sh/1000:.1f}개')
