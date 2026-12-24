@@ -14,6 +14,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
 - `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
 - `tools/agent/walk.py` — 눈으로 보는 점검(실제로 눌러 보고 화면 모음 찍기)
+- `tools/scenes/` — 원정지 풍경 그리기(C 프로그램 `scenes.c` + `bake.py` → `assets/scene/`)
 - `tools/map-bake.py` — 지도 땅·바다 그림 굽기(`assets/map/`)
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
 - `tools/balance-*.js`, `hard*.json`, `normal*.json` — 본편 밸런스 시뮬레이터
