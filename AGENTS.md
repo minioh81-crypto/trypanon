@@ -18,6 +18,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/scenes/` — 원정지 풍경 그리기(C 프로그램 `scenes.c` + `bake.py` → `assets/scene/`)
 - `tools/scenes/obj/` — 유물·재료 그림 그리기(SDF 광선 추적 `sdf.h`, 나라별 `kr.h`·`jp.h`·`cn.h`, 재료 `mat.h`, 목록 `list.h`; `glyph.py`→컴파일 `gcc -O3 -march=native -ffast-math -fopenmp relic.c -o relic -lm`→`final.py`) → 낱장, `pack.py`가 `assets/relic_kr|jp|cn.webp`·`assets/mat.webp` 한 장씩으로 묶음(순서표는 `REL_AT`·`MATN`)
 - `tools/scenes/lm/` — 랜드마크 그리기(건물 부품 `kit.h`, 나라별 `kr.h`·`jp.h`·`cn.h`, 광안리 `gw.h`, 구도 `list.h`; `gen.py`가 정지 1장+회전 24장 → `pack.py`가 `assets/landmark/<id>.webp`, `life_<id>_a|_b.webp`(6칸×2줄)). 동상 4곳(이순신·세종·석굴암·러산)은 Tripo 그림 유지
+- `tools/scenes/hell/` — 72악마 그림 오리기·보스 전투 배경(README 참고) → `assets/hell/`(dNN 보스, `mini` 도감 모음, `arena0~3` 등급별 전투 배경)
 - `tools/map-bake.py` — 지도 땅·바다 그림 굽기(`assets/map/`)
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
 - `tools/balance-*.js`, `hard*.json`, `normal*.json` — 본편 밸런스 시뮬레이터
