@@ -2,7 +2,7 @@ import subprocess,sys,os,time,numpy as np,cv2
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/..')
 from see import load
 from PIL import Image
-OUT='/home/claude/trypanon/assets'
+OUT='/tmp/art'
 os.makedirs(OUT+'/relic',exist_ok=True);os.makedirs(OUT+'/mat',exist_ok=True)
 L=subprocess.run(['./relic','list'],capture_output=True,text=True).stdout.split()
 if len(sys.argv)>1:L=[n for n in L if any(n==a or (a.endswith('_') and n.startswith(a)) for a in sys.argv[1].split(','))]

@@ -1425,7 +1425,7 @@ body.natsw #natDots{display:flex}/* v652 로고 21 · 모드 칸 17 · 국기 �
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v660 · 2026-12-24</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v661 · 2026-12-24</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -1674,8 +1674,9 @@ function depthToAbs(d){let b=0;for(const l of LAY){if(d<l.to)return b+(d-l.from)
 function absToDepth(a){let b=0;for(const l of LAY){const n=(l.to-l.from)/l.u;if(a<b+n)return l.from+(a-b)*l.u;b+=n;}return 2*CORE;}
 /* v660 재료 아이콘: 3D로 그린 그림 파일(assets/mat, 그리는 프로그램 tools/scenes/relic.c) */
 const MATF={'현무암':'basalt','안산암':'andesite','셰일':'shale','처트':'chert','화산재':'ash','유황':'sulfur','흑요석':'obsidian','비취':'jadeite','용암석':'lavarock','메탄 하이드레이트':'methane','열수 광물':'vent','망간 단괴':'manganese','희토류 진흙':'reemud','화강암':'granite','장석':'feldspar','역암':'conglomerate','응회암':'tuff','편마암':'gneiss','석영':'quartz','텅스텐':'tungsten','운모':'mica','화산유리':'volcglass','현무암 섬유':'fiber','규사':'silica','원유':'oil','천연가스':'gas','사암':'sandstone','석회암':'limestone','황토':'loess','희토류':'rareearth','옥':'nephrite','암염':'halite','구리':'copper','가스 하이드레이트':'hydrate','철광석':'ironore','자수정':'amethyst','운석철':'meteoriron','마그마석':'magma','별가루':'stardust'};
-const matImg=(k,z)=>MATF[k]?`<image href="assets/mat/${MATF[k]}.webp" width="${z}" height="${z}"/>`:'';
-const ric=k=>`<i class="ric"><svg viewBox="0 0 16 16" aria-hidden="true">${matImg(k,16)}</svg></i>`;
+/* v661 그림 39칸을 한 장(assets/mat.webp, 7칸씩)으로 묶음 */
+const MATN='amethyst andesite ash basalt chert conglomerate copper feldspar fiber gas gneiss granite halite hydrate ironore jadeite lavarock limestone loess magma manganese meteoriron methane mica nephrite obsidian oil quartz rareearth reemud sandstone shale silica stardust sulfur tuff tungsten vent volcglass'.split(' '),matSvg=(k,att)=>{const i=MATN.indexOf(MATF[k]);return i<0?`<svg viewBox="0 0 1 1" ${att}></svg>`:`<svg viewBox="${i%7*116} ${(i/7|0)*116} 116 116" ${att}><image href="assets/mat.webp" width="812" height="696"/></svg>`;};
+const ric=k=>`<i class="ric">${matSvg(k,'aria-hidden="true"')}</i>`;
 const regOf=res=>REG.find(r=>r.res===res);
 
 // ---------------- state ----------------
@@ -4633,10 +4634,9 @@ function eraAt(r,below){if(below<0)return null;
   if(r.t==='sea'&&below>=WRECK[0]&&below<WRECK[1])return eraOf('wreck');
   let e=ERAS[0];for(const x of ERAS)if(!x.sea&&below>=x.from)e=x;return e;}
 function nextEraFrom(below){return ERAS.find(x=>!x.sea&&x.from>below)||null;}
-/* v660 유물 그림: 3D로 그린 그림 파일(assets/relic). 일본·중국에 따로 없는 것(석기·화석)은 한국 그림을 같이 씀 */
-const REL_OWN=new Set((isCN?'moonjar yeop yugi rain maebyeong type eunbyeong najeon pagoda crown earring armor tou ingot ironaxe slim mold bipa halfmoon plain mirror comb grind goldbar silver cargo usan':isJPo?'moonjar yeop yugi rain maebyeong type eunbyeong najeon pagoda crown earring armor tou ingot ironaxe slim mold bipa halfmoon plain mirror comb grind spindle hook handaxe chopper tang scraper goldbar silver cargo anchor usan':'').split(' '));
-const relicFile=id=>`assets/relic/${REL_OWN.has(id)?STAGE:'kr'}_${id}.webp`;
-function relicIcon(rl,found=true,sz=40){return `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"${found?'':' style="filter:brightness(0) invert(.2)"'}><image href="${relicFile(rl.id)}" width="40" height="40"/></svg>`;}
+/* v660 유물 그림: 3D로 그린 그림. v661 나라별 한 장으로 묶음(한 칸 224, 7칸씩). 일본·중국에 따로 없는 것(석기·화석)은 한국 그림을 같이 씀 */
+const REL_AT={kr:'anchor armor bif bipa bone cargo chopper comb crinoid crown earring egg eunbyeong fern fish foot goldbar grind halfmoon handaxe hook ingot ironaxe maebyeong meteor mirror mold moonjar najeon pagoda plain ptero rain scraper silver slim spindle strom tang tou trilo type usan yeop yugi zircon',jp:'anchor armor bipa cargo chopper comb crown earring eunbyeong goldbar grind halfmoon handaxe hook ingot ironaxe maebyeong mirror mold moonjar najeon pagoda plain rain scraper silver slim spindle tang tou type usan yeop yugi',cn:'armor bipa cargo comb crown earring eunbyeong goldbar grind halfmoon ingot ironaxe maebyeong mirror mold moonjar najeon pagoda plain rain silver slim tou type usan yeop yugi'};for(const c in REL_AT)REL_AT[c]=REL_AT[c].split(' ');
+function relicIcon(rl,found=true,sz=40){const c=REL_AT[STAGE].includes(rl.id)?STAGE:'kr',A=REL_AT[c],i=A.indexOf(rl.id);return `<svg viewBox="${i%7*224} ${(i/7|0)*224} 224 224" width="${sz}" height="${sz}" aria-hidden="true"${found?'':' style="filter:brightness(0) invert(.2)"'}><image href="assets/relic_${c}.webp" width="1568" height="${Math.ceil(A.length/7)*224}"/></svg>`;}
 // ---------------- expedition (continuous, per-region, restartable) ----------------
 const PEAK_JP={fuji:['겐가미네',3776],daisen:['겐가미네',1729],miyanoura:['미야노우라다케',1936],hakusan:['고젠가미네',2702],kitadake:['기타다케',3193],aso:['다카다케',1592],ontake:['겐가미네',3067],asahidake:['아사히다케',2291],itoigawa:['묘조산',1189],sakurajima:['기타다케',1117],tsukuba:['뇨타이산',877],yotei:['요테이산',1898],iwate:['야쿠시다케',2038],omine:['핫쿄가타케',1915],ishizuchi:['덴구다케',1982]};
 const PEAK={bukhan:['백운대',836],gyeryong:['천황봉',845],songni:['천왕봉',1058],mai:['암마이봉',687],taebaek:['장군봉',1567],mudeung:['천왕봉',1187],jiri:['천왕봉',1915],seorak:['대청봉',1708],juwang:['주봉',721],halla:['한라산 정상',1947]};if(isJP)Object.assign(PEAK,PEAK_JP);
@@ -15784,7 +15784,7 @@ function roomSVG(){ensurePos();const f=landOf().furn,pos=roomPos(),h=houseTile()
         add({x0:x+Math.min(A[0],Bq[0])-.05,x1:x+Math.max(A[0],Bq[0])+.05,y0:y+Math.min(A[1],Bq[1])-.05,y1:y+Math.max(A[1],Bq[1])+.05,z0:z,z1:z+14},peb+`<path d="M${rock[0]-6*SC},${rock[1]} q${2*SC},${-8*SC} ${7*SC},${-7*SC} q${5*SC},0 ${5*SC},${7*SC}Z" fill="#7a746c" stroke="#3a342e" stroke-width=".6"/>`+weed(.3,20*SC,'#3f9a50',2.6)+weed(.5,14*SC,'#5ab86a',3.2)+weed(1.65,17*SC,'#2f8a48',2.9)+fish('gold',7,0,0,SC)+fish('neon',5.5,-2,6*SC,.9*SC)+fish('neon',6,-4,4*SC,.85*SC)+fish('guppy',8,-3,-3*SC,SC)+bub(pa[0]+dx*.72,pa[1]+dy*.72,0)+bub(pa[0]+dx*.4,pa[1]+dy*.4,1.1)+bub(pa[0]+dx*.74,pa[1]+dy*.74,1.6),cls);}
       else if(p.pet){const c2=P(x+.5,y+.5);NOBUB=1;const art=petPose(p.pet,p.pet==='dog'?'sit':'sleep');NOBUB=0;add({x0:x+.2,x1:x+.8,y0:y+.2,y1:y+.8,z0:0,z1:34},`<ellipse cx="${c2[0]}" cy="${c2[1]}" rx="${11*SC}" ry="${4.5*SC}" fill="rgba(0,0,0,.25)"/><g transform="translate(${c2[0]},${c2[1]+2*SC}) scale(${(.9*SC).toFixed(3)})">${art}</g>`,cls);}
       else if(p.puff){const [u,v,z]=p.puff,q=rotP(u,v,D.w,D.d,r);add({x0:x+q[0]-.2,x1:x+q[0]+.2,y0:y+q[1]-.2,y1:y+q[1]+.2,z0:z-8,z1:z+14},puffs3(P(x+q[0],y+q[1],z),SC),cls);}
-      else if(p.icon){const [u,v,z]=p.icon,q=rotP(u,v,D.w,D.d,r),s=P(x+q[0],y+q[1],z);add({x0:x+q[0]-.15,x1:x+q[0]+.15,y0:y+q[1]-.15,y1:y+q[1]+.15,z0:z,z1:z+12},`<g transform="translate(${s[0]-6*SC},${s[1]-12*SC}) scale(${(.3*SC).toFixed(3)})">${relicIcon(p.r,true,40).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`,cls);}
+      else if(p.icon){const [u,v,z]=p.icon,q=rotP(u,v,D.w,D.d,r),s=P(x+q[0],y+q[1],z);add({x0:x+q[0]-.15,x1:x+q[0]+.15,y0:y+q[1]-.15,y1:y+q[1]+.15,z0:z,z1:z+12},`<g transform="translate(${s[0]-6*SC},${s[1]-12*SC}) scale(${(.3*SC).toFixed(3)})">${relicIcon(p.r,true,40)}</g>`,cls);}
     }}
   if(twoF()){const sc='class="stair"',st=stairR(),SB=(u0,v0,u1,v1)=>{const A=rotP(u0,v0,1,2,st.r),B2=rotP(u1,v1,1,2,st.r);return [st.x+Math.min(A[0],B2[0]),st.y+Math.min(A[1],B2[1]),st.x+Math.max(A[0],B2[0]),st.y+Math.max(A[1],B2[1])];};
     const sb=(u0,v0,u1,v1,z0,hh,cy,cx,ct)=>{const [x0,y0,x1,y1]=SB(u0,v0,u1,v1);add({x0,y0,x1,y1,z0,z1:z0+hh},wbox(x0,y0,x1,y1,z0,hh,cy,cx,ct),sc);};
@@ -17368,7 +17368,7 @@ function infOpenWin(){if(!infOpen()){toast('🔒 일본편 엔딩을 하나 보�
   let last=performance.now();clearInterval(infT);infT=setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;infRun(dt);infTick();},50);try{sfx('coin');}catch(e){}}
 function infClose(){window.__infOn=0;if(!window.__oilOn)olBgPause(0);try{SND.step=0;sndApply();}catch(e){}clearInterval(infT);infT=null;if(SI)infSave();$('#infWin').hidden=true;}
 function infMsg(t,ms=2400){const e=$('#infMsg');if(!e)return;e.textContent=t;e.hidden=false;clearTimeout(infMsg.h);infMsg.h=setTimeout(()=>e.hidden=true,ms);}
-const infIc=(k,s=16)=>`<svg viewBox="0 0 20 20" width="${s}" height="${s}" style="vertical-align:-3px">${matImg(MATF[k]?k:'철광석',20)}</svg>`;
+const infIc=(k,s=16)=>matSvg(MATF[k]?k:'철광석',`width="${s}" height="${s}" style="vertical-align:-3px"`);
 function infBuild(){if($('#infWin'))return;document.head.insertAdjacentHTML('beforeend',`<style>
 #infWin{position:fixed;inset:0;z-index:900;background:radial-gradient(120% 80% at 50% 0%,#2a1e4a,#0a0812 70%);color:#eee;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
 #infWin[hidden]{display:none}
@@ -19823,7 +19823,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=660;
+const GVER=661;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
