@@ -14,6 +14,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
 - `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
 - `tools/agent/walk.py` — 눈으로 보는 점검(실제로 눌러 보고 화면 모음 찍기)
+- `tools/agent/audit.py` — 숨은 창까지 66화면을 열어 잘린 글자·화면 밖·빈 화면 찾기(`360x640,390x793 ko|en|ja`, 결과 `tools/tests/out/audit_*.png`)
 - `tools/scenes/` — 원정지 풍경 그리기(C 프로그램 `scenes.c` + `bake.py` → `assets/scene/`)
 - `tools/scenes/obj/` — 유물·재료 그림 그리기(SDF 광선 추적 `sdf.h`, 나라별 `kr.h`·`jp.h`·`cn.h`, 재료 `mat.h`, 목록 `list.h`; `glyph.py`→컴파일 `gcc -O3 -march=native -ffast-math -fopenmp relic.c -o relic -lm`→`final.py`) → 낱장, `pack.py`가 `assets/relic_kr|jp|cn.webp`·`assets/mat.webp` 한 장씩으로 묶음(순서표는 `REL_AT`·`MATN`)
 - `tools/scenes/lm/` — 랜드마크 그리기(건물 부품 `kit.h`, 나라별 `kr.h`·`jp.h`·`cn.h`, 광안리 `gw.h`, 구도 `list.h`; `gen.py`가 정지 1장+회전 24장 → `pack.py`가 `assets/landmark/<id>.webp`, `life_<id>_a|_b.webp`(6칸×2줄)). 동상 4곳(이순신·세종·석굴암·러산)은 Tripo 그림 유지
