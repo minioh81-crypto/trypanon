@@ -1295,7 +1295,8 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
 /* v642 보스 그림은 무대 칸 높이에 맞춰 줄어듦(낮은 폰에서 아래 칸을 덮던 문제) */
 #hlBossArt{position:absolute;z-index:1;top:23%;left:0;right:0;bottom:3%;pointer-events:none;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center}
 #hlBossArt[hidden],.hlboss-hud[hidden],#hlNx[hidden]{display:none}
-#hlBossArt svg{width:min(96%,510px);height:100%;min-height:0;overflow:visible;filter:drop-shadow(0 8px 12px #070306)}
+#hlBossArt>svg{width:min(96%,510px);height:100%;min-height:0;overflow:visible}
+.hl-fig{position:relative;width:min(96%,510px);height:100%;min-height:0}.hl-fig::before{content:'';position:absolute;left:14%;right:14%;bottom:1%;height:9%;background:radial-gradient(closest-side,#000b,#0000)}.hl-fig .hl-demon{position:absolute;inset:0;will-change:transform}.hl-fig img{position:absolute;left:0;top:0;width:100%;height:95%;object-fit:contain;object-position:50% 100%;-webkit-user-drag:none;user-select:none}.hl-fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #hlBossArt .hl-demon{transform-box:fill-box;transform-origin:50% 85%;animation:hl-breathe 2.3s ease-in-out infinite}
 #hlBossArt[data-phase="warn"] .hl-demon{animation:hl-threat .55s ease-in-out infinite alternate}
 #hlBossArt[data-phase="dead"]>svg{animation:hl-crumble 1.1s ease-in forwards}@keyframes hl-crumble{0%{transform:scale(1.04);filter:brightness(1.6)}35%{transform:translateX(-4px);filter:none}50%{transform:translateX(4px)}100%{transform:translateY(40px) scale(.9,.6);opacity:0;filter:blur(2px)}}
@@ -1306,8 +1307,8 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
 @keyframes hl-coil{to{transform:translateY(8px) scale(1.08,.86)}}
 @keyframes hl-dash{0%{transform:translateX(30px) skewX(10deg)}to{transform:translateX(-28px) skewX(-9deg)}}
 @keyframes hl-veil{to{opacity:.42;transform:translateY(-12px) scale(1.05)}}
-#hlBossArt[data-hit="tap"] svg{filter:brightness(1.14) drop-shadow(0 2px 7px #ff8e4c)}
-#hlBossArt[data-hit="strong"] svg{transform:translateX(-5px);filter:brightness(1.5) drop-shadow(0 0 10px #78ffca)}
+#hlBossArt[data-hit="tap"] .hl-fig{filter:brightness(1.16)}
+#hlBossArt[data-hit="strong"] .hl-fig{transform:translateX(-5px);filter:brightness(1.5)}
 .hl-weakmark{opacity:0}#hlBossArt[data-phase="weak"] .hl-weakmark{opacity:1;filter:drop-shadow(0 0 5px #53ffce)}
 @keyframes hl-breathe{50%{transform:translateY(-4px) rotate(1.7deg)}}
 @keyframes hl-threat{to{transform:translate(-9px,-7px) rotate(-4deg)}}
@@ -1347,7 +1348,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
 #hlCodex{position:fixed;inset:0;z-index:90;background:rgba(4,1,1,.75);display:flex;align-items:center;justify-content:center;padding:10px}#hlCodex[hidden]{display:none}
 .hlcx-b{width:100%;max-width:440px;max-height:calc(100dvh - 20px);overflow:auto;background:#120606;border:1.5px solid #c8502a;border-radius:16px;padding:12px;display:grid;gap:8px;color:#f2e4da}.hlcx-t{display:flex;align-items:center;gap:8px}.hlcx-t b{font-family:var(--f-kr);font-weight:400;font-size:19px;color:#ff7a4a;flex:1}.hlcx-t span{font-family:var(--f-num);color:#ffb05a}.hlcx-t button{width:32px;height:32px;border-radius:50%;border:1px solid #5a2a20;background:#1e0c0a;color:#fff}
 .hlcx-tier{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:10.5px;text-align:center}.hlcx-tier span{padding:4px 2px;border-radius:8px;background:#2a1410}.hlcx-tier b{color:#fff}
-.hlcx-g{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.hlcx-g button{position:relative;aspect-ratio:1/1.15;border-radius:7px;border:1.5px solid #3a1e18;background:#1a0c0a;padding:0;display:grid;place-items:center;overflow:hidden}.hlcx-g button svg{position:absolute;inset:0;margin:auto;width:92%;height:auto}.hlcx-g button i{position:absolute;right:2px;bottom:1px;font:700 9px var(--f-num);font-style:normal;color:#7a5a50}.hlcx-g button.g{background:linear-gradient(#4a2a1a,#2a1410);border-color:#ffb05a}.hlcx-g button.g i{color:#ffe0b0}.hlcx-g button.nx{border-color:#ff5a2a;background:#3a1410}.hlcx-g button.on{outline:2px solid #fff;outline-offset:-1px}
+.hlcx-g{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.hlcx-g button{position:relative;aspect-ratio:1/1.15;border-radius:7px;border:1.5px solid #3a1e18;background:#1a0c0a;padding:0;display:grid;place-items:center;overflow:hidden}.hlcx-g button svg{position:absolute;inset:0;margin:auto;width:92%;height:auto}.hlmn{position:absolute;left:3%;right:3%;top:50%;aspect-ratio:1;transform:translateY(-48%);background:url(assets/hell/mini.webp) 0 0/1200% 600% no-repeat}.hlcx-g button i{position:absolute;right:2px;bottom:1px;font:700 9px var(--f-num);font-style:normal;color:#7a5a50}.hlcx-g button.g{background:linear-gradient(#4a2a1a,#2a1410);border-color:#ffb05a}.hlcx-g button.g i{color:#ffe0b0}.hlcx-g button.nx{border-color:#ff5a2a;background:#3a1410}.hlcx-g button.on{outline:2px solid #fff;outline-offset:-1px}
 .hlcx-d{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#1e0c0a;border:1.5px solid #c8502a}.hlcx-d div{display:grid;gap:2px;min-width:0}.hlcx-d small{font-size:11px;color:#ff9a6a}.hlcx-d b{font-size:17px}.hlcx-d span{font-size:12px;color:#e8cfc4}.hlcx-ct{padding:9px;font-size:14px;margin:0;width:100%}.hlcx-n{margin:0;font-size:11.5px;color:#d8b8a8;line-height:1.5}
 .hlfin{flex:1;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 30%,#1a2a44,#0a1020 60%,#1a1410);overflow:auto}.hlfinsvg{width:100%;max-width:420px;flex:0 0 auto;aspect-ratio:1}.hlfint{display:grid;gap:10px;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;animation:hlfin 1s ease-out 6.5s both}.hlfint>b{font-family:var(--f-kr);font-weight:400;font-size:30px;color:#ffd25a}.hlfint p{margin:0;font-size:14px;line-height:1.7}.hlfint .hlcd{background:rgba(10,14,20,.8);border-color:#ffd25a;display:grid}@keyframes hlfin{from{opacity:0;transform:translateY(16px)}}
 </style>
@@ -1434,7 +1435,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v667 · 2026-12-25</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v668 · 2026-12-25</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17412,7 +17413,7 @@ function infBuild(){if($('#infWin'))return;document.head.insertAdjacentHTML('bef
   // 시추 화면은 0.05초마다 다시 그려져 click(누름→뗌)이 엇갈림 → 누르는 순간(pointerdown)에 바로 처리(보물 줍기·톡톡)
   $('#infWin').addEventListener('pointerdown',e=>{if(e.target.closest('#ifStgB,#ifTtlB'))return;const sh=e.target.closest('.ifshaft');if(sh)infTap(e,sh);});
   $('#infWin').addEventListener('click',e=>{const sb=e.target.closest('#ifStgB'),tb=e.target.closest('#ifTtlB');if(!sb&&!tb)return;const g=$('#ifStg'),P=$('#ifStgPop');P.dataset.m=sb?'stg':'ttl';$('#ifStgT').textContent=sb?'📍 내 단계':'🏆 칭호';g.innerHTML=sb?infStageHTML():infTtlHTML();g.dataset.h='';P.hidden=false;});
-  $('#infWin').addEventListener('click',e=>{const t=e.target.closest('[data-it]');if(t){if(t.dataset.it!==infTab)$('#infBody').scrollTop=0;infTab=t.dataset.it;infPop=false;infBack='';infRender();return;}const bs=e.target.closest('[data-ibs]');if(bs){SI.bs=bs.dataset.ibs;SI.ws=null;infSave();try{sfx('select');}catch(e){}infMsg('🤖 드릴 모습: '+INF_BS.find(b=>b.id===SI.bs).n);infRender();return;}const dt=e.target.closest('[data-idt]');if(dt){const k=dt.dataset.idt;SI.drOff=SI.drOff||{};if(SI.drOff[k])delete SI.drOff[k];else SI.drOff[k]=1;infSave();try{sfx('select');}catch(e){}const x=INF_DR.find(y=>y.k===k);infMsg(infDrOn(k)?`🛸 ${x.n} 출동!`:`🛬 ${x.n} 복귀(대기)`);infRender();return;}const drb=e.target.closest('[data-idr]');if(drb&&!drb.disabled){infDrBuy(drb.dataset.idr);return;}const sb=e.target.closest('[data-isb]');if(sb){infSkBuy(sb.dataset.isb);return;}const su=e.target.closest('[data-isu]');if(su){infSkUp(su.dataset.isu);return;}const sk=e.target.closest('[data-isk]');if(sk){const k=sk.dataset.isk;SI.ws=SI.ws===k?null:k;infSave();try{sfx('select');}catch(e){}infMsg(SI.ws?`🎨 ${INF_SK.find(x=>x.k===k).n} 착용`:'🎨 스킨 해제');infRender();return;}
+  $('#infWin').addEventListener('click',e=>{const t=e.target.closest('[data-it]');if(t){if(t.dataset.it!==infTab)$('#infBody').scrollTop=0;if(t.dataset.it!=='bore')document.querySelectorAll('.iffl').forEach(f=>f.remove());infTab=t.dataset.it;infPop=false;infBack='';infRender();return;}const bs=e.target.closest('[data-ibs]');if(bs){SI.bs=bs.dataset.ibs;SI.ws=null;infSave();try{sfx('select');}catch(e){}infMsg('🤖 드릴 모습: '+INF_BS.find(b=>b.id===SI.bs).n);infRender();return;}const dt=e.target.closest('[data-idt]');if(dt){const k=dt.dataset.idt;SI.drOff=SI.drOff||{};if(SI.drOff[k])delete SI.drOff[k];else SI.drOff[k]=1;infSave();try{sfx('select');}catch(e){}const x=INF_DR.find(y=>y.k===k);infMsg(infDrOn(k)?`🛸 ${x.n} 출동!`:`🛬 ${x.n} 복귀(대기)`);infRender();return;}const drb=e.target.closest('[data-idr]');if(drb&&!drb.disabled){infDrBuy(drb.dataset.idr);return;}const sb=e.target.closest('[data-isb]');if(sb){infSkBuy(sb.dataset.isb);return;}const su=e.target.closest('[data-isu]');if(su){infSkUp(su.dataset.isu);return;}const sk=e.target.closest('[data-isk]');if(sk){const k=sk.dataset.isk;SI.ws=SI.ws===k?null:k;infSave();try{sfx('select');}catch(e){}infMsg(SI.ws?`🎨 ${INF_SK.find(x=>x.k===k).n} 착용`:'🎨 스킨 해제');infRender();return;}
     const u=e.target.closest('[data-iu]');if(u&&!u.disabled){infUp(u.dataset.iu);return;}const dl=e.target.closest('[data-idl]');if(dl&&!dl.disabled){infDlUp(dl.dataset.idl);return;}
     const go=e.target.closest('[data-igo]');if(go){infGoMat(go.dataset.igo);return;}if(e.target.closest('[data-ibk]')){infTab=infBack||'up';infBack='';infPop=false;infRender();return;}
     if(e.target.closest('[data-ipx]')||e.target.matches&&e.target.matches('[data-ipopbg]')){infPop=false;infBack='';infRender();return;}
@@ -17422,7 +17423,7 @@ function infBuild(){if($('#infWin'))return;document.head.insertAdjacentHTML('bef
     const c=e.target.closest('[data-ic]');if(c){infCollect(c.dataset.ic);return;}
     const ru=e.target.closest('[data-iru]');if(ru&&!ru.disabled){infRUp(ru.dataset.iru);return;}
     const bb=e.target.closest('[data-ib]');if(bb&&!bb.disabled){const [k,q]=bb.dataset.ib.split('|');infBuy(k,+q);return;}const rr=e.target.closest('[data-irush]');if(rr&&!rr.disabled){infRush(rr.dataset.irush);return;}});}
-function infFlash(c){const w=$('#infWin');if(!w)return;const f=document.createElement('div');f.style.cssText=`position:absolute;inset:0;background:${c};opacity:.55;pointer-events:none;z-index:5;transition:opacity .7s`;w.appendChild(f);requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.opacity=0));setTimeout(()=>f.remove(),800);}
+function infFlash(c){const w=$('#infWin');if(!w)return;const f=document.createElement('div');f.className='iffl';f.style.cssText=`position:absolute;inset:0;background:${c};opacity:.55;pointer-events:none;z-index:5;transition:opacity .7s`;w.appendChild(f);requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.opacity=0));setTimeout(()=>f.remove(),800);}
 const infEtxt=e=>[e.v?'굴착 +'+Math.round(e.v*100)+'%':'',e.g?'돈 +'+Math.round(e.g*100)+'%':'',e.r?'원정 재료 +'+Math.round(e.r*100)+'%':''].filter(Boolean).join(' · ');
 function infTreasure(){if(!SI.tr)return;SI.tr=null;infDgHit('tr');const f=infF(SI.depth),m=Math.round(infV(f)*infG(f)*90),un=INF_REG.filter(infUn),r=un[Math.floor(Math.random()*un.length)],k=INF_MAT[r.m].k,n=Math.ceil(infRate(r.id)*8);SI.money+=m;SI.res[k]=(SI.res[k]||0)+n;try{sfx('coin');}catch(e){}infMsg(`🎁 보물 주머니! 💰 ${won(m)} · ${k} ${n}개`);infShardFx(infShard(.03));}
 function infTap(e,sh){if(e.target.closest&&e.target.closest('[data-itr]')){infTreasure();return;}if(e.target.closest&&e.target.closest('[data-iwf]')){infWfGet();return;}const now=performance.now();if(now-infTapT<120)return;infTapT=now;const f=infF(SI.depth),k=infGate(f)?1.5:.6,add=infV(f)*k;SI.taps++;infRun(k);
@@ -19828,7 +19829,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=667;
+const GVER=668;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -20161,6 +20162,8 @@ const hlArtUrl=n=>`assets/hell/d${String(n).padStart(2,'0')}.webp`;
 const HL_FM={stone:'1.02 0.04 0 0 0.01  0.02 0.98 0.02 0 0  0 0.02 0.92 0 0  0 0 0 1 0', /* v522 조각상도 컬러(살짝 따뜻하게) */
   seal:'0 0 0 0 0.10  0 0 0 0 0.02  0 0 0 0 0.02  0 0 0 1 0'};
 function hlFilt(id,k){return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${HL_FM[k]}"/>${k==='stone'?'<feComponentTransfer><feFuncR type="linear" slope="1.06" intercept="-.01"/><feFuncG type="linear" slope="1.06" intercept="-.01"/><feFuncB type="linear" slope="1.06" intercept="-.01"/></feComponentTransfer>':''}</filter>`;}
+/* v668 전투 중 보스는 <img> + CSS 움직임(SVG 그림자 필터를 매 순간 다시 그리지 않아 끊김이 적음) */
+function hlBossFig(n){return `<div class="hl-fig"><div class="hl-demon"><img src="${hlArtUrl(n)}" alt="" draggable="false" decoding="async"><svg class="hl-weakmark" viewBox="0 0 320 265" focusable="false"><path d="M171 121l-9 8 6 6-11 9 2 12" fill="none" stroke="#85ffde" stroke-width="4" stroke-linecap="round"/></svg></div></div>`;}
 function hlBossArt(n,stone=false){const id='hlm'+(++hlArtId);
   return `<svg viewBox="0 0 320 265" focusable="false" aria-hidden="true">${stone?`<defs>${hlFilt(id,'stone')}</defs>`:''}<ellipse cx="160" cy="248" rx="112" ry="13" fill="#000" opacity=".5"/><g class="hl-demon"><image href="${hlArtUrl(n)}" x="8" y="2" width="304" height="248" preserveAspectRatio="xMidYMax meet"${stone?` filter="url(#${id})"`:''}/>
     ${stone?'':`<path class="hl-weakmark" d="M171 121l-9 8 6 6-11 9 2 12" fill="none" stroke="#85ffde" stroke-width="4" stroke-linecap="round"/>`}</g></svg>`;
@@ -20558,7 +20561,7 @@ function hlVoToggle(){if($('#hlVoBub')){hlIntroVoiceStop();return;}const st=docu
 function hlIntroVoice(host){try{const alive=()=>(host||$('#hlIntro'))?.isConnected;const p=sndPref();if(p.voice===false||!SND.ctx)return;hlIntroVoiceStop();
   fetch('assets/sfx/hell_intro.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(ab=>new Promise((ok,no)=>SND.ctx.decodeAudioData(ab,ok,no))).then(b=>{if(!alive()||HLIV)return;const c=SND.ctx,s=c.createBufferSource(),g=c.createGain(),t=c.currentTime+.6;
     s.buffer=b;g.gain.value=1.1;s.connect(g);g.connect(c.destination);s.start(t);HLIV={s,iv:setInterval(()=>{if(!alive())hlIntroVoiceStop();},300)};if(host)host.classList.add('on');try{SND.bgmG.gain.setTargetAtTime(.18,c.currentTime,.3);}catch(_){}s.onended=()=>{if(HLIV&&HLIV.s===s)hlIntroVoiceStop();};}).catch(()=>{});}catch(_){}}
-function hlOpenWin(){for(const n of ['frame','white','iris'])ttImg('assets/hell/eye-'+n+'.webp');/* v635 악마의 눈 그림 미리 받기 */const w=hlWin(),H=hlLoad();try{sndApply();}catch(_){}
+function hlOpenWin(){for(const n of ['frame','white','iris'])ttImg('assets/hell/eye-'+n+'.webp');/* v635 악마의 눈 그림 미리 받기 */ttImg('assets/hell/mini.webp');const w=hlWin(),H=hlLoad();try{sndApply();}catch(_){}
   w.innerHTML=`<div class="hlhd"><button type="button" class="hlbtn" data-hl="exit">← 나가기</button><b>지옥 시추${H.intro?'<button type="button" class="hlvo-b" data-hl="vo" aria-label="균열 속 목소리">🔊</button>':''}</b><span class="hlhr"><button type="button" class="hfx-btn" data-hl="fx" aria-label="지옥 효과">${gi('shield')}<span>효과</span></button><span class="hltm" id="hlTm">10:00</span></span></div>
    <div class="hlst"><canvas id="hlCv"></canvas><div id="hlBossArt" aria-hidden="true"></div><div id="hlRing" aria-hidden="true" hidden><i class="t"></i><i class="m"></i><b id="hlRingT"></b></div><div id="hlEv" hidden></div><canvas id="hlDrillArt" aria-hidden="true"></canvas><button id="hlFieldTap" type="button" data-hl="tap" aria-label="드릴 터치"></button><div id="hlTapHint" hidden>👆 화면 아무 곳이나 눌러도 강타!</div><div class="hldep"><b id="hlDep"></b><small id="hlLay"></small></div><div class="hlnx" id="hlNx"></div><div class="hlboss-hud" id="hlBossHud" hidden><div><b id="hlBossName"></b><small id="hlBossHP"></small></div><div class="hlbar"><i id="hlBossBar"></i></div><small id="hlBossCue"></small></div></div>
    <div class="hlpn"><div class="hlti hl4"><div>지옥 굴착<b id="hlPw"></b></div><div>층 저항<b id="hlRs" style="color:#ff9a6a"></b></div><div>조각상<b id="hlGot" style="color:#ffd25a"></b></div><div id="hlHfC" title="보스를 잡으면 나오는 영웅 조각 · 지옥 밖에서도 옷장 영웅 칸에서 언제든 강화">🎖 영웅 조각<b id="hlHf" style="color:#8fe0ff"></b></div></div>
@@ -20739,10 +20742,10 @@ function hlUi(){const H=hlLoad(),q=s=>document.getElementById(s);if(!q('hlTm'))r
   const dead=HLFX.dead&&performance.now()-HLFX.dead.at<1100;
   const gN=b?0:hlGateUp(H);
   hud.hidden=!b&&!gN;art.hidden=!b&&!dead;q('hlNx').hidden=!!b||!!gN;
-  if(gN){hud.dataset.phase='gate';q('hlBossName').textContent=`🚪 No.${gN} 봉인의 문`;q('hlBossHP').textContent=`문 ${Math.ceil(H.gHp)} / ${hlGateMax(gN)}`;q('hlBossBar').style.width=100*H.gHp/hlGateMax(gN)+'%';q('hlBossCue').textContent='드릴로 두드려 문을 깨면 보스가 나타나요';}
+  if(gN){ttImg(hlArtUrl(gN));ttImg(`assets/hell/arena${hlTier(gN)}.webp`);/* v668 문을 두드리는 동안 보스·배경 그림 미리 받기 */hud.dataset.phase='gate';q('hlBossName').textContent=`🚪 No.${gN} 봉인의 문`;q('hlBossHP').textContent=`문 ${Math.ceil(H.gHp)} / ${hlGateMax(gN)}`;q('hlBossBar').style.width=100*H.gHp/hlGateMax(gN)+'%';q('hlBossCue').textContent='드릴로 두드려 문을 깨면 보스가 나타나요';}
   if(!b&&dead&&art.dataset.n!=='d'+HLFX.dead.n){art.dataset.n='d'+HLFX.dead.n;art.dataset.phase='dead';art.innerHTML=hlBossArt(HLFX.dead.n,true);}
   if(b){
-    if(art.dataset.n!==String(b.n)){art.dataset.n=b.n;art.innerHTML=hlBossArt(b.n);}
+    if(art.dataset.n!==String(b.n)){art.dataset.n=b.n;art.innerHTML=hlBossFig(b.n);}
     art.dataset.phase=phase;art.dataset.pattern=hlPattern(b.n);hud.dataset.phase=phase;
     const hit=hlImpact&&performance.now()-hlImpact.at<230;
     art.dataset.hit=hit?(hlImpact.strong?'strong':'tap'):'';
@@ -20763,7 +20766,7 @@ function hlStrImg(){if(!HL_STR){HL_STR=new Image();HL_STR.src='assets/hell/strat
 const hlSegP=H=>Math.max(0,Math.min(1,(H.depth-(hlNextFloor()-HL_GAP))/HL_GAP));
 function hlDrawStrata(c,W,Hh,H,t,im){const s=Math.max(W/im.width,Hh*2.4/im.height),iw=im.width*s,ih=im.height*s,p=hlSegP(H),gN=hlGateUp(H);
   const hk=Math.max(0,1-(performance.now()-HLGATE.hit)/260),sx=gN?Math.sin(t*90)*hk*5:0,sy=gN?Math.cos(t*77)*hk*4:0;
-  const ox=(W-iw)/2+sx,oy=-(ih-Hh)*p+sy;c.drawImage(im,ox,oy,iw,ih);
+  const ox=(W-iw)/2+sx,oy=-(8+(ih-Hh-16)*p)+sy;c.drawImage(im,ox,oy,iw,ih);
   /* 용암 숨쉬기 */c.fillStyle=`rgba(255,90,20,${.05+.04*Math.sin(t*2)})`;c.fillRect(0,0,W,Hh);
   if(!gN)return;const gx=ox+iw*.5,gy=oy+ih*.80,R=Math.min(iw*.2,Hh*.3),f=1-H.gHp/hlGateMax(gN);
   if(!HLGATE.cr){let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;HLGATE.cr=Array.from({length:16},(_,i)=>{const a=i/16*6.283+rnd()*.3,pts=[[0,0]];let x=0,y=0,aa=a;for(let k=0;k<6;k++){aa+=(rnd()-.5)*.9;const l=(.1+rnd()*.12);x+=Math.cos(aa)*l;y+=Math.sin(aa)*l*.9;pts.push([x,y]);}return pts;});}
@@ -20773,40 +20776,27 @@ function hlDrawStrata(c,W,Hh,H,t,im){const s=Math.max(W/im.width,Hh*2.4/im.heigh
   HLGATE.gx=gx;HLGATE.gy=gy;}
 function hlGateBreakFx(){HLGATE.cr=null;const x=HLGATE.gx||200,y=HLGATE.gy||300,R=Math.random;for(let i=0;i<70;i++){const a=R()*6.28,v=160+R()*320;HLFX.p.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,life:.6+R()*.6,t:0,c:i%3?'#c07aff':'#ffd08a'});}
   HLFX.p.push({k:'w',x,y,life:.9,t:0,m:280,c:'#c07aff'},{k:'w',x,y,life:.7,t:.1,m:180,c:'#ff8a3a'},{k:'n',x,y:y-70,vy:-40,life:1.5,t:0,txt:HLFX_L[3],c:'#ffd08a',sz:38});HLFX.shake=22;HLFX.flash=.9;try{sfx('hlstrong');}catch(_){}if(navigator.vibrate)navigator.vibrate([30,40,90]);}
-function hlBattleBackdrop(c,w,h,t){
-  const red=c.createRadialGradient(w*.46,h*.67,2,w*.46,h*.67,w*.70);
-  red.addColorStop(0,'#ff9e42aa');red.addColorStop(.58,'#6b172066');red.addColorStop(1,'#17061100');
-  c.fillStyle=red;c.fillRect(0,h*.12,w,h*.88);
-  for(let side=0;side<2;side++){
-    c.save();if(side){c.translate(w,0);c.scale(-1,1);}
-    for(let j=0;j<6;j++){
-      const x=w*(.025+j*.058),y=h*(.16+j*.037),r=w*(.075-j*.008);
-      c.beginPath();c.moveTo(x-r,0);c.lineTo(x+r,y*.55);c.lineTo(x+r*.37,y*1.46);c.lineTo(x+r*.66,y*1.95);c.lineTo(x-r,h*.91);c.closePath();
-      c.fillStyle=j%2?'#21090db0':'#1c080de0';c.fill();
-      c.beginPath();c.moveTo(x+r,y*.55);c.lineTo(x+r*.37,y*1.46);c.lineTo(x+r*.66,y*1.95);c.lineTo(x-r*.5,h*.68);
-      c.strokeStyle=j%2?'#9a483a74':'#c8613150';c.lineWidth=1.7;c.stroke();
-    }
-    c.restore();
-  }
-  c.fillStyle='#ffb959';
-  for(let i=0;i<14;i++){
-    const x=w*(.1+((i*43)%77)/100),y=h*(.80-((t*(13+i%5)+i*21)%100)/168);
-    c.globalAlpha=.20+.19*Math.sin(t*2+i);c.fillRect(x,y,1+i%3,1+i%3);
-  }
-  c.globalAlpha=1;
-}
+/* v668 보스 전투 배경: 등급마다 다른 악마의 전당(assets/hell/arena0~3.webp · 하급 용암·중급 푸른 불·상급 자수정·왕 황금). 화면 크기로 한 번만 줄여 두고 그대로 찍음(끊김 방지) */
+const HL_AR={};const HL_ARC=['255,96,44','70,170,255','190,90,255','255,196,70'];
+function hlArena(tr,w,h,dpr){const im=ttImg(`assets/hell/arena${tr}.webp`);if(!im.complete||!im.naturalWidth)return null;
+  const k=tr+'/'+w+'/'+h+'/'+dpr;if(HL_AR.k!==k){const M=10,s=Math.max((w+M*2)/im.naturalWidth,(h+M*2)/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s,cv=HL_AR.cv||(HL_AR.cv=document.createElement('canvas'));
+    cv.width=Math.round((w+M*2)*dpr);cv.height=Math.round((h+M*2)*dpr);const g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,(w+M*2-iw)/2*dpr,(h+M*2-ih)*.2*dpr,iw*dpr,ih*dpr);HL_AR.k=k;HL_AR.M=M;}
+  return HL_AR.cv;}
+function hlBattleBackdrop(c,w,h,t,tr,cv){const M=HL_AR.M;c.drawImage(cv,-M,-M,w+M*2,h+M*2);
+  /* 뒤쪽 문 빛이 숨 쉬듯 + 바닥 고리 */c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(w*.5,h*.22,4,w*.5,h*.22,w*.5);g.addColorStop(0,`rgba(${HL_ARC[tr]},${.16+.08*Math.sin(t*1.7)})`);g.addColorStop(1,`rgba(${HL_ARC[tr]},0)`);c.fillStyle=g;c.fillRect(-M,-M,w+M*2,h*.8);c.restore();}
 function hlDraw(){const cv=$('#hlCv');if(!cv)return;const st=cv.parentElement,W=st.clientWidth,Hh=st.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(Hh*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);}
   const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);const H=hlLoad(),t=(performance.now()-hlT0)/1000,d=H.depth;
-  const battle=!!hlAtBoss(H),top=Hh*.56,off=(d%1)*120,SI=hlStrImg();
-  if(!battle&&SI){hlDrawStrata(c,W,Hh,H,t,SI);}else{
+  const battle=!!hlAtBoss(H),top=Hh*.56,off=(d%1)*120,SI=hlStrImg(),TR=battle&&H.boss?hlTier(H.boss.n):0,AR=battle?hlArena(TR,W,Hh,dpr):null;
+  c.save();c.translate(HLFX.ox||0,HLFX.oy||0);
+  if(AR){hlBattleBackdrop(c,W,Hh,t,TR,AR);}else if(SI&&!battle){hlDrawStrata(c,W,Hh,H,t,SI);}else{
   const g=c.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#1a0404');g.addColorStop(.45,'#4a1208');g.addColorStop(.8,'#6a1a0a');g.addColorStop(1,'#2a0806');c.fillStyle=g;c.fillRect(0,0,W,Hh);
   for(let i=-1;i<6;i++){const y=top+i*120-off;c.fillStyle=['#3a0c06','#4a1008','#2e0a06'][((i+Math.floor(d))%3+3)%3];c.fillRect(0,y,W,120);
     c.strokeStyle='rgba(255,90,26,.55)';c.lineWidth=2.5;c.beginPath();for(let x=0;x<=W;x+=12)c.lineTo(x,y+Math.sin(x/38+i+t*.6)*4);c.stroke();
     c.fillStyle='rgba(255,200,120,.12)';for(let k=0;k<7;k++){const x=(k*97+i*53)%W;c.beginPath();c.arc(x,y+30+(k*29)%70,2+k%3,0,7);c.fill();}}}
-  if(battle)hlBattleBackdrop(c,W,Hh,t);
-  c.fillStyle='#1a0404';c.beginPath();c.moveTo(0,0);for(let x=0;x<=W;x+=W/10)c.lineTo(x,30+((x/(W/10))%2?-14:12));c.lineTo(W,0);c.fill();
-  for(let k=0;k<14;k++){const x=(k*71+t*14*(k%3+1))%W,y=Hh-((t*40*(1+k%4)+k*53)%Hh);c.fillStyle=`rgba(255,${150+k*6},60,${.35+.3*Math.sin(t*3+k)})`;c.beginPath();c.arc(x,y,1.5+(k%3)*.6,0,7);c.fill();}
+  c.restore();
+  if(!AR){c.fillStyle='#1a0404';c.beginPath();c.moveTo(0,0);for(let x=0;x<=W;x+=W/10)c.lineTo(x,30+((x/(W/10))%2?-14:12));c.lineTo(W,0);c.fill();}
+  for(let k=0;k<14;k++){const x=(k*71+t*14*(k%3+1))%W,y=Hh-((t*40*(1+k%4)+k*53)%Hh);c.fillStyle=AR&&TR?`rgba(${HL_ARC[TR]},${.35+.3*Math.sin(t*3+k)})`:`rgba(255,${150+k*6},60,${.35+.3*Math.sin(t*3+k)})`;c.beginPath();c.arc(x,y,1.5+(k%3)*.6,0,7);c.fill();}
   const front=$('#hlDrillArt');if(!front)return;
   if(front.width!==cv.width||front.height!==cv.height){front.width=cv.width;front.height=cv.height;}
   const dc=front.getContext('2d');dc.setTransform(dpr,0,0,dpr,0,0);dc.clearRect(0,0,W,Hh);
@@ -20831,6 +20821,7 @@ function hlDraw(){const cv=$('#hlCv');if(!cv)return;const st=cv.parentElement,W=
 }
 /* v430 전투 연출: 맞을 때 불꽃·돌 파편·충격파·데미지 숫자·화면 흔들림 · 약점 강타는 크게 · 예고 땐 붉은 테두리 · 격파 땐 돌이 터지며 석화 */
 const HLFX_L=(()=>{try{const L=localStorage.getItem('tp-lang')||'ko';return L==='en'?['BREAK!','WEAK ','RAGE!','GATE BROKEN!']:L==='ja'?['撃破!','弱点 ','暴走!','門破壊!']:['격파!','약점 ','폭주!','문 파괴!'];}catch(_){return['격파!','약점 ','폭주!','문 파괴!'];}})();
+const HLFX_RM=matchMedia('(prefers-reduced-motion:reduce)');
 const HLFX={p:[],shake:0,flash:0,warn:0,last:0,tip:[0,0],hp:null,acc:0,auto:0};
 function hlFxRushStart(nt){const [x,y]=HLFX.tip,R=Math.random;for(let i=0;i<60;i++){const a=R()*6.28,v=200+R()*260;HLFX.p.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,life:.5+R()*.5,t:0,c:i%3?'#ff7a2a':'#ffe08a'});}
   HLFX.p.push({k:'w',x,y,life:.8,t:0,m:240,c:'#ff6a1a'},{k:'w',x,y,life:.6,t:.1,m:160,c:'#ffd25a'});if(!nt)HLFX.p.push({k:'n',x:HLFX.tip[0],y:HLFX.tip[1]-60,vy:-40,life:1.4,t:0,txt:HLFX_L[2],c:'#ff8a3a',sz:40});HLFX.shake=18;HLFX.flash=.8;HLFX.rf=1;}
@@ -20862,8 +20853,8 @@ function hlFxDraw(dc,W,Hh,battle,weak){const now=performance.now(),dt=Math.min(.
     const [x,y]=HLFX.tip;dc.save();dc.globalCompositeOperation='lighter';for(let i=0;i<10;i++){const an=now/120+i*.628,r=34+Math.sin(now/90+i)*8;dc.fillStyle=`rgba(255,${120+i*10},40,.5)`;dc.beginPath();dc.ellipse(x+Math.cos(an)*r,y+Math.sin(an)*r*.6,7,12,an,0,7);dc.fill();}dc.restore();}
   const ph=battle&&b?hlPhase(b):'';if(ph==='warn'){const a=.25+.2*Math.sin(now/90);const g=dc.createRadialGradient(W/2,Hh/2,Math.min(W,Hh)*.35,W/2,Hh/2,Math.max(W,Hh)*.75);g.addColorStop(0,'rgba(255,0,0,0)');g.addColorStop(1,`rgba(255,30,10,${a})`);dc.fillStyle=g;dc.fillRect(0,0,W,Hh);}
   dc.restore();
-  const sh=HLFX.shake;HLFX.shake=Math.max(0,sh-dt*40);const ox=sh?(Math.random()-.5)*sh:0,oy=sh?(Math.random()-.5)*sh*.6:0,tr=sh?`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px)`:'';
-  for(const id of['hlBossArt','hlCv']){const e=document.getElementById(id);if(e&&e.style.transform!==tr)e.style.transform=tr;}}
+  const sh=HLFX_RM.matches?0:HLFX.shake;HLFX.shake=Math.max(0,HLFX.shake-dt*40);const ox=sh?(Math.random()-.5)*sh:0,oy=sh?(Math.random()-.5)*sh*.6:0,tr=sh?`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px)`:'';
+  HLFX.ox=ox;HLFX.oy=oy;/* v668 배경은 캔버스 안에서 흔들어 가장자리에 빈 줄이 안 보이게 */const e=document.getElementById('hlBossArt');if(e&&e.style.transform!==tr)e.style.transform=tr;}
 function hlFound(n){const w=$('#hell');try{sfx('hlkill');}catch(_){}try{HLFX.dead={n,at:performance.now()};if(w&&!w.hidden&&!HLFX.p.some(q=>q.txt===HLFX_L[0]))hlFxHit(false,null,true),HLFX.p.push({k:'n',x:HLFX.tip[0],y:HLFX.tip[1]-30,vy:-60,life:1.2,t:0,txt:HLFX_L[0],c:'#ffd25a',sz:34});}catch(_){}if(!w||w.hidden){hlToast(`조각상 No.${n} ${hlName(n)} 획득`+(hlLoad().fragMsg?' · '+hlLoad().fragMsg:''));return;}
   const p=document.createElement('div');p.className='hlpop';p.innerHTML=`<div><div class="hl-relic">${hlBossArt(n,true)}</div><small>No.${n} · ${HL_TN[hlTier(n)]}</small><b>${hlName(n)} 조각상</b><span>${hlSL(n)>1?`+${hlSL(n)-1} 강화 · `:''}지옥 굴착력 +${+(hlOne(n,'hell')*100).toFixed(1)}%</span>${hlLoad().fragMsg?`<em class="hlfrag">${hlLoad().fragMsg}</em>`:''}<button type="button" class="hlgo" data-hl="pop">확인</button></div>`;setTimeout(()=>{w.appendChild(p);setTimeout(()=>p.remove(),4200);},700);}
 function hlExit(timeUp){const w=$('#hell');const H=hlLoad();cancelAnimationFrame(hlRaf);if(!w)return;
@@ -20871,8 +20862,9 @@ function hlExit(timeUp){const w=$('#hell');const H=hlLoad();cancelAnimationFrame
    <div class="hlcd hlres"><small>이번 탐험</small><p><span>판 깊이</span><b>B${(H.from||0)+1} → B${H.boss?hlNextFloor():Math.floor(H.depth)+1}층</b></p><p><span>찾은 조각상</span><b style="color:#ffd25a">${f.length?f.map(n=>'No.'+n+' '+hlName(n)).join(', '):'없음'}</b></p><p><span>다음 균열</span><b>게임을 ${Math.round(hlChg()/60)}분 켜두면</b></p></div>
    <div class="hlcd hlnote">${(()=>{const k=H.fled;H.fled=0;if(k)hlSave();return k?`👑 No.${k} ${hlName(k)}이(가) 달아났어요 · 다음 균열에서 다시 파 내려가 새 보스를 만나요`:'판 깊이와 보스 체력은 저장돼요 · 왕(18~1)은 못 잡으면 달아나요';})()}</div>${(H.hfU||0)>0?`<button type="button" class="hlgo hlward" data-hl="ward">🎖 영웅 조각 ${H.hfU}개 · 옷장에서 강화 ›</button>`:''}<button type="button" class="hlgo gold" data-hl="close">본공으로 돌아가기</button></div>`;{const sl=w.querySelector('.hlend-sw');if(sl)sl.replaceWith(hlSwirl(190,150,{cls:'hlend-v',zoom:1.7,speed:1.2,boost:.3}));}try{sfx('hlend');}catch(_){}}
 /* 72악마 조각상: 등급(하급·중급·상급·왕)마다 모양이 다르고, 번호마다 뿔·얼굴·자세가 조금씩 다르게 직접 그린 돌 조각상 */
-function hlStatue(n,got,sz){const id='hls'+(++hlArtId);/* v516 조각상 = 그 악마 모양(돌빛) · 아직이면 검은 실루엣 */
-  return `<svg width="${sz}" height="${Math.round(sz*1.2)}" viewBox="-48 -60 96 116" role="img" aria-label="${got?hlName(n)+' 조각상':'봉인된 조각상'}"><defs>${hlFilt(id,got?'stone':'seal')}</defs>${got?'':`<ellipse cx="0" cy="-4" rx="34" ry="34" fill="#ff4a1a" opacity=".16"/>`}<image href="${hlArtUrl(n)}" x="-46" y="-58" width="92" height="85" preserveAspectRatio="xMidYMax meet" filter="url(#${id})"${got?'':' opacity=".92"'}/>
+/* v668 도감 칸: 큰 그림 72장 대신 mini.webp 한 장에서 */const hlMini=n=>`<span class="hlmn" style="background-position:${(n-1)%12/11*100}% ${Math.floor((n-1)/12)/5*100}%"></span>`;
+function hlStatue(n,got,sz){const id='hls'+(++hlArtId);/* v516 조각상 = 그 악마 모양(돌빛) · 아직이면 검은 실루엣 · v668 72장을 한 장(mini.webp 12×6칸)에서 잘라 씀: 도감 열 때 지연 줄임 */
+  return `<svg width="${sz}" height="${Math.round(sz*1.2)}" viewBox="-48 -60 96 116" role="img" aria-label="${got?hlName(n)+' 조각상':'봉인된 조각상'}">${got?'':`<defs>${hlFilt(id,'seal')}</defs>`}${got?'':`<ellipse cx="0" cy="-4" rx="34" ry="34" fill="#ff4a1a" opacity=".16"/>`}<g${got?'':` filter="url(#${id})" opacity=".92"`}><svg x="-46" y="-58" width="92" height="85" viewBox="${(n-1)%12*168} ${Math.floor((n-1)/12)*168} 168 155.2"><image href="assets/hell/mini.webp" width="2016" height="1008"/></svg></g>
    <rect x="-26" y="26" width="52" height="10" rx="2" fill="${got?'#5a4030':'#1e0c08'}"/><rect x="-30" y="35" width="60" height="9" rx="2" fill="${got?'#3a2a20':'#160806'}"/><text x="0" y="42.5" text-anchor="middle" font-size="7" font-weight="800" fill="${got?'#ffe0b0':'#5a3a30'}">${n}</text></svg>`;}
 function hlCodex(){let o=$('#hlCodex');if(!o){o=document.createElement('div');o.id='hlCodex';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-hlx]')){o.hidden=true;return;}if(e.target.closest('[data-hfxo]')){hlFxOpen(e.target.closest('[data-hfxo]').dataset.hfxo||undefined);return;}if(e.target.closest('[data-hlpx]')){const pp=o.querySelector('.hlcx-pop');if(pp)pp.remove();return;}
   const cb=e.target.closest('[data-hlct]');if(cb){const H=hlLoad(),n=+cb.dataset.hlct,i=H.ct.indexOf(n);if(i>=0)H.ct.splice(i,1);else if(H.ct.length>=3){hlToast('계약은 3개까지예요 · 다른 계약을 먼저 풀어 주세요');return;}else H.ct.push(n);hlSave();try{sfx('hlstrong');}catch(_){}hlCodexR();hlCxPop(n);return;}
@@ -20892,7 +20884,7 @@ function hlCxPop(n){const o=$('#hlCodex');if(!o)return;o.querySelector('.hlcx-po
 function hlCodexR(){const o=$('#hlCodex'),H=hlLoad(),sel=+o.dataset.sel,got=H.got.includes(sel),nx=-1;/* v616 보스가 무작위라 다음 조각상 표시 없음 */
   o.innerHTML=`<div class="hlcx-b"><div class="hlcx-t"><b>72악마 조각상${H.stage?` · <em class="hlstg">${H.stage+1}단계</em>`:''}</b><span>${H.got.length}/72</span><button type="button" data-hlx aria-label="닫기">✕</button></div>
    <div class="hlcx-tier">${HL_TN.map((x,i)=>`<span style="color:${HL_TC[i]}">${['72~55','54~37','36~19','18~1'][i]} ${x}<br><b>+${HL_TP[i]*100}%</b></span>`).join('')}</div>
-   <div class="hlcx-g">${Array.from({length:72},(_,i)=>{const n=72-i,g=H.got.includes(n),L=hlSL(n);return `<button type="button" data-hln="${n}" class="${L?'g':''}${L&&!g?' old':''}${n===nx?' nx':''}${n===sel?' on':''}${H.ct.includes(n)?' ct':''}">${L?hlCxArt(n):n===nx?`<span class="hlcx-sil">${hlCxArt(n)}</span>`:''}<i>${n}</i>${L>1?`<em class="hlpl">+${L-1}</em>`:''}${H.ct.includes(n)?'<em class="hlctm">⛓</em>':''}</button>`;}).join('')}</div>
+   <div class="hlcx-g">${Array.from({length:72},(_,i)=>{const n=72-i,g=H.got.includes(n),L=hlSL(n);return `<button type="button" data-hln="${n}" class="${L?'g':''}${L&&!g?' old':''}${n===nx?' nx':''}${n===sel?' on':''}${H.ct.includes(n)?' ct':''}">${L?hlMini(n):''}<i>${n}</i>${L>1?`<em class="hlpl">+${L-1}</em>`:''}${H.ct.includes(n)?'<em class="hlctm">⛓</em>':''}</button>`;}).join('')}</div>
    <button type="button" class="hlgo gold hlcx-ct" data-hfxo="ct">⛓ 악마 계약 ${H.ct.length}/3 · 고르기·해제 ›</button><p class="hlcx-n">조각상을 누르면 효과를 볼 수 있어요 · 72마리를 다 잡으면 다음 단계(최대 6단계)</p></div>`;}
 /* 엔딩: 72개 조각상이 원을 이뤄 블랙홀을 봉인 */
 function hlEnding(){cancelAnimationFrame(hlRaf);const w=hlWin();
