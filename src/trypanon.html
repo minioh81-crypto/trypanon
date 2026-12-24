@@ -1422,7 +1422,7 @@ body.natsw #natDots{display:flex}/* v652 로고 21 · 모드 칸 17 · 국기 �
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v653 · 2026-12-24</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v654 · 2026-12-24</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -13768,6 +13768,7 @@ function estateCitySync(finished){
   }
 }
 function estateCityFallback(host){
+  host.querySelector('.est-snap')?.remove();delete host.dataset.snap;host.removeAttribute('data-booting');
   host.dataset.cityRenderer='flat';
   host.insertAdjacentHTML('afterbegin','<div class="est-capital-floor" aria-hidden="true"></div>');
   for(const b of host.querySelectorAll('.est-pin,.est-bub')){
@@ -13776,9 +13777,10 @@ function estateCityFallback(host){
     b.style.setProperty('--y',Math.max(14,Math.min(88,51+p.z*5.2)));
   }
 }
+let estateKey='';const estateMountKey=()=>[STAGE,PWR.saving,Object.keys(estatePlots()).filter(estateWorks).join()].join('|');
 const estShotKey=()=>isCN?'cn':isJP?'jp':'kr';
 function estateCityMount(){
-  const host=$('#estWorld');estateViewport?.dispose();estateViewport=null;
+  const host=$('#estWorld');estateViewport?.dispose();estateViewport=null;estateKey=estateMountKey();
   host.innerHTML=Object.keys(estatePlots()).filter(estateWorks).map(k=>`<button type="button" class="est-pin${EST_HERO_PLOTS.includes(k)?' est-pin-main':''}" data-est-pick="${k}"><span></span></button>`).join('')+
     EST_EXTRACT.map(k=>`<button type="button" class="est-bub" data-est-collect="${k}" aria-label="재료 받기" hidden><i></i><b></b></button>`).join('');
   /* v445 손가락으로: 두 손가락 벌리기·오므리기(확대 최대 3배) · 한 손가락 끌기로 이동 · 끌고 놓으면 버튼이 눌리지 않음 · PC는 휠·끌기 */
@@ -15540,8 +15542,8 @@ const bg=scene.background;scene.background=null;ren.autoClear=false;
    if(closed)return;
    if(!host.isConnected){dispose();return;}
    frame=requestAnimationFrame(animate);
-   if(view!=='land'||document.hidden)return;
-   if(booting){boot(t);return;}
+   if(view!=='land'||document.hidden){gapAt=0;weakT=t;return;}
+   if(booting){weakT=t;boot(t);return;}
     if(gapAt)gapMs+=(Math.min(120,t-gapAt)-gapMs)*.06;gapAt=t;
     if(!weak){if(gapMs<27)weakT=t;else if(t-weakT>4000){weak=1;resize();dirty=true;}}/* v649 화면이 계속 느린 폰은 배율을 낮춤 */
     /* v650 다음에 열 때 보여 줄 작은 그림 저장(1배로 보고 있을 때 한 번, 닫기 전까지 1분마다 갱신) */
@@ -15562,7 +15564,7 @@ const bg=scene.background;scene.background=null;ren.autoClear=false;
  })();
  function boot(t){
    const t0=performance.now();
-   try{do{const r=booting.next();if(r.done){booting=null;mirrorDirty=true;dirty=true;stillDirty=true;host.removeAttribute('data-booting');render(t);shotAt=t+2500;return;}if(r.value)return;}while(performance.now()-t0<14);}
+   try{do{const r=booting.next();if(r.done){booting=null;mirrorDirty=true;dirty=true;stillDirty=true;host.removeAttribute('data-booting');render(t);setTimeout(()=>{host.querySelector('.est-snap')?.remove();delete host.dataset.snap;},700);shotAt=t+2500;return;}if(r.value)return;}while(performance.now()-t0<14);}
    catch(e){console.warn('Capital map:',e);booting=null;dispose();ren.domElement.remove();host.querySelector('.est-capital-floor')?.remove();estateCityFallback(host);return;}
    if(!host.dataset.snap&&ren.domElement.dataset.ready&&t-last>400){last=t;render(t);}
  }
@@ -15584,7 +15586,7 @@ const bg=scene.background;scene.background=null;ren.autoClear=false;
    orbit={zoom:estateZoom,target:bounds.getCenter(new T.Vector3()),yaw:-.3,tilt:.51,span:Math.max(1.6,size.x*1.3,size.z*1.3,size.y*.94)};
    estateZoom=2;back.hidden=false;resize();dirty=true;
  }
- host.prepend(ren.domElement);host.dataset.cityRenderer='three';
+ host.prepend(ren.domElement);{const sn=host.querySelector('.est-snap');if(sn)host.prepend(sn);}/* v654 지난번 그림은 3D 화면 뒤에 둠(앞에 있어서 확대·이동이 안 보였음) */host.dataset.cityRenderer='three';
  ren.domElement.addEventListener('webglcontextlost',e=>{
    if(closed)return;
    e.preventDefault();dispose(true);ren.domElement.remove();host.querySelector('.est-capital-floor')?.remove();estateCityFallback(host);
@@ -15614,7 +15616,7 @@ const bg=scene.background;scene.background=null;ren.autoClear=false;
  host.addEventListener('click',onMap);
  function onMap(e){if(e.target===host||e.target===ren.domElement)tapModel(e);}
  obs=new ResizeObserver(update);obs.observe(host);frame=requestAnimationFrame(animate);
- return {refresh:update,dispose,focusSite,inspect,pan(dx,dy){
+ return {alive:()=>!closed&&host.isConnected,refresh:update,dispose,focusSite,inspect,pan(dx,dy){
    if(orbit){moveAt=performance.now();orbit.yaw-=dx*.009;orbit.tilt=Math.max(.21,Math.min(1.25,orbit.tilt+dy*.007));resize();dirty=true;return;}
    const w=host.clientWidth||1;const k=(cam.right-cam.left)/w;moveAt=performance.now();estatePan.x-=dx*k;estatePan.y+=dy*k;resize();dirty=true;}};
 }
@@ -15709,6 +15711,8 @@ function estateSelect(k,focus=false){
 }
 function renderLand(){
   estateState();if(estateTick())save();
+  /* v654 이미 지어 둔 도시가 살아 있으면 다시 짓지 않고 바로 보여 줌(탭을 누를 때마다 새로 지어서 느렸음) */
+  if(estateViewport?.alive()&&estateKey===estateMountKey()&&$('#estWorld')){estatePopEl();estateCityPins();estatePanel();estateRefresh();estateViewport.refresh();if(estPopOpen)estatePop(true);return;}
   const el=$('#landView'),top=el.scrollTop;
   el.innerHTML=`<div class="esthead est-capital-head"><div><h2>내 땅</h2></div></div>
     <div class="estmapw est-capital-map"><div id="estWorld" aria-label="수도 개발 지도"></div><div class="est-capital-controls"><small id="estCityLevel" class="est-cl"></small><div aria-label="조명 선택">${[['day','낮'],['night','밤'],['auto','자동']].map(([id,name])=>`<button type="button" data-est-light="${id}" aria-pressed="${estateLighting===id}">${name}</button>`).join('')}</div></div></div>
@@ -20314,7 +20318,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=653;
+const GVER=654;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps

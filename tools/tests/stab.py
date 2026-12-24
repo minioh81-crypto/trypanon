@@ -9,7 +9,7 @@ import asyncio,sys,json,re,pathlib,threading,http.server,functools,socketserver
 HERE=pathlib.Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 sys.path.insert(0,str(HERE));sys.path.insert(0,str(ROOT/'tools'/'agent'))
 from playwright.async_api import async_playwright
-import _common,sweep
+import _common,sweep,shots
 PORT=8799
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -100,6 +100,18 @@ async def monkey(b,probs,seed,clicks=260):
     print(f'막 누르기 {seed}: 오류 {len(errs)} · WebGL 최대 {pk} · 누른 것 {len(set(last))}종',flush=True)
     if '--v' in sys.argv:print(sorted(set(last))[:80])
     await pg.close()
+async def landsnap(b,probs):
+    """v654: 지난번 내 땅 그림이 저장돼 있어도 3D 화면이 가려지지 않는지, 다시 열 때 도시를 새로 짓지 않는지"""
+    pg=await b.new_page(viewport={'width':390,'height':844});await _common.prep(pg)
+    await pg.add_init_script("localStorage.setItem('tp-tut','done');for(const k of ['kr','jp','cn'])localStorage.setItem('tp-estshot-'+k,'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==')")
+    try:
+        await pg.goto(hpage(sweep.J+shots.HOOK,'stab_l.html'));await pg.wait_for_timeout(1500);await pg.evaluate("__A.estate(10)")
+        await pg.wait_for_function("()=>{const h=document.getElementById('estWorld');return h&&!h.dataset.booting&&h.querySelector('canvas')}",timeout=90000);await pg.wait_for_timeout(2500)
+        if await pg.evaluate("!!document.querySelector('.est-snap')"):probs.append('[내 땅] 지난번 그림이 3D 화면 위에 남아 있음')
+        await pg.evaluate("window.__c=document.querySelector('#estWorld canvas');__W.show('map')");await pg.wait_for_timeout(500);await pg.evaluate("__W.show('land')");await pg.wait_for_timeout(500)
+        if not await pg.evaluate("window.__c===document.querySelector('#estWorld canvas')"):probs.append('[내 땅] 다시 열 때 도시를 새로 지음(느림)')
+    except Exception as e:probs.append('[내 땅] 검사 실패 '+str(e)[:120])
+    await pg.close()
 async def main():
     srv=serve();probs=[];notes=[]
     async with async_playwright() as p:
@@ -107,7 +119,7 @@ async def main():
         for name,(save,stage) in [x for x in sweep.SAVES.items() if not [a for a in sys.argv[1:] if not a.startswith('--')] or x[0] in sys.argv[1:]]:
             errs=[];n0=len(probs);await sweep.one(bw,name,save,stage,errs);probs+=errs
             print(f'{name:10} 문제 {len(probs)-n0} · {notes[-1] if notes else ""}',flush=True)
-        if '--nc' not in sys.argv:await corrupt(b,probs)
+        if '--nc' not in sys.argv:await corrupt(b,probs);await landsnap(b,probs)
         if '--nm' not in sys.argv:
             for sd in ([int(a[7:]) for a in sys.argv if a.startswith('--seed=')] or (1,2,3,4)):await monkey(b,probs,sd)
         await b.close()
