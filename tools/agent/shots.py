@@ -21,6 +21,7 @@ HOOK=r"""window.__A={
    if(level===10)for(const k of EST_ZONE)if(estateWorks(k))e.lv[k]=EST_SITE[k][0];
    S.unl=REG.map(r=>r.id);show('land');},
  hell:n=>{closeTitle();const h=hlLoad(),now=Date.now();Object.assign(h,{intro:1,done:0,inn:1,left:600,end:now+600000,lt:now,depth:(73-n)*6,got:Array.from({length:72-n},(_,i)=>72-i),boss:{n,hp:hlBossHP(n)*.66,elapsed:n===1?4.1:3.4,strike:-1},taps:42});hlOpenWin();},
+ temple:f=>{try{closeTitle();}catch(e){}tmLoad();TMS.n=0;TMS.left=300;TMS.st='';tmSpot();show('map');tmAlert();tmMark();if(f){tmEnter();if(f>1){TMR.ready=.01;TMR.f=f;TMR.mx=tmHP(f);TMR.hp=TMR.mx*.5;}}},templeEnd:()=>{try{TMR.t=.01;}catch(e){}},templeOff:()=>{try{tmClose();}catch(e){}const a=document.getElementById('tmAl');if(a)a.hidden=true;},
  inf:()=>{infOpenWin();SI.money=5e9;SI.p={bit:30,motor:30,cool:30,coll:30};SI.depth=61*300+120;SI.best=63*300;SI.sk=INF_SK.map(x=>x.k);SI.ws=INF_SK[0].k;SI.dr={mine:1,armil:1};infTab='bore';infRender();},itab:k=>{infTab=k;infRender();},
  oil:()=>{closeTitle();S.money=Math.max(S.money,5e6);olOpenWin();},otab:t=>{olTab=t;olRender();},
  mj:()=>{mjOpen();for(let k=0;k<5;k++){const P=mjPairs();if(!P.length)break;mjTap(P[0][0]);mjTap(P[0][1]);}document.getElementById('mjHint').click();}

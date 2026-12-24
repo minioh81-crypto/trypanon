@@ -1,6 +1,6 @@
 """지옥 보스 전투 어림 계산(v663): python3 tools/hell-boss-sim.py  — 규칙은 src의 hlTap/hlEvTick/hlAdvance 를 옮김. 사람 솜씨 3단계."""
 import random,math
-OLD=dict(hp=[1.2,1.8,2.5,3.4],ev=[.05,.08,.12,.16],sp=[1,1.1,1.2,1.3],tr=[0,.2,.3,.35],g=[12,11,10,9],dc=[1.5]*4);NEW=dict(dc=[1.5,1.5,1.3,1.3],hp=[1.2,1.8,1.9,2.4],ev=[.05,.08,.08,.12],sp=[1,1.1,1.1,1.2],tr=[0,.2,.2,.3],g=[12,11,11,10])
+OLD=dict(hp=[1.2,1.8,2.5,3.4],ev=[.05,.08,.12,.16],sp=[1,1.1,1.2,1.3],tr=[0,.2,.3,.35],g=[12,11,10,9],dc=[1.5]*4);NEW=dict(dc=[1.5,1.4,1.35,1.3],hp=[1.2,1.8,2.1,2.4],ev=[.05,.08,.08,.12],sp=[1,1.1,1.1,1.2],tr=[0,.2,.2,.3],g=[12,11,11,10])
 T=[60,75,90,110];K=[['armor','spot'],['spot','armor','eye'],['eye','seq','armor','spot'],['seq','eye','armor','spot']];ED=dict(armor=3,spot=3.6,eye=3.6,seq=5)
 SK={'초보':dict(tps=3.0,perf=.15,good=.55,pat=.55,trap=.45),'보통':dict(tps=4.5,perf=.35,good=.50,pat=.75,trap=.25),'잘함':dict(tps=6.5,perf=.60,good=.35,pat=.92,trap=.08)}
 def fight(C,t,s,bk,buf=0,left=180,sweak=4.9,dur=1.5):

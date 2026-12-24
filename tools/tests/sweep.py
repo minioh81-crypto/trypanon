@@ -7,7 +7,7 @@ from _common import page,prep,GL
 import shots
 J=shots.HOOK+r"""
 window.__W={show,openWard:typeof openWard!=='undefined'?openWard:null,ghOpen,openStats,tutStart,closeTitle,
- close:()=>{try{const H=hlLoad();if(H.inn){H.inn=0;H.open=0;H.charge=0;H.end=0;hlSave();hlExit(false);}}catch(e){}for(const q of ['#infWin','#olWin','#ward','#ghub','#statDlg','#menu','#hell','#deal','#gal']){const e=document.querySelector(q);if(e&&!e.hidden){const b=e.querySelector('[data-close],.close,#olClose,#infClose,#wardClose,#ghClose,#stClose');if(b)b.click();e.hidden=true;}}window.__infOn=0;window.__oilOn=0;},
+ close:()=>{try{const H=hlLoad();if(H.inn){H.inn=0;H.open=0;H.charge=0;H.end=0;hlSave();hlExit(false);}}catch(e){}for(const q of ['#infWin','#olWin','#ward','#ghub','#statDlg','#menu','#hell','#deal','#gal']){const e=document.querySelector(q);if(e&&!e.hidden){const b=e.querySelector('[data-close],.close,#olClose,#infClose,#wardClose,#ghClose,#stClose');if(b)b.click();e.hidden=true;}}try{if(window.__infOn)infClose();}catch(e){}try{if(window.__oilOn)olClose();}catch(e){}window.__infOn=0;window.__oilOn=0;try{document.body.classList.remove('olOn');olBgPause(0);}catch(e){}},
  exp:()=>{const r=REG.find(x=>!x.un)||REG[0];openExp(r);startHere();},
  clicks:sel=>{let n=0;for(const b of [...document.querySelectorAll(sel)].slice(0,14)){if(b.offsetParent===null||b.disabled)continue;try{b.click();n++;}catch(e){}}return n;}};"""
 SAVES={
@@ -46,6 +46,7 @@ async def one(b,name,save,stage,errs):
     for t in ['sea','drill','wells','ref','up','ct','base']:await step(f"__A.otab('{t}')",700)
     await step("__W.close()");await step("__A.estate(6)",1500);await step("__W.show('map')")
     await step("__A.hell(3)",1200);await step("__W.close()")
+    await step("__A.temple(0)",700);await step("__W.clicks('#tmAl .tmgo')",500);await step("__W.clicks('#tmGate [data-tmin]')",2400);await step("__W.clicks('#tmWin [data-tm=exit]')");await step("__W.clicks('#tmWin [data-tm=exit]')",1300);await step("__W.clicks('#tmWin [data-tm=close]')",400);await step("__A.templeOff()")
     await step("__W.tutStart(true)",500)
     for _ in range(14):
         try:

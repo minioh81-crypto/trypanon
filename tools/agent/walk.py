@@ -63,6 +63,7 @@ async def main(st):
       await pg.evaluate(f"__A.otab('{t}')");await pg.wait_for_timeout(900);await snap('유전 '+t)
     await pg.evaluate("__W.close()");await pg.evaluate("__A.hell(1)");await pg.wait_for_timeout(2500);await snap('지옥')
     await pg.evaluate("__W.close()");await pg.evaluate("__W.openWard()");await pg.wait_for_timeout(1500);await snap('옷장');await pg.evaluate("__W.close()");await pg.evaluate("__W.ghOpen()");await pg.wait_for_timeout(1200);await snap('게임장')
+    await pg.evaluate("__W.close()");await pg.evaluate("__A.temple(0)");await pg.wait_for_timeout(1200);await snap('성전 알림');await pg.evaluate("__A.temple(19)");await pg.wait_for_timeout(2500);await snap('성전');await pg.evaluate("__A.templeEnd()");await pg.wait_for_timeout(1800);await snap('성전 결과');await pg.evaluate("__A.templeOff()")
     from PIL import ImageDraw,ImageFont
     import subprocess
     ft=ImageFont.truetype(subprocess.run("fc-list :lang=ko file | head -1 | cut -d: -f1",shell=True,capture_output=True,text=True).stdout.strip(),20)
