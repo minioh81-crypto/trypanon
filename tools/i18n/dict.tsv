@@ -367,7 +367,6 @@
 이번 머신은 끝	This machine is done	このマシンは終了
 레버를 당기거나	Pull the lever or press	レバーを引くか
 한 판 더	One more	もう1回
-보유	Owned	所持
 기록실 (스코어)	Records (Score)	記録室(スコア)
 게임 초기화 (엔딩 기록까지 모두)	Reset game (including endings)	ゲーム初期化(エンディング記録も全て)
 초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다.	Resetting returns depth, parts, drill tier, resources, relics, wardrobe and investors to the start.	初期化すると深さ・部品・ドリル段階・資源・遺物・クローゼット・投資家がすべて最初に戻ります。
@@ -543,10 +542,8 @@
 아래에서 물건을 고르고 빈 땅을 눌러 놓으세요. 놓인 물건이나 캐릭터를 누르면 옮기거나 방향을 바꿀 수 있어요.	Pick an item below and tap empty land to place it. Tap a placed item or character to move or turn it.	下でアイテムを選び、空き地をタップして置きます。置いた物やキャラをタップで移動・向き変更。
 새 지역 해금!	New region unlocked!	新地域解放!
 보통 1부	Normal Part 1	ノーマル 第1部
-낮	Day	昼
 아이콘 = 그 지역 재료	Icon = local material	アイコン = その地域の素材
 흐림 = 잠김	Cloudy = locked	くもり = ロック
-양구 본공	Yanggu Main Bore	楊口本坑
 잭팟 · 큰 돈	Jackpot · big money	ジャックポット · 大金
 눈 모양	Eyes	目
 ★ 김유신 장군	★ General Kim Yu-sin	★ 金庾信将軍
@@ -597,7 +594,6 @@
 , 군마를 타고 등장	, rides in on the warhorse	、軍馬に乗って登場
 김유신 장군을 착용해야 발동	Wear General Kim Yu-sin to trigger	金庾信将軍を着用すると発動
 ↻ {} 방향 ({}/4)	↻ {} direction ({}/4)	↻ {}の向き ({}/4)
-기본	Default	基本
 ⚔ 이순신 계승	⚔ Admiral Yi legacy	⚔ 李舜臣の継承
 ⚔ 김유신 계승	⚔ Kim Yu-sin legacy	⚔ 金庾信の継承
 장군·충무공 모두 보유 · 굴착력 +{}%	Own both Admiral & Chungmugong · drill power +{}%	将軍·忠武公を両方所持 · 掘削力 +{}%
@@ -745,8 +741,6 @@
 일반	Common	ノーマル
 고급	Fine	上級
 희귀	Rare	レア
-영웅	Hero	英雄
-전설	Legend	伝説
 🔨 표시 = 지금 제작할 수 있는 부품 {}개 · 	🔨 = {} parts you can craft now · 	🔨 = 今作れる部品{}個・
 🔨 제작 가능한 부품 {}개 · 눌러서 아래 제작으로	🔨 {} parts ready to craft · tap to jump down	🔨 製作できる部品{}個・タップで下へ
 애니 눈	Anime eyes	アニメの目
@@ -1483,7 +1477,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 🌀 태풍 {}호	🌀 Typhoon No. {}	🌀 台風{}号
 {} 앞바다	off {}	{}沖
 {} 상륙	landfall: {}	{}に上陸
-니가타	Niigata	新潟
 호쿠리쿠	Hokuriku	北陸
 나루토 소용돌이	Naruto Whirlpools	鳴門の渦潮
 랜드마크관	Landmark Hall	ランドマーク館
@@ -1511,13 +1504,10 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 🎯 대박! {} + 재료 ×{}	🎯 Jackpot! {} + materials ×{}	🎯 大当たり! {} + 材料 ×{}
 발사!	Fire!	発射!
 🤖 드릴 스킨	🤖 Drill skins	🤖 ドリルスキン
-기본	Basic	基本
-호랑이	Tiger	虎
 화랑	Hwarang	花郎
 구미호	Gumiho	九尾狐
 저승사자	Grim Reaper	冥界の使者
 도깨비	Dokkaebi	トッケビ
-봉황	Phoenix	鳳凰
 🤖 드릴 로봇 스킨: {}	🤖 Drill skin: {}	🤖 ドリルスキン: {}
 원래 드릴	Original drill	元のドリル
 기본 스킨	Default skin	基本スキン
@@ -1539,7 +1529,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 {}분 동안 안 만지면 화면을 어둡게 하고 절전해요 — 만지면 바로 돌아와요 (진행 속도는 그대로)	After {} min without touching, the screen dims to save power — touch to return (progress continues)	{}分触らないと画面を暗くして節電します — 触るとすぐ戻ります(進行速度はそのまま)
 자금이 부족해요 · {}	Not enough money · {}	資金が足りません · {}
 일본으로 가기	Go to Japan	日本へ行く
-한국으로 돌아가기	Back to Korea	韓国へ戻る
 수원 화성	Suwon Hwaseong Fortress	水原華城
 원정 굴착력 +5% · 금화 +5% · 랜드마크 수원 화성 완성 필요	Expedition drill power +5% · coins +5% · requires the Suwon Hwaseong landmark	遠征の掘削力 +5% · 金貨 +5% · ランドマーク水原華城の完成が必要
 🔒 수원 화성은 도감 랜드마크 「수원 화성 팔달문」 조각 5개를 모두 모아야 지을 수 있어요 (서해 원정)	🔒 Collect all 5 pieces of the "Paldalmun, Suwon Hwaseong" landmark (West Sea expedition) to build Suwon Hwaseong	🔒 水原華城は図鑑のランドマーク「水原華城 八達門」のかけら5個を集めると建てられます(西海遠征)
@@ -1571,7 +1560,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 간 돌도끼	Polished stone axe	磨製石斧
 나이프형 석기	Knife-shaped stone tool	ナイフ形石器
 세석인 묶음	Microblades	細石刃
-후쿠이 공룡 발자국	Fukui dinosaur footprint	福井の恐竜足跡
 후타바사우루스 뼈	Futabasaurus bone	フタバスズキリュウの骨
 천량 금화 궤	Senryō gold chest	千両箱
 조긴 은덩이	Chōgin silver bar	丁銀
@@ -1706,7 +1694,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 💸 쓴 돈	💸 Spent	💸 使ったお金
 💰 받은 금화	💰 Coins won	💰 獲得金貨
 손익	Net	損益
-무료	Free	無料
 📜 획득 내역 · 최근 {}번	📜 Rewards log · last {}	📜 獲得履歴 · 直近{}回
 📜 이번 판 획득 내역	📜 This round's rewards	📜 今回の獲得履歴
 📜 이번 판 획득 내역 · {}/{}번	📜 This round's rewards · {}/{}	📜 今回の獲得履歴 · {}/{}回
@@ -1821,11 +1808,9 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 지동의의 여덟 용이 구슬을 떨어뜨려요!	The eight dragons of the seismoscope drop their balls!	地動儀の八匹の龍が玉を落とす!
 본공·원정 굴착량	main bore & expedition drilling	本坑・遠征の掘削量
 해상 원정 굴착량	sea expedition drilling	海上遠征の掘削量
-원정 재료	expedition materials	遠征素材
 착용해야 발동	triggers only when worn	着用時のみ発動
 세트 효과	set bonus	セット効果
 계승(두 단계 이상 보유): {} +{}%	legacy (own two or more tiers): {} +{}%	継承(2段階以上所持):{} +{}%
-· 세 단계 모두 보유하면 계승 효과 2배	· own all three tiers to double the legacy bonus	· 3段階すべて所持で継承効果2倍
 특수 소장품 · 진시황릉 병마용 갱에서 나온 청동 마차	special collectible · the bronze chariot from the Terracotta Army pits	特殊コレクション · 兵馬俑坑から出た銅車馬
 특수 소장품 · 제갈량이 고쳤다는 화살 여러 발을 잇달아 쏘는 쇠뇌	special collectible · the repeating crossbow said to be improved by Zhuge Liang	特殊コレクション · 諸葛亮が改良したという連発の弩
 특수 소장품 · 돛대 여러 개를 단 정화 함대의 큰 배	special collectible · the many-masted great ship of Zheng He's fleet	特殊コレクション · 帆柱をいくつも持つ鄭和艦隊の大船
@@ -1910,7 +1895,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 위층 처마	Upper eaves	上層の軒
 위 황금 지붕	Upper golden roof	上の黄金屋根
 3단 둥근 기단	Three-tier round terrace	三段の円い基壇
-붉은 기둥	Red pillars	赤い柱
 아래 파란 지붕	Lower blue roof	下の青い屋根
 가운데 지붕	Middle roof	中の屋根
 위 지붕·금 보주	Top roof & gold finial	上の屋根・金の宝珠
@@ -1923,16 +1907,13 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 절벽 굴	Cliff caves	崖の石窟
 9층 누각 아래	Nine-story tower base	九層楼の下
 누각 위	Tower top	楼閣の上
-꼭대기 지붕	Top roof	頂上の屋根
 강	River	川
 무릎·발	Knees & feet	膝・足
 몸통·손	Body & hands	胴・手
-어깨	Shoulders	肩
 머리·나발	Head & curls	頭・螺髪
 돌 기단	Stone base	石の基壇
 1·2층	Floors 1–2	1・2階
 3층	Floor 3	3階
-4층	Floor 4	4階
 꼭대기·보주	Top & finial	頂上・宝珠
 산기슭·숲	Foothills & forest	山すそ・森
 999 계단	999 steps	999段
@@ -1948,7 +1929,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 세 기둥	Three columns	三本の柱
 큰 구슬	Big sphere	大きな玉
 작은 구슬들	Small spheres	小さな玉
-안테나	Antenna	アンテナ
 프시타코사우루스	Psittacosaurus	プシッタコサウルス
 랴오닝·내몽골에서 수백 마리가 나온 앵무새 부리 각룡류	Parrot-beaked ceratopsian found by the hundreds in Liaoning and Inner Mongolia	遼寧・内モンゴルで数百体出たオウム嘴の角竜類
 칭다오사우루스	Tsintaosaurus	チンタオサウルス
@@ -2019,7 +1999,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 다위 광산 입구	Dayu mine entrance	大余鉱山の入口
 베이스캠프	Base camp	ベースキャンプ
 왕 사장	Mr. Wang	王社長
-동네 철물점 주인	Local hardware store owner	近所の金物屋の主人
 정말로 땅을 파는구먼! 공구는 우리 가게에서 싸게 가져가게나.	You really are digging! Get your tools cheap at my shop.	本当に掘ってるんだね! 工具はうちの店で安く持っていきな。
 리 교수	Professor Li	李教授
 베이징 지질대학 교수	Geology professor in Beijing	北京の地質大学の教授
@@ -2177,7 +2156,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 금빛 투구 뿔 · 흩날리는 벚꽃	Golden helmet crest · falling sakura	金の兜の鍬形 · 舞い散る桜
 몸을 감은 황금 용 · 붉은 등롱	Golden dragon coiled around · red lanterns	体に巻きつく黄金の龍 · 赤い提灯
 조각 {}/{}	Shards {}/{}	かけら {}/{}
-착용 중	Wearing	着用中
 무늬	Pattern	模様
 해제	Remove	解除
 착용	Wear	着用
@@ -2194,7 +2172,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 붉은 갑옷 · 붉은 상모 투구 · 등에 장검 두 자루 · 「帥」 깃발	Red armor · helmet with red tassel · twin swords on the back · "帥" banner	赤い鎧 · 赤い房の兜 · 背に長剣二振り · 「帥」の旗
 검은 갑옷 · 거대한 금빛 초승달 투구 · 붉은 망토 · 화승총 · 가문 문장 깃발	Black armor · giant golden crescent helmet · red cape · matchlock · clan crest banner	黒い鎧 · 巨大な金の三日月の兜 · 赤いマント · 火縄銃 · 家紋の旗
 면류관 · 붉은 망토 · 「秦」 깃발	Imperial crown · red cape · "秦" banner	冕冠 · 赤いマント · 「秦」の旗
-영웅	Hero	英雄
 ♾️ 무한 전용 영웅 · {}	♾️ Infinite-only hero · {}	♾️ 無限専用英雄 · {}
 를 모으면 스킨이 완성돼요. 완성한 스킨은 갖고만 있어도 효과가 붙고, 착용하면 무한 드릴이 그 영웅 모습으로 바뀌어요.	of the same country's shards to complete the skin. A completed skin gives its bonus just by owning it, and wearing it turns the Infinite Drill into that hero.	集めるとスキンが完成します。完成したスキンは持っているだけで効果があり、着用すると無限ドリルがその英雄の姿になります。
 ♾️ 무한 전용	♾️ Infinite only	♾️ 無限専用
@@ -2205,8 +2182,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 🔒 무한의 땅 조각 100개	🔒 100 Infinite Land shards	🔒 無限の地のかけら100個
 ♾️ 무한 전용 영웅 드릴 · 무한의 땅 「🧩 스킨」에서 조각 100개를 모으면 여기서도 쓸 수 있어요	♾️ Infinite-only hero drill · collect 100 shards in Infinite Land "🧩 Skins" to use it here too	♾️ 無限専用英雄ドリル · 無限の地「🧩 スキン」でかけらを100個集めるとここでも使えます
 ♾️ 무한 전용 영웅 드릴 · 무한의 땅 조각 100개로 완성해요	♾️ Infinite-only hero drill · complete it with 100 Infinite Land shards	♾️ 無限専用英雄ドリル · 無限の地のかけら100個で完成
-이순신 장군	Admiral Yi Sun-sin	李舜臣将軍
-오다 노부나가	Oda Nobunaga	織田信長
 🎒 일괄 받기	🎒 Collect all	🎒 一括受け取り
 🎲 랜덤 2시간	🎲 Random 2h	🎲 ランダム2時間
 🎲 랜덤 8시간	🎲 Random 8h	🎲 ランダム8時間
@@ -2219,7 +2194,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
  · 본편에서는 살 수 없지만, 완성하면 본편에서도 모습과 효과를 쓸 수 있어요.	 · Not sold in the main game, but once completed you can use its look and bonus there too.	 · 本編では買えませんが、完成すると本編でも見た目と効果を使えます。
 🤖 드릴 모습 고르기	🤖 Choose drill look	🤖 ドリルの見た目を選ぶ
 무한의 땅에서는 기본 스킨 4가지와 완성한 영웅 드릴만 쓸 수 있어요.	In Infinite Land you can use the 4 basic skins and completed hero drills.	無限の地では基本スキン4種と完成した英雄ドリルだけ使えます。
-원래 드릴	Original drill	元のドリル
 🤖 드릴 모습: {}	🤖 Drill look: {}	🤖 ドリルの見た目: {}
 여포 (삼국 장수)	Lü Bu (Three Kingdoms general)	呂布(三国の武将)
 「사람 중엔 여포, 말 중엔 적토」 천하무쌍의 맹장 · 꿩깃 금관 · 붉은 갑옷 · 방천화극 · 보유 효과: 본공 굴착력 +6%	"Among men, Lü Bu; among horses, Red Hare" — the peerless warrior · pheasant-feather gold crown · red armor · Sky Piercer · Owned bonus: main bore power +6%	「人中に呂布あり、馬中に赤兎あり」天下無双の猛将 · 雉の羽の金冠 · 赤い鎧 · 方天画戟 · 所持効果: 本坑掘削力 +6%
@@ -2264,7 +2238,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 홈 화면에 트리파논: 코어 버스터 아이콘을 만들었어요	TRYPANON: CORE BUSTER icon added to your home screen	ホーム画面にトリパノン:コアバスターのアイコンを作りました
 지구 중심을 지나 반대편 지각까지 뚫는 순간, 코어 버스터 드릴이 멈추지 않았다…	The moment we passed the core and pierced the far crust, the Core Buster drill would not stop…	地球の中心を越えて反対側の地殻を貫いた瞬間、コアバスタードリルは止まらなかった…
 칭호	Titles	称号
-🏆 칭호	🏆 Titles	🏆 称号
 🛸 드론	🛸 Drones	🛸 ドローン
 ▶ 시작	▶ Start	▶ スタート
 아래에서 보통 / 하드 모드를 먼저 골라 주세요	Pick Normal or Hard mode below first	下で通常/ハードモードを先に選んでください
@@ -2322,7 +2295,6 @@ H빔	H-beam	H形鋼
 착공 가능	Ready to start	着工可能
 건설	Build	建設
 증설	Expand	増設
-강화	Upgrade	強化
 통영 해저터널	Tongyeong Undersea Tunnel	統営海底トンネル
 죽령터널	Jungnyeong Tunnel	竹嶺トンネル
 가덕해저터널	Gadeok Undersea Tunnel	加徳海底トンネル
@@ -2373,19 +2345,12 @@ H빔	H-beam	H形鋼
  · 최종 진화 완료	 · final evolution reached	 · 最終進化完了
 진화할 때마다 랜턴·연료탱크 → 장갑·군기 → 드론·에너지 윙 → 황금 용·코어가 붙어요	Each evolution adds lanterns & fuel tank → armor & banner → drones & energy wings → golden dragon & core	進化するたびにランタン・燃料タンク → 装甲・軍旗 → ドローン・エナジーウイング → 黄金の竜・コアが付きます
 터널 길이는 실제 길이 · 해저 터널은 수압 때문에 방수시트·급결제가 더 필요해요	Tunnel lengths are real · undersea tunnels need waterproof sheets & accelerator for water pressure	トンネルの長さは実際の長さ · 海底トンネルは水圧のため防水シート・急結剤が必要
-기본	Basic	基本
-고급	Advanced	高級
-희귀	Rare	レア
-영웅	Hero	英雄
-전설	Legend	伝説
 ✨ TBM {}단계 「{}」로 진화! 외형이 바뀌었어요	✨ TBM evolved to stage {} "{}"! New look	✨ TBMが{}段階「{}」に進化!外見が変わりました
 🚇 {} 현장으로 이동!	🚇 Moving to {}!	🚇 {}の現場へ移動!
 🔒 일본편 엔딩을 하나 보면 🚇 터널 브레이커가 열려요	🔒 See a Japan ending to unlock 🚇 Tunnel Breaker	🔒 日本編のエンディングを1つ見ると🚇トンネルブレイカーが開きます
 ⏳ 구간 끝! 자재가 모이면 자동으로 완공돼요 · 🏭 자재 탭에서 공장을 증설해요	⏳ End of section! It completes when materials are in · expand factories in 🏭 Materials	⏳ 区間の終わり!資材が揃うと自動で完成 · 🏭資材タブで工場を増設
 3D를 불러오는 중이에요 (인터넷 연결 필요)	Loading 3D (internet needed)	3Dを読み込み中(インターネット接続が必要)
-🔧 강화	🔧 Upgrade	🔧 強化
 끌어서 돌려 보기 · 톡톡 = 폭주 게이지	Drag to rotate · tap = overdrive gauge	ドラッグで回転 · タップ = 暴走ゲージ
-⚡ 폭주 게이지	⚡ Overdrive gauge	⚡ 暴走ゲージ
 ⚡ 폭주 게이지 {}/{}	⚡ Overdrive gauge {}/{}	⚡ 暴走ゲージ {}/{}
 🔥 폭주! 굴진 ×2.5 · {}초	🔥 Overdrive! Dig ×2.5 · {}s	🔥 暴走!掘進×2.5 · {}秒
 🔥 폭주 ×2.5 · {}초	🔥 Overdrive ×2.5 · {}s	🔥 暴走×2.5 · {}秒
@@ -2407,7 +2372,6 @@ H빔	H-beam	H形鋼
 국내 터널을 모두 개통했어요! 해외 현장은 준비 중이에요	All Korean tunnels opened! Overseas sites coming soon	国内トンネルをすべて開通!海外現場は準備中です
 2010년 개통 · 거가대교 · 수심 48m 침매터널 · 함체 18개를 바닷속에 가라앉혀 이음	Opened 2010 · Geoga Bridge · 48 m-deep immersed tube · 18 elements sunk and joined	2010年開通 · 巨加大橋 · 水深48mの沈埋トンネル · 函体18個を沈めて接続
  · 침매터널	 · immersed tube	 · 沈埋トンネル
-🎉 개통 완료	🎉 Opened	🎉 開通完了
 개통식 보기 ▶	Watch ceremony ▶	開通式を見る ▶
 🚗 이 터널 현장 보기	🚗 View this tunnel	🚗 このトンネルの現場を見る
 개통한 터널에 차가 달려요	Cars drive through the opened tunnel	開通したトンネルを車が走ります
@@ -2655,12 +2619,6 @@ Lv.5에서 첫 직업을 고를 수 있어요	Pick your first class at Lv.5	Lv.5
 다른 갈래예요 · 다시 고르기로 바꿀 수 있어요	Different branch · use Re-pick to switch	別の系統です · 選び直しで変更できます
 한 번 더 누르면 다시 고르기	Tap again to re-pick	もう一度押すと選び直し
 직업을 처음부터 다시 고를 수 있어요	You can pick your class again from the start	職業を最初から選び直せます
-본공 굴착력	Bore power	本坑の掘削力
-원정 굴착력	Expedition power	遠征の掘削力
-강타 확률	Crit chance	強打確率
-본공 수입	Bore income	本坑の収入
-원정 재료	Expedition materials	遠征素材
-해상 원정 굴착력	Sea expedition power	海上遠征の掘削力
 🎖 진급	🎖 Promote	🎖 昇進
 🏗 현장	🏗 Site	🏗 現場
 🗺 지도	🗺 Map	🗺 地図
@@ -2832,8 +2790,6 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 🌊 해상 자원	🌊 Sea resources	🌊 海上資源
 특가	Deal	特価
 시작하기를 누르면 빛이 돌아요 · 금색 칸에서 탭!	Press Start · tap when the light hits gold!	スタートを押すと光が回ります · 金色でタップ!
-탁! 막혔어요	Clank! Blocked	ガン! 止まった
-핵까지 뚫었다!	Drilled to the core!	核まで掘り抜いた!
 {}층 돌파	Layer {} cleared	{}層突破
 보호막이 막아 줬어요!	Shield saved you!	シールドが守った!
 ⛺ {}층 쉼터	⛺ Rest stop · layer {}	⛺ {}層の休憩所
@@ -2860,21 +2816,14 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 아직 기록이 없어요. 첫 기록을 세워 보세요!	No records yet. Set your first one!	まだ記録がありません。最初の記録を作ろう!
 {}층	Layer {}	{}層
 지금은 이 기기 기록만 보여요 · 나중에 다른 시추사와 겨루기가 열려요	Only this device's records for now · head-to-head with other drillers comes later	今はこの端末の記録だけ · 他の掘削士との対戦は後日公開
-흙	Soil	土
 화면을 누르면 넘어가요	Tap the screen to skip	画面をタップでスキップ
 끝없이 내려가며 몇 층까지 가나 도전	Dig endlessly · how deep can you go?	どこまで深く掘れるか挑戦
 🏆 최고 {}층	🏆 Best: layer {}	🏆 最高 {}層
 해양 유전 탐사	Offshore Oil Hunt	海洋油田探査
 🛢️ 해양 유전 탐사	🛢️ Offshore Oil Hunt	🛢️ 海洋油田探査
 바다에서 숨은 유전을 찾아 시추	Find hidden oil fields at sea and drill	海で隠れた油田を探して掘削
-동해	East Sea	東海
-서해	Yellow Sea	黄海
-남해	South Sea	南海
-태평양	Pacific	太平洋
 인도양	Indian Ocean	インド洋
 대서양	Atlantic	大西洋
-바다	Sea	海
-퇴적층	Sediment	堆積層
 암염층	Salt layer	岩塩層
 저류층	Reservoir	貯留層
 유력	Promising	有望
@@ -2883,10 +2832,7 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 🌊 탐사	🌊 Survey	🌊 探査
 ⛽ 시추	⛽ Drill	⛽ 掘削
 🛢 내 유전	🛢 My fields	🛢 マイ油田
-🔧 강화	🔧 Upgrade	🔧 強化
-← 나가기	← Exit	← 出る
 미탐사	Unsurveyed	未探査
-🛢 내 유전	🛢 My field	🛢 マイ油田
 🕳 마른 구멍	🕳 Dry hole	🕳 空井戸
 ⛽ 시추 중	⛽ Drilling	⛽ 掘削中
 📡 탐사 중… {}초	📡 Surveying… {}s	📡 探査中… {}秒
@@ -2926,7 +2872,6 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 {} / 시간	{} / hr	{} / 時間
 탱크가 가득 차서 멈췄어요 · 받아 주세요!	Tank full — production stopped · collect it!	タンクが満杯で停止中 · 受け取って!
 아직 유전이 없어요. 🌊 탐사에서 기름을 찾아 보세요!	No oil fields yet. Find oil in 🌊 Survey!	まだ油田がない。🌊探査で油を探そう!
-드릴 비트	Drill bit	ドリルビット
 펌프	Pump	ポンプ
 저장 탱크	Storage tank	貯蔵タンク
 시추 속도 초당 {}m · 톡톡 {}m	Drill speed {} m/s · tap {} m	掘削速度 毎秒{}m · タップ{}m
@@ -2954,18 +2899,14 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 {}호 유전	Field No. {}	{}号油田
 강릉	Gangneung	江陵
 포항	Pohang	浦項
-입장하기	Enter	入場する
 ⛏ 저절로 초당 {}m · <b>화면 아무 곳이나 톡톡</b> 한 번에 {}m · 암염층은 단단해요 · 끝까지 파야 결과를 알아요	⛏ Auto {} m/s · <b>tap anywhere</b> for {} m · the salt layer is hard · you only know at the bottom	⛏ 自動で毎秒{}m · <b>画面のどこでもタップ</b>で{}m · 岩塩層は硬い · 最後まで掘らないと分からない
 {} · 남은 약 {}	{} · about {} left	{} · 残り約{}
-{}시간 {}분	{} h {} min	{}時間{}分
-{}분	{} min	{}分
 ▼ 드릴 끝 따라가기 · {}m	▼ Following the drill bit · {} m	▼ ドリル先端を追跡 · {}m
 BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 📡 탐사가 끝나야 시추할 수 있어요	📡 Wait for the survey to finish before drilling	📡 探査が終わるまで掘削できない
 📡 먼저 탐사선을 보내 결과를 봐야 시추할 수 있어요	📡 Send a survey ship and see the result before drilling	📡 先に探査船を送って結果を見ないと掘削できない
 탐사 끝나면 가능	After the survey	探査後に可能
 먼저 탐사 필요	Survey first	先に探査が必要
-🛢 유전	🛢 Fields	🛢 油田
 🏭 정유	🏭 Refinery	🏭 精製
 휘발유	Gasoline	ガソリン
 경유	Diesel	軽油
@@ -3004,8 +2945,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 내 나라	My country	マイ国
 · 랭킹에 표시돼요	· shown in rankings	· ランキングに表示
 언제든 메뉴에서 바꿀 수 있어요. 세계 기록 인증서·기록실·랭킹에 이 이름과 나라가 올라가요.	You can change it anytime from the menu. This name and country appear on certificates, the record room and rankings.	メニューからいつでも変更可。世界記録証明書・記録室・ランキングにこの名前と国が載るよ。
-한국	Korea	韓国
-일본	Japan	日本
 중국	China	中国
 기타	Other	その他
 강화는 세 나라가 같이 써요. 돈은 지금 나라의 돈으로 내요. Lv.5부터는 🧪 나프타도 필요해요(원유 10배럴 정제 → 나프타 2) · 보유 🧪 {}	Upgrades are shared by all three countries and paid with this country's money. From Lv.5 they also need 🧪 naphtha (refine 10 bbl crude → 2 naphtha) · have 🧪 {}	強化は3か国共通・今の国のお金で払う。Lv.5からは🧪ナフサも必要（原油10バレル精製→ナフサ2） · 保有🧪{}
@@ -3037,11 +2976,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 전부 팔기	Sell all	すべて売る
 팔 제품이 없어요	No products to sell	売る製品がありません
 💰 {} {} {}개 → {}	💰 {} {} ×{} → {}	💰 {} {} {}個 → {}
-서해	West Sea	西海
-남해	South Sea	南海
-인도양	Indian Ocean	インド洋
-태평양	Pacific Ocean	太平洋
-대서양	Atlantic Ocean	大西洋
 이 바다의 유전을 모두 찾으면 더 깊은 다음 바다가 열려요	Find every field in this sea to unlock the next, deeper sea	この海の油田をすべて見つけると、より深い次の海が開きます
 🏗 오래 남는 투자	🏗 Lasting investments	🏗 長く残る投資
 🛣 도로 포장	🛣 Road paving	🛣 道路舗装
@@ -3136,7 +3070,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 베테랑 시추사	Veteran Driller	ベテラン掘削士
 마스터 시추사	Master Driller	マスター掘削士
 전설의 시추사	Legendary Driller	伝説の掘削士
-코어 버스터	Core Buster	コアバスター
 전체	All	すべて
 시추	Drilling	掘削
 수집	Collection	収集
@@ -3151,7 +3084,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 {}점 · 굴착력 +{}%	{} pts · Drilling +{}%	{}点 · 掘削力 +{}%
 받기 {}개	Claim {}	受取 {}
 🏆 업적 · {}	🏆 Achievements · {}	🏆 実績 · {}
-{}점	{} pts	{}点
 +{}점	+{} pts	+{}点
 다음 등급 「{}」까지 {}점 · 업적 보너스: 본공·원정 굴착력 +{}% (200점마다 +1%, 최대 +5%)	Next rank “{}” in {} pts · Achievement bonus: bore & expedition drilling +{}% (+1% per 200 pts, max +5%)	次のランク「{}」まで{}点 · 実績ボーナス: 本坑・遠征の掘削力 +{}%(200点ごとに+1%、最大+5%)
 최고 등급! · 업적 보너스: 본공·원정 굴착력 +{}% (200점마다 +1%, 최대 +5%)	Top rank! · Achievement bonus: bore & expedition drilling +{}% (+1% per 200 pts, max +5%)	最高ランク！ · 実績ボーナス: 本坑・遠征の掘削力 +{}%(200点ごとに+1%、最大+5%)
@@ -3169,7 +3101,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 부품 강화 {}번	Upgrade parts {} times	部品強化 {}回
 주인공 Lv.{}	Hero Lv.{}	主人公 Lv.{}
 원정 대장	Expedition Leader	遠征隊長
-원정 블록 {}개 깨기	Break {} expedition blocks	遠征ブロックを{}個壊す
 바다의 사나이	Man of the Sea	海の男
 바다 원정 블록 {}개 깨기	Break {} sea expedition blocks	海の遠征ブロックを{}個壊す
 개척자	Pioneer	開拓者
@@ -3203,7 +3134,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 오락실 단골	Arcade Regular	ゲーセンの常連
 미니 게임 {}판	Play {} mini-games	ミニゲーム {}回
 캡슐 마니아	Capsule Maniac	カプセルマニア
-캡슐 뽑기 {}번	Pull capsules {} times	カプセルガチャ {}回
 타이밍 장인	Timing Master	タイミング職人
 드릴 타이밍 최고 {}층	Drill Timing best floor {}	ドリルタイミング 最高{}階
 개근상	Perfect Attendance	皆勤賞
@@ -3227,7 +3157,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 🏆 황금 드릴은 업적 2,000점(「전설의 시추사」)이 되면 열려요	🏆 The Golden Drill unlocks at 2,000 achievement points (“Legendary Driller”)	🏆 黄金ドリルは実績2,000点(「伝説の掘削士」)で解放されます
 🏅 등급 상승! 「{}」	🏅 Rank up! “{}”	🏅 ランクアップ！「{}」
 🎁 {}	🎁 {}	🎁 {}
-✓ 받음	✓ Claimed	✓ 受取済み
 등급 보상: {}	Rank rewards: {}	ランク報酬: {}
 전설의 유물	Legendary Relic	伝説の遺物
 최고 등급 유물 얻기	Get a top-grade relic	最高等級の遺物を手に入れる
@@ -3239,7 +3168,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 업적 단계 50개 받기	Claim 50 achievement tiers	実績の段階を50個受け取る
 📘 안내 다시 보기	📘 Replay tutorial	📘 チュートリアルをもう一度
 현장 반장	Site Foreman	現場監督
-건너뛰기	Skip	スキップ
 좋아요!	Sounds good!	いいね！
 시작!	Let's go!	スタート！
 시추사님, 어서 오세요! 👋 목표는 땅을 파고 또 파서 지구 반대편까지 뚫는 것이에요. 처음 5분만 제가 안내할게요.	Welcome, driller! 👋 Your goal is to dig and dig until you break through to the other side of the Earth. I'll guide you for the first 5 minutes.	ようこそ、掘削士さん！👋 目標は掘って掘って地球の反対側まで貫くこと。最初の5分だけ案内しますね。
@@ -3303,7 +3231,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 +1마다 작은 효과 · +4부터 실패 있음 · +11부터 효과 1.5배	Small boost per +1 · can fail from +4 · ×1.5 effect from +11	+1ごとに小さな効果 · +4から失敗あり · +11から効果1.5倍
 +1 강화	+1 Upgrade	+1 強化
 한도 +{}	Cap +{}	上限 +{}
-최고	Max	最高
 ★ 올리면 더	Raise ★ for more	★を上げるとさらに
 먼저 ★1을 열어야 강화할 수 있어요	Unlock ★1 first to upgrade	まず★1を開けると強化できます
 최고 단계 +15예요	Already at max +15	最高段階 +15です
@@ -3319,16 +3246,13 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 🎉 무한 스킨 조각 {}개! 스킨 탭에서 원하는 영웅을 고르세요	🎉 {} Infinity skin shards! Pick a hero in the Skins tab	🎉 無限スキンのかけら{}個!スキンタブで好きな英雄を選ぼう
 🧩 조각이 모자라요 ({}/{})	🧩 Not enough shards ({}/{})	🧩 かけらが足りません ({}/{})
 ✨ {} +{} 강화 성공! 효과 ×{}	✨ {} +{} upgrade success! Effect ×{}	✨ {} +{} 強化成功!効果 ×{}
-💥 강화 실패… 다음 확률 +{}%p	💥 Upgrade failed… next chance +{}%p	💥 強化失敗… 次の確率 +{}%p
 ⛏️ 새 지층 · {}	⛏️ New stratum · {}	⛏️ 新しい地層 · {}
 {} {} 발견! 💰 {} · {} {}개	{} Found: {}! 💰 {} · {} ×{}	{} {}を発見!💰 {} · {} {}個
 톡!	Tap!	タップ!
-🧩 무한 스킨 조각	🧩 Infinity skin shards	🧩 無限スキンのかけら
 보물 주머니 · 벽 발견물 · 암반층 돌파 · 원정에서 가끔 나와요. 조각은 하나로 모여요. 	Sometimes drops from treasure bags, wall finds, bedrock breaks and expeditions. All shards go into one pool. 	宝袋・壁の発見物・岩盤突破・遠征でたまに出ます。かけらは一つにまとまります。
 로 마음에 드는 영웅 스킨을 고르고, 남는 조각으로 스킨을 	 picks any hero skin you like; leftover shards upgrade skins 	で好きな英雄スキンを選び、残りのかけらでスキンを
  강화해요(1단계마다 효과 +{}%, +{}부터 +{}%, 실패하면 다음 확률 +{}%p). 	 (each level +{}% effect, from +{} it is +{}%; a failure adds +{}%p to the next chance). 	 強化します(1段階ごとに効果 +{}%、+{}から +{}%、失敗すると次の確率 +{}%p)。
  · 완성하면 본편에서도 모습과 효과를 쓸 수 있어요.	 · Once complete, its look and effect also work in the main game.	 · 完成すると本編でも見た目と効果を使えます。
-보유	Owned	保有
 최대 강화	Max level	最大強化
 강화 +{}	Upgrade +{}	強化 +{}
 이 스킨 고르기	Pick this skin	このスキンを選ぶ
@@ -3364,8 +3288,6 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 원유는 🛢 유전 탭에서 받고, 제품은 🏭 정유 탭에서 만들어요	Collect crude in 🛢 Wells; make products in 🏭 Refinery	原油は🛢油田タブで受け取り、製品は🏭精油タブで作ります
 📦 {} {} 납품 완료! 💰 {} · 🎖 훈장 +{}	📦 Delivered to {} {}! 💰 {} · 🎖 Medals +{}	📦 {} {}に納品完了!💰 {} · 🎖 勲章 +{}
  · 오늘 계약 모두 완료 🎖+{}	 · All deals done today 🎖+{}	 · 今日の契約すべて完了 🎖+{}
-일본	Japan	日本
-중국	China	中国
 미국	USA	アメリカ
 독일	Germany	ドイツ
 사우디	Saudi Arabia	サウジアラビア
@@ -3520,7 +3442,6 @@ Lv.{}/10 · 본공·원정 굴착력 +{}%	Lv.{}/10 · Bore & expedition +{}%	Lv.
 모은 조각상	Statues collected	集めた像
 등급별	By rank	ランク別
 📊 효과	📊 Effects	📊 効果
-강타 피해	Strike damage	強打ダメージ
 효과	Effects	効果
 능력	Ability	能力
 악마 도감	Demons	悪魔図鑑
@@ -4124,7 +4045,6 @@ Lv.5부터	from Lv.5	Lv.5から
 🌊 해양 유전: 다 뽑은 구획 {}곳이 다시 차올랐어요!	🌊 Offshore oil: {} emptied blocks have refilled!	🌊 海洋油田: 掘り尽くした区画{}か所が再び満ちました!
 🗿 모은 조각상 {}/72 효과	🗿 Effect of statues {}/72	🗿 集めた彫像 {}/72 の効果
 🗿 모은 조각상 {}/72 · {}단계 효과	🗿 Effect of statues {}/72 · Stage {}	🗿 集めた彫像 {}/72 · {}段階の効果
-본공·원정 굴착력	Bore·Exp. power	本坑·遠征 掘削力
 조각 1개 · 대운이면 2개	1 shard · 2 with great luck	欠片1個 · 大吉なら2個
 🌟 대운! 스킨 조각 2개!	🌟 Great luck! 2 skin shards!	🌟 大吉! スキンの欠片2個!
 🌟 대운! 목표 모두 완료 · 스킨 조각 2개!	🌟 Great luck! All goals done · 2 skin shards!	🌟 大吉! 目標すべて達成 · スキンの欠片2個!
@@ -4264,7 +4184,6 @@ Lv.5부터	from Lv.5	Lv.5から
 옷장에서 영웅 강화	Upgrade heroes in Wardrobe	クローゼットで英雄強化
 한 번 더: 끝내기	Tap again to end	もう一度で終了
 준비…	Ready…	よーい…
-시작!	Go!	スタート!
 나중에	Later	あとで
 · 보유 {}개	· own {}	· 所持{}個
 오늘	Today	今日
@@ -4281,3 +4200,14 @@ Lv.5부터	from Lv.5	Lv.5から
 {}층부터 영웅 조각이 나와요	Hero shards start at floor {}	{}階から英雄のかけらが出ます
 다음 판 10층은 조각 확정!	Next run: floor 10 shard guaranteed!	次回の10階はかけら確定!
 이번엔 조각이 안 나왔어요	No shard this time	今回はかけらが出ませんでした
+바늘이	Tap when the needle is on	針が
+금색 칸	gold	金色のマス
+에 올 때 톡! 빗나가면 잠깐 멈춰요	! A miss stuns you briefly	に来たらタップ!外すと少し止まります
+· 20층마다	· every 20F	· 20階ごとに
+로 영웅 조각	 for a hero shard	で英雄のかけら
+30층에 처음 닿으면	First time at 30F:	30階に初めて着くと
+조각 {}개	{} shards	かけら{}個
+(나라마다 한 번)	(once per country)	(国ごとに1回)
+바늘이 금색 칸에 올 때 화면을 톡!	Tap when the needle hits gold!	針が金色に来たらタップ!
+첫 {}층 보상까지 {}층	First floor {} reward in {} floors	初の{}階報酬まで{}階
+♾️ {} Mk.{} · {}	♾️ {} Mk.{} · {}	♾️ {} Mk.{} · {}

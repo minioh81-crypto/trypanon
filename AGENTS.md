@@ -71,7 +71,7 @@ Claude 세션만: 이어서 아티팩트 https://claude.ai/artifact/BycMex7TzF2S
 - **미니게임:** 허브 `ghOpen`/`ghRender`, 드릴 타이밍 `gh.dt`(`dtStart`/`dtStop`), 사천성 마작 `mj*`(`mjPath` 길 찾기, `mjDeal`, `mjTap`, `mjDraw`)
 - **세계 투어(타이틀):** `tourHTML`, 그림 `TOURART.kr/jp/cn`, `INFANIM`, `TUART`, `tStart`(숨김 버튼)
 - **무한의 땅:** 상태 `SI`, `infOpenWin`, `infRender`, `infTab`(bore/up/dr/map/sk), 단계 `INF_STG`, 드론 `INF_DL`, 지도 `infMapSVG`, 드릴 SVG의 배기 불꽃 `motorF`
-- **옛 영웅 성전(v664~):** 지도에 무작위로 나타나는 1분 원정(영웅 조각). 저장 `tp-temple`(세 나라 공통, 하루 `TM_DAY`번), 나타남·사라짐 `tmTick`(본편 화면일 때만 `tmMain`), 알림 `tmAlert`, 지도 표시 `tmMark`(#mTmp), 입장 `tmGate`→`tmEnter`, 진행 `tmStep`/`tmDraw`/`tmDown`, 조각 `tmShard`. 그림 `tools/scenes/temple/` → `assets/temple/`, 밸런스 `tools/temple-sim.py`
+- **옛 영웅 성전(v664~):** 지도에 무작위로 나타나는 1분 원정(영웅 조각). 저장 `tp-temple-kr|jp|cn`(나라마다 따로, 하루 `TM_DAY`번), 나타남·사라짐 `tmTick`(본편 화면일 때만 `tmMain`), 알림 `tmAlert`, 지도 표시 `tmMark`(#mTmp), 입장 `tmGate`→`tmEnter`, 진행 `tmStep`/`tmDraw`, 바늘 타이밍 `tmDown`→`tmHit`(`tmPass` 속도·`tmZone` 칸 너비), 조각 `tmShard`. 그림 `tools/scenes/temple/` → `assets/temple/`, 밸런스 `tools/temple-sim.py`
 - **해양 유전 탐사(v466~, 터널 브레이커는 v474에 삭제):** 상태 `OL`(localStorage `tp-oil`, 세 나라 공통), `olLoad`/`olSave`, 바다 `OL_SEAS`, 땅층 `OL_LAY`
   - 탐사: 구획 12개 `olNewSea`(유전 2~3곳·힌트 hot/warm/cold), 탐사선 `OL_SCAN`/`OL_SCANT`, 시간 진행 `olRun`, 결과 `olFinish`
   - 시추 화면(캔버스): `olDraw`(위 시추선 고정 + 드릴 따라가는 깊이 창), 톡톡 `olTapDrill`, 속도 `olSpd`/`olTap`
