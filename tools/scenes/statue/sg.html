@@ -1,0 +1,10 @@
+<!doctype html><html><body style="margin:0">
+<script src="node_modules/three/build/three.min.js"></script>
+<script src="node_modules/three/examples/js/loaders/GLTFLoader.js"></script>
+<script src="node_modules/meshoptimizer/meshopt_decoder.js"></script>
+<script>
+window.dump=async()=>{const L=new THREE.GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);await MeshoptDecoder.ready;const g=await new Promise((r,j)=>L.load('lm_seokgul.glb',r,null,j));let m;g.scene.traverse(x=>{if(x.isMesh)m=x});const G=m.geometry,f=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const gt=n=>{const a=G.attributes[n],o=new Float32Array(a.count*a.itemSize);for(let i=0;i<a.count;i++){o[i*a.itemSize]=a.getX(i);o[i*a.itemSize+1]=a.getY(i);if(a.itemSize>2)o[i*a.itemSize+2]=a.getZ(i);}return f(o)};
+const im=m.material.map.image,c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);
+return {p:gt('position'),n:gt('normal'),u:gt('uv'),i:f(new Uint32Array(G.index.array)),t:c.toDataURL('image/png'),mx:m.matrixWorld.elements};};
+</script></body></html>

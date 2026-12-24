@@ -4,6 +4,7 @@
 #include "jp.h"
 #include "cn.h"
 #include "mat.h"
+#include "job.h"
 #define T(n,mp,ct,in,cx,cy,cz,r,yw,pt) {n,m_##mp,c_##ct,i_##in,cx,cy,cz,r,yw,pt,0}
 static const OBJ L[]={
 #include "list.h"
