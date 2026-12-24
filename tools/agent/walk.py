@@ -40,6 +40,7 @@ async def main(st):
       for i in range(1,9):
         await c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+dx*i/8,'y':y+dy*i/8,'id':0}]});await pg.wait_for_timeout(30)
       await c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    await pg.evaluate("document.querySelector('.node.land').dispatchEvent(new MouseEvent('click',{bubbles:true}))");await pg.wait_for_timeout(900);await snap('원정 창');await pg.evaluate("document.getElementById('rClose').click()");await pg.wait_for_timeout(300)
     await pinch(200,400,40,110);await pg.wait_for_timeout(700);await snap('지도 확대');await drag(200,400,60,80);await pg.wait_for_timeout(500);await snap('지도 끌기');await pg.evaluate("document.querySelector('#mzReset')?.click()")
     for v,n in (('bore','본공'),('craft','제작'),('store','창고'),('shop','도감'),('invest','투자')):
       await pg.click(f'[data-tab={v}]');await pg.wait_for_timeout(1300);await snap(n)
@@ -53,7 +54,7 @@ async def main(st):
     for t in ('up','dr','map','sk'):
       await pg.evaluate(f"__A.itab('{t}')");await pg.wait_for_timeout(1000);await snap('무한 '+t)
     await pg.evaluate("__W.close()");await pg.evaluate("__A.oil()");await pg.wait_for_timeout(700)
-    for t in ('sea','drill','wells','ref','up'):
+    for t in ('sea','drill','wells','ref','up','ct','base'):
       await pg.evaluate(f"__A.otab('{t}')");await pg.wait_for_timeout(900);await snap('유전 '+t)
     await pg.evaluate("__W.close()");await pg.evaluate("__A.hell(1)");await pg.wait_for_timeout(2500);await snap('지옥')
     await pg.evaluate("__W.close()");await pg.evaluate("__W.openWard()");await pg.wait_for_timeout(1500);await snap('옷장');await pg.evaluate("__W.close()");await pg.evaluate("__W.ghOpen()");await pg.wait_for_timeout(1200);await snap('게임장')
