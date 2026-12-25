@@ -30,6 +30,8 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 
 - 회전 그림(화석·유물·랜드마크): 24장을 `<이름>_a.webp`·`_b.webp`(6칸×2줄 = 12장씩) 두 파일로 둠(v673). `ttLive`가 읽음. 정지 그림은 `_00`·`_06`·`_c`
 - 내 땅 3D(`estateCapital3D`): 동물·사람은 모형 두 벌(`FK[k].geo` [멀리, 가까이], 바뀌는 기준 `FKNEAR`), 땅·건물은 `bakeSteps`가 꼭짓점 24바이트로 묶음(법선 Int8, 색 Uint16). 속도는 `perf.py`의 `land-open`(여는 중)·`land`(다 열린 뒤)로 봄
+- 저장 덮어쓰기 막기(v674): 켤 때 저장을 못 읽으면(`saveSeen=false`) `saveGuard`가 첫 저장 전에 다시 확인해 진짜 저장이 있으면 덮어쓰지 않고 다시 켬. `save()`를 우회해 `localStorage.setItem(KEY…)`를 직접 쓰지 말 것
+- 속도: 드릴 스킨 작은 그림·빛 지도는 쉬는 틈에 미리 만듦(`warmDig`, `DRLX.warm`) · 안 보이는 탭·시작 화면의 움직이는 SVG는 멈춤(`svgRest`) · 드릴 윤곽선·음영은 느린 폰에서만 꺼짐(`RBQ`)
 - 아티팩트 파일은 최대 512개. 지운 그림은 아티팩트에서도 `remove`로 뺄 것
 
 ## 준비(처음 한 번)
