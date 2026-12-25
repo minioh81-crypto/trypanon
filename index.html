@@ -131,7 +131,7 @@ html.android .node .ricon,html.android .node.locked .ricon,html.android .node.ac
 
 /* shaft stages */
 .stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:manipulation}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.stage .shbg{pointer-events:none}
 .bhud{position:absolute;top:0;left:0;right:0;pointer-events:none;display:grid;gap:6px;padding-block:12px 26px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:linear-gradient(rgba(14,19,21,.95) 60%,rgba(14,19,21,0))}
@@ -653,7 +653,7 @@ nav.tabs button{font-size:12px}
 .gclog ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:220px;overflow:auto}.gclog li{display:grid;grid-template-columns:auto auto 1fr auto;gap:6px;align-items:center}.gclog li span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gclog time{color:var(--mute);font-size:11px}
 
 .stale{position:fixed;inset:0;z-index:99999;background:rgba(6,8,12,.86);display:grid;place-items:center;padding:24px}.stale>div{max-width:340px;background:var(--panel);border:1px solid var(--amber);border-radius:16px;padding:18px;display:grid;gap:10px;text-align:center}.stale b{font-size:17px;color:var(--amber)}.stale span{font-size:13px;color:var(--mute);line-height:1.5}.stale button{background:var(--amber);color:#1a1408;font-weight:800;border-radius:12px;padding:12px}
-.gbtn .gift{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.gbtn .gfs{transform-box:fill-box;transform-origin:center;animation:gfTw 2.4s ease-in-out infinite}@keyframes gfTw{0%,70%,100%{opacity:0;transform:scale(.4)}82%{opacity:1;transform:scale(1.1)}}
+.gbtn .gift{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.gbtn .gfs{transform-box:fill-box;transform-origin:center;animation:gfTw 2.4s steps(4,end) infinite}@keyframes gfTw{0%,70%,100%{opacity:0;transform:scale(.4)}82%{opacity:1;transform:scale(1.1)}}
 #gameBadge:not([hidden])~.gift,.gbtn:has(#gameBadge:not([hidden])) .gift{animation:gfHop 1.8s ease-in-out infinite}@keyframes gfHop{0%,80%,100%{transform:none}86%{transform:translateY(-2px) rotate(-6deg)}92%{transform:translateY(0) rotate(5deg)}}
 .mic svg,.ghg>span svg{width:34px;height:34px;display:block;margin:auto}
 .msn .msr{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
@@ -1442,7 +1442,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v675 · 2026-12-25</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v676 · 2026-12-25</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -2502,7 +2502,7 @@ function goldBack(c,cx,tipY,k,P,o){/* v574 황금 드릴 뒤 장식: 숙련이 �
 function drawDrill(c,cx,tipY,k,P,o){if((o.skin||jpSkin())==='gold'){try{goldBack(c,cx,tipY,k,P,o);}catch(e){}}const r=drawDrill0(c,cx,tipY,k,P,o);if((o.skin||jpSkin())==='gold'){/* v573 황금 드릴: 반짝이는 별가루 */const t=(o.t||performance.now()/1000);c.save();for(let i=0;i<9;i++){const a=i*2.39+t*.35,rr=(28+(i*13)%46)*k,x=cx+Math.cos(a)*rr*.9,y=tipY-(40+(i*23)%120)*k+Math.sin(a*1.3)*8*k,tw=Math.max(0,Math.sin(t*3+i*1.7)),z=(2.2+2.8*tw)*k;if(tw<.15)continue;c.globalAlpha=.85*tw;c.fillStyle=i%3?'#fff6c0':'#ffffff';c.beginPath();c.moveTo(x,y-z*2);c.quadraticCurveTo(x,y,x+z*2,y);c.quadraticCurveTo(x,y,x,y+z*2);c.quadraticCurveTo(x,y,x-z*2,y);c.quadraticCurveTo(x,y,x,y-z*2);c.fill();}c.restore();}return r;}
 /* v655 드릴 B안: ① 빛·입체 — 드릴 모양(스킨·등급·부품)마다 한 번만 빛 지도를 계산해 두고 매 장면엔 그림 한 장만 얹음 ② 나사 비트 — 회전 단계별 그림을 필요할 때 한 장씩 만들어 돌려 씀 */
 const DRLX=(()=>{
-  const K0=1.7,W=500,H=460,OX=250,OY=448,maps=new Map(),last={},wait=new Set();let q=0;
+  const K0=1.7,W=500,H=460,OX=250,OY=448,maps=new Map(),last={},wait=new Set();let pin='';/* v676 지금 쓰는 드릴의 빛 지도는 지우지 않음(다른 스킨을 미리 만들다 밀려나 본공을 열 때 다시 계산하던 것) */const trim=()=>{for(const x of maps.keys()){if(maps.size<=6)break;if(x!==pin)maps.delete(x);}};
   const keyOf=(skin,dl,P)=>skin+'|'+(skin==='base'||skin==='gold'?dlStyle(dl):Math.min(14,Math.max(1,dlGrade(dl))))+'|'+['bit','housing','bearing','shock','sensor','heat','press','insul','cool','cable'].map(k=>P[k]||0).join(',');
   /* v674 가로줄 순서로만 더해서 두 배 빠르게(결과는 똑같음) */
   function blur(S,r){const T=new Float32Array(W*H),U=new Float32Array(W*H),C=new Float64Array(W),n=1/(2*r+1);
@@ -2530,17 +2530,17 @@ const DRLX=(()=>{
        up=Math.max(0,m-1)*on,r=li+rim*.55+up*a[p],g=li+rim*.85+up*a[p+1],b=li*.95+rim*1.15+up*a[p+2],al=Math.min(1,Math.max((1-Math.min(1,m))*on,Math.max(r,g,b)/255));
       a[p]=al?Math.min(255,r/al):0;a[p+1]=al?Math.min(255,g/al):0;a[p+2]=al?Math.min(255,b/al):0;a[p+3]=al*255;}}yield;
     c.putImageData(im,0,0);const out=document.createElement('canvas');out.width=W;out.height=H;out.getContext('2d').drawImage(cv,0,0);return out;}
-  function get(skin,dl,P,sync){const k=keyOf(skin,dl,P);let m=maps.get(k);if(m){maps.delete(k);maps.set(k,m);return m;}
-    const go=()=>{wait.delete(k);if(maps.has(k))return;let r=null;try{r=make(skin,dl,P);}catch(e){console.warn('drill light',e);}maps.set(k,r||0);if(r)last[skin]=r;while(maps.size>6)maps.delete(maps.keys().next().value);};
+  function get(skin,dl,P,sync){const k=keyOf(skin,dl,P);if(!sync)pin=k;let m=maps.get(k);if(m){maps.delete(k);maps.set(k,m);return m;}
+    const go=()=>{wait.delete(k);if(maps.has(k))return;let r=null;try{r=make(skin,dl,P);}catch(e){console.warn('drill light',e);}maps.set(k,r||0);if(r)last[skin]=r;trim();};
     if(sync){go();return maps.get(k);}
     if(!wait.has(k)&&!wait.size){wait.add(k);const PP=Object.assign({},P);P=PP;setTimeout(go,80);}return last[skin]||null;}/* 강화 직후엔 앞의 빛 지도를 잠깐 씀 */
   const prep=(skin,dl,P)=>{if((robotPng.c&&robotPng.c['rb'+dl+skin])||maps.has(keyOf(skin,dl,P)))return false;get(skin,dl,P,1);return true;};
   /* v674 쉬는 틈에 미리: 한 번에 7ms씩만 계산 */
-  function warm(skin,dl,P,done){const k=keyOf(skin,dl,P);if((robotPng.c&&robotPng.c['rb'+dl+skin])||maps.has(k))return false;const g=makeG(skin,dl,Object.assign({},P));
-    (function go(){let r;try{const t=performance.now();do r=g.next();while(!r.done&&performance.now()-t<7);}catch(e){done();return;}if(!r.done){setTimeout(go,24);return;}if(!maps.has(k)){maps.set(k,r.value||0);if(r.value)last[skin]=r.value;while(maps.size>6)maps.delete(maps.keys().next().value);}done();})();return true;}
+  function warm(skin,dl,P,done,cur){const k=keyOf(skin,dl,P);if(cur)pin=k;if((!cur&&robotPng.c&&robotPng.c['rb'+dl+skin])||maps.has(k))return false;const g=makeG(skin,dl,Object.assign({},P));
+    (function go(){let r;try{const t=performance.now();do r=g.next();while(!r.done&&performance.now()-t<7);}catch(e){done();return;}if(!r.done){setTimeout(go,24);return;}if(!maps.has(k)){maps.set(k,r.value||0);if(r.value)last[skin]=r.value;trim();}if(cur&&bitS){/* v676 지금 드릴의 도는 비트 16장도 쉬는 틈에 한 장씩 */const S=bitS;let i=0;(function fr(){while(i<NF&&S.f[i])i++;if(i>=NF){done();return;}S.f[i]=frame(S,i);setTimeout(fr,40);})();}else done();})();return true;}
   function lit(c,m,cx,tipY,k){if(!m)return;const s=k/K0;c.drawImage(m,cx-OX*s,tipY-OY*s,W*s,H*s);}
   /* ---- 나사 비트 ---- */
-  const NF=16,BW=190,BH=176,sets={},rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  let bitS=null;const NF=16,BW=190,BH=176,sets={},rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
   function frame(S,n){const cv=document.createElement('canvas');cv.width=BW;cv.height=BH;const c=cv.getContext('2d'),im=c.createImageData(BW,BH),a=im.data,off=n/NF,cx=BW/2,CW=BW/1.26/2,CL=BH-6,{bl,sk,ed,hot}=S;
     for(let y=0;y<BH;y++){const f=Math.min(1,y/CL),h0=CW*(1-Math.pow(f,1.22))*1.02+1.6;if(y>CL+3)break;
       for(let x=0;x<BW;x++){const dx=x+.5-cx;if(Math.abs(dx)>h0*1.24+1)continue;const ph=f*4.6-off+Math.asin(Math.max(-1,Math.min(1,dx/(h0*1.18))))/6.2832*1.15+9,w=ph-Math.floor(ph),B=w<.46,fl=B?Math.sin(w/.46*3.1416):0,hw=h0*(.85+.31*Math.pow(fl,.7)),cov=Math.min(1,hw-Math.abs(dx)+.5);if(cov<=0)continue;
@@ -2548,7 +2548,7 @@ const DRLX=(()=>{
          sh=B?1:.62+.38*Math.min(1,(w-.46)/.22),band=(.5+.5*Math.sin(u*7+ny*4))*12*nz,v=(.22+df*.86)*sh,ht=Math.max(0,f-.5)/.5*hot,rm=Math.pow(1-nz,3)*(u>0?80:14),tip=B&&w>.14&&w<.32&&Math.abs(u)>.62?1:0,ln=w>.43&&w<.49?.45:1;
         const p=(y*BW+x)*4;for(let z=0;z<3;z++){let q=((tip?ed[z]:b[z])*v+sp*(B?96:34)+band)*ln+rm*[.6,.85,1.1][z]+ht*[104,36,-22][z];a[p+z]=Math.max(0,Math.min(255,q));}a[p+3]=cov*255;}}
     c.putImageData(im,0,0);return cv;}
-  function bit(c,cx,top,cw,cl,spin,tone,hot){const id=tone.join()+hot,S=sets[id]||(sets[id]={bl:rgb(tone[0]),sk:rgb(tone[1]),ed:rgb(tone[2]),hot,f:[]}),n=Math.floor((((spin%1)+1)%1)*NF)%NF,im=S.f[n]||(S.f[n]=frame(S,n)),w=cw*1.26,h=cl*BH/(BH-6);c.drawImage(im,cx-w/2,top,w,h);}
+  function bit(c,cx,top,cw,cl,spin,tone,hot){const id=tone.join()+hot,S=sets[id]||(sets[id]={bl:rgb(tone[0]),sk:rgb(tone[1]),ed:rgb(tone[2]),hot,f:[]});if(c.flat){/* v676 빛 지도를 만들 때: 어떤 비트인지만 기억 */bitS=S;return;}const n=Math.floor((((spin%1)+1)%1)*NF)%NF,im=S.f[n]||(S.f[n]=frame(S,n)),w=cw*1.26,h=cl*BH/(BH-6);c.drawImage(im,cx-w/2,top,w,h);}
   const rod=(c,x,y,w,h)=>{if(h<=0)return;const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,'rgba(0,0,8,.5)');g.addColorStop(.3,'rgba(255,255,255,.26)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,8,.58)');c.fillStyle=g;c.fillRect(x,y,w,h);};
   return{get,prep,warm,lit,bit,rod,K0,maps};})();
 function drawDrill0(c,cx,tipY,k,P,o){const GOLD=(o.skin||jpSkin())==='gold';{const sk=o.skin||jpSkin();if(sk!=='base'&&sk!=='gold')return drawRobot(c,cx,tipY,k,P,Object.assign({},o,{skin:sk}));}
@@ -2678,8 +2678,8 @@ function drawDrill0(c,cx,tipY,k,P,o){const GOLD=(o.skin||jpSkin())==='gold';{con
   const bt=GOLD?4:bitTier(P.bit),CONE=GOLD?['#fff4b0','#c07a0a']:[['#c4cbcf','#7d868b'],['#a9bbd0','#5f7186'],['#8e9fb3','#4a5868'],['#d6fbff','#6fc9dd'],['#ffe39a','#c98a22']][bt];/* v574 황금 드릴은 날(원뿔)도 금 */
   if(bt===4){c.fillStyle=`rgba(246,199,106,${.18+.08*Math.sin(t*3)})`;c.beginPath();c.arc(cx,coneTop+D.cl*.55,D.cw*.75,0,7);c.fill();}
   if(o.bake)Object.assign(o.bake,{cone:[cx,coneTop,D.cw/2,D.cl]});
-  else{DRLX.lit(c,o.nl?null:DRLX.get(GOLD?'gold':'base',dl,P,o.sync),cx,tipY,k);
-    DRLX.bit(c,cx,coneTop,D.cw,D.cl,spin,GOLD?['#fff0a8','#a8690c','#ffffff']:[['#dfe5e8','#6d777d','#ffd27a'],['#c8d8ea','#51657c','#ffd27a'],['#dfe8f2','#434f5e','#ffc45a'],['#d8fbff','#3f93a8','#ffffff'],['#ffe7a6','#96600f','#ffffff']][bt],.8);}
+  else DRLX.lit(c,o.nl?null:DRLX.get(GOLD?'gold':'base',dl,P,o.sync),cx,tipY,k);
+  DRLX.bit(o.bake||c,cx,coneTop,D.cw,D.cl,spin,GOLD?['#fff0a8','#a8690c','#ffffff']:[['#dfe5e8','#6d777d','#ffd27a'],['#c8d8ea','#51657c','#ffd27a'],['#dfe8f2','#434f5e','#ffc45a'],['#d8fbff','#3f93a8','#ffffff'],['#ffe7a6','#96600f','#ffffff']][bt],.8);
   if(bt>=3){for(let i=0;i<3;i++){const a=Math.max(0,Math.sin(t*3+i*2.1));if(a<.3)continue;const sx=cx+(hsh(i,7)-.5)*D.cw*.5,sy=coneTop+D.cl*(.2+hsh(i,9)*.5);
     c.fillStyle=`rgba(255,255,255,${a})`;c.fillRect(sx-.8,sy-4*k,1.6,8*k);c.fillRect(sx-4*k,sy-.8,8*k,1.6);}}
   R.bit={x:cx-D.cw/2-4,y:coneTop-2,w:D.cw+8,h:D.cl+6};
@@ -2895,7 +2895,10 @@ function rbPolish(LY,C0,g){const c=LY.c,{cx,k,bw,tw,th,torsoTop,hipY,hr,hy,helmT
   c.restore();
   // 외곽선 · 그림자
   const L=LY.L;C0.save();C0.setTransform(1,0,0,1,0,0);
-  if(RBQ.lv>=2){const s=L.s;s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.clearRect(0,0,LY.W,LY.H);s.drawImage(L.cv,0,0,LY.W,LY.H,0,0,LY.W,LY.H);s.globalCompositeOperation='source-in';s.fillStyle='#0b0d18';s.fillRect(0,0,LY.W,LY.H);
+  if(RBQ.lv>=2&&g.oc){/* v676 외곽선은 3장면마다 한 번만 새로 만들고 사이엔 그 그림을 씀(본공·원정) */const O=g.oc,o=Math.max(1,1.2*k*LY.sc),p=Math.ceil(2.2*o)+1,ow=LY.W+p*2,oh=LY.H+p*2,id=g.skin+'|'+k.toFixed(3);
+    if(!O.cv||O.id!==id||O.w<ow||O.h<oh||++O.n>=3){if(!O.cv){O.cv=document.createElement('canvas');O.w=O.h=0;}if(O.w<ow||O.h<oh||O.id!==id){O.w=O.cv.width=ow+2;O.h=O.cv.height=oh+2;}O.id=id;O.n=0;const s=O.c||(O.c=O.cv.getContext('2d'));s.globalCompositeOperation='source-over';s.clearRect(0,0,O.w,O.h);for(const [ox,oy] of[[-1,-1],[1,-1],[-1,1],[1.5,2.2]])s.drawImage(L.cv,0,0,LY.W,LY.H,p+ox*o,p+oy*o,LY.W,LY.H);s.globalCompositeOperation='source-in';s.fillStyle='#0b0d18';s.fillRect(0,0,O.w,O.h);}
+    C0.drawImage(O.cv,LY.X-p,LY.Y-p);}
+  else if(RBQ.lv>=2){const s=L.s;s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.clearRect(0,0,LY.W,LY.H);s.drawImage(L.cv,0,0,LY.W,LY.H,0,0,LY.W,LY.H);s.globalCompositeOperation='source-in';s.fillStyle='#0b0d18';s.fillRect(0,0,LY.W,LY.H);
     const o=Math.max(1,1.2*k*LY.sc);for(const [ox,oy] of[[-1,-1],[1,-1],[-1,1],[1.5,2.2]])C0.drawImage(L.sv,0,0,LY.W,LY.H,LY.X+ox*o,LY.Y+oy*o,LY.W,LY.H);}
   C0.drawImage(L.cv,0,0,LY.W,LY.H,LY.X,LY.Y,LY.W,LY.H);C0.restore();
   // 느린 기기: 그리는 시간이 길면 단계를 내린다
@@ -2962,7 +2965,7 @@ function drawRobot(c,cx,tipY,k,P,o){const kIn=k;k*=.74*(KRSKZ[o.skin||jpSkin()]|
   // drill (cone) + bearing rings
   const bt=bitTier(P.bit);
   {{const qy=tipY-D.cl*.2,qr=D.cw*.95,qg=C0.createRadialGradient(cx,qy,1,cx,qy,qr);qg.addColorStop(0,`rgba(255,214,120,${.34+.14*Math.sin(t*5)})`);qg.addColorStop(1,'rgba(255,190,80,0)');C0.fillStyle=qg;C0.fillRect(cx-qr,qy-qr,qr*2,qr*2);}
-    if(!o.bake)DRLX.bit(c,cx,coneTop,D.cw,D.cl,spin,[['#e4e9ed','#707b84','#ffd27a'],['#efe6ce','#7d6d48','#fff2c0'],['#ffdf94','#84591f','#ffffff'],['#ffeab0','#9a6414','#ffffff'],['#fff4cc','#b4730f','#ffffff']][bt],1);
+    DRLX.bit(o.bake||c,cx,coneTop,D.cw,D.cl,spin,[['#e4e9ed','#707b84','#ffd27a'],['#efe6ce','#7d6d48','#fff2c0'],['#ffdf94','#84591f','#ffffff'],['#ffeab0','#9a6414','#ffffff'],['#fff4cc','#b4730f','#ffffff']][bt],1);
     const kg=c.createLinearGradient(0,coneTop-4*k,0,coneTop+4*k);kg.addColorStop(0,shade(DK,.3));kg.addColorStop(.5,DK);kg.addColorStop(1,shade(DK,-.4));c.fillStyle=kg;c.beginPath();c.roundRect(cx-D.cw*.54,coneTop-4*k,D.cw*1.08,8*k,2*k);c.fill();c.fillStyle=GD;c.fillRect(cx-D.cw*.54,coneTop-4*k,D.cw*1.08,1.8*k);
     c.fillStyle=shade(GD,-.3);for(let i=0;i<7;i++){c.beginPath();c.arc(cx-D.cw*.46+i*D.cw*.92/6,coneTop+1.2*k,1.1*k,0,7);c.fill();}}
   R.bit={x:cx-D.cw/2-4,y:coneTop-2,w:D.cw+8,h:D.cl+6};
@@ -3071,7 +3074,7 @@ function drawRobot(c,cx,tipY,k,P,o){const kIn=k;k*=.74*(KRSKZ[o.skin||jpSkin()]|
     for(let i=0;i<DSTEP;i++){c.fillStyle=i<stp?GD:'rgba(0,0,0,.3)';c.fillRect(cx+tw/2-(8+i*3.3)*k,hipY-4*k,2.2*k,2.2*k);}}
   if(o.bake){const g=o.bake,px=cx+tw*.36,fw=hr*1.62;g.cone=[cx,coneTop,D.cw/2,D.cl];g.flat.push([cx,hy-hr*.06,hr*.74,hr*.3],[px+fw*.5,helmTop-hr*.6,fw*.56,hr*.8]);g.rnd.push([cx,torsoTop+th*.36,Math.min(tw*.14,th*.2)*1.1]);if(LY){C0.save();C0.setTransform(1,0,0,1,0,0);C0.globalCompositeOperation='copy';C0.drawImage(LY.L.cv,0,0,LY.W,LY.H,LY.X,LY.Y,LY.W,LY.H);C0.restore();}return{R,bodyTop:helmTop};}
   if(LT){c.save();if(LY)c.globalCompositeOperation='source-atop';DRLX.lit(c,LT,cx,tipY,kIn);c.restore();}
-  c=C0;if(LY)rbPolish(LY,C0,{cx,k,bw:D.bw,cw:D.cw,tw,th,torsoTop,hipY,hr,hy,helmTop,coneTop,tipY,skin});
+  c=C0;if(LY)rbPolish(LY,C0,{cx,k,bw:D.bw,cw:D.cw,tw,th,torsoTop,hipY,hr,hy,helmTop,coneTop,tipY,skin,oc:o.oc});
   // sparkles for 초월/창세
   if(gr>=11){for(let i=0;i<8;i++){const a=(t*.6+i/8)%1,px=cx+(hsh(i,3)-.5)*tw*1.8,py=hipY-a*th*2.4;c.globalAlpha=1-a;c.fillStyle=gr>=12?SC[0]:'#fff';c.fillRect(px,py,2.2*k,2.2*k);}c.globalAlpha=1;}
   if(gr>=13)robotCosmos(c,cx,cyB,k,D.bw,t,gr,helmTop,hipY,1);
@@ -3250,8 +3253,8 @@ class Shaft{
       c.font="800 15px 'IBM Plex Sans KR',sans-serif";const tw=c.measureText(nm).width,x=W-tw-34,yy=y+8;c.fillStyle='rgba(12,10,8,.78)';c.beginPath();c.roundRect?c.roundRect(x-8,yy,tw+36,26,13):c.rect(x-8,yy,tw+36,26);c.fill();c.strokeStyle='rgba(255,236,170,.85)';c.lineWidth=1.5;c.stroke();
       c.fillStyle=col;c.beginPath();c.arc(x+7,yy+13,7,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke();c.fillStyle='#fff6dc';c.fillText(nm,x+20,yy+19);c.restore();}
   }
-  draw(dt,st){if(!this.size())return;const c=this.c,W=this.W,H=this.H,bh=this.bh();c.setTransform(this.d,0,0,this.d,0,0);
-    if(this.shk>0){this.shk=Math.max(0,this.shk-dt);const a=(this.mild?4:8)*this.shk/.45;c.fillStyle=this.bg||'#0b0f10';c.fillRect(0,0,W,H);c.setTransform(this.d,0,0,this.d,Math.sin(this.shk*70)*a*this.d,Math.cos(this.shk*55)*a*.5*this.d);}
+  draw(dt,st){if(!this.size())return;const c=this.c,W=this.W,H=this.H,bh=this.bh();c.setTransform(this.d,0,0,this.d,0,0);c.clearRect(0,0,W,H);
+    if(this.shk>0){this.shk=Math.max(0,this.shk-dt);const a=(this.mild?4:8)*this.shk/.45,sx=Math.sin(this.shk*70)*a,sy=Math.cos(this.shk*55)*a*.5;c.setTransform(this.d,0,0,this.d,sx*this.d,sy*this.d);if(this.bgc){this.bgc.style.transform=this.shk>0?`translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) scale(1.04)`:'';}}
     this.scroll*=Math.pow(.002,dt);if(this.scroll<.5)this.scroll=0;
     const P=levels(),blockTop=Math.round(H*.58);let k=Math.max(1,Math.min(1.75,H/430,W/230));
     /* v415 강화를 많이 하면 드릴이 커져 위 글씨를 덮고 스킨 머리가 잘렸다 → 위 정보칸(약 78px) 아래와 화면 폭 안에 들어가게 줄인다 */
@@ -3259,7 +3262,7 @@ class Shaft{
     const DD=drillDims(P,k);this.tipY=blockTop;/* v674 배경 그림이 화면을 다 덮으므로 바탕칠은 뺌 */
     const holeW=Math.min(W*.7,DD.bw+DD.pw*2+34*k),i0=-Math.ceil((blockTop+this.scroll)/bh)-1,i1=Math.ceil((H-blockTop)/bh)+1;
     /* v653 배경(하늘·지층·굴)은 따로 한 장에 그려 두고, 내려가는 중이거나 0.2초가 지났을 때만 다시 그림 → 본공 속도 */
-    const bgN=performance.now(),bgK=st.abs0+'|'+this.scroll.toFixed(1)+'|'+W+'|'+H+'|'+(exp?exp.r.id:''),bgc=this.bgc||(this.bgc=document.createElement('canvas'));
+    const bgN=performance.now(),bgK=st.abs0+'|'+this.scroll.toFixed(1)+'|'+W+'|'+H+'|'+(exp?exp.r.id:''),bgc=this.bgc||(this.bgc=document.createElement('canvas'));if(!bgc.parentNode&&this.cv.parentNode){/* v676 배경은 드릴 캔버스 뒤에 따로 깔아 둠 → 매 장면 화면만 한 그림을 옮겨 그리지 않음 */bgc.className='shbg';this.cv.parentNode.insertBefore(bgc,this.cv);}
     if(this.bgK!==bgK||bgN-(this.bgT||0)>200){this.bgK=bgK;this.bgT=bgN;if(bgc.width!==this.cv.width||bgc.height!==this.cv.height){bgc.width=this.cv.width;bgc.height=this.cv.height;}const c0=this.c,c=bgc.getContext('2d',{alpha:false});c.setTransform(this.d,0,0,this.d,0,0);c.fillStyle=this.bg||'#0b0f10';c.fillRect(0,0,W,H);this.c=c;
     {const gy=blockTop-st.abs0*bh+this.scroll;if(gy>-4){const rg=this===ex&&exp?exp.r:{id:'yanggu',t:'land'},h=Math.max(150,Math.min(blockTop+bh,H)),im=ROCK.view(rg,W,h);if(gy>h){c.fillStyle='#1c3a5e';c.fillRect(0,0,W,gy-h+1);}c.drawImage(im,0,gy-h,W,h);}}
     for(let i=i0;i<=i1;i++){const y=blockTop+i*bh+this.scroll,abs=st.abs0+i;if(y>H||y+bh<-2)continue;const b=this.src(abs);this.block(b,abs,y,bh,W);
@@ -3269,13 +3272,13 @@ class Shaft{
       /* v530 드릴 아래 크랙 실선은 그리지 않음(사용자 요청) */}
     if(this.lamp){const lg2=c.createRadialGradient(W/2,blockTop,10,W/2,blockTop,W*.6);lg2.addColorStop(0,'rgba(255,222,155,.34)');lg2.addColorStop(.45,'rgba(255,205,130,.12)');lg2.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=lg2;c.fillRect(0,0,W,H);
       /* 가장자리·아래는 어둡게(빛은 드릴에서) */if(!this.vg||this.vgk!==W+'x'+H){const v=document.createElement('canvas');v.width=64;v.height=128;const q=v.getContext('2d'),g=q.createRadialGradient(32,72,12,32,72,78);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(4,3,6,.12)');g.addColorStop(1,'rgba(4,3,6,.66)');q.fillStyle=g;q.fillRect(0,0,64,128);this.vg=v;this.vgk=W+'x'+H;}const sk0=blockTop-st.abs0*bh+this.scroll,vy=Math.max(0,sk0);if(vy<H)c.drawImage(this.vg,0,0,64,128,0,vy,W,H-vy);}
-    this.c=c0;}c.drawImage(bgc,0,0,W,H);
+    this.c=c0;}
     const jit=this.kick>0?(Math.random()-.5)*(this.kick>.2?14:this.kick>.1?7:3):0;this.kick=Math.max(0,this.kick-dt);
     this.spin+=dt*(st.active?14*(1+.12*L('bearing')):1.5);
     if(S.dl>5){const gi=dlStyle(S.dl),hx=GSTY[gi][3],n=parseInt(hx.slice(1),16),col=`${n>>16},${n>>8&255},${n&255}`,gy=blockTop-DD.cl-DD.bh*.5;
       const gr=c.createRadialGradient(W/2,gy,10,W/2,gy,DD.bw*1.2);gr.addColorStop(0,`rgba(${col},${Math.min(.4,.1+.03*gi)})`);gr.addColorStop(1,`rgba(${col},0)`);c.fillStyle=gr;c.fillRect(0,gy-DD.bw*1.2,W,DD.bw*2.4);}
     try{this.dp=[W/2,blockTop+16*k,k,W,H];}catch(_){}/* v593 안내(튜토리얼) 손가락이 드릴을 가리키도록 위치 기억 */
-    drawDrill(c,W/2+jit,blockTop+16*k,k,P,{t:performance.now()/1000,spin:this.spin});
+    drawDrill(c,W/2+jit,blockTop+16*k,k,P,{t:performance.now()/1000,spin:this.spin,oc:this.oc||(this.oc={n:0})});
     if(st.boost>1){c.fillStyle=`rgba(246,199,106,${.08+.05*Math.sin(performance.now()/120)})`;c.fillRect(W/2-holeW/2,0,holeW,blockTop);}
     if(this.flash>0){this.flash=Math.max(0,this.flash-dt*3);const fg=c.createRadialGradient(W/2,blockTop,4,W/2,blockTop,W*.5);fg.addColorStop(0,`rgba(255,240,200,${.55*this.flash})`);fg.addColorStop(1,'rgba(255,240,200,0)');c.fillStyle=fg;c.fillRect(0,0,W,H);}
     if(this.dust){for(const d2 of this.dust){d2.r+=60*dt;d2.y-=20*dt;d2.l-=dt;}this.dust=this.dust.filter(d2=>d2.l>0);for(const d2 of this.dust){c.fillStyle=`rgba(210,195,170,${.3*d2.l})`;c.beginPath();c.arc(d2.x,d2.y,d2.r,0,7);c.fill();}}
@@ -4526,7 +4529,7 @@ const LSHORT_JP=['화산 퇴적층','상부 지각','하부 지각','맨틀 쐐�
 function buildGauge(){const o=S.part===2?(isJP?9:7):0,LS=isJP?LSHORT_JP:LSHORT;$('#lgauge').innerHTML=PLAY().map((l,i)=>`<div class="lg" style="--c:${l.c}" data-i="${i}"><b>${LS[i+o]}</b><span>${l.to>=1000?fmtD(l.to):l.to+'m'}</span></div>`).join('')+'<div class="lmark" id="lmark"><i class="lptr"></i><em id="lmarkT"></em></div>';}
 function updateGauge(){const P=PLAY(),i=Math.max(0,P.indexOf(layerAt(Math.min(S.depth,GOAL()-1)))),l=P[i],f=Math.max(0,Math.min(1,(S.depth-l.from)/(l.to-l.from)));
   document.querySelectorAll('#lgauge .lg').forEach((el,j)=>{el.classList.toggle('cur',j===i);el.classList.toggle('lock',P[j].req>S.dl);});
-  $('#lmark').style.top=((i+f)/P.length*100).toFixed(2)+'%';$('#lmarkT').textContent=fmtD(S.depth);}
+  {const e=$('#lmark'),y=((i+f)/P.length*100).toFixed(2)+'%';if(e._y!==y){e._y=y;e.style.top=y;}}hudT_('#lmarkT',fmtD(S.depth));}
 
 // ---------------- bore (automatic) ----------------
 let bgPop=0,bMoneyAcc=0;
@@ -5509,6 +5512,7 @@ let smilDrv=SMIL_FORCE;/* v674 시계를 손으로 돌릴 그림이 없는 폰(�
 /* v674 안 보이는 화면(시작 화면·다른 탭)의 움직이는 그림은 멈춰 둠 — 매 장면 계산하던 것. 지도는 mapAnim이 따로 맡음 */
 function svgRest(){for(const v of document.querySelectorAll('#title,.view')){const off=v.hidden;for(const sv of v.querySelectorAll('svg')){if(sv.ownerSVGElement||!sv.pauseAnimations||sv.closest('#map'))continue;try{if(off){if(!sv.animationsPaused()){sv.pauseAnimations();sv._rest=1;}}else if(sv._rest){sv._rest=0;sv.unpauseAnimations();}}catch(e){}}}}
 setInterval(()=>{if(!document.hidden)svgRest();},1500);new MutationObserver(svgRest).observe($('#title'),{attributes:true,attributeFilter:['hidden']});
+/* v676 본공 날씨 아이콘은 초당 11장으로(작은 그림 하나가 매 장면 화면을 다시 칠하게 하던 것) */setInterval(()=>{if(view!=='bore'||document.hidden||titleOn||PWR.saving)return;const sv=document.querySelector('#bWx svg');if(!sv||!sv.pauseAnimations)return;try{if(!sv.animationsPaused()){sv.pauseAnimations();sv._c0=performance.now()/1000-sv.getCurrentTime();}sv.setCurrentTime(performance.now()/1000-sv._c0);}catch(e){}},90);
 function kickArt(el){if(!el)return;requestAnimationFrame(()=>{const h=el.innerHTML;el.innerHTML=h;});}
 // v337 당겨도 화면 전체가 끌려 내려가지 않게: 더 스크롤할 곳이 없으면 세로 끌기를 막음
 function lockPull(root){if(!root||root.dataset.lp)return;root.dataset.lp=1;let x0=0,y0=0;root.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
@@ -19864,7 +19868,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=675;
+const GVER=676;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -20067,22 +20071,23 @@ function liveRefresh(dt){liveT-=dt;if(liveT>0||pressing||Date.now()-userScrollT<
   if(view==='craft')renderCraft(true);else landAfford();}
 let userScrollT=0;['wheel','touchmove','scroll'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.closest&&t.closest('#craftList,#v-store,#v-shop,#landView'))userScrollT=Date.now();},{passive:true,capture:true}));
 function landAfford(){if($('#estDetail')){estateRefresh();return;}document.querySelectorAll('#landView .lp[data-it]').forEach(b=>{const it=LITEM.find(i=>i.id===b.dataset.it),em=b.querySelector('em');if(em)em.classList.toggle('no',S.money<it.p);});const lb=$('#landBuy');if(lb){const L0=landOf();lb.disabled=S.money<LAND_COST[L0.lv];}}
+/* v676 글씨는 바뀔 때만 씀(화면 자리 다시 계산 줄임) */function hudT_(id,t){const e=$(id);if(e&&e._t!==t){e._t=t;e.textContent=t;}}
 function hud(){
   careerRefresh();
   if(isJP&&S.part===2&&!S.jstab&&!titleOn&&$('#ending').hidden&&!S.done)playStab();
-  {const rb=$('#runB'),t=`${isJP?SN('','일본','중국'):MD().n+' '+(S.part===2?2:1)+'부'} · ${curNg()}회차 · ${S.runStart?Math.floor(runDays())+1:1}일째`;if(rb&&rb.textContent!==t){rb.textContent=t;rb.className='runb'+(S.mode==='hard'?' hard':'');}}
-  {const m=$('#money'),full=won(S.money),t=topWon(S.money);if(m.textContent!==t){m.textContent=t;m.title=full;}}
+  {const rb=$('#runB'),t=`${isJP?SN('','일본','중국'):MD().n+' '+(S.part===2?2:1)+'부'} · ${curNg()}회차 · ${S.runStart?Math.floor(runDays())+1:1}일째`;if(rb&&rb._t!==t){rb._t=t;rb.textContent=t;rb.className='runb'+(S.mode==='hard'?' hard':'');}}
+  {const m=$('#money'),full=won(S.money),t=topWon(S.money);if(m._t!==t){m._t=t;m.textContent=t;m.title=full;}}
   {const b=$('#expBadge'),h=!S.ex.active;if(b.hidden!==h)b.hidden=h;}
   if(view==='map'){const ex_=S.ex.active?regById(S.ex.active):null;
     const k=`<span class="mchip"><b>본공</b> ${fmtD(S.depth)} · ${tierName()}${lvGap()?` · <em>숙련 부족 ×${lvK().toFixed(2)}</em>`:''}</span>`+(ex_?(()=>{const w=wxOf(ex_.id),y=Math.round(wxY(w));return `<span class="mchip cool" title="원정지 날씨: ${wxFx(w)}"><b>● ${ex_.n}</b> ${altText(ex_,digOf(ex_.id).i)}${rbOn()?`<span class="wxs good">🌈 무지개 +${RBY()}%</span>`:`<span class="wxs ${y>0?'good':y<0?'bad':''}">${w.ic} ${w.n}${y?` ${y>0?'+':''}${y}%`:''}</span>`}</span>`;})():'<span class="mchip dim">진행 중인 원정 없음</span>')+(rbOn()?`<span class="mchip rbc"><b>🌈 무지개</b> ${rbFx()}</span>`:'')+(isJP?`<span class="mchip bdz">${isCN?'🏔️ 지각 경보':'🗾 열도 침강 경보'} ${dzLv()}단계 <i>${[1,2,3,4,5].map(i=>`<s class="${i<=dzLv()?'on':''}"></s>`).join('')}</i>${S.part===2?' · 안정 장치 작동':''}</span>`:'');
     if(k!==mapInfoKey){mapInfoKey=k;$('#mapInfo').innerHTML=k;}}
   if(view==='bore'&&!exp){const m=S.depth,bm=boostM(),l=layerAt(m),sp=boreDps()/boreHardness(l);
-    $('#bDepth').textContent=fmtD(m);updateGauge();
-    $('#bLayer').textContent=l.n+' · '+(S.part===2?'지구 반대편까지 ':'지구 중심까지 ')+fmtD(GOAL()-m);
-    $('#bSeg').style.width=(Math.min(1,(m-l.from)/(l.to-l.from))*100).toFixed(1)+'%';
-    $('#bRate').textContent='굴착력 '+fmtN(boreDps())+(yiM()>1?` (⚔×${yiM()})`:'')+(lvGap()?` (숙련 부족 ×${lvK().toFixed(2)})`:'')+' · '+(gateAt()?'정지':sp>=1?'초당 '+fmtN(sp)+'m':'분당 '+fmtN(sp*60)+'m')+' · 강타 '+Math.round(critP()*100)+'%';
-    const nx=MILES.find(x=>x.d>m);$('#bNext').textContent=nx?nx.n.split(' (')[0]+'까지 '+fmtD(nx.d-m):'';
-    $('#bTier').textContent=tierName()+' · 본공 ×'+fmtN(dlMul(S.dl));
+    hudT_('#bDepth',fmtD(m));updateGauge();
+    hudT_('#bLayer',l.n+' · '+(S.part===2?'지구 반대편까지 ':'지구 중심까지 ')+fmtD(GOAL()-m));
+    {const e=$('#bSeg'),w=(Math.min(1,(m-l.from)/(l.to-l.from))*100).toFixed(1)+'%';if(e._w!==w){e._w=w;e.style.width=w;}}
+    hudT_('#bRate','굴착력 '+fmtN(boreDps())+(yiM()>1?` (⚔×${yiM()})`:'')+(lvGap()?` (숙련 부족 ×${lvK().toFixed(2)})`:'')+' · '+(gateAt()?'정지':sp>=1?'초당 '+fmtN(sp)+'m':'분당 '+fmtN(sp*60)+'m')+' · 강타 '+Math.round(critP()*100)+'%');
+    const nx=MILES.find(x=>x.d>m);hudT_('#bNext',nx?nx.n.split(' (')[0]+'까지 '+fmtD(nx.d-m):'');
+    hudT_('#bTier',tierName()+' · 본공 ×'+fmtN(dlMul(S.dl)));
     const g=gateAt(),gt=$('#bGate');if(!lvGap())gt.dataset.h='';
     if(S.done){gt.hidden=false;gt.className='gate win';gt.textContent=isCN?'아르헨티나 팜파스 돌파! 여기를 누르면 중국편 엔딩을 볼 수 있어요.':isJP?'남대서양 해저 돌파! 여기를 누르면 일본편 엔딩을 볼 수 있어요.':S.part===2?'지구 관통 완료! 여기를 누르면 엔딩과 새 회차를 볼 수 있어요.':'지구 중심 도달! 여기를 누르면 1부 엔딩과 2부 시작을 볼 수 있어요.';gt.onclick=()=>{if(!S.endDone){openEnding();return;}if(endCur==null||endLive!==endCur)endCur=(S.ends||[]).filter(k=>ENDS[k]&&ENDS[k].part===(isJP?'jp':S.part===2?2:1)).pop()||endPick();endLive=endCur;endI=99;$('#ending').hidden=false;endI=ENDS[endCur].sc.length;endScene();};}
     else if(lvGap()){const l=layerAt(S.depth),dps=boreDps(),sec=dps>0?boreLayerWork(l)/dps:0,k=lvK();gt.hidden=false;gt.className='gate soft go';const h=`⚠ 숙련 부족 · 속도 ×${k.toFixed(2)} · 권장 Lv.${l.req} <b>드릴 강화 ›</b><small>다음 지층까지 약 ${etaT(sec)} · Lv.${l.req}이면 약 ${etaT(sec*k)}</small>`;if(gt.dataset.h!==h){gt.dataset.h=h;gt.innerHTML=h;}}
@@ -21085,7 +21090,7 @@ setTimeout(function warmDig(){
   const W=warmDig,idle=window.requestIdleCallback||(fn=>setTimeout(fn,60));
   idle(()=>{let more=true;const next=()=>again(260);try{
     if(!W.rock){W.rock=1;const a=Math.floor(depthToAbs(S.depth));for(let i=-6;i<=5;i++){const b=boreBlock(a+i);if(b.k)ROCK.get(b.k);}}
-    else if(!W.cur){W.cur=1;if(DRLX.warm(jpSkin(),S.dl,levels(),next))return;}
+    else if(!W.cur){W.cur=1;if(DRLX.warm(jpSkin(),S.dl,levels(),next,1))return;}
     else{const x=craftSkins().find(q=>!(robotPng.c&&robotPng.c['rb'+S.dl+q.id]));if(!x)more=false;else if(!(robotPng.b&&robotPng.b['bb'+Math.min(S.dl,70)+x.id]))robotBB(S.dl,x.id);else if(DRLX.warm(x.id,S.dl,RPQ,next))return;else robotPng(S.dl,x.id);}
   }catch(e){more=false;}if(more)next();},{timeout:2500});
 },900);
