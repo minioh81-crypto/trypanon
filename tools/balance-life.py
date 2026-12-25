@@ -35,9 +35,9 @@ window.__TAB=mode=>{S.mode=mode;S.part=1;S.dl=50;PARTS.forEach(p=>S.parts[p.id]=
  const L={'주인공 레벨 100':()=>__PUT.xp(CAREER_LEVELS[99]),'투자자 전부':__PUT.inv,'투자 라운드 20회씩':__PUT.ir,'화석 전부':()=>__PUT.fos(1),'유물 전부':()=>__PUT.rel(1),'랜드마크 전부':()=>__PUT.lm(1),'엔딩·칭호 전부':__PUT.ends,'영웅 전부 ★3 +15':()=>__PUT.sh(1e6),'말·배·검':__PUT.gear,'드릴 스킨(본편)':__PUT.skin,'소품':__PUT.item,'옷장 수집':()=>__PUT.wd(1),'지옥 72마리+계약':()=>__PUT.dem(72),'지옥 72마리 5단계':()=>__PUT.dem(360),'내 땅':()=>__PUT.est(1),'심해 기지':()=>__PUT.deep(1),'무한의 땅 스킨 3':()=>__PUT.inf(1),'업적 +5%':()=>__PUT.ach(1)};
  for(const k in L){__CL();L[k]();const a=g();R[k]=[+(a[0]/b[0]).toFixed(3),+(a[1]/b[1]).toFixed(3)];}
  __CL();for(const k of ['주인공 레벨 100','투자자 전부','투자 라운드 20회씩','화석 전부','유물 전부','랜드마크 전부','엔딩·칭호 전부','영웅 전부 ★3 +15','말·배·검','드릴 스킨(본편)','소품','옷장 수집','지옥 72마리 5단계','내 땅','심해 기지','무한의 땅 스킨 3','업적 +5%'])L[k]();const a=g();R['전부 합쳐']=[+(a[0]/b[0]).toFixed(2),+(a[1]/b[1]).toFixed(2)];return R;};
-window.__LIFE=(P,o)=>{const K=P;let T=o.T0||0;const f=(d)=>Math.min(1,T/d);
- const keep={sk:0,it:0,gr:0};const life=()=>{if(!K)return;__PUT.xp(K.xp*T);__PUT.dem(Math.floor(K.dem*T));const ex=S.own.filter(x=>/^(dsk|item|horse|ship|sword)/.test(x));__PUT.sh(Math.floor(K.sh*T+(T>20?3:0)));S.own=S.own.filter(x=>!/^(dsk|item|horse|ship|sword)/.test(x)).concat([...new Set(ex)]);__PUT.fos(f(K.fos));__PUT.rel(f(K.rel));__PUT.lm(f(K.lm));__PUT.wd(f(K.wd));__PUT.est(f(K.est));__PUT.deep(f(K.deep));__PUT.ach(f(K.ach));__PUT.inf(f(K.inf));
-  /* 돈으로 사는 것: 가진 돈의 1/30보다 싸지면 삼 */const M=S.money;const buy=(id,p)=>{if(!S.own.includes(id)&&(M>p*30||o.max)){S.own.push(id);S.money=Math.max(0,S.money-p);}};for(const x of KRSKIN)buy('dsk:'+x.id,(DSK[x.id]||{}).p||0);for(const q of OPT.item||[])if(q.p>0)buy('item:'+q.v,q.p);const pr=k=>{for(const g of ['sword','horse','ship']){const q=(OPT[g]||[]).find(z=>g+':'+z.v===k);if(q)return q.p;}return 2e6;};for(const k of ['sword:yi','sword:kim','horse:silla','ship:turtle'])buy(k,pr(k));
+window.__LIFE=(P,o)=>{const K=P;let T=o.T0||0;const T0=T,f=(d)=>Math.min(1,T/d)/* 세 나라 공통(레벨·지옥·심해·업적·무한) */,fl=d=>Math.min(1,(T-T0)/d)/* 나라마다 따로 */,SK=typeof isCN!=='undefined'&&isCN?CNSKIN:isJP?JPSKIN:KRSKIN;
+ const keep={sk:0,it:0,gr:0};const life=()=>{if(!K)return;__PUT.xp(K.xp*T);__PUT.dem(Math.floor(K.dem*T));const ex=S.own.filter(x=>/^(dsk|item|horse|ship|sword)/.test(x));__PUT.sh(Math.floor(K.sh*(T-T0)+(T-T0>20?3:0)));S.own=S.own.filter(x=>!/^(dsk|item|horse|ship|sword)/.test(x)).concat([...new Set(ex)]);__PUT.fos(fl(K.fos));__PUT.rel(fl(K.rel));__PUT.lm(fl(K.lm));__PUT.wd(fl(K.wd));__PUT.est(fl(K.est));__PUT.deep(f(K.deep));__PUT.ach(f(K.ach));__PUT.inf(f(K.inf));
+  /* 돈으로 사는 것: 가진 돈의 1/30보다 싸지면 삼 */const M=S.money;const buy=(id,p)=>{if(!S.own.includes(id)&&(M>p*30||o.max)){S.own.push(id);S.money=Math.max(0,S.money-p);}};for(const x of SK)buy('dsk:'+x.id,(DSK[x.id]||{}).p||0);for(const q of OPT.item||[])if(q.p>0)buy('item:'+q.v,q.p);const pr=k=>{for(const g of ['sword','horse','ship']){const q=(OPT[g]||[]).find(z=>g+':'+z.v===k);if(q)return q.p;}return 2e6;};for(const k of isJP?['sword','horse','ship'].flatMap(g=>(OPT[g]||[]).filter(z=>z.p>0&&!z.req).map(z=>g+':'+z.v)):['sword:yi','sword:kim','horse:silla','ship:turtle'])if(!(S.leg||[]).includes(k))buy(k,pr(k));
   for(const v of INV){if(!S.inv[v.id]){try{const c=v.cond();if(c[0]>=c[1]){S.inv[v.id]=1;S.money+=Math.round(v.amt*MD().inv);}}catch(_){}}}__RF();};
  const out=[];
  const run=(mode,part)=>{const t0=T;let mk=[],li0=-1,nx=T;const dt=60/3600;while(T-t0<3000){if(T>=nx){life();nx=T+.5;}HENC.t=performance.now();boreAdvance(boreDps()*60,false);
@@ -49,7 +49,7 @@ window.__LIFE=(P,o)=>{const K=P;let T=o.T0||0;const f=(d)=>Math.min(1,T/d);
   const b1=boreDps();out.push({mode,part,h:+(T-t0).toFixed(1),dl:S.dl,mk,lv:careerLevel(),dem:hlLoad().got.length,power:+(b1/(dpsOf(levels())*dlMul(S.dl)*lvK())).toFixed(2)});};
  __CL();const start=m=>{S.mode=m;S.part=1;S.depth=0;S.dl=1;S.money=0;S.done=false;S.endDone=false;S.parts={};PARTS.forEach(p=>S.parts[p.id]=0);S.inv={};S.ir={};S.unl=REG.filter(r=>r.un<=0).map(r=>r.id);S.ex={active:null,dig:{}};S.res={};applyMode();};
  const half=(m)=>{start(m);run(m,1);S.depth=CORE;S.part=2;S.done=false;S.endDone=false;if(K)S.ends=[...new Set([...(S.ends||[]),m==='hard'?'fire':'p1true'])];applyMode();run(m,2);if(K&&m==='normal')S.ends=[...new Set([...S.ends,'record'])];};
- if(o.only!=='hard')half('normal');half('hard');return {T:+T.toFixed(0),out};};
+ if(isJP){start('hard');S.part=1;S.leg=K?o.leg:[];applyMode();run('hard',2);}else{if(o.only!=='hard')half('normal');half('hard');}return {T:+T.toFixed(0),out,leg:[...(S.leg||[]),...S.own.filter(x=>/^(sex|sword|horse|ship):/.test(x))]};};
 """
 async def main():
   a=sys.argv[1:] or ['table']
@@ -61,19 +61,26 @@ async def main():
   if os.environ.get('CAP'):
     c,e,m=os.environ['CAP'].split(',');h=h.replace('const boreDps=()=>','const boreDps=()=>{const r=boreDpsR();if(%s&&S.mode!=="%s")return r;const b=dpsOf(levels())*dlMul(S.dl)*lvK(),m=r/b;return m>%s?b*%s*Math.pow(m/%s,%s):r;};const boreDpsR=()=>'%(1 if m!='all' else 0,m,c,c,c,e),1)
   if os.environ.get('HARDX'):h=h.replace("careerSeed();","MODES.hard.Hm=MODES.hard.Hm.map(x=>x*%s);MODES.hard.Hm2=MODES.hard.Hm2.map(x=>x*%s);careerSeed();"%((os.environ['HARDX'],)*2),1)
+  if os.environ.get('JPX'):h=h.replace('careerSeed();','MODES.jp.Hm=MODES.jp.Hm.map(x=>x*%s);MODES.jp.Hm2=MODES.jp.Hm2.map(x=>x*%s);careerSeed();'%((os.environ['JPX'],)*2),1)
   f.write_text(h)
   async with async_playwright() as p:
-    b=await p.chromium.launch(args=GL);pg=await b.new_page();await prep(pg)
-    await pg.add_init_script("localStorage.setItem('trypanon-save-v1',JSON.stringify({money:0,depth:1,dl:1,story:true,mode:'normal'}))")
-    pg.on('pageerror',lambda e:print('오류',str(e)[:200]))
-    await pg.goto(url);await pg.wait_for_timeout(1200)
-    if a[0]=='table':
-      for m in ('normal','hard'):
-        r=await pg.evaluate('m=>__TAB(m)',m);print(m)
-        for k,v in r.items():print(f'  {k:18} 굴착 ×{v[0]:<7} 수입 ×{v[1]}')
-    else:
-      P=PACE.get(a[1]);o={'only':a[2] if len(a)>2 else '','max':a[1]=='max'}
-      r=await pg.evaluate('([P,o])=>__LIFE(P,o)',[P,o]);print(a[1],'합계',r['T'],'h')
-      for x in r['out']:print(f"  {x['mode']} {x['part']}부 {x['h']}h · 드릴 Lv.{x['dl']} · 주인공 Lv.{x['lv']} · 악마 {x['dem']} · 보유 배수 ×{x['power']} · 지층",' '.join(f'{m[0]}층 {m[1]}h(Lv.{m[2]})' for m in x['mk'][1:]))
+    b=await p.chromium.launch(args=GL);T0=0;leg=[]
+    # run … jp / cn / world(한국 보통·하드 → 일본 → 중국 이어서)
+    word=a[2] if len(a)>2 else '';stages={'world':['kr','jp','cn'],'jp':['jp'],'cn':['cn']}.get(word,['kr'])
+    for st in stages:
+      cx=await b.new_context();pg=await cx.new_page();await prep(pg)
+      await pg.add_init_script("localStorage.setItem('tp-stage','%s');localStorage.setItem('%s',JSON.stringify({money:0,depth:1,dl:1,story:true,leg:[],mode:'%s'}))"%(st,'trypanon-save-v1' if st=='kr' else 'trypanon-save-'+st,'normal' if st=='kr' else 'hard'))
+      pg.on('pageerror',lambda e:print('오류',str(e)[:200]))
+      await pg.goto(url);await pg.wait_for_timeout(1200)
+      if a[0]=='table':
+        for m in ('normal','hard'):
+          r=await pg.evaluate('m=>__TAB(m)',m);print(m)
+          for k,v in r.items():print(f'  {k:18} 굴착 ×{v[0]:<7} 수입 ×{v[1]}')
+      else:
+        P=PACE.get(a[1]);o={'only':word,'max':a[1]=='max','T0':T0,'leg':leg}
+        r=await pg.evaluate('([P,o])=>__LIFE(P,o)',[P,o]);print(st,a[1],'누적',r['T'],'h')
+        for x in r['out']:print(f"  {x['mode']} {x['part'] if st=='kr' else '1·2'}부 {x['h']}h · 드릴 Lv.{x['dl']} · 주인공 Lv.{x['lv']} · 악마 {x['dem']} · 보유 배수 ×{x['power']} · 지층",' '.join(f'{m[0]}층 {m[1]}h(Lv.{m[2]})' for m in x['mk'][1:]))
+        T0=r['T'];leg=r['leg']
+      await cx.close()
     await b.close()
 asyncio.run(main())

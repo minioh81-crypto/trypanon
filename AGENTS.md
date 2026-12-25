@@ -15,13 +15,14 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
 - `tools/agent/walk.py` — 눈으로 보는 점검(실제로 눌러 보고 화면 모음 찍기)
 - `tools/agent/audit.py` — 숨은 창까지 66화면을 열어 잘린 글자·화면 밖·빈 화면 찾기(`360x640,390x793 ko|en|ja`, 결과 `tools/tests/out/audit_*.png`)
-- `tools/scenes/` — 원정지 풍경 그리기(C 프로그램 `scenes.c` + `bake.py` → `assets/scene/`) · v670부터 1040x900 넓은 그림: 원정 창은 그 안 (0,365)~800x425만, 원정 시추·본공 땅 위 배경(`ROCK.view`)은 넓게 씀. `camp.webp` = 시추 현장 소품
+- `tools/scenes/` — 원정지 풍경 그리기(C 프로그램 `scenes.c` + `bake.py` → `assets/scene/`) · v670부터 1040x900 넓은 그림: 원정 창은 그 안 (0,365)~800x425만, 원정 시추·본공 땅 위 배경(`ROCK.view`)은 넓게 씀. `camp.webp` = 시추 현장 소품 · `oil_<바다>-all.webp`(800x1025) = 해양 유전 시추 배경(`olBand`)
 - `tools/scenes/obj/` — 유물·재료 그림 그리기(SDF 광선 추적 `sdf.h`, 나라별 `kr.h`·`jp.h`·`cn.h`, 재료 `mat.h`, 목록 `list.h`; `glyph.py`→컴파일 `gcc -O3 -march=native -ffast-math -fopenmp relic.c -o relic -lm`→`final.py`) → 낱장, `pack.py`가 `assets/relic_kr|jp|cn.webp`·`assets/mat.webp` 한 장씩으로 묶음(순서표는 `REL_AT`·`MATN`)
 - `tools/scenes/lm/` — 랜드마크 그리기(건물 부품 `kit.h`, 나라별 `kr.h`·`jp.h`·`cn.h`, 광안리 `gw.h`, 구도 `list.h`; `gen.py`가 정지 1장+회전 24장 → `pack.py`가 `assets/landmark/<id>.webp`, `life_<id>_a|_b.webp`(6칸×2줄)). 동상 4곳(이순신·세종·석굴암·러산)은 Tripo 그림 유지
 - `tools/scenes/hell/` — 72악마 그림 오리기·보스 전투 배경(README 참고) → `assets/hell/`(dNN 보스, `mini` 도감 모음, `arena0~3` 등급별 전투 배경)
 - `tools/map-bake.py` — 지도 땅·바다 그림 굽기(`assets/map/`)
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
-- `tools/balance-life.py` — 보유 효과가 쌓이는 한국 보통→하드 이어 달리기 시뮬(`run none|light|mid|heavy`, `table`)
+- `tools/balance-life.py` — 보유 효과가 쌓이는 한국 보통→하드 이어 달리기 시뮬(`run none|light|mid|heavy`, `table`) · `run mid world` = 한국 → 일본 → 중국까지
+- `tools/balance-inf.py` — 무한의 땅 날짜별 도달 층 시뮬(`light|mid|heavy`, 뒤에 층마다·제곱항·암반층 배수를 넣어 시험)
 - `tools/balance-*.js`, `hard*.json`, `normal*.json` — 본편 밸런스 시뮬레이터
 - `tools/vendor/three.min.js` — three.js r128 오프라인 사본(테스트용; 게임은 cdnjs에서 불러옴)
 - `CHANGELOG.md` — 버전별 변경 기록(한국어)

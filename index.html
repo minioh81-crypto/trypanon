@@ -1454,7 +1454,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v670 · 2026-12-25</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v671 · 2026-12-25</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -18289,6 +18289,10 @@ function olSeaLife(g,t,cam,wm,s,sb){const top=Math.max(0,cam-5),bot=Math.min(sb,
     g.restore();}
   /* 바다 눈(떠다니는 알갱이) · 심해 반짝이 */
   for(let k=0;k<26;k++){const mm=top+((k*97.3+t*(2+k%3))%Math.max(1,bot-top));const xx=(k*53.7+Math.sin(t*.5+k)*8)%300;const m=mm;if(m>sb)continue;if(m>800){const bl=Math.max(0,Math.sin(t*2+k*1.7));if(bl>.2){g.fillStyle=`rgba(120,230,255,${bl*.8})`;g.beginPath();g.arc(xx,m*s,1.1,0,7);g.fill();}}else{g.fillStyle='rgba(230,245,255,.35)';g.fillRect(xx,m*s,1,1);}}}
+/* v671 시추 화면 배경: 바다마다 다른 3D 풍경(800x1025, 수평선 650px 근처 · tools/scenes/bake.py oil_*). 시추선 띠에는 (0,442)부터 800x357만, 물 높이 93 아래는 물속처럼 덮음 */
+const olSceneU=k=>`assets/scene/oil_${/^(east|west|south|ind|pac|atl)$/.test(k)?k:'atl'}-all.webp`,OLSC={};
+const olScene=k=>{const u=olSceneU(k);let o=OLSC[u];if(!o){for(const q in OLSC)delete OLSC[q];o=OLSC[u]={im:new Image(),cv:null,w:0};o.im.decoding='async';o.im.onload=()=>{o.ok=1;};o.im.onerror=()=>{setTimeout(()=>{if(OLSC[u]===o)delete OLSC[u];},8000);};o.im.src=u;}return o;};
+function olBand(k,pw,TB){const o=olScene(k);if(!o.ok)return null;if(o.cv&&o.w===pw)return o.cv;const c=document.createElement('canvas'),f=pw/300;c.width=pw;c.height=Math.ceil(TB*f);const g=c.getContext('2d');g.scale(f,f);g.imageSmoothingQuality='high';g.drawImage(o.im,0,442,800,TB/.375,0,0,300,TB);const w=g.createLinearGradient(0,92,0,TB);w.addColorStop(0,'rgba(26,108,176,.38)');w.addColorStop(.45,'rgba(24,100,168,.78)');w.addColorStop(1,'rgba(26,108,176,1)');g.fillStyle=w;g.fillRect(0,92,300,TB-92);o.cv=c;o.w=pw;return c;}
 function olDraw(cv,now){const D=OL.drill;if(!D)return;const dt=Math.min(.05,(now-OLV.last)/1000);OLV.last=now;const t=now/1000;
   const r=cv.getBoundingClientRect(),dpr=Math.min(1.5,devicePixelRatio||1);/* v558 해상도 2→1.5배 */if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);}
   const W=300,H=Math.max(200,Math.round(W*r.height/Math.max(1,r.width))),g=cv.getContext('2d');g.setTransform(cv.width/W,0,0,cv.width/W,0,0);
@@ -18340,10 +18344,10 @@ function olDraw(cv,now){const D=OL.drill;if(!D)return;const dt=Math.min(.05,(now
   {const x=284,y0=TB+8,h=win-16;g.fillStyle='rgba(0,0,0,.45)';g.fillRect(x-3,y0-3,18,h+6);for(const q of LR){g.fillStyle=OL_LAY[q.i].c;g.fillRect(x,y0+q.a/olB(D)*h,12,(q.b-q.a)/olB(D)*h);}
     const my=y0+bit/olB(D)*h;g.fillStyle='#ffd23a';g.beginPath();g.moveTo(x-4,my-4);g.lineTo(x+2,my);g.lineTo(x-4,my+4);g.fill();g.fillStyle='rgba(255,210,58,.9)';g.fillRect(x,y0,12,Math.max(1,bit/olB(D)*h)*0);g.strokeStyle='#ffd23a';g.lineWidth=1;g.strokeRect(x,y0+cam/olB(D)*h,12,Math.max(2,win/s/olB(D)*h));}
   /* ── 위: 시추선 띠(고정) ── */
-  {const sky=g.createLinearGradient(0,0,0,90);sky.addColorStop(0,'#78bde9');sky.addColorStop(1,'#d2ebf9');g.fillStyle=sky;g.fillRect(0,0,W,90);const sea=g.createLinearGradient(0,90,0,TB);sea.addColorStop(0,'#2a8ad0');sea.addColorStop(1,'#1a6cb0');g.fillStyle=sea;g.fillRect(0,90,W,TB-90);
+  {const sky=g.createLinearGradient(0,0,0,90);sky.addColorStop(0,'#78bde9');sky.addColorStop(1,'#d2ebf9');g.fillStyle=sky;g.fillRect(0,0,W,90);const sea=g.createLinearGradient(0,90,0,TB);sea.addColorStop(0,'#2a8ad0');sea.addColorStop(1,'#1a6cb0');g.fillStyle=sea;g.fillRect(0,90,W,TB-90);const BN=olBand(OL.sea.k,cv.width,TB);if(BN)g.drawImage(BN,0,0,W,BN.height*W/cv.width);
     g.strokeStyle='rgba(230,245,255,.9)';g.lineWidth=1.5;g.beginPath();for(let x=0;x<=W;x+=4)g.lineTo(x,90+Math.sin(x/14+t*2)*1.6);g.stroke();
     g.fillStyle='rgba(220,235,245,.25)';g.fillRect(139,90,22,TB-90);g.fillStyle='#9aa6ae';g.fillRect(147,76,6,TB-76);
-    g.save();g.translate(150,88);const RI=olRigIm();if(RI.complete&&RI.naturalWidth){/* v553 Tripo 3D 시추선 */g.drawImage(RI,-71.4,-78,131,120);g.fillStyle='rgba(26,108,176,.42)';g.fillRect(-152,5,304,41);/* v648 물에 네모 자국이 보이던 것 → 화면 폭 전체 */}else if(RI.__bad){/* v602 옛 2D 시추선은 그림을 못 받았을 때만(받는 동안 잠깐 나왔다 사라지던 것) */g.fillStyle='#8a9aa2';[-96,-60,54,90].forEach(x=>g.fillRect(x,-6,8,TB-66));
+    g.save();g.translate(150,88);const RI=olRigIm();if(RI.complete&&RI.naturalWidth){/* v553 Tripo 3D 시추선 */g.drawImage(RI,-71.4,-78,131,120);g.fillStyle=BN?'rgba(26,108,176,.34)':'rgba(26,108,176,.42)';g.fillRect(-152,5,304,41);/* v648 물에 네모 자국이 보이던 것 → 화면 폭 전체 */}else if(RI.__bad){/* v602 옛 2D 시추선은 그림을 못 받았을 때만(받는 동안 잠깐 나왔다 사라지던 것) */g.fillStyle='#8a9aa2';[-96,-60,54,90].forEach(x=>g.fillRect(x,-6,8,TB-66));
     g.fillStyle='#c8503a';g.fillRect(-106,-20,212,16);g.fillStyle='#e8705a';g.fillRect(-106,-20,212,4);g.fillStyle='#6a2216';g.fillRect(-106,-5,212,2);
     g.strokeStyle='#eef2f4';g.lineWidth=3.5;g.beginPath();g.moveTo(-20,-20);g.lineTo(0,-70);g.lineTo(20,-20);g.stroke();g.lineWidth=1.8;g.strokeStyle='#d0d6da';[-32,-44,-56].forEach((y,i)=>{const w=16-i*5;g.beginPath();g.moveTo(-w,y);g.lineTo(w,y);g.stroke();});
     g.beginPath();g.moveTo(-18,-20);g.lineTo(12,-44);g.moveTo(18,-20);g.lineTo(-12,-44);g.stroke();
@@ -18381,7 +18385,7 @@ function olRender0(){if(!OL)return;const B=$('#olBody');if(!B)return;$('#olMoney
         <div class="olzg">${Z.map(tile).join('')}</div></div>
       <div class="olleg"><span>🔥 유력</span><span>🌤 가능성</span><span>🧊 희박</span><span>🕳 마름</span><span>🛢 유전</span><span>🏁 고갈</span></div>${act}
       <p style="margin:0;font-size:11px;opacity:.6;text-align:center">이 바다의 유전을 모두 찾으면 더 깊은 다음 바다가 열려요 · 다 뽑은 구획은 24시간 뒤 다시 차올라요</p>`;return;}
-  if(olTab==='drill'){const D=OL.drill;if(!D){let bg='';try{bg=ROCK.scene({id:'oil'+OL.sea.k,t:'sea'},360,420).toDataURL('image/jpeg',.88);}catch(e){}B.innerHTML=`<div class="olidle" style="background-image:url(${bg})"><p>시추 중인 곳이 없어요. 🌊 탐사 탭에서 구획을 고르고 <b>⛽ 시추선 세우기</b>를 눌러요.</p><img src="assets/item/oil_rig.webp" alt=""><button class="olbtn" type="button" data-oa="tab" data-ov="sea">🌊 탐사하러 가기</button></div>`;return;}
+  if(olTab==='drill'){const D=OL.drill;if(!D){const bg=olSceneU(OL.sea.k);/* v671 바다마다 3D 풍경 */B.innerHTML=`<div class="olidle" style="background-image:url(${bg})"><p>시추 중인 곳이 없어요. 🌊 탐사 탭에서 구획을 고르고 <b>⛽ 시추선 세우기</b>를 눌러요.</p><img src="assets/item/oil_rig.webp" alt=""><button class="olbtn" type="button" data-oa="tab" data-ov="sea">🌊 탐사하러 가기</button></div>`;return;}
     const L=olLayAt(D.d/olB(D));
     B.innerHTML=`<div class="olgauge"><div><b>${sea.n} ${olZn(D.z)}</b> · <span data-old>${Math.floor(D.d).toLocaleString()}</span>m · ${D.done?(D.ok?(D.sm?'🛢 작은 유전!':'🛢 큰 유전!'):'🕳 마른 구멍'):`<span data-oln>${L.n}</span> · 어디서 판정될지 몰라요`}</div><div class="b"><i data-olb style="width:${(D.d/olB(D)*100).toFixed(1)}%"></i></div></div>
       <div class="olwell olfill"><canvas id="olCv" aria-hidden="true"></canvas></div>
@@ -19869,7 +19873,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=670;
+const GVER=671;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
@@ -20106,7 +20110,7 @@ function hud(){
       f0=e.id==='wreck'?WRECK[0]:sea&&below<WRECK[0]?0:e.from;f1=nn?nn.from:below+1;}
     $('#eEra').textContent=et;
     $('#eBar').style.width=(Math.min(1,e?(below-f0)/(f1-f0):g.i/r.water)*100).toFixed(1)+'%';
-    $('#eHaul').innerHTML=`${ric(r.res)}${r.res} ${(S.res[r.res]||0).toLocaleString('ko-KR')}`;}}
+    {/* v671 매 순간 아이콘까지 다시 만들어 반짝이며 떨리던 것 → 아이콘은 그대로 두고 숫자만 바꿈 */const h=$('#eHaul'),tx=`${r.res} ${(S.res[r.res]||0).toLocaleString('ko-KR')}`;if(h.dataset.r!==r.res){h.dataset.r=r.res;h.innerHTML=ric(r.res)+'<span></span>';}const q=h.lastElementChild;if(q.textContent!==tx)q.textContent=tx;}}}
 
 // ---------------- boot & loop ----------------
 
