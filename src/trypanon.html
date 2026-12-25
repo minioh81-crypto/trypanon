@@ -1529,7 +1529,7 @@ const MODES={
 /* v576 투자 라운드까지 받는 것으로 다시 맞춤: 지층 단단함 보통 ×1.85·하드 ×1.37·일본·중국 ×1.38 */ /* v568 진행 시간 재조정(tools/balance-all.py, 켜 두기만·보유 효과 없음): 보통 1부 85h·2부 85h, 하드 1부 191h·2부 167h, 일본 388h·중국 391h(지층 단단함 ×0.78) */
 // 일본·중국: 하드급 한 판 · 숙련 Lv.140(무한 91~100 → 초월 → 창세 → 태초 → 우주 131~140, v392) · 부품 26단계. 지층 H·v는 LAY_JP 기본값에 Hm/vmul을 곱한 값
 MODES.jp={n:'일본',MAXLV:26,DLOPEN:140,MAXLV2:26,DLOPEN2:140,LREQ:[1,6,16,26,37,48,60,72,84],LREQ2:[94,104,114,124,132,138],Hmul:1,
-  Hm:[0.4166,2.55,1.635,10.09,22.99,90.71,29.48,33.23,136.5],vmul:[0.5482,1.037,1.624,6.737,10.59,45.59,14.87,16.37,26.32],Hm2:[364.2,670.3,6821.0,125000.0,565100.0,38630000.0],vmul2:[60.4,155.2,910,3407,5.878e+05,1.152e+05],p2:{base:999,lv:0,step:1},dlMul:1.06,dlGrow:1.115,expBase:200,expGrow:1.25,yf:2.5,inv:.5,shop:1.5,chest:.7,set:.3,y2:2,
+  /* v672 일본·중국 지층 체력 ×1.5(한국 하드보다 짧던 것 · tools/balance-life.py run mid world) */Hm:[0.6249,3.825,2.453,15.14,34.49,136.1,44.22,49.85,204.8],vmul:[0.5482,1.037,1.624,6.737,10.59,45.59,14.87,16.37,26.32],Hm2:[546.3,1005,10230,187500,847700,57950000],vmul2:[60.4,155.2,910,3407,5.878e+05,1.152e+05],p2:{base:999,lv:0,step:1},dlMul:1.06,dlGrow:1.115,expBase:200,expGrow:1.25,yf:2.5,inv:.5,shop:1.5,chest:.7,set:.3,y2:2,
   fuel:[30,30,18],fs:[5,8,12],fc:[.015,.03,.06],RESC:MODES.hard.RESC.slice(0,26),MONC:MODES.hard.MONC.slice(0,26)};
 const MD=()=>isJP?MODES.jp:MODES[S.mode]||MODES.normal;
 const dlMul=dl=>Math.pow(MD().dlMul,dl-1);
@@ -17262,14 +17262,14 @@ const INF_PART=[
  {k:'coll',n:'광물 수집기',ic:'💰',d:'캐는 돈',mul:1.13,m:0,c:320}];
 const INF_DUR=[[5,'5분'],[30,'30분'],[120,'2시간'],[480,'8시간']];
 let infPop=false,SI=null,infT=null,infTab='bore',/* v357 칭호 탭은 시추 화면 버튼 창으로 */infSel='i1',infTapT=0,infFx=[];
-function infFresh(){return {mk:1,tt:0,tr:null,trT:0,v:1,money:0,depth:0,best:0,res:{},p:{bit:0,motor:0,cool:0,coll:0},r:{},ex:{},gates:0,t:Date.now(),taps:0,sh:{},sk:[],ws:null};}
-function infLoad(){try{SI=Object.assign(infFresh(),JSON.parse(localStorage.getItem(INF_KEY)||'null')||{});}catch(e){SI=infFresh();}}
+function infFresh(){return {hb:0,mk:1,tt:0,tr:null,trT:0,v:1,money:0,depth:0,best:0,res:{},p:{bit:0,motor:0,cool:0,coll:0},r:{},ex:{},gates:0,t:Date.now(),taps:0,sh:{},sk:[],ws:null};}
+function infLoad(){try{const o=JSON.parse(localStorage.getItem(INF_KEY)||'null');SI=Object.assign(infFresh(),o||{});if(o&&!Number.isFinite(o.hb))SI.hb=Math.max(0,infF(+SI.best||0))||0;}catch(e){SI=infFresh();}}
 function infSave(){try{SI.t=Date.now();localStorage.setItem(INF_KEY,JSON.stringify(SI));}catch(e){}}
 const infF=d=>Math.floor(d/INF_FH),infGate=f=>(f+1)%10===0;
 const infBio=f=>{const i=Math.floor(f/10),b=INF_BIO[i%INF_BIO.length],t=Math.floor(i/INF_BIO.length);return {n:b[0]+(t?' '+['','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ'][Math.min(9,t)]+(t>9?'+':''):''),c:b[1]};};
 // v316 난이도 곡선: 1~10층은 아주 쉽게(층마다 +3%) → 11층부터 점점 가팔라짐(로그 곡선이 위로 휨) · 10층마다 암반층(처음 2배, 11층부터 3.5배)
-const infK=f=>f<=10?.03*f:.3+.07*(f-10)+.0002*(f-10)*(f-10);/* v630 한 번 더 완화(.09→.07 · .0003→.0002) */// v348 완화(.115→.09 · .0006→.0003)
-const infH=f=>Math.exp(infK(f))*(infGate(f)?(f<10?2:2.5)/Math.pow(1.04,SI.p.cool)*(1-(typeof infArmR==='function'?infArmR():0)):1);
+const infK0=f=>f<=10?.03*f:.3+.07*(f-10)+.0002*(f-10)*(f-10),infK1=f=>f<=10?.03*f:.3+.09*(f-10)+.0003*(f-10)*(f-10),infHb=()=>SI&&SI.hb>10?SI.hb:0,infK=f=>{const b=infHb();return !b?infK1(f):f<=b?infK0(f):infK0(b)+infK1(f)-infK1(b);};/* v672 난이도 올림(하루 2시간: 7일 B178→B141 · tools/balance-inf.py). SI.hb = v672 전에 이미 도달한 층: 거기까지는 예전 난이도 그대로, 다음 층부터 새 난이도 *//* v630 한 번 더 완화(.09→.07 · .0003→.0002) */// v348 완화(.115→.09 · .0006→.0003)
+const infH=f=>Math.exp(infK(f))*(infGate(f)?(f<10?2:infHb()&&f<=infHb()?2.5:3.5)/Math.pow(1.04,SI.p.cool)*(1-(typeof infArmR==='function'?infArmR():0)):1);
 const infDiff=f=>Math.exp(infK(f));
 // 칭호: 최고 층에 닿으면 생기고, 무한의 땅 안에서 효과가 겹쳐 적용(v 굴착 · g 돈 · r 원정 재료)
 // v309 칭호: 10층마다 하나씩(효과는 작게 +3%) · 50층마다 ★큰 칭호 · 200층 뒤로는 20층마다 '무한의 n단'(+3%)이 끝없이

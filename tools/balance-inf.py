@@ -1,6 +1,6 @@
 """v671 무한의 땅 난이도 시뮬레이터(게임 함수 그대로, 시계만 가짜로 빨리 돌림).
 하루 = 켜 둔 시간 h(네 번으로 나눔) + 나머지는 꺼 둠(오프라인 8시간까지). 켜 두는 동안 톡톡·폭주·행운 카드·보물·오늘의 목표·원정·강화·교환소·드론·스킨까지 함.
-사용: python3 tools/balance-inf.py light|mid|heavy [층마다(.07) 제곱항(.0002) 암반층배수(2.5)]   → 날짜별 도달 층"""
+사용: python3 tools/balance-inf.py light|mid|heavy [층마다(.09) 제곱항(.0003) 암반층배수(3.5)]   → 날짜별 도달 층"""
 import asyncio,sys,json,os
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'tests'))
 from playwright.async_api import async_playwright
@@ -36,9 +36,9 @@ async def main():
   a=sys.argv[1:] or ['mid'];url=page(JS,'balinf.html')
   if len(a)>1:
     import pathlib
-    f=pathlib.Path(url.replace('file://',''));h=f.read_text();q=(a[1:]+['.07','.0002','2.5'][len(a)-1:])
-    b="const infK=f=>f<=10?.03*f:.3+.07*(f-10)+.0002*(f-10)*(f-10)";assert b in h;h=h.replace(b,f"const infK=f=>f<=10?.03*f:.3+{q[0]}*(f-10)+{q[1]}*(f-10)*(f-10)")
-    b="(f<10?2:2.5)/Math.pow";assert b in h;h=h.replace(b,f"(f<10?2:{q[2]})/Math.pow");f.write_text(h)
+    f=pathlib.Path(url.replace('file://',''));h=f.read_text();q=(a[1:]+['.09','.0003','3.5'][len(a)-1:])
+    b="infK1=f=>f<=10?.03*f:.3+.09*(f-10)+.0003*(f-10)*(f-10)";assert b in h;h=h.replace(b,f"infK1=f=>f<=10?.03*f:.3+{q[0]}*(f-10)+{q[1]}*(f-10)*(f-10)")
+    b=":3.5)/Math.pow";assert b in h;h=h.replace(b,f":{q[2]})/Math.pow");f.write_text(h)
   async with async_playwright() as p:
     b=await p.chromium.launch(args=GL);pg=await b.new_page();await prep(pg);pg.on('pageerror',lambda e:print('오류',str(e)[:200]))
     await pg.add_init_script("localStorage.setItem('trypanon-save-v1',JSON.stringify({money:0,depth:1,dl:1,story:true,mode:'normal'}))")
