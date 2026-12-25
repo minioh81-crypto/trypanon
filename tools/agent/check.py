@@ -67,8 +67,9 @@ if not quick:
         if m:
             fps = float(m.group(2)); lt = eval(m.group(3))
             mark = '  ← 느림' if fps < 30 or (lt and lt[0] > 300) else ''
+            if m.group(1) == 'land-open': mark = ''; lt = str(lt) + '  (여는 몇 초 · 그래픽 카드 없는 컴퓨터라 폰보다 느리게 나옴)'
             if mark: slow.append(m.group(1))
-            say(f'   {m.group(1):7} {fps:5.1f}fps 긴작업 {lt}{mark}')
+            say(f'   {m.group(1):9} {fps:5.1f}fps 긴작업 {lt}{mark}')
     if r.returncode: say('   perf 오류: ' + (r.stderr or '')[-300:])
     say('   느린 화면: ' + (', '.join(slow) if slow else '없음'))
 

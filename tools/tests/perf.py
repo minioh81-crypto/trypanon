@@ -15,6 +15,10 @@ async def main():
         await cdp.send('Emulation.setCPUThrottlingRate',{'rate':4})
         for v in ['map','bore','craft','store','invest','shop','land','map']:
             await pg.evaluate("window.__lt=[]");await pg.evaluate(f"window.__K.show('{v}')");await pg.wait_for_timeout(1200)
-            print(f'{v:7} fps {await pg.evaluate("window.__fps(2500)"):5} long tasks {sorted(await pg.evaluate("window.__lt"),reverse=True)[:3]}')
+            n='land-open' if v=='land' else v  # 내 땅은 여는 중(land-open)과 다 열린 뒤(land)를 따로 잼
+            for name in ([n,'land'] if v=='land' else [n]):
+                if name=='land':
+                    await pg.wait_for_function("()=>{const h=document.querySelector('#estWorld');return h&&!h.dataset.booting}",timeout=60000);await pg.wait_for_timeout(5000);await pg.evaluate("window.__lt=[]")
+                print(f'{name:9} fps {await pg.evaluate("window.__fps(2500)"):5} long tasks {sorted(await pg.evaluate("window.__lt"),reverse=True)[:3]}')
         await b.close()
 asyncio.run(main())

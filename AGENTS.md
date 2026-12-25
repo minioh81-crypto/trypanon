@@ -28,6 +28,10 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/vendor/three.min.js` — three.js r128 오프라인 사본(테스트용; 게임은 cdnjs에서 불러옴)
 - `CHANGELOG.md` — 버전별 변경 기록(한국어)
 
+- 회전 그림(화석·유물·랜드마크): 24장을 `<이름>_a.webp`·`_b.webp`(6칸×2줄 = 12장씩) 두 파일로 둠(v673). `ttLive`가 읽음. 정지 그림은 `_00`·`_06`·`_c`
+- 내 땅 3D(`estateCapital3D`): 동물·사람은 모형 두 벌(`FK[k].geo` [멀리, 가까이], 바뀌는 기준 `FKNEAR`), 땅·건물은 `bakeSteps`가 꼭짓점 24바이트로 묶음(법선 Int8, 색 Uint16). 속도는 `perf.py`의 `land-open`(여는 중)·`land`(다 열린 뒤)로 봄
+- 아티팩트 파일은 최대 512개. 지운 그림은 아티팩트에서도 `remove`로 뺄 것
+
 ## 준비(처음 한 번)
 `pip install playwright && python3 -m playwright install chromium` (스모크·스크린샷용), Node(시뮬레이터용)
 
