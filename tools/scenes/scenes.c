@@ -102,7 +102,7 @@ static void ter(float x,float z,S*s){
   s->h=h;s->rock=rock;s->tree=tree;s->ts=ts;s->sp=sp;
 }
 /* ---- 격자(가까울수록 촘촘) ---- */
-#define GN 2600
+#define GN 3200
 #define GM 2600
 #define ZC 1.0f
 #define Z0 .55f
@@ -322,8 +322,26 @@ static void shade(V o,V d,V*out,int ns_,int dep){
   for(int k=0;k<ns_;k++)out[k]=col[k];
 }
 static float tone(float x){x=mx(0,x*.80f);return cl((x*(2.51f*x+.03f))/(x*(2.43f*x+.59f)+.14f));}
-int main(int c,char**v){if(c<6)return 1;initn();setup(v[1]);int W=atoi(v[2]),Hh=atoi(v[3]),A=atoi(v[4]);GS=C.fov*1.55f;grid();things();int N=C.nseason;V*im=calloc((size_t)W*Hh*4,sizeof(V));V o=v3(0,mx(C.cy,H(0,0)+.5f),0);
+/* v670 시추 현장 소품(텐트·조명탑·발전기·드럼통·울타리·상자): 투명 바탕 한 장. ./scenes camp 폭 높이 표본 앞이름 → 앞이름.pam */
+static int camp(int W,int Hh,int A,const char*out){
+  #define CP(x) PR[NP-1].win=0;
+  /* 텐트 */{float x=-3.12f,z=.35f;beg();fr(x,0,z,.78f,.62f,.02f,.62f,.98f,.0f,0xf0983a);fr(x,0,z-.625f,.30f,.012f,.015f,.012f,.66f,0,0x3a2412);fr(x+.0f,.0f,z-.60f,.83f,.035f,.05f,.035f,1.04f,0,0xd8701c);bm(x,1.0f,z-.72f,x,1.0f,z+.72f,.022f,0xf4e8d0);bm(x-.78f,.02f,z-.66f,x-1.02f,0,z-.86f,.012f,0xe8e0d0);bm(x+.78f,.02f,z-.66f,x+1.0f,0,z-.86f,.012f,0xe8e0d0);end();}
+  /* 상자·물통 */{beg();bx(-2.22f,0,.15f,.19f,.17f,.30f,.25f,0x9a7040);bx(-2.22f,.30f,.15f,.20f,.18f,.03f,.25f,0xb88a50);bx(-2.22f,.10f,-.03f,.195f,.012f,.04f,.25f,0x6a4a28);bx(-2.12f,.33f,.18f,.12f,.11f,.18f,-.2f,0x3f7a58);bx(-2.12f,.50f,.18f,.125f,.115f,.025f,-.2f,0x5a9a70);end();}
+  /* 조명탑 둘 */for(int k=0;k<2;k++){float x=k?3.72f:-1.92f,z=k?.75f:.9f,h=k?1.75f:1.55f;beg();for(int i=0;i<3;i++){float a=i*2.09f+.4f;bm(x,.42f,z,x+cosf(a)*.27f,0,z+sinf(a)*.27f,.017f,0x2c343c);}bm(x,.05f,z,x,h,z,.024f,0x4a545e);bx(x,h,z,.27f,.03f,.035f,0,0x2c343c);for(int i=-1;i<=1;i+=2){bx(x+i*.145f,h+.03f,z,.115f,.055f,.17f,0,0x39434c);bx(x+i*.145f,h+.055f,z-.062f,.090f,.012f,.12f,0,0xfff3c4);PR[NP-1].em=1.6f;}end();}
+  /* 발전기 */{float x=2.62f,z=.45f;beg();bx(x,.10f,z,.46f,.26f,.46f,-.12f,0xf2b428);bx(x,.56f,z,.48f,.28f,.045f,-.12f,0x3a4148);bx(x,.04f,z,.49f,.29f,.06f,-.12f,0x2a3036);for(int i=0;i<5;i++)bx(x-.17f-.0f*i,.20f+i*.062f,z-.262f,.17f,.012f,.02f,-.12f,0x2a3036);bx(x+.22f,.24f,z-.235f,.115f,.012f,.20f,-.12f,0x39434c);el(x+.18f,.38f,z-.25f,.028f,.028f,.02f,0x4ae07a);PR[NP-1].em=1.f;el(x+.27f,.38f,z-.245f,.028f,.028f,.02f,0xff5a3a);PR[NP-1].em=1.f;cy(x+.30f,.60f,z+.08f,.035f,.035f,.26f,0x50585f);end();}
+  /* 드럼통 */{float D[3][3]={{3.36f,.30f,0},{3.62f,.12f,1},{3.48f,.62f,2}};int cs[3]={0x2f6ab0,0xc8402a,0x2f6ab0};for(int i=0;i<3;i++){beg();cy(D[i][0],0,D[i][1],.135f,.135f,.42f,cs[i]);cy(D[i][0],.13f,D[i][1],.143f,.143f,.022f,cs[i]);cy(D[i][0],.27f,D[i][1],.143f,.143f,.022f,cs[i]);cy(D[i][0],.405f,D[i][1],.143f,.143f,.022f,0xd8dce0);end();}}
+  /* 울타리(노랑·검정) */for(int s=0;s<2;s++){float x=s?1.72f:-1.62f,z=1.35f;if(!s)continue;beg();for(int k=-1;k<=1;k+=2){bm(x+k*.42f,0,z-.10f,x+k*.42f,.42f,z,.018f,0x3a4148);bm(x+k*.42f,0,z+.12f,x+k*.42f,.42f,z,.018f,0x3a4148);}for(int i=0;i<8;i++)bx(x-.49f+i*.14f,.27f,z-.02f,.07f,.018f,.13f,0,i&1?0x23282c:0xf6c22e);end();}
+  /* 고깔 */{float K[3][2]={{-3.80f,-.62f},{3.74f,-.60f},{2.02f,-.40f}};for(int i=0;i<3;i++){beg();bx(K[i][0],0,K[i][1],.10f,.10f,.02f,.1f,0x2a2e32);cy(K[i][0],.02f,K[i][1],.078f,.047f,.12f,0xf0642a);cy(K[i][0],.14f,K[i][1],.047f,.034f,.055f,0xf8f4ec);cy(K[i][0],.195f,K[i][1],.034f,.012f,.085f,0xf0642a);end();}}
+  V S=nrm(v3(-.55f,.80f,-.62f)),o=v3(0,1.25f,-9.5f);unsigned char*im=calloc((size_t)W*Hh,4);float f=9.5f*8/800;
   #pragma omp parallel for schedule(dynamic,4)
-  for(int y=0;y<Hh;y++)for(int x=0;x<W;x++)for(int s=0;s<A*A;s++){float px=((x+(s%A+.5f)/A)/W*2-1)*C.fov,py=(1-(y+(s/A+.5f)/A)/Hh*2)*C.fov*Hh/W;V d=nrm(v3(px,py*cosf(C.pitch)+sinf(C.pitch),cosf(C.pitch)-py*sinf(C.pitch)));V out[4];shade(o,d,out,N,0);for(int k=0;k<N;k++){V q=out[k];q=v3(mn(q.x,3),mn(q.y,3),mn(q.z,3));im[(y*W+x)*4+k]=add(im[(y*W+x)*4+k],mul(q,1.f/(A*A)));}}
-  for(int k=0;k<N;k++){char f[300];const char*nm[4]={"spring","summer","autumn","winter"};snprintf(f,300,"%s-%s.ppm",v[5],N==1?"all":nm[k]);FILE*fp=fopen(f,"wb");fprintf(fp,"P6\n%d %d\n255\n",W,Hh);for(int i=0;i<W*Hh;i++){V q=im[i*4+k];float l=q.x*.3f+q.y*.59f+q.z*.11f;q=mixv(v3(l,l,l),q,1.12f);float u=(i%W)/(float)W-.5f,w=(i/W)/(float)Hh-.5f,vg=1-.30f*(u*u+w*w);unsigned char b[3]={(unsigned char)(255*powf(tone(q.x*vg),1/2.2f)+.5f),(unsigned char)(255*powf(tone(q.y*vg),1/2.2f)+.5f),(unsigned char)(255*powf(tone(q.z*vg),1/2.2f)+.5f)};fwrite(b,1,3,fp);}fclose(fp);}
+  for(int y=0;y<Hh;y++)for(int x=0;x<W;x++){float c[4]={0};for(int s=0;s<A*A;s++){float u=(x+(s%A+.5f)/A-W*.5f)/100.f*800/W,v=(Hh-(y+(s/A+.5f)/A))/100.f*800/W-.13f;V d=nrm(sub(v3(u,v,-.62f),o));float t=60;V n;const P*p=0;V C1={0};float al=0;
+      if(props(o,d,&t,&n,&p,0)){V q=add(o,mul(d,t));q=add(q,mul(n,.004f));float l=mx(0,dot(n,S));V nn;float k=9;if(l>0&&props(q,S,&k,&nn,0,1))l*=.12f;float ao=.62f+.38f*ss(0,.35f,q.y);V L=add(mul(v3(1.0f,.93f,.80f),l*2.1f),mul(v3(.62f,.72f,.88f),(.55f+.35f*n.y)*ao));V h=nrm(sub(S,d));float sp=powf(cl(dot(n,h)),40)*.35f*(l>0);C1=add(had(p->col,L),v3(sp,sp,sp));if(p->em)C1=add(C1,mul(p->col,p->em));al=1;}
+      else if(d.y<0){float k=-o.y/d.y;V q=add(o,mul(d,k));if(q.z>-1.3f&&q.z<2.2f){q.y=.002f;V nn;float kk=6;float a=props(q,S,&kk,&nn,0,1)?.42f:1;float g=fbm(q.x*1.3f,q.z*2.2f,4,3),gg=ns(q.x*9,q.z*14,5),e;float cv=cellh(q.x,q.z*1.6f,.10f,7,&e);al=ss(1.75f+.9f*g,.55f+.9f*g,q.z);V b=mixv(rgb(0xa08a6c),rgb(0x75624c),cl(.5f+g*1.3f));b=mul(b,(.82f+.3f*cv*ss(.05f,.3f,e))*(1+.18f*gg));/* 바퀴 자국 */for(int w=0;w<2;w++){float t=fabsf(q.z-(w?.02f:-.30f)-.10f*sinf(q.x*.7f));if(t<.055f)b=mul(b,.74f+.14f*sinf(q.x*60));}C1=mul(b,1.75f*a);if(al<1)C1=mul(C1,al);}}
+      c[0]+=C1.x;c[1]+=C1.y;c[2]+=C1.z;c[3]+=al;}
+    float a=c[3];unsigned char*q=im+(y*W+x)*4;if(a>0)for(int k=0;k<3;k++)q[k]=255*powf(tone(c[k]/a),1/2.2f)+.5f;q[3]=255*a/(A*A)+.5f;}
+  char fn[300];snprintf(fn,300,"%s.pam",out);FILE*fp=fopen(fn,"wb");fprintf(fp,"P7\nWIDTH %d\nHEIGHT %d\nDEPTH 4\nMAXVAL 255\nTUPLTYPE RGB_ALPHA\nENDHDR\n",W,Hh);fwrite(im,4,(size_t)W*Hh,fp);fclose(fp);return 0;}
+int main(int c,char**v){if(c<6)return 1;initn();if(!strcmp(v[1],"camp"))return camp(atoi(v[2]),atoi(v[3]),atoi(v[4]),v[5]);setup(v[1]);int W=atoi(v[2]),Hh=atoi(v[3]),A=atoi(v[4]);/* v670 넓은 그림: 800x425 창 그림 둘레로 위·아래·왼쪽·오른쪽을 더 그림(원정 시추 배경에 씀) */int XT=c>6?atoi(v[6]):0,XB=c>7?atoi(v[7]):0,XL=c>8?atoi(v[8]):0,XR=c>9?atoi(v[9]):0,W0=W,H0=Hh;W+=XL+XR;Hh+=XT+XB;GS=C.fov*(XL||XR?1.95f:1.55f);grid();things();int N=C.nseason;V*im=calloc((size_t)W*Hh*4,sizeof(V));V o=v3(0,mx(C.cy,H(0,0)+.5f),0);
+  #pragma omp parallel for schedule(dynamic,4)
+  for(int y=0;y<Hh;y++)for(int x=0;x<W;x++)for(int s=0;s<A*A;s++){float px=((x-XL+(s%A+.5f)/A)/W0*2-1)*C.fov,py=(1-(y-XT+(s/A+.5f)/A)/H0*2)*C.fov*H0/W0;V d=nrm(v3(px,py*cosf(C.pitch)+sinf(C.pitch),cosf(C.pitch)-py*sinf(C.pitch)));V out[4];shade(o,d,out,N,0);for(int k=0;k<N;k++){V q=out[k];q=v3(mn(q.x,3),mn(q.y,3),mn(q.z,3));im[(y*W+x)*4+k]=add(im[(y*W+x)*4+k],mul(q,1.f/(A*A)));}}
+  for(int k=0;k<N;k++){char f[300];const char*nm[4]={"spring","summer","autumn","winter"};snprintf(f,300,"%s-%s.ppm",v[5],N==1?"all":nm[k]);FILE*fp=fopen(f,"wb");fprintf(fp,"P6\n%d %d\n255\n",W,Hh);for(int i=0;i<W*Hh;i++){V q=im[i*4+k];float l=q.x*.3f+q.y*.59f+q.z*.11f;q=mixv(v3(l,l,l),q,1.12f);float u=mn(.5f,fabsf((i%W-XL)/(float)W0-.5f)),w=mn(.5f,fabsf((i/W-XT)/(float)H0-.5f)),vg=1-.30f*(u*u+w*w);unsigned char b[3]={(unsigned char)(255*powf(tone(q.x*vg),1/2.2f)+.5f),(unsigned char)(255*powf(tone(q.y*vg),1/2.2f)+.5f),(unsigned char)(255*powf(tone(q.z*vg),1/2.2f)+.5f)};fwrite(b,1,3,fp);}fclose(fp);}
   return 0;}
