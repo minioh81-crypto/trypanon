@@ -20,6 +20,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/scenes/lm/` — 랜드마크 그리기(건물 부품 `kit.h`, 나라별 `kr.h`·`jp.h`·`cn.h`, 광안리 `gw.h`, 구도 `list.h`; `gen.py`가 정지 1장+회전 24장 → `pack.py`가 `assets/landmark/<id>.webp`, `life_<id>_a|_b.webp`(6칸×2줄)). 동상 4곳(이순신·세종·석굴암·러산)은 Tripo 그림 유지
 - `tools/scenes/dt/` — 드릴 타이밍 지층 5종·쉼터 동굴(`strata.c` + `bake.py` → `assets/item/dt.webp` 한 장)
 - `tools/scenes/hell/` — 72악마 그림 오리기·보스 전투 배경(README 참고) → `assets/hell/`(dNN 보스, `mini` 도감 모음, `arena0~3` 등급별 전투 배경)
+- `tools/scenes/story/` — 이야기(뉴스) 장면 배경·발견 뉴스·세계 투어 카드(빛 추적 C 프로그램 `pt.h`·`core.h`·`story.c` + `bake.py [이름…]`, 약 1.5분/장, `--pack` = 묶기만) → `assets/story/`: 장면 15장(960x600 = 그림 좌표 320x200의 3배), `earth.webp`, `found.webp`(2x2: 현금·엽전·금괴·보급 상자), `tour.webp`(2x2: 한국·일본·중국·무한의 땅). 게임에서는 `stBg`·`stEarth`·`stMap`·`foundArt`·`tourBg`가 쓰고, 사람·글씨는 그 위에 SVG로 얹음
 - `tools/map-bake.py` — 지도 땅·바다 그림 굽기(`assets/map/`)
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
 - `tools/balance-life.py` — 보유 효과가 쌓이는 한국 보통→하드 이어 달리기 시뮬(`run none|light|mid|heavy`, `table`) · `run mid world` = 한국 → 일본 → 중국까지
