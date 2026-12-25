@@ -19,8 +19,9 @@ async def main(st):
     cx=await b.new_context(viewport={'width':390,'height':793},device_scale_factor=2,has_touch=True,is_mobile=True);pg=await cx.new_page();errs=[]
     pg.on('pageerror',lambda e:errs.append(str(e)[:250]));pg.on('console',lambda m:errs.append('con '+m.text[:200]) if m.type=='error' and 'net::' not in m.text and 'AudioContext' not in m.text else None);await _common.prep(pg)
     sv=json.dumps({'money':9e8,'depth':1.4e6,'dl':62,'story':True,'jstory':1,'wardSeen':1,'mode':'normal'})
-    await pg.add_init_script(f"if(!localStorage.getItem('{key}')){{localStorage.setItem('tp-tut','done');localStorage.setItem('tp-nathint','9');localStorage.setItem('tp-jptest','1');localStorage.setItem('tp-cntest','1');localStorage.setItem('tp-stage','{st}');localStorage.setItem('{key}',{json.dumps(sv)})}}")
     url=_common.page(sweep.J+shots.HOOK+"window.__E=s=>eval(s);",f'walk_{st}.html')
+    # 시험용 저장은 처음 한 번만 씀(전엔 켤 때마다 '비었으면 다시 쓰기'라서, 저장소를 잠깐 못 읽으면 진짜 저장을 덮어썼음)
+    await pg.goto(url);await pg.evaluate("__E('saveLock=1')");await pg.evaluate("([k,s,st])=>{for(const [a,b] of [['tp-tut','done'],['tp-nathint','9'],['tp-jptest','1'],['tp-cntest','1'],['tp-stage',st],[k,s]])localStorage.setItem(a,b)}",[key,sv,st])
     F=[]
     async def snap(n):
       f=str(OUT/f'walk1_{st}_{len(F):02d}.png');await pg.screenshot(path=f);F.append((n,f))

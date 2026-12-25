@@ -10,7 +10,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `src/trypanon.html` — **게임 원본(여기만 고친다)**. `<style>` + 마크업 + `<script>` 한 덩어리(약 2만 줄, doctype/head 없음).
 - `index.html` — 배포용. 원본에서 만든다(직접 고치지 않음): `python3 tools/build-index.py src/trypanon.html index.html`
 - `tools/i18n/` — 영어·일본어 번역. `dict.tsv`(한국어\t영어\t일본어, `{}` = 숫자/이름 자리) → `python3 tools/i18n/build.py`
-- `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `stab.py`(안정성: http로 열어 훑기 + 없는 파일·WebGL 남음·NaN·깨진 저장·막 누르기), `endings.py`, `perf.py`. 결과는 `tools/tests/out/`(git 제외)
+- `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `stab.py`(안정성: http로 열어 훑기 + 없는 파일·WebGL 남음·NaN·깨진 저장·막 누르기), `endings.py`, `perf.py`, `slow.py`(18개 창을 하나씩 열어 여는 순간·그 뒤 속도, 절전은 꺼 둠). 결과는 `tools/tests/out/`(git 제외)
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
 - `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
 - `tools/agent/walk.py` — 눈으로 보는 점검(실제로 눌러 보고 화면 모음 찍기)
@@ -34,6 +34,9 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - 저장 덮어쓰기 막기(v674): 켤 때 저장을 못 읽으면(`saveSeen=false`) `saveGuard`가 첫 저장 전에 다시 확인해 진짜 저장이 있으면 덮어쓰지 않고 다시 켬. `save()`를 우회해 `localStorage.setItem(KEY…)`를 직접 쓰지 말 것
 - 속도: 드릴 스킨 작은 그림·빛 지도는 쉬는 틈에 미리 만듦(`warmDig`, `DRLX.warm`) · 안 보이는 탭·시작 화면의 움직이는 SVG는 멈춤(`svgRest`) · 드릴 윤곽선·음영은 느린 폰에서만 꺼짐(`RBQ`)
 - 본공·원정 시추 화면(`Shaft.draw`)은 캔버스 두 겹(v676): 뒤 `.shbg`(하늘·지층·굴, 내려가는 중이거나 0.2초마다만 다시 그림) + 앞 `#bCv`/`#eCv`(드릴·조각·글씨, 투명). 드릴 외곽선은 3장면마다 새로 만듦(`o.oc`), 쓰는 드릴의 빛 지도는 `pin`으로 안 지움, 날씨 아이콘은 초당 11장, 글씨는 `hudT_`로 바뀔 때만 씀
+- 성전 화면도 세 겹(v677): `#tmBg` 벽·불(초당 12장) · `#tmCv` 드릴·효과(30장) · `#tmBar` 바늘(매 장면). 성전·지옥이 덮으면 `bgCover`가 뒤 본편을 쉬게 함(`body.bgOff`)
+- 관통(v677, 성전·드릴 타이밍 공통): 완벽 3번 모으면 `pierceN()`으로 1~3층(40·35·25%). 성전 `tmHit`→`R.bz`→`tmBreak`, 드릴 타이밍 `dtStop`→`dtAdv`/`dtPierce`. 좋음은 게이지 유지, 빗나가면 −1
+- 미리 그리기: 무한 원정 섬·유전 바다 그림은 `TERR.warm*`가 쉬는 틈에 만듦 · 심해 기지 `deepScene`은 나눠 짓는 generator
 - 아티팩트 파일은 최대 512개. 지운 그림은 아티팩트에서도 `remove`로 뺄 것
 
 ## 준비(처음 한 번)

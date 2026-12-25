@@ -8,7 +8,7 @@ async def main():
     url=page("window.__K={show,openWard};",'page_perf.html')
     async with async_playwright() as p:
         b=await p.chromium.launch(args=GL);pg=await b.new_page(viewport={'width':390,'height':844})
-        await prep(pg,{'money':9e9,'mode':'hard','dl':80,'depth':3000000,'story':1,'rv':4,'bv5':1,'last':0,'name':'a','wardSeen':1,'own':['sex:kim','horse:silla','ship:turtle'],'char':{'sex':'kim'}})
+        await prep(pg,{'money':9e9,'mode':'hard','dl':80,'depth':3000000,'story':1,'rv':4,'bv5':1,'last':0,'name':'a','wardSeen':1,'pwrAuto':0,'own':['sex:kim','horse:silla','ship:turtle'],'char':{'sex':'kim'}})
         await pg.add_init_script(PROBE);cdp=await pg.context.new_cdp_session(pg)
         await pg.goto(url);await pg.wait_for_timeout(1000);await pg.dispatch_event('#tStart','click')
         await pg.wait_for_timeout(int(sys.argv[1]) if len(sys.argv)>1 else 20000)
