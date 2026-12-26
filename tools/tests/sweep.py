@@ -9,6 +9,8 @@ J=shots.HOOK+r"""
 window.__W={show,openWard:typeof openWard!=='undefined'?openWard:null,ghOpen,openStats,tutStart,closeTitle,
  close:()=>{try{const H=hlLoad();if(H.inn){H.inn=0;H.open=0;H.charge=0;H.end=0;hlSave();hlExit(false);}}catch(e){}for(const q of ['#infWin','#olWin','#ward','#ghub','#statDlg','#menu','#hell','#deal','#gal']){const e=document.querySelector(q);if(e&&!e.hidden){const b=e.querySelector('[data-close],.close,#olClose,#infClose,#wardClose,#ghClose,#stClose');if(b)b.click();e.hidden=true;}}try{if(window.__infOn)infClose();}catch(e){}try{if(window.__oilOn)olClose();}catch(e){}window.__infOn=0;window.__oilOn=0;try{document.body.classList.remove('olOn');olBgPause(0);}catch(e){}},
  exp:()=>{const r=REG.find(x=>!x.un)||REG[0];openExp(r);startHere();},
+ mini:()=>{/* v679 미니게임도 실제로 해 봄 */(isCN?mjOpen:isJP?pkOpen:mgOpen)();if(isJP&&!isCN){for(let i=0;i<5;i++)pkShoot(.1+i*.2);pk.q.push({k:'jack',r:[7,7,7]});}else if(isCN){for(let k=0;k<4;k++){const P=mjPairs();if(P.length){mjTap(P[0][0]);mjTap(P[0][1]);}}}else mgSpin();},
+ mini2:()=>{if(isJP&&!isCN){for(let i=0;i<30;i++)pkStep(.05);pkClose();if(pk)pkClose();}else if(isCN)mjClose();else mgClose();},
  clicks:sel=>{let n=0;for(const b of [...document.querySelectorAll(sel)].slice(0,14)){if(b.offsetParent===null||b.disabled)continue;try{b.click();n++;}catch(e){}}return n;}};"""
 SAVES={
  'kr-normal':({'money':5e6,'depth':40000,'dl':25,'story':True,'wardSeen':1},'kr'),
@@ -37,6 +39,7 @@ async def one(b,name,save,stage,errs):
     for v in ['map','bore','craft','store','book','invest','shop','land','map']:
         await step(f"__W.show('{v}')",600)
     await step("__W.clicks('#jpSkins [data-skin]')");await step("__W.clicks('#mapQuick .mqt')");await step("__W.exp()",1200);await step("__W.show('map')")
+    await step("__W.mini()",6500);await step("__W.mini2()")
     await step("__W.openStats()");await step("__W.clicks('#statDlg .st-tabs button')");await step("__W.close()")
     await step("__W.ghOpen()",700);await step("__W.close()")
     await step("__W.openWard&&__W.openWard()",700);await step("__W.clicks('#ward [data-wt],#ward .wtab button')");await step("__W.close()")

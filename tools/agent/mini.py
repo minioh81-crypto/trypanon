@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""미니게임만 켜서 눌러 보는 도구(v679). 사용: python3 tools/agent/mini.py jp|kr|cn [가로x세로] [ko|en|ja] [--slow]  →  tools/tests/out/mini_<나라>_<번호>.png + 한 장으로 mini_<나라>.png"""
+import asyncio,sys,json,pathlib
+ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'tools'/'tests'),str(ROOT/'tools'/'agent')];OUT=ROOT/'tools'/'tests'/'out'
+from playwright.async_api import async_playwright
+import _common,shots,sweep
+from PIL import Image
+KEY={'kr':'trypanon-save-v1','jp':'trypanon-save-jp','cn':'trypanon-save-cn'}
+A=sys.argv[1:];st=A[0];SZ=[tuple(map(int,a.split('x'))) for a in A if 'x' in a] or [(390,793)];LG=[a for a in A if a in('ko','en','ja')] or ['ko'];SLOW='--slow' in A
+FPS="(ms)=>new Promise(r=>{let n=0,m=0,t0=performance.now(),l=t0;const f=t=>{n++;m=Math.max(m,t-l);l=t;t-t0<ms?requestAnimationFrame(f):r([+(n/(t-t0)*1000).toFixed(1),Math.round(m)])};requestAnimationFrame(f)})"
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(args=_common.GL)
+    for w,h in SZ:
+     for lg in LG:
+      cx=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,has_touch=True,is_mobile=True);pg=await cx.new_page();E=[]
+      pg.on('pageerror',lambda e:E.append(str(e)[:300]+' '+(e.stack or '')[:300]));await _common.prep(pg)
+      sv=json.dumps({'money':9e9,'depth':1.4e6,'dl':62,'story':True,'jstory':1,'wardSeen':1,'mode':'normal'})
+      url=_common.page(sweep.J+shots.HOOK+"window.__E=s=>eval(s);",f'mini_{st}.html');await pg.goto(url);await pg.evaluate("__E('saveLock=1')")
+      await pg.evaluate("([k,s,st,l])=>{for(const [a,b] of [['tp-tut','done'],['tp-nathint','9'],['tp-jptest','1'],['tp-cntest','1'],['tp-stage',st],['tp-lang',l],[k,s]])localStorage.setItem(a,b)}",[KEY[st],sv,st,lg])
+      await pg.goto(url);await pg.wait_for_timeout(1300);await pg.dispatch_event('#tStart','click');await pg.wait_for_timeout(1500);await pg.evaluate("document.querySelectorAll('.pickin').forEach(e=>e.parentElement.hidden=true)");await pg.evaluate("__E('S.unl=REG.map(r=>r.id)')")
+      F=[]
+      async def snap():
+        f=str(OUT/f'mini_{st}_{len(F)}.png');await pg.screenshot(path=f);F.append(f)
+      ev=lambda s:pg.evaluate("s=>__E(s)",s)
+      async def hold(sel,ms):
+        q=await pg.locator(sel).bounding_box();await pg.mouse.move(q['x']+q['width']/2,q['y']+q['height']/2);await pg.mouse.down();await pg.wait_for_timeout(ms);await pg.mouse.up()
+      if SLOW:c=await cx.new_cdp_session(pg);await c.send('Emulation.setCPUThrottlingRate',{'rate':4})
+      await globals()[st](pg,ev,snap,hold)
+      if SLOW:print('느린 폰 fps·가장 긴 멈춤:',await pg.evaluate(FPS,3000))
+      ims=[Image.open(f).convert('RGB') for f in F];R=Image.new('RGB',(len(ims)*(w+8),h));[R.paste(i.resize((w,h)),(k*(w+8),0)) for k,i in enumerate(ims)];o=OUT/(f'mini_{st}.png' if (w,h)==(390,793) and lg=='ko' else f'mini_{st}_{w}x{h}_{lg}.png');R.save(o);print(o,'오류',len(E),E[:3]);await cx.close()
+async def jp(pg,ev,snap,hold):
+  await ev('pkOpen()');await pg.wait_for_timeout(900);await snap()
+  for i in range(4):await hold('#pkHold',700);await pg.wait_for_timeout(300)
+  await pg.mouse.down();await pg.wait_for_timeout(500);await snap();await pg.mouse.up()
+  await ev("pk.sp=null;pk.q=[{k:'jack',r:[7,7,7]}]");await pg.wait_for_timeout(2300);await snap();await pg.wait_for_timeout(2300);await snap()
+  await pg.wait_for_timeout(2200);await hold('#pkHold',600);await pg.wait_for_timeout(1200);await snap()
+  if SLOW:return
+  await ev("pk.balls=0;pk.fev=null;pk.q=[];pk.sp=null;pk.fly=[]");await pg.wait_for_timeout(2500);await snap()
+if __name__=='__main__':asyncio.run(main())
