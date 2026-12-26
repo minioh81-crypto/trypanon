@@ -43,4 +43,11 @@ async def kr(pg,ev,snap,hold):
   await ev("ytGo(yt.opt.find(o=>o.p[o.p.length-1]===11))");await pg.wait_for_timeout(950);await snap();await pg.wait_for_timeout(1500);await snap()
   if SLOW:return
   await ev("yt.left=0;yt.st='aim';yt.at=yt.t-2");await pg.wait_for_timeout(900);await snap()
+async def cn(pg,ev,snap,hold):
+  await ev('mjOpen()');await pg.wait_for_timeout(420);await snap();await pg.wait_for_timeout(900);await snap()
+  for k in range(5):await ev("(()=>{const P=mjPairs()[0];if(P){mjTap(P[0]);mjTap(P[1]);}})()");await pg.wait_for_timeout(250)
+  await snap();await ev("(()=>{const P=mjPairs()[0];mjTap(P[0]);})()");await pg.click('#mjHint');await pg.wait_for_timeout(350);await snap()
+  if SLOW:return
+  await pg.click('#mjShuf');await pg.wait_for_timeout(180);await snap();await ev("mj.left=15");await pg.wait_for_timeout(700)
+  await ev("mj.t=mj.t.map(()=>null);mj.pairs=18;mj.left=31;mjEnd(true)");await pg.wait_for_timeout(700);await snap();await pg.wait_for_timeout(2400);await snap()
 if __name__=='__main__':asyncio.run(main())
