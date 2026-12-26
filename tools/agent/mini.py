@@ -54,10 +54,10 @@ async def cn(pg,ev,snap,hold):
   await ev("mj.t=mj.t.map(()=>null);mj.pairs=18;mj.left=31;mjEnd(true)");await pg.wait_for_timeout(700);await snap();await pg.wait_for_timeout(2400);await snap()
 async def hub(pg,ev,snap,st):
   await pg.wait_for_timeout(1500);await snap();await pg.click('#mapQuick [data-mqt]');await pg.wait_for_timeout(500);await snap()
-  await pg.click('#mapQuick [data-mq=game]');await pg.wait_for_timeout(700);await snap();await pg.click('[data-g=slot]');await pg.wait_for_timeout(700)
+  await pg.click('#mapQuick [data-mq=game]');await pg.wait_for_timeout(700);await snap();await pg.click('[data-g=slot]');await pg.wait_for_timeout(700);await snap()
   for i in range(2):
     if not await ev("$('#mgame').hidden"):await pg.click('#mgBack');await pg.wait_for_timeout(300)
-  await snap();await pg.click('[data-g=drill]');await pg.wait_for_timeout(500);await pg.click('#ghBack');await pg.wait_for_timeout(300)
+  await snap();await pg.click('[data-g=drill]');await pg.wait_for_timeout(1200);await snap();await pg.click('#ghBack');await pg.wait_for_timeout(300);await pg.click('[data-g=gacha]');await pg.wait_for_timeout(900);await snap();await pg.click('#ghBack');await pg.wait_for_timeout(300)
   print('드릴 타이밍에서 뒤로 →',await ev("gh.v"),'· 뒤로 단추 숨김',await ev("$('#ghBack').hidden"));await pg.click('#ghClose');await pg.click('#gameBtn');await pg.wait_for_timeout(500);await snap()
-  await ev("$('.mggo').scrollIntoView({block:'end'})");await pg.wait_for_timeout(300);await snap();await pg.click('.mggo');await pg.wait_for_timeout(300);print('선물 상자에서 →',await ev("gh.v"),'· 뒤로 단추 숨김',await ev("$('#ghBack').hidden"))
+  await ev("(()=>{const e=$('#ghub .dsheet');e.scrollTop=e.scrollHeight;})()");await pg.wait_for_timeout(300);await snap();print('선물 상자에 게임 줄',await ev("document.querySelectorAll('#ghBody [data-g=games],#ghBody [data-g=slot],#ghBody [data-g=drill]').length"),'개')
 if __name__=='__main__':asyncio.run(main())

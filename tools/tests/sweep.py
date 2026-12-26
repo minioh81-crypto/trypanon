@@ -17,6 +17,7 @@ SAVES={
  'kr-hard':({'money':9e9,'mode':'hard','dl':80,'depth':3000000,'story':1,'rv':4,'bv5':1,'wardSeen':1},'kr'),
  'jp':({'money':9e8,'depth':200000,'dl':50,'story':True,'jstory':1,'wardSeen':1},'jp'),
  'cn':({'money':9e8,'depth':200000,'dl':50,'story':True,'jstory':1,'wardSeen':1},'cn')}
+REF=(pathlib.Path(__file__).resolve().parent/'svgref.js').read_text()
 async def one(b,name,save,stage,errs):
     pg=await b.new_page(viewport={'width':390,'height':844},has_touch=True)
     pg.on('pageerror',lambda e:errs.append(f'[{name}] {str(e)[:200]}'))
@@ -28,7 +29,7 @@ async def one(b,name,save,stage,errs):
     try:await pg.dispatch_event('#tStart','click')
     except Exception:pass
     await pg.wait_for_timeout(900)
-    ev=lambda s:pg.evaluate(s)
+    ev=lambda s:pg.evaluate(s);seen=set()
     async def step(js,wait=500):
         if '--v' in sys.argv:
             try:print('   ',js[:40],await ev("(performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):0)+'MB gl='+document.querySelectorAll('canvas').length"),flush=True)
@@ -36,10 +37,14 @@ async def one(b,name,save,stage,errs):
         try:await ev(js)
         except Exception as e:errs.append(f'[{name}] 실행 실패 {js[:60]}: {str(e)[:150]}')
         await pg.wait_for_timeout(wait)
+        try: # v682 색 이름이 겹쳐 그림 색이 빠지는 것
+            for q in await ev(REF):
+                if q not in seen:seen.add(q);errs.append(f'[{name}] 색 빠진 그림 {js[:40]}: {q}')
+        except Exception:pass
     for v in ['map','bore','craft','store','book','invest','shop','land','map']:
         await step(f"__W.show('{v}')",600)
     await step("__W.clicks('#jpSkins [data-skin]')");await step("__W.clicks('#mapQuick .mqt')");await step("__W.exp()",1200);await step("__W.show('map')")
-    await step("__W.mini()",7000);await step("__W.mini2()")
+    await step("__W.ghOpen('games')");await step("__W.close()");await step("__W.mini()",7000);await step("__W.mini2()")
     await step("__W.openStats()");await step("__W.clicks('#statDlg .st-tabs button')");await step("__W.close()")
     await step("__W.ghOpen()",700);await step("__W.close()")
     await step("__W.openWard&&__W.openWard()",700);await step("__W.clicks('#ward [data-wt],#ward .wtab button')");await step("__W.close()")
