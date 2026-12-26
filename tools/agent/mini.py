@@ -41,10 +41,10 @@ async def jp(pg,ev,snap,hold):
   await ev("pk.balls=0;pk.fev=null;pk.q=[];pk.sp=null;pk.fly=[]");await pg.wait_for_timeout(2500);await snap()
 async def kr(pg,ev,snap,hold):
   await ev('ytOpen()');await pg.wait_for_timeout(900);await snap()
-  await ev("yt.H[0]={n:8,r:'o'};yt.H[1]={n:5,r:'o'};yt.D[0].n=11;ytRoll=()=>3;Math.random_=0");await pg.click('#ytGo');await pg.wait_for_timeout(560);await snap();await pg.wait_for_timeout(1000);await snap()
+  await ev("yt.H[0]={n:8,r:'o'};yt.H[1]={n:5,r:'o'};yt.D[0]={n:11,r:'o'};ytRoll=()=>3");await pg.click('#ytGo');await pg.wait_for_timeout(560);await snap();await pg.wait_for_timeout(1000);await snap()
   await ev("ytGo(yt.opt.find(o=>o.p[o.p.length-1]===11))");await pg.wait_for_timeout(950);await snap();await pg.wait_for_timeout(1500);await snap()
   if SLOW:return
-  await ev("yt.left=0;yt.st='aim';yt.at=yt.t-2");await pg.wait_for_timeout(900);await snap()
+  await ev("yt.T=.2");await pg.wait_for_timeout(5200);await snap()
 async def cn(pg,ev,snap,hold):
   await ev('mjOpen()');await pg.wait_for_timeout(420);await snap();await pg.wait_for_timeout(900);await snap()
   for k in range(5):await ev("(()=>{const P=mjPairs()[0];if(P){mjTap(P[0]);mjTap(P[1]);}})()");await pg.wait_for_timeout(250)
