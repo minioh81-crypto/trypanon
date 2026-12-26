@@ -1437,7 +1437,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v688 · 2026-12-26</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v689 · 2026-12-26</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -17390,7 +17390,9 @@ function infOpenWin(){if(!infOpen()){toast('🔒 일본편 엔딩을 하나 보�
   infLoad();infBuild();const off=Math.min(INF_OFF,Math.max(0,(Date.now()-(SI.t||Date.now()))/1000));
   const g0=SI.money,d0=SI.depth;if(off>30){SI.bu=0;infRun(off);infFx=infFx.filter(x=>x.t!=='gate');}
   $('#infWin').hidden=false;lockPull($('#infWin'));window.__infOn=1;olBgPause(1);/* v558 무한의 땅도 뒤 본편 SVG 움직임 멈춤 */try{sndInit();SND.ctx&&SND.ctx.resume&&SND.ctx.resume();SND.step=0;sndApply();}catch(e){}infRender();if(off>30)infMsg(`⏳ 자리를 비운 ${Math.round(off/60)}분 동안 ${fmtD(SI.depth-d0)} 더 파고 ${won(SI.money-g0)}을 벌었어요`,4200);
-  let last=performance.now();clearInterval(infT);infT=setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;infRun(dt);infTick();},50);try{sfx('coin');}catch(e){}}
+  /* v689 창을 켜 둔 채 다른 앱에 갔다 와도(폰이 잠들어도) 그동안 판 만큼 쌓임: 전엔 한 번에 최대 1초만 세서 거의 사라졌음 */let last=Date.now(),aw=null;clearInterval(infT);infT=setInterval(()=>{const now=Date.now(),gap=Math.max(0,(now-last)/1000),p={t:last,d:SI.depth,g:SI.money};last=now;if(!aw&&(document.hidden||gap>30))aw=p;
+    if(gap>30){SI.bu=0;infRun(Math.min(INF_OFF,gap));infFx=infFx.filter(x=>x.t!=='gate');infSave();}else infRun(gap);
+    if(aw&&!document.hidden){const el=(now-aw.t)/1000;if(el>30)infMsg(`⏳ 자리를 비운 ${Math.round(el/60)||1}분 동안 ${fmtD(SI.depth-aw.d)} 더 파고 ${won(SI.money-aw.g)}을 벌었어요`,4200);aw=null;}infTick();},50);try{sfx('coin');}catch(e){}}
 function infClose(){window.__infOn=0;if(!window.__oilOn)olBgPause(0);try{SND.step=0;sndApply();}catch(e){}clearInterval(infT);infT=null;if(SI)infSave();$('#infWin').hidden=true;}
 function infMsg(t,ms=2400){const e=$('#infMsg');if(!e)return;e.textContent=t;e.hidden=false;clearTimeout(infMsg.h);infMsg.h=setTimeout(()=>e.hidden=true,ms);}
 const infIc=(k,s=16)=>matSvg(MATF[k]?k:'철광석',`width="${s}" height="${s}" style="vertical-align:-3px"`);
@@ -18800,7 +18802,7 @@ function olTick(force){if(!olWinOn())return;const D=OL.drill;icTx($('#olMoney'),
 function olOpenWin(){try{olRigIm();}catch(_){}olLoad();olBuild();const off=Math.min(OL_OFF,Math.max(0,(Date.now()-(OL.t||Date.now()))/1000));const wasScan=!!OL.scan,wasDrill=OL.drill&&!OL.drill.done;olRun(off);
   if(OL.drill&&!OL.drill.done)olTab='drill';else if(OL.drill&&OL.drill.done)olTab='drill';
   $('#olWin').hidden=false;window.__oilOn=1;document.body.classList.add('olOn');olBgPause(1);try{sndInit();SND.ctx&&SND.ctx.resume&&SND.ctx.resume();SND.step=0;SND.olN=0;sndApply();}catch(e){}/* v560 해양 유전 음악 */olRender();if(off>60&&OL.wells.length)setTimeout(()=>olMsg(`⏳ 자리를 비운 ${Math.round(off/60)}분 동안 유전 탱크가 찼어요`),300);
-  let last=performance.now(),sv=0;clearInterval(olT);olT=setInterval(()=>{const now=performance.now(),dt=Math.min(OL_OFF,(now-last)/1000);last=now;const scan=!!OL.scan,dd=OL.drill&&OL.drill.done;olRun(dt);
+  /* v689 폰이 잠들면 멈추는 시계 대신 실제 시각으로 */let last=Date.now(),sv=0;clearInterval(olT);olT=setInterval(()=>{const now=Date.now(),dt=Math.min(OL_OFF,Math.max(0,(now-last)/1000));last=now;const scan=!!OL.scan,dd=OL.drill&&OL.drill.done;olRun(dt);
     if(scan&&!OL.scan&&olTab==='sea')olRender();else if(OL.drill&&OL.drill.done&&!dd&&olTab==='drill')olRender();else olTick();if((sv+=dt)>5){sv=0;olSave();}},250);}
 /* v558 유전 창이 열려 있는 동안 뒤 본편 SVG 움직임(185개)을 멈춰 둠 */
 function olBgPause(on){try{document.querySelectorAll('#app svg').forEach(v=>{if(v.ownerSVGElement)return;if(on){if(v.animationsPaused&&!v.animationsPaused()){v.pauseAnimations();v.dataset.olp=1;}}else if(v.dataset.olp){delete v.dataset.olp;v.unpauseAnimations();}});}catch(e){}}
@@ -20005,7 +20007,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=688;
+const GVER=689;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
