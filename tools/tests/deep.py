@@ -34,6 +34,17 @@ class T:
         nb=await s.pg.evaluate("()=>{const o=[];const w=(v,p,d)=>{if(d>6||!v||typeof v!=='object')return;for(const k in v){if(typeof v[k]==='number'&&!isFinite(v[k]))o.push(p+'.'+k);else w(v[k],p+'.'+k,d+1)}};w(__E('S'),'S',0);return o}")
         for x in nb[:5]:bad(s.name,'이상한 값 '+x)
         await s.cx.close();print('ok ',s.name,flush=True)
+async def away(t):
+    """v689 무한의 땅·유전 창을 켜 둔 채 2시간 다른 앱에 갔다 오기 · 시계 되돌리기"""
+    await t.open('창 켜 두고 자리 비움');await t.pg.evaluate("__A.inf()");await t.w(800);await t.e("SI.depth=SI.best=95*INF_FH+2;for(const k of ['bit','motor','cool','coll'])SI.p[k]=30;0");await t.w(300)
+    a=await t.e("[SI.depth,SI.money,(()=>{const o=JSON.stringify(SI);infRun(7200);const r=SI.depth;SI=JSON.parse(o);return r})()]");await t.hide(7200e3);b=await t.e("[SI.depth,SI.money,document.querySelector('#infMsg')?.textContent||'']")
+    if b[0]-a[0]<.9*(a[2]-a[0]) or b[0]-a[0]>1.2*(a[2]-a[0]):bad(t.name,f'무한 2시간: {a[0]:.0f} → {b[0]:.0f} (바른 값 {a[2]:.0f})')
+    print('   무한의 땅',round(b[0]-a[0]),'m /',round(a[2]-a[0]),'m ·',b[2]);await t.hide(-3600e3);c=await t.e("SI.depth")
+    if not(b[0]<=c<b[0]*1.05):bad(t.name,f'시계 되돌림 {b[0]} → {c}')
+    await t.e("infClose()");await t.pg.evaluate("__A.oil()");await t.w(600);await t.e("OL.cash=1e7;olSel=0;OL.sea.z[0]={oil:true,sz:'big',dep:10000,h:'hot',sc:1,st:''};olAct('rig');0");await t.hide(7200e3)
+    x=await t.e("OL.drill.d");print('   유전 시추',round(x),'m')
+    if x<3000:bad(t.name,f'유전 2시간 시추 {x}')
+    await t.e("olClose()");await t.done()
 async def dbl(t):
     """보상 단추를 같은 순간 여러 번"""
     await t.open('두 번 누르기')
@@ -142,7 +153,7 @@ async def soak(t,n):
     await t.done()
 async def main():
     srv=stab.serve();a=[x for x in sys.argv[1:] if not x.startswith('--')];n=int(([x[7:] for x in sys.argv if x.startswith('--soak=')] or [6])[0])
-    J=[('dbl',lambda t:dbl(t)),('pause-kr',lambda t:pause(t,'kr')),('pause-jp',lambda t:pause(t,'jp')),('pause-cn',lambda t:pause(t,'cn')),('midnight',lambda t:midnight(t)),('quota',lambda t:quota(t)),('nothree',lambda t:nothree(t)),('big',lambda t:big(t)),('soak',lambda t:soak(t,n))]
+    J=[('dbl',lambda t:dbl(t)),('away',lambda t:away(t)),('pause-kr',lambda t:pause(t,'kr')),('pause-jp',lambda t:pause(t,'jp')),('pause-cn',lambda t:pause(t,'cn')),('midnight',lambda t:midnight(t)),('quota',lambda t:quota(t)),('nothree',lambda t:nothree(t)),('big',lambda t:big(t)),('soak',lambda t:soak(t,n))]
     async with async_playwright() as p:
         b=await p.chromium.launch(args=_common.GL)
         for k,f in J:
