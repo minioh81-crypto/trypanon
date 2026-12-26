@@ -4390,3 +4390,48 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 암반층 · {}	Bedrock · {}	岩盤層 · {}
 원정지 · {}	Expedition · {}	遠征地 · {}
 칭호 · {}	Title · {}	称号 · {}
+북극해	Arctic Ocean	北極海
+남극해	Antarctic	南極海
+🔒북극해	🔒Arctic	🔒北極海
+🔒남극해	🔒Antarctic	🔒南極海
+얼음층	Ice layer	氷の層
+얼음 바다	Ice sea	氷の海
+ · 두꺼운 얼음을 뚫어야 해요 · 유전 생산 +25%	 · drill through thick ice · well output +25%	 · 厚い氷を掘り抜く · 油田の生産 +25%
+폭풍 바다	Stormy sea	嵐の海
+가스 바다	Gas sea	ガスの海
+풍요의 바다	Bountiful sea	豊かな海
+안개 바다	Foggy sea	霧の海
+잔잔한 바다	Calm sea	穏やかな海
+훈장 바다	Medal sea	勲章の海
+시추 속도 −20% · 유전 매장량 ×1.5	Drilling −20% · reserves ×1.5	掘削速度 −20% · 埋蔵量 ×1.5
+유전을 찾을 때마다 휘발유·경유를 더 받아요	Bonus petrol & diesel for each field found	油田を見つけるたびガソリン・軽油を追加
+큰 유전이 한 곳 더 숨어 있어요	One more big field is hidden here	大きな油田がもう1か所あります
+탐사 힌트가 흐릿해요 · 유전 생산 +40%	Survey hints are unclear · well output +40%	探査ヒントがぼんやり · 油田の生産 +40%
+시추 속도 +30%	Drilling +30%	掘削速度 +30%
+유전을 찾을 때마다 수출 훈장(큰 유전 2 · 작은 유전 1)	Export medals per field (big 2 · small 1)	油田ごとに輸出勲章(大2 · 小1)
+🔒 심해 기지의 중앙 통제 기지를 Lv.{}까지 올리면 열려요	🔒 Opens at Command hub Lv.{} in the deep-sea base	🔒 深海基地の中央司令基地を Lv.{} にすると開きます
+🎉 {}회차 완주! 🎖 훈장 +{} · 💰 {} · 이제 {}회차(깊이 +{}% · 유전 ×{})	🎉 Round {} complete! 🎖 +{} medals · 💰 {} · now round {} (depth +{}% · wells ×{})	🎉 {}周目 完走! 🎖 勲章 +{} · 💰 {} · 次は{}周目(深さ +{}% · 油田 ×{})
+완주 보상 🎖 훈장 {} · 💰 {}	Completion reward 🎖 {} medals · 💰 {}	完走報酬 🎖 勲章 {} · 💰 {}
+여덟 바다를 모두 돌았어요!	You have sailed all eight seas!	8つの海をすべて巡りました!
+는 동해부터 다시 — 바다는 더 깊고 유전은 더 커요(매장량·생산 ×{}). 바다마다 새 특징이 생겨요.	 starts again from the East Sea — deeper seas, bigger fields (reserves & output ×{}). Each sea gains a new trait.	は東海から再開 — 海はより深く、油田はより大きく(埋蔵量・生産 ×{})。海ごとに新しい特徴が付きます。
+는 얼음 바다예요. 🌆 심해 기지의	 is an ice sea. 🌆 It opens when your base has	は氷の海です。🌆 深海基地の
+중앙 통제 기지 Lv.{}	Command hub Lv.{}	中央司令基地 Lv.{}
+이 되면 열려요.	. 	で開きます。
+(지금 Lv.{})	(now Lv.{})	(今 Lv.{})
+🌆 기지 키우러 가기	🌆 Go upgrade the base	🌆 基地を強化しに行く
+🛢️ 작은 유전 발견! 생산량 35% · 이름을 지어 주세요 · 💨 휘발유·경유 +{}	🛢️ Small field found! Output 35% · name it · 💨 petrol & diesel +{}	🛢️ 小さな油田発見! 生産35% · 名前を付けてね · 💨 ガソリン・軽油 +{}
+🛢️ 큰 유전 발견! 이름을 지어 주세요 · 💨 휘발유·경유 +{}	🛢️ Big field found! Name it · 💨 petrol & diesel +{}	🛢️ 大きな油田発見! 名前を付けてね · 💨 ガソリン・軽油 +{}
+🛢️ 작은 유전 발견! 생산량 35% · 이름을 지어 주세요 · 🎖 훈장 +{}	🛢️ Small field found! Output 35% · name it · 🎖 +{} medals	🛢️ 小さな油田発見! 生産35% · 名前を付けてね · 🎖 勲章 +{}
+🛢️ 큰 유전 발견! 이름을 지어 주세요 · 🎖 훈장 +{}	🛢️ Big field found! Name it · 🎖 +{} medals	🛢️ 大きな油田発見! 名前を付けてね · 🎖 勲章 +{}
+단계 보상 받기	Claim stage reward	段階報酬を受け取る
+단계 보상 받기 ({}단계)	Claim stage rewards ({})	段階報酬を受け取る({}段階)
+30분치 수입 · 행운 카드 1장	30 min income · 1 lucky card	30分ぶんの収入 · 幸運カード1枚
+30분치 수입 · 행운 카드 1장 · 스킨 조각 1개	30 min income · 1 lucky card · 1 skin shard	30分ぶんの収入 · 幸運カード1枚 · スキンの欠片1個
+단계마다 30분치 수입 · 행운 카드 1장	30 min income · 1 lucky card per stage	段階ごとに30分ぶんの収入 · 幸運カード1枚
+단계마다 30분치 수입 · 행운 카드 1장 · 스킨 조각 {}개	30 min income · 1 lucky card per stage · {} skin shard	段階ごとに30分ぶんの収入 · 幸運カード1枚 · スキンの欠片{}個
+{}단계 보상 · 30분치 수입 · 행운 카드 1장	Stage {} reward · 30 min income · 1 lucky card	{}段階の報酬 · 30分ぶんの収入 · 幸運カード1枚
+{}단계 보상 · 30분치 수입 · 행운 카드 1장 · 스킨 조각 1개	Stage {} reward · 30 min income · 1 lucky card · 1 skin shard	{}段階の報酬 · 30分ぶんの収入 · 幸運カード1枚 · スキンの欠片1個
+단계 보상! 💰 {}	Stage reward! 💰 {}	段階報酬! 💰 {}
+단계 보상! 💰 {} · 🎴 카드 {}장	Stage reward! 💰 {} · 🎴 {} cards	段階報酬! 💰 {} · 🎴 カード{}枚
+{} · 🧊 Lv.8 북극해	{} · 🧊 Lv.8 Arctic	{} · 🧊 Lv.8 北極海
+{} · 🧊 Lv.15 남극해	{} · 🧊 Lv.15 Antarctic	{} · 🧊 Lv.15 南極海
