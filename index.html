@@ -676,7 +676,7 @@ nav.tabs button{font-size:12px}
 .dtg{position:relative;height:30px;margin:10px 4px 0;border-radius:10px;background:#2a1418;border:2px solid #8a5a10;overflow:hidden}
 .dtz{position:absolute;top:0;bottom:0;background:#3ac85a;box-shadow:0 0 10px #5aff7a inset}.dtz i{position:absolute;top:0;bottom:0;background:#ffd23a;box-shadow:0 0 8px #fff3a0}
 .dtn{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2.5px;background:#fff;border-radius:3px;box-shadow:0 0 6px #fff,0 0 2px #000}
-.dtgo{height:54px;font-size:18px}
+.dtgo{height:54px;font-size:18px}#ghub.fl .dtgo{position:sticky;bottom:0;z-index:4;box-shadow:0 6px 0 6px var(--panel)}#ghub.fl #dtCv{width:100%;min-width:0}#ghub.fl #dtRes{height:60px;padding:5px 6px;letter-spacing:-.035em}#ghub.fl #dtRk .dtrk.mini{margin-top:0}
 
 .ghback{justify-self:start;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
 #ghub .ehd,#mgame .ehd{position:relative;z-index:5}/* v500 드릴 타이밍: 작은 화면에서도 닫기·시작 버튼이 보이게 *//* v667 제목 줄 위 틈으로 지나간 글이 비치던 것 */#ghub .ehd,#statDlg .dsheet>.ehd{position:sticky;z-index:5;top:-22px;background:var(--panel);margin:-22px -18px 0;padding:22px 18px 6px;border-radius:20px 20px 0 0}#dtCv{width:min(100%,calc((100dvh - 340px)*.75));min-width:200px;margin:0 auto}/* 뽑기 기계 빛(overflow:visible)이 위쪽 「← 목록」 버튼을 덮지 않게 */
@@ -1435,7 +1435,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v683 · 2026-12-26</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v684 · 2026-12-26</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -19461,7 +19461,7 @@ ${gh.att?`<div class="attgot"><b>🎉 ${gh.att.i+1}일째 보상을 받았어요
 <button class="ghbtn" id="attBtn" type="button" ${can?'':'disabled'}>${can?`${cur+1}일째 보상 받기`:'오늘 보상은 받았어요 · 자정에 다음 보상'}</button><div class="slfx once" id="attFx" style="pointer-events:none"></div></div>${msnHTML()}`;return;}
   if(gh.v==='games'){B.innerHTML=mgHub();return;}
   if(gh.v==='ach'){$('#ghBack').hidden=false;B.innerHTML=achHTML();return;}
-  if(gh.v==='drill'){$('#ghBack').hidden=false;if(!gh.dt)gh.dt=dtNew();B.innerHTML=`<div class="dtm" id="dtm">${dtSVG()}</div><div class="gcres" id="dtRes"></div><button class="ghbtn dtgo" id="dtGo" type="button"></button><div id="dtRk"></div>`;$('#dtRk').addEventListener('click',e=>{if(e.target.closest('[data-dtrk]'))dtRankPop(gh.dt&&gh.dt.over?gh.dt.rk:0);});dtUI();dtMount();return;}
+  if(gh.v==='drill'){$('#ghBack').hidden=false;if(!gh.dt)gh.dt=dtNew();B.innerHTML=`<div class="dtm" id="dtm">${dtSVG()}</div><div class="gcres" id="dtRes"></div><button class="ghbtn dtgo" id="dtGo" type="button"></button><div id="dtRk"></div>`;$('#dtRk').addEventListener('click',e=>{if(e.target.closest('[data-dtrk]'))dtRankPop(gh.dt&&gh.dt.over?gh.dt.rk:0);});dtUI();dtFit();dtMount();return;}
   if(!gh.balls)gcInit();
   $('#ghBack').hidden=false;B.innerHTML=`<div class="gcm" id="gcm">${gcSVG()}</div><div class="gcres" id="gcRes"></div><button class="ghbtn" id="gcGo" type="button"></button>
 <div class="gcodds">${GC_T.map(x=>`<span><i style="background:${x.k==='r'?'linear-gradient(135deg,#ff5a6a,#ffc83a,#5ad88a,#4aa8ff,#c86aff)':x.c}"></i>${x.n} ${Math.round(x.p*100)}%</span>`).join('')}</div><details class="gclog" id="gcLog" ${gh.logOpen?'open':''}></details>`;gcLogUI();$('#gcLog').addEventListener('toggle',e=>{gh.logOpen=e.target.open;gcFit();});gcDraw();gcUI();gcFit();}
@@ -19475,7 +19475,8 @@ function gcLogUI(){const el=$('#gcLog');if(!el)return;const L0=S.gcLog||[],rd=L0
   el.innerHTML=`<summary>📜 ${cur?'이번 판':L.length?'지난 판':'이번 판'} 획득 내역${L.length?` · ${L.length}/${1+GC_PAID}번`:''}${tot}</summary>${L.length?`<ol>${L.map(x=>`<li>${dot(x.k)}<b>${nm(x.k)}</b><span>${[x.c?'<em class="spent">−'+won(x.c)+'</em>':'<em class="free">무료</em>',x.m?'💰 '+won(x.m):'',...Object.entries(x.r||{}).map(([k,v])=>ric(k)+' '+k+' '+v.toLocaleString('ko-KR'))].filter(Boolean).join(' · ')}</span><time>${hm(x.at)}</time></li>`).join('')}</ol>`:'<p class="sub" style="margin:6px 0 0">이번 판에서 아직 뽑은 캡슐이 없어요 · 10분마다 새 판(무료 1번 + 유료 '+GC_PAID+'번)</p>'}`;}
 // 한 화면에 들어가게: 넘치는 만큼 기계를 줄인다(기계 그림 비율 240:318)
 function gcFit(){const sh=$('#ghub .dsheet'),m=$('#gcm');if(!sh||!m)return;m.style.width='';if(gh&&gh.logOpen)return;const over=sh.scrollHeight-sh.clientHeight;if(over>0)m.style.width=Math.max(160,m.offsetWidth-Math.ceil(over*240/318)-4)+'px';}
-addEventListener('resize',()=>{if(gh&&gh.v==='gacha')gcFit();});
+/* v684 드릴 타이밍: 창 높이에 맞게 그림을 줄여 시작 버튼·랭킹이 늘 다 보이게(노치 있는 폰에서 시작 버튼이 아래에서 잘리던 것) */function dtFit(){const sh=$('#ghub .dsheet'),m=$('#dtm');if(!sh||!m||!m.offsetWidth)return;m.style.width='';const over=sh.scrollHeight-sh.clientHeight;if(over>0)m.style.width=Math.max(190,m.offsetWidth-Math.ceil(over*.75)-3)+'px';}
+addEventListener('resize',()=>{if(gh&&gh.v==='gacha')gcFit();else if(gh&&gh.v==='drill')dtFit();});
 function gcBoom(n,big){const f=$('#gcFx');if(!f)return;for(let i=0;i<n;i++)setTimeout(()=>{const fx=$('#gcFx');if(!fx)return;const d=document.createElement('div');d.className='slfx once';d.innerHTML=mgSparks(big?26:18,8+Math.random()*84,6+Math.random()*60,big?120:86,1);fx.appendChild(d);gcSnd('fw');setTimeout(()=>d.remove(),1400);},i*230);
   const fl=document.createElement('div');fl.className='gcflw';fl.innerHTML='<i class="gcflash"></i>';f.appendChild(fl);setTimeout(()=>fl.remove(),700);}
 function gcGo(){if(!gh||gh.busy||gh.v!=='gacha')return;const G=gcS();if(!gcCan())return;let spent=0;if(!G.free){const c=gcCost();if(S.money<c){toast(`캡슐 뽑기에는 ${won(c)}이 필요해요`);return;}S.money-=c;G.paid++;spent=c;}else G.free=0;gh.spent=spent;if(!G.t)G.t=Date.now()+GC_CD*60000;gh.round=G.t;msnAdd('gc');msnAdd('mg');
@@ -20005,7 +20006,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=683;
+const GVER=684;
 // 홈 화면 앱은 사파리와 저장 공간이 따로라 ?jptest=1 주소가 안 먹어요 → 메뉴의 「게임 버전」 글자를 7번 연속 누르면 일본 테스트 켜기/끄기
 {let n=0,t=0;const v=document.getElementById('mVer');if(v&&DEVHOST)v.addEventListener('click',()=>{const now=Date.now();n=now-t<900?n+1:1;t=now;if(n>=7){n=0;let on=false;try{on=localStorage.getItem('tp-jptest')!=='1';localStorage.setItem('tp-jptest',on?'1':'0');localStorage.setItem('tp-cntest',on?'1':'0');}catch(e){}toast(on?'🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요':'일본·중국·무한의 땅 테스트 꺼짐',3500);if(!on&&isJP)setTimeout(()=>switchStage('kr'),800);setTimeout(()=>location.reload(),on||!isJP?1200:2000);}});}
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
