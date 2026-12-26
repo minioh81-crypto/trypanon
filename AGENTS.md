@@ -24,6 +24,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/agent/mini.py jp|kr|cn [360x640] [en|ja] [--slow] [--hub]` — 미니게임만 켜서 눌러 보고 찍기 · 밸런스 `tools/pachinko-sim.js`·`tools/yut-sim.js`·`tools/mahjong-sim.js`(게임 코드 규칙을 그대로 뽑아 돌림)
 - `tools/agent/tut.py [kr jp cn] [360x640] [ko en ja]` — 처음 안내(`TUTS`)를 새 저장으로 끝까지 눌러 봄. 지도·바로 가기·미니게임·선물 상자를 바꾸면 안내 글과 이 점검도 같이
 - `tools/scenes/story/` — 이야기(뉴스) 장면 배경·발견 뉴스·세계 투어 카드(빛 추적 C 프로그램 `pt.h`·`core.h`·`story.c` + `bake.py [이름…]`, 약 1.5분/장, `--pack` = 묶기만) → `assets/story/`: 장면 15장(960x600 = 그림 좌표 320x200의 3배), `earth.webp`, `found.webp`(2x2: 현금·엽전·금괴·보급 상자), `tour.webp`(2x2: 한국·일본·중국·무한의 땅). 게임에서는 `stBg`·`stEarth`·`stMap`·`foundArt`·`tourBg`가 쓰고, 사람·글씨는 그 위에 SVG로 얹음
+- `tools/scenes/drone/` — 무한의 땅 드론 3종(`dr.c` 모양 + `bake.py`, 약 10분) → `assets/item/drone3.webp`(192칸 12x4: 수집 12장·채굴 12장·천문 24장). 몸은 고정, 보석·날개·고리만 돎. 게임은 `drImg`·`infDrShaft`·`infDrSync`, 자리·크기는 `INF_DV`/`INF_DW`/`DP`
 - `tools/map-bake.py` — 지도 땅·바다 그림 굽기(`assets/map/`)
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
 - `tools/balance-life.py` — 보유 효과가 쌓이는 한국 보통→하드 이어 달리기 시뮬(`run none|light|mid|heavy`, `table`) · `run mid world` = 한국 → 일본 → 중국까지
@@ -40,6 +41,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - 성전 화면도 세 겹(v677): `#tmBg` 벽·불(초당 12장) · `#tmCv` 드릴·효과(30장) · `#tmBar` 바늘(매 장면). 성전·지옥이 덮으면 `bgCover`가 뒤 본편을 쉬게 함(`body.bgOff`)
 - 관통(v677, 성전·드릴 타이밍 공통): 완벽 3번 모으면 `pierceN()`으로 1~3층(40·35·25%). 성전 `tmHit`→`R.bz`→`tmBreak`, 드릴 타이밍 `dtStop`→`dtAdv`/`dtPierce`. 좋음은 게이지 유지, 빗나가면 −1
 - 미리 그리기: 무한 원정 섬·유전 바다 그림은 `TERR.warm*`가 쉬는 틈에 만듦 · 심해 기지 `deepScene`은 나눠 짓는 generator. v678 기지 화면 = 위 3D(`#odmap`, 시설 표시 `.odp`) + 카드 줄(`#odlist .odc`) + 고른 시설(`.odfoot`). 카메라는 `render` 안 `cur`가 목표를 따라감, 강화는 `site(i)` 하나만 다시 지음
+- 자주 바뀌는 글씨에 이모지가 있으면 `icTx(칸, 아이콘, 글씨)`를 쓸 것(v687): `textContent`에 이모지를 계속 다시 쓰면 아이콘이 한 장면씩 원래 모양으로 돌아가 파다닥 깜빡임
 - 메모리(v685): 다시 그리는 요소 때문에 `window`/`document`에 이벤트를 걸면 옛 요소가 안 지워짐 → 쓰는 동안만 걸고 뺄 것. 3D 화면을 닫을 때 Sprite가 있었으면 Sprite 도형(three.js 공용)도 `dispose()`. 번역 값에 `{2}`처럼 번호를 쓰면 어순을 바꿀 수 있음
 - 아티팩트 파일은 최대 512개. 지운 그림은 아티팩트에서도 `remove`로 뺄 것
 

@@ -4343,3 +4343,50 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 · 보호막 +1 → 모두 {}개	· shield +1 → {} total	· シールド+1 → 計{}個
 누르면 이어서 {}층 더 관통!	Tap to pierce {} more floors!	タップで続けて{}階貫通!
 화면이나 버튼을 누르면 다시 파요	Tap the screen or button to dig on	画面かボタンをタップで再開
+쌍 프로펠러 · 붉은 등롱 · 금 집게가 쥔 큰 자수정이 빙빙 돌며 보라 레이저 (8초 쏘고 2초 쉼) · 보물 주머니 자동 줍기	Propellers · red lanterns · a big amethyst spins in its gold claw and fires a violet laser (8s on, 2s off) · picks up treasure pouches	プロペラ · 赤い提灯 · 金の爪がつかんだ大きな紫水晶が回りながら紫レーザー(8秒発射・2秒休み) · 宝袋を自動回収
+스스로 도는 금빛 혼천의 고리 · 푸른 보주에서 불꽃처럼 타는 파란 레이저 (6초 쏘고 4초 쉼)	Self-turning golden armillary rings · a flame-like blue laser from the blue orb (6s on, 4s off)	ひとりでに回る金色の渾天儀の輪 · 青い宝珠から炎のような青レーザー(6秒発射・4秒休み)
+20분마다 한 장씩 · 최대 3장까지 쌓여요	One every 20 min · holds up to 3	20分ごとに1枚 · 最大3枚まで
+하나를 골라요 · 남은 카드 {}장 · {}분 뒤 +1	Pick one · {} cards left · +1 in {} min	1つ選んでね · 残り{}枚 · {}分後に+1
+🎁 오늘의 목표 모두 완료! 카드가 꽉 차서 💰 {}	🎁 All daily goals done! Cards full, so 💰 {}	🎁 今日の目標すべて達成! カードが満杯なので 💰 {}
+🧩 스킨 조각 1개(대운 10%면 2개) + 🎴 행운 카드 1장(3장이면 20분치 수입)	🧩 1 skin shard (10% luck: 2) + 🎴 1 lucky card (20 min income if you hold 3)	🧩 スキンの欠片1個(大吉10%で2個) + 🎴 幸運カード1枚(3枚あれば20分ぶんの収入)
+부스터 ×{} · {}초	Booster ×{} · {}s	ブースター ×{} · {}秒
+폭주! {}초	Overdrive! {}s	暴走! {}秒
+입문 지대	Starter Zone	入門地帯
+석회 동굴대	Limestone Caves	石灰洞窟帯
+현무 절벽대	Basalt Cliffs	玄武断崖帯
+맨틀 문턱	Mantle Threshold	マントルの敷居
+마그마 해역	Magma Sea	マグマ海域
+화석 무덤	Fossil Graveyard	化石の墓場
+암흑 지대	Dark Zone	暗黒地帯
+심연의 입구	Abyss Gate	深淵の入口
+무한 회랑	Infinite Corridor	無限回廊
+끝없는 심연	Endless Abyss	果てなき深淵
+끝없는 심연 {}	Endless Abyss {}	果てなき深淵 {}
+심연 {}	Abyss {}	深淵 {}
+지금 B{}층 · 최고 B{}층	Now B{} · Best B{}	現在 B{}階 · 最高 B{}階
+{}층 남음 · 약 {}	{} floors left · about {}	あと{}階 · 約{}
+무한 드릴	Infinite Drill	無限ドリル
+다음 층	Next floor	次の階
+곧 만나요	Coming up	もうすぐ
+단계 길	Stage road	段階の道
+20층마다 한 단계 올라가요 · 10단계 뒤로도 끝없이 이어져요	Up one stage every 20 floors · goes on forever past stage 10	20階ごとに1段階アップ · 10段階の後も続きます
+뚫으면 금화 · 원정 재료 · 행운 카드 1장	Break it for coins · expedition materials · 1 lucky card	突破で金貨 · 遠征素材 · 幸運カード1枚
+벽 무늬와 빛이 바뀌어요	Wall patterns and light change	壁の模様と光が変わります
+새 재료 {}	New material: {}	新素材 {}
+다이아 비트 Lv.{}에서 모습이 바뀌어요	New look at Diamond Bit Lv.{}	ダイヤビット Lv.{}で見た目が変化
+99일+	99+ days	99日+
+다음 석회 동굴대	Next: Limestone Caves	次は石灰洞窟帯
+다음 현무 절벽대	Next: Basalt Cliffs	次は玄武断崖帯
+다음 맨틀 문턱	Next: Mantle Threshold	次はマントルの敷居
+다음 마그마 해역	Next: Magma Sea	次はマグマ海域
+다음 화석 무덤	Next: Fossil Graveyard	次は化石の墓場
+다음 암흑 지대	Next: Dark Zone	次は暗黒地帯
+다음 심연의 입구	Next: Abyss Gate	次は深淵の入口
+다음 무한 회랑	Next: Infinite Corridor	次は無限回廊
+다음 끝없는 심연	Next: Endless Abyss	次は果てなき深淵
+다음 끝없는 심연 {}	Next: Endless Abyss {}	次は果てなき深淵 {}
+원정지	Expedition site	遠征地
+칭호 · 무한의 {}단	Title · Infinite Rank {}	称号 · 無限の{}段
+암반층 · {}	Bedrock · {}	岩盤層 · {}
+원정지 · {}	Expedition · {}	遠征地 · {}
+칭호 · {}	Title · {}	称号 · {}
