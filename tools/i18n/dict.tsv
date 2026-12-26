@@ -3050,7 +3050,7 @@ BOP(분출 방지기)	BOP (blowout preventer)	BOP（噴出防止装置）
 쉬움	Easy	かんたん
 연습 {}/{}	Practice {}/{}	練習 {}/{}
 초록 칸에서 탭하면 한 층씩 · 금색은 완벽	Tap in the green zone to go down a floor · gold is perfect	緑ゾーンでタップで1階ずつ · 金はパーフェクト
-{}층까지 연습 → 그 뒤 층마다 난이도 무작위 · {}층마다 쉼터	Practice up to floor {} → then random difficulty each floor · rest stop every {} floors	{}階まで練習 → その後は階ごとに難易度ランダム · {}階ごとに休憩所
+{}층까지 연습 → 그 뒤 층마다 난이도 무작위 · {}층마다 쉼터	Practice to {}F → then random difficulty · rest every {}F	{}階まで練習 → その後は階ごとに難易度ランダム · {}階ごとに休憩所
 휘발유 → 육상 원정 연료	Gasoline → Land expedition fuel	ガソリン → 陸上遠征燃料
 경유 → 해상 원정 연료	Diesel → Sea expedition fuel	軽油 → 海上遠征燃料
 ⛽ 육상 원정 굴착 ×{} · {}분 남음	⛽ Land expedition drilling ×{} · {} min left	⛽ 陸上遠征掘削 ×{} · 残り{}分
@@ -3399,7 +3399,7 @@ Lv.{}/10 · 본공·원정 굴착력 +{}%	Lv.{}/10 · Bore & expedition +{}%	Lv.
 1시간마다 다시 열려요	Reopens every hour	1時間ごとに再開
 🎖 영웅 조각 +1!	🎖 Hero shard +1!	🎖 英雄のかけら +1!
 🎖 드릴 타이밍 {}층에서 영웅 조각 +1 (보유 {}개)	🎖 Hero shard +1 at floor {} in Drill Timing (own {})	🎖 ドリルタイミング {}層で英雄のかけら +1（所持 {}個）
-🎖 {}층부터 층마다 {}% 확률로 영웅 조각(한 판 1개)	🎖 From floor {}, {}% chance per floor for a hero shard (1 per run)	🎖 {}層から各層 {}% の確率で英雄のかけら（1回につき1個）
+🎖 {}층부터 층마다 {}% 확률로 영웅 조각(한 판 1개)	🎖 From {}F: {}% per floor for a hero shard (1/run)	🎖 {}層から各層 {}% の確率で英雄のかけら（1回につき1個）
 갑옷! 빠르게 연타해서 깨요 · 자동 공격 막힘	Armor! Tap fast to break it · auto attack blocked	鎧！連打で壊そう · 自動攻撃は無効
 약점이 떠요 · 빛나는 점을 눌러요	Weak spots! Tap the glowing points	弱点出現 · 光る点を押そう
 🛡 갑옷 깨기!	🛡 Break the armor!	🛡 鎧を壊せ！
@@ -4197,7 +4197,7 @@ Lv.5부터	from Lv.5	Lv.5から
 ♾️ {} Mk.{} · {}	♾️ {} Mk.{} · {}	♾️ {} Mk.{} · {}
 분당 {}m	{}m/min	毎分{}m
 내 유전	My field	保有油田
-아직 기록 없음 · 첫 기록을 세워 보세요!	No records yet · set your first!	まだ記録なし · 最初の記録を！
+아직 기록 없음 · 첫 기록을 세워 보세요!	No records yet	まだ記録なし
 동 등급	Bronze	銅等級
 은 등급	Silver	銀等級
 금 등급	Gold	金等級
@@ -4329,3 +4329,12 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 암석권 맨틀 (얇아진 북중국 뿌리)	Lithospheric mantle (thinned North China root)	リソスフェアマントル（薄くなった北中国の根）
 팜파스 퇴적층 (아르헨티나)	Pampas sediments (Argentina)	パンパス堆積層（アルゼンチン）
 🎰 잭팟 머신	🎰 Jackpot	🎰 ジャックポット
+🤖 드릴 스킨을 사면 제작 탭에서 골라 쓸 수 있어요. 스킨 보유 효과는	🤖 Buy drill skins, then pick one in the Craft tab. Skin bonuses apply	🤖 ドリルスキンを買うと製作タブで選べます。スキンの所持効果は
+사서 갖고 있기만 해도	just by owning them	買って持っているだけで
+적용돼요(하드 60%). 「기본」은 원래 드릴, {}는 처음부터 무료(효과 없음).	(60% in Hard). “Basic” is the original drill; {} is free from the start (no bonus).	適用されます(ハード60%)。「基本」は元のドリル、{}は最初から無料(効果なし)。
+적용돼요(하드 60%). 「기본」은 원래 드릴, {}은 처음부터 무료(효과 없음).	(60% in Hard). “Basic” is the original drill; {} is free from the start (no bonus).	適用されます(ハード60%)。「基本」は元のドリル、{}は最初から無料(効果なし)。
+(이순신·오다 노부나가·진시황)은 무한의 땅에서 완성하면 여기서도 모습을 쓸 수 있어요.	(Yi Sun-sin, Oda Nobunaga, Qin Shi Huang): complete them in Infinite Land to use their looks here too.	(李舜臣・織田信長・始皇帝)は無限の地で完成させると、ここでも姿を使えます。
+주인공 Lv.{} · 효과는 지금 직업 하나만 적용돼요	Hero Lv.{} · only your current job's bonus applies	主人公 Lv.{} · 効果は今の職業1つだけ適用されます
+주인공 Lv.{} · 효과는 지금 직업 하나만 적용돼요 · 하드·일본·중국 60%	Hero Lv.{} · only your current job's bonus applies · Hard/Japan/China 60%	主人公 Lv.{} · 効果は今の職業1つだけ適用されます · ハード・日本・中国 60%
+{}일째	Day {}	{}日目
+🎖 영웅 조각	🎖 Shards	🎖 かけら

@@ -12,14 +12,16 @@ CHK=r"""()=>{const W=innerWidth,H=innerHeight,o=[],seen=new Set();const vis=e=>{
  const top=e=>{const r=e.getBoundingClientRect(),x=Math.min(W-2,Math.max(1,r.left+r.width/2)),y=Math.min(H-2,Math.max(1,r.top+r.height/2)),t=document.elementFromPoint(x,y);return t&&(e===t||e.contains(t)||t.contains(e));};
  for(const e of document.querySelectorAll('body *')){if(e.closest('svg')&&e.tagName!=='svg'||e.classList.contains('ei'))continue;const tx=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());const r=vis(e);if(!r)continue;
   if(e.tagName==='IMG'&&e.complete&&!e.naturalWidth&&top(e))o.push('깨진 그림 '+(e.getAttribute('src')||'').slice(-50));
+  if(e.tagName==='BUTTON'&&top(e)){const S=window.__SA||[0,0],nm=(e.id?'#'+e.id:'')+' 「'+(e.textContent.trim().replace(/\s+/g,' ')||e.getAttribute('aria-label')||'').slice(0,24)+'」',add=q=>{if(!seen.has(q)){seen.add(q);o.push(q);}};if(S[0]&&r.top<S[0]-14&&r.top>-1&&!e.closest('.scroll'))add('노치에 가린 단추 '+nm);if(r.width<30||r.height<24)add('작은 단추 '+nm+' '+Math.round(r.width)+'x'+Math.round(r.height));}
   if(!tx)continue;if(!top(e))continue;const s=getComputedStyle(e),t=e.textContent.trim().replace(/\s+/g,' ').slice(0,46),id=(e.id?'#'+e.id:e.className&&e.className.baseVal===undefined?'.'+String(e.className).split(' ')[0]:e.tagName)+'<'+((e.parentElement&&(e.parentElement.id?'#'+e.parentElement.id:'.'+String(e.parentElement.className).split(' ')[0]))||'');
+  if(window.__LG&&window.__LG!=='ko'&&!/한국어|시추왕/.test(t)){const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join(' ').trim();if(/[가-힣]/.test(own)&&!seen.has(own)){seen.add(own);o.push('한글 남음 「'+own.replace(/\s+/g,' ').slice(0,150)+'」');}}
   let k='';if(s.overflowX!=='visible'&&!/(auto|scroll)/.test(s.overflowX)&&e.scrollWidth>e.clientWidth+1&&e.clientWidth>0)k='잘린 글자';else if((r.right>W+2||r.left<-2)&&!scr(e))k='화면 밖';else if(s.overflowY==='hidden'&&e.scrollHeight>e.clientHeight+3&&e.clientHeight>0&&s.webkitLineClamp==='none')k='아래 잘림';
   if(k){const q=k+' '+id+' 「'+t+'」';if(!seen.has(q)){seen.add(q);o.push(q);}}}return o;}"""
 async def one(b,W,H,all_):
-  cx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=True,is_mobile=True);pg=await cx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]));await _common.prep(pg)
+  cx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=True,is_mobile=True);pg=await cx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]));await _common.prep(pg);T,B=(59,34) if W>=390 else (0,0);cd=await cx.new_cdp_session(pg) # v685 노치·아래 여백
   sv=json.dumps({'money':8.8e9,'depth':3.2e6,'dl':88,'story':True,'jstory':1,'wardSeen':1,'storySeen':1,'mode':'hard','own':['sex:yi','sex:yi2','sex:kim'],'name':'시추왕'})
   await pg.add_init_script(f"if(!localStorage.getItem('trypanon-save-v1')){{localStorage.setItem('tp-tut','done');localStorage.setItem('tp-lang','{LG}');localStorage.setItem('tp-nathint','9');localStorage.setItem('tp-jptest','1');localStorage.setItem('tp-cntest','1');localStorage.setItem('trypanon-save-v1',{json.dumps(sv)})}}")
-  await pg.goto(_common.page(sweep.J+shots.HOOK+"window.__E=s=>eval(s);",f'audit_{W}.html'));await pg.wait_for_timeout(1300);F=[]
+  await pg.goto(_common.page(sweep.J+shots.HOOK+"window.__E=s=>eval(s);",f'audit_{W}.html'));await cd.send('Emulation.setSafeAreaInsetsOverride',{'insets':{'top':T,'bottom':B}});await pg.evaluate('([t,l])=>{window.__SA=t;window.__LG=l}',[[T,B],LG]);await pg.wait_for_timeout(1300);F=[]
   E=lambda s:pg.evaluate('s=>{try{return __E(s)}catch(e){return "ERR "+e.message}}',s)
   async def snap(n,ms=700,js=None):
     await E("PWR.act=performance.now();PWR.auto=false")

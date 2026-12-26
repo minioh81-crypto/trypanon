@@ -186,12 +186,12 @@
 292	Cockle fossil	アカガイ化石
 293	Sea snail fossil	巻貝化石
 294	Fossil restored! {}	化石復元完了!{}
-295	Fossil found · {} of {}	化石発見 · {}の{}
+295	Fossil found · {2} of {1}	化石発見 · {}の{}
 296	Last piece: {} · Effect active: {}	最後の欠片:{} · 効果発動:{}
 297	{} · The glowing part is the {} you just found · Pieces {}/5 · When complete: {}	{} · 光っている部分が今回見つけた{} · 欠片 {}/5 · 完成すると {}
 298	Found	発見
 304	Open	開ける
-305	Found {} at {} below the main bore!	本坑地下{}で{}を発見!
+305	{2} found {1} below the main bore!	本坑地下{}で{}を発見!
 306	If you don't open it within 30s, it gets buried again.	30秒以内に開けないとまた埋まります。
 307	The treasure chest sank back into the ground	宝箱が地中にまた埋まってしまいました
 308	Cash bundle found {} below the Yanggu drilling site	楊口掘削現場の地下{}で札束発見

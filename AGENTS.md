@@ -10,7 +10,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `src/trypanon.html` — **게임 원본(여기만 고친다)**. `<style>` + 마크업 + `<script>` 한 덩어리(약 2만 줄, doctype/head 없음).
 - `index.html` — 배포용. 원본에서 만든다(직접 고치지 않음): `python3 tools/build-index.py src/trypanon.html index.html`
 - `tools/i18n/` — 영어·일본어 번역. `dict.tsv`(한국어\t영어\t일본어, `{}` = 숫자/이름 자리) → `python3 tools/i18n/build.py`
-- `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `stab.py`(안정성: http로 열어 훑기 + 없는 파일·WebGL 남음·NaN·깨진 저장·막 누르기), `endings.py`, `perf.py`, `slow.py`(18개 창을 하나씩 열어 여는 순간·그 뒤 속도, 절전은 꺼 둠), `late.py`(느린 통신에서 창을 열 때 늦게 뜨는 그림 찾기 → 새 창 그림은 `scPreload` 목록에 넣을 것). `fit.py`(노치 있는 폰·작은 폰에서 미니게임 창 단추가 잘리는지 · `--all` = 6가지 크기, check.py가 부름). 결과는 `tools/tests/out/`(git 제외)
+- `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `stab.py`(안정성: http로 열어 훑기 + 없는 파일·WebGL 남음·NaN·깨진 저장·막 누르기), `endings.py`, `perf.py`, `slow.py`(18개 창을 하나씩 열어 여는 순간·그 뒤 속도, 절전은 꺼 둠), `late.py`(느린 통신에서 창을 열 때 늦게 뜨는 그림 찾기 → 새 창 그림은 `scPreload` 목록에 넣을 것). `fit.py`(노치 있는 폰·작은 폰에서 미니게임 창 단추가 잘리는지 · `--all` = 6가지 크기, check.py가 부름). `deep.py`(두 번 누르기·중간에 나가기·자정·시계 되돌리기·저장 공간 부족·3D 없이·큰 숫자·오래 켜 두기 메모리, 약 5분 · 크게 바꾼 뒤나 사용자가 깊은 검사를 부탁할 때). 결과는 `tools/tests/out/`(git 제외)
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
 - `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
 - `tools/agent/walk.py` — 눈으로 보는 점검(실제로 눌러 보고 화면 모음 찍기)
@@ -40,6 +40,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - 성전 화면도 세 겹(v677): `#tmBg` 벽·불(초당 12장) · `#tmCv` 드릴·효과(30장) · `#tmBar` 바늘(매 장면). 성전·지옥이 덮으면 `bgCover`가 뒤 본편을 쉬게 함(`body.bgOff`)
 - 관통(v677, 성전·드릴 타이밍 공통): 완벽 3번 모으면 `pierceN()`으로 1~3층(40·35·25%). 성전 `tmHit`→`R.bz`→`tmBreak`, 드릴 타이밍 `dtStop`→`dtAdv`/`dtPierce`. 좋음은 게이지 유지, 빗나가면 −1
 - 미리 그리기: 무한 원정 섬·유전 바다 그림은 `TERR.warm*`가 쉬는 틈에 만듦 · 심해 기지 `deepScene`은 나눠 짓는 generator. v678 기지 화면 = 위 3D(`#odmap`, 시설 표시 `.odp`) + 카드 줄(`#odlist .odc`) + 고른 시설(`.odfoot`). 카메라는 `render` 안 `cur`가 목표를 따라감, 강화는 `site(i)` 하나만 다시 지음
+- 메모리(v685): 다시 그리는 요소 때문에 `window`/`document`에 이벤트를 걸면 옛 요소가 안 지워짐 → 쓰는 동안만 걸고 뺄 것. 3D 화면을 닫을 때 Sprite가 있었으면 Sprite 도형(three.js 공용)도 `dispose()`. 번역 값에 `{2}`처럼 번호를 쓰면 어순을 바꿀 수 있음
 - 아티팩트 파일은 최대 512개. 지운 그림은 아티팩트에서도 `remove`로 뺄 것
 
 ## 준비(처음 한 번)

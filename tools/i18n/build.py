@@ -36,7 +36,7 @@ if(UILANG!=='ko'){(()=>{const li=UILANG==='en'?1:2,en=li===1,HG=/[가-힣]/,D=ne
   let depth=0;
   const tr=t=>{if(!t||!HG.test(t))return t;let o=C.get(t);if(o!=null)return o;const tt=t.trim();
     o=D.get(tt);if(o!=null)o=t.replace(tt,o);
-    else{o=null;if(depth<4){for(const p of PAT){if(!tt.includes(p.lit))continue;const m=p.re.exec(tt);if(!m)continue;depth++;let i=0;const v=p.v.replace(/\{\}/g,()=>{i++;return tr(m[i]||'');});depth--;o=t.replace(tt,v);break;}}
+    else{o=null;if(depth<4){for(const p of PAT){if(!tt.includes(p.lit))continue;const m=p.re.exec(tt);if(!m)continue;depth++;let i=0;const v=p.v.replace(/\{(\d?)\}/g,(_,q)=>{i++;return tr(m[q||i]||'');})/* v685 {2}처럼 번호를 쓰면 어순을 바꿀 수 있음 */;depth--;o=t.replace(tt,v);break;}}
       if(o==null){o=t;for(const [k,v] of SUB){if(o.length<k.length)continue;if(o.includes(k)){o=o.split(k).join(v);if(!HG.test(o))break;}}
         if(HG.test(o)){for(const [re,f] of NUM)o=o.replace(re,f);o=o.replace(RUN,word);}}}
     if(C.size>8000)C.clear();C.set(t,o);return o;};

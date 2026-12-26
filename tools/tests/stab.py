@@ -78,26 +78,31 @@ MONKEY=r"""(n=>{let s=n*7919+13;const R=()=>{s=(s*16807)%2147483647;return s/214
  const c=[...document.querySelectorAll('button,[data-act],[data-hl],[data-ol],[data-inf],[role=button],a[href^="#"],.tab,[onclick]')].filter(e=>vis(e)&&!NO.test((e.textContent||'')+(e.getAttribute('aria-label')||'')+(e.dataset&&JSON.stringify(e.dataset))));
  if(!c.length)return '';const e=c[Math.floor(R()*c.length)];const lbl=(e.id?'#'+e.id+' ':'')+(e.textContent||'').trim().slice(0,18);e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:1,clientY:1}));return lbl;})"""
 async def monkey(b,probs,seed,clicks=260):
+    st=('kr','kr','jp','cn')[seed%4] # v685 일본·중국도
     pg=await b.new_page(viewport={'width':390,'height':844},has_touch=True);errs=[];last=[]
     pg.on('pageerror',lambda e:errs.append(str(e)[:160]+' ← '+' / '.join(last[-4:])))
     pg.on('dialog',lambda d:asyncio.ensure_future(d.dismiss()))
     await pg.add_init_script(GLHOOK);await _common.prep(pg,{'money':9e9,'depth':300000,'dl':60,'story':1,'jstory':1,'wardSeen':1})
-    await pg.add_init_script("localStorage.setItem('tp-tut','done');localStorage.setItem('tp-nathint','9');")
+    await pg.add_init_script("localStorage.setItem('tp-tut','done');localStorage.setItem('tp-nathint','9');localStorage.setItem('tp-jptest','1');localStorage.setItem('tp-cntest','1');"+("if(!sessionStorage.getItem('st')){sessionStorage.setItem('st',1);localStorage.setItem('tp-stage','%s');localStorage.setItem('trypanon-save-%s',localStorage.getItem('trypanon-save-v1'));}"%(st,st) if st!='kr' else ''))
     await pg.goto(hpage(sweep.J,'stab_m.html'));await pg.wait_for_timeout(1500)
     try:await pg.dispatch_event('#tStart','click')
     except Exception:pass
     for i in range(clicks):
         try:l=await pg.evaluate(MONKEY+"(%d)"%(seed*1000+i));last.append(l)
-        except Exception as e:errs.append('클릭 실패 '+str(e)[:100]);break
+        except Exception as e:
+            if 'context' not in str(e):errs.append('클릭 실패 '+str(e)[:100]);break
+            await pg.wait_for_timeout(2500) # v685 나라 이동·언어 바꾸기로 다시 켜진 것: 이어서 누름
+            try:await pg.evaluate("document.querySelector('#tStart').click()")
+            except Exception:pass
         await pg.wait_for_timeout(120)
         if i%60==59:
             try:await pg.evaluate("__W.close();__W.show(['map','bore','craft','store','land'][%d%%5])"%(i//60))
             except Exception:pass
-    pk=await pg.evaluate('window.__GLPEAK||0');bad=await pg.evaluate('__BAD()')
+    await pg.wait_for_timeout(2500);pk=await pg.evaluate('window.__GLPEAK||0');bad=await pg.evaluate('__BAD()')
     for e in errs[:8]:probs.append(f'[막 누르기 {seed}] {e}')
     for x in bad[:5]:probs.append(f'[막 누르기 {seed}] 저장값 이상: {x}')
     if pk>=8:probs.append(f'[막 누르기 {seed}] WebGL 동시 {pk}개')
-    print(f'막 누르기 {seed}: 오류 {len(errs)} · WebGL 최대 {pk} · 누른 것 {len(set(last))}종',flush=True)
+    print(f'막 누르기 {seed}({st}): 오류 {len(errs)} · WebGL 최대 {pk} · 누른 것 {len(set(last))}종',flush=True)
     if '--v' in sys.argv:print(sorted(set(last))[:80])
     await pg.close()
 async def landsnap(b,probs):
