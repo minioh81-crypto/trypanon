@@ -4272,3 +4272,29 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 구슬 {}개 사기 · {}	Buy {} balls · {}	玉を{}個買う・{}
 이번 기계는 여기까지예요	That's all for this machine	この台はここまで
 구슬이 {}개 남았어요 · 한 번 더 누르면 나가요	{} balls left · press again to leave	玉が{}個残っています・もう一度押すと出ます
+윷놀이	Yutnori	ユンノリ
+🎋 윷놀이	🎋 Yutnori	🎋 ユンノリ
+던지기 {}번 · 도깨비를 잡으면 한 번 더 · {}분마다 열려요	{} throws · catch a goblin to throw again · opens every {} min	{}回投げる・鬼を捕まえるともう1回・{}分ごと
+던지기	Throw	投げる
+번 남음	 left	回残り
+갈 곳을 누르세요	Tap where to go	行き先をタップ
+큰 보물은 딱 멈춰야 얻어요	Land exactly on big treasures	大きな宝はぴったり止まると獲得
+도깨비를 잡으면 한 번 더 던져요	Catch a goblin to throw again	鬼を捕まえるともう1回投げる
+작은 보상은 지나가기만 해도 주워요	Pick up small rewards as you pass	小さな報酬は通るだけで獲得
+말 두 개가 겹치면 보상이 2배	Stack both horses for 2× rewards	駒が重なると報酬2倍
+막대를 가운데에!	Stop in the middle!	真ん中で止めて！
+노란 칸에 멈추면 윷·모가 잘 나와요	Yellow = better throws	黄色で止めると大きい目
+칸 앞으로	 steps forward	マス進む
+출발	START	出発
+도착	GOAL	到着
+완주!	Lap done!	ゴール！
+잡았다! 한 번 더	Caught! Throw again	捕まえた！もう1回
+잡혔어요… 처음으로	Caught… back to start	捕まった…最初から
+업었다! 보상 2배	Stacked! 2× rewards	重なった！報酬2倍
+한 번 더	again!	もう1回
+던지기 +2번!	+2 throws!	投げる +2回！
+완주 {}번	Laps {}	ゴール {}回
+도깨비 잡기 {}번	Goblins {}	鬼 {}回
+한 판 더 · {}	Play again · {}	もう1回・{}
+이번 판은 여기까지예요	That's all for now	今回はここまで
+던지기가 {}번 남았어요 · 한 번 더 누르면 나가요	{} throws left · press again to leave	あと{}回残っています・もう一度押すと出ます

@@ -37,4 +37,10 @@ async def jp(pg,ev,snap,hold):
   await pg.wait_for_timeout(2200);await hold('#pkHold',600);await pg.wait_for_timeout(1200);await snap()
   if SLOW:return
   await ev("pk.balls=0;pk.fev=null;pk.q=[];pk.sp=null;pk.fly=[]");await pg.wait_for_timeout(2500);await snap()
+async def kr(pg,ev,snap,hold):
+  await ev('ytOpen()');await pg.wait_for_timeout(900);await snap()
+  await ev("yt.H[0]={n:8,r:'o'};yt.H[1]={n:5,r:'o'};yt.D[0].n=11;ytRoll=()=>3;Math.random_=0");await pg.click('#ytGo');await pg.wait_for_timeout(560);await snap();await pg.wait_for_timeout(1000);await snap()
+  await ev("ytGo(yt.opt.find(o=>o.p[o.p.length-1]===11))");await pg.wait_for_timeout(950);await snap();await pg.wait_for_timeout(1500);await snap()
+  if SLOW:return
+  await ev("yt.left=0;yt.st='aim';yt.at=yt.t-2");await pg.wait_for_timeout(900);await snap()
 if __name__=='__main__':asyncio.run(main())
