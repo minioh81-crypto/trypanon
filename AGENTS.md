@@ -98,5 +98,6 @@ Claude 세션만: 이어서 아티팩트 https://claude.ai/artifact/BycMex7TzF2S
   - 탐사: 구획 12개 `olNewSea`(유전 2~3곳·힌트 hot/warm/cold), 탐사선 `OL_SCAN`/`OL_SCANT`, 시간 진행 `olRun`, 결과 `olFinish`
   - 시추 화면(캔버스): `olDraw`(위 시추선 고정 + 드릴 따라가는 깊이 창), 톡톡 `olTapDrill`, 속도 `olSpd`/`olTap`
   - 유전·정유: `olRate`/`olCap`, 정유 `OL_PR`·`olRefT`, 유가 `olMk`, 본편 효과 `olBoreM`(boreDps)·`olExpM`(expDps), 아스팔트 = 내 땅 공사 단축
+  - v688: 바다 8곳(북극해 `arc`·남극해 `ant`는 심해 기지 중앙 통제 기지 Lv.8·15에 열림 = `OL_SEAS.need`, 얼음층 `OL_ICE`), 다음 바다 판단 `olNx`, 2회차부터 바다 특징 `OL_TR`(`olTrOf(회차,바다순서)`, `OL.sea.tr`), 완주 보상 `olCycMed`
   - 화면: `olOpenWin`/`olClose`, `olRender`(탭 sea/drill/wells/ref/up), `olAct`, 세계 투어 그림 `OILART`
 - **소리 공통:** `sndInit`, `tone()`, `noise()`, `sfx()`, `SONGS`, 배경음 스케줄러(`want=` 분기)
