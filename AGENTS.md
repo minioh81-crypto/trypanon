@@ -20,6 +20,8 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `tools/scenes/lm/` — 랜드마크 그리기(건물 부품 `kit.h`, 나라별 `kr.h`·`jp.h`·`cn.h`, 광안리 `gw.h`, 구도 `list.h`; `gen.py`가 정지 1장+회전 24장 → `pack.py`가 `assets/landmark/<id>.webp`, `life_<id>_a|_b.webp`(6칸×2줄)). 동상 4곳(이순신·세종·석굴암·러산)은 Tripo 그림 유지
 - `tools/scenes/dt/` — 드릴 타이밍 지층 5종·쉼터 동굴(`strata.c` + `bake.py` → `assets/item/dt.webp` 한 장)
 - `tools/scenes/hell/` — 72악마 그림 오리기·보스 전투 배경(README 참고) → `assets/hell/`(dNN 보스, `mini` 도감 모음, `arena0~3` 등급별 전투 배경)
+- `tools/scenes/mini/` — 미니게임 판·낱개 그림(파친코 `pk`·윷놀이 `yut`·마작 `mj`; `mini.c` 판, `nk.c` 고양이·말·도깨비·윷가락·복주머니, `bake.py [pk yut mj]` → `assets/mini/`). **파친코 못(PKN)을 옮기면 `bake.py pk`로 다시 구울 것**(코드에서 자리를 뽑아 그림)
+- `tools/agent/mini.py jp|kr|cn [360x640] [en|ja] [--slow]` — 미니게임만 켜서 눌러 보고 찍기 · 밸런스 `tools/pachinko-sim.js`·`tools/yut-sim.js`(게임 코드 규칙을 그대로 뽑아 돌림)
 - `tools/scenes/story/` — 이야기(뉴스) 장면 배경·발견 뉴스·세계 투어 카드(빛 추적 C 프로그램 `pt.h`·`core.h`·`story.c` + `bake.py [이름…]`, 약 1.5분/장, `--pack` = 묶기만) → `assets/story/`: 장면 15장(960x600 = 그림 좌표 320x200의 3배), `earth.webp`, `found.webp`(2x2: 현금·엽전·금괴·보급 상자), `tour.webp`(2x2: 한국·일본·중국·무한의 땅). 게임에서는 `stBg`·`stEarth`·`stMap`·`foundArt`·`tourBg`가 쓰고, 사람·글씨는 그 위에 SVG로 얹음
 - `tools/map-bake.py` — 지도 땅·바다 그림 굽기(`assets/map/`)
 - `tools/agent/shots.py` — 화면 스크린샷(tour / inf / oil / mj / hell / estate / all)
@@ -84,7 +86,7 @@ Claude 세션만: 이어서 아티팩트 https://claude.ai/artifact/BycMex7TzF2S
 - **공통 상태·저장:** `S`(나라별 저장, localStorage `trypanon-save-kr/jp/cn`), `save()`, `isJP`/`isCN`, `GVER`, `won()`, `fmtD()`, `toast()`, `$()`
 - **본편 시추(캔버스):** `drawDrill`, `TIERS`(드릴 단계), `view`('bore' 등), 엔딩 `playStab` 외
 - **나라 영웅 이벤트:** `playYi`(이순신), `playKim`(김유신), `playJpGen`, `playCnGen`, `playSup`; 음성 `yiVoice`/`kimVoice`/`jpVoice`/`cnVoice`; 창이 열려 있으면 미루는 `evBlock()`
-- **미니게임:** 허브 `ghOpen`/`ghRender`, 드릴 타이밍 `gh.dt`(`dtStart`/`dtStop`), 사천성 마작 `mj*`(`mjPath` 길 찾기, `mjDeal`, `mjTap`, `mjDraw`)
+- **미니게임:** 허브 `ghOpen`/`ghRender`, 드릴 타이밍 `gh.dt`(`dtStart`/`dtStop`). v679~ 파친코 `pk*`(물리 `pkSim`·보상 `PKV`), 윷놀이 `yt*`(규칙 `YT 시작~끝`·보상 `YTV`, 쉬는 시간 `S.ytNext`), 사천성 마작 `mj*`(`mjPath` 길 찾기, `mjDeal`, `mjTap`, `mjDraw`)는 모두 `#mgame.full` 안 캔버스 한 장(좌표 390x793, 위 88은 잘림 = `PKOY`) · 공통 효과 `fxBurst`/`fxRain`/`fxDraw`, 글씨 `pkText`/`pkGold`(번역 `cvT`)
 - **세계 투어(타이틀):** `tourHTML`, 그림 `TOURART.kr/jp/cn`, `INFANIM`, `TUART`, `tStart`(숨김 버튼)
 - **무한의 땅:** 상태 `SI`, `infOpenWin`, `infRender`, `infTab`(bore/up/dr/map/sk), 단계 `INF_STG`, 드론 `INF_DL`, 지도 `infMapSVG`, 드릴 SVG의 배기 불꽃 `motorF`
 - **옛 영웅 성전(v664~):** 지도에 무작위로 나타나는 1분 원정(영웅 조각). 저장 `tp-temple-kr|jp|cn`(나라마다 따로, 하루 `TM_DAY`번), 나타남·사라짐 `tmTick`(본편 화면일 때만 `tmMain`), 알림 `tmAlert`, 지도 표시 `tmMark`(#mTmp), 입장 `tmGate`→`tmEnter`, 진행 `tmStep`/`tmDraw`, 바늘 타이밍 `tmDown`→`tmHit`(`tmPass` 속도·`tmZone` 칸 너비), 조각 `tmShard`. 그림 `tools/scenes/temple/` → `assets/temple/`, 밸런스 `tools/temple-sim.py`
