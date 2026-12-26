@@ -4463,7 +4463,7 @@ function chestSVG(t){const C=CHEST[t];return `<svg viewBox="0 0 40 34" aria-hidd
 function incomePerSec(){const l=layerAt(S.depth);return gateAt()?0:boreDps()/boreHardness(l)*l.v*(1+careerFx('inc'))*ttlK('inc')*(1+PK('tuber',.2)+PK('global',.1))*(1+.01*rp('priv'))*(1+.15*setPow('joseon'))*(fosM('kano',1.1))*lmM('inc')*skM('inc')*swInc()*jpInc()*jyInc()*estateCityIncome()*henM('inc');}
 function spawnChest(){const d=S.depth,r=Math.random();
   const t=d<15000?(r<.55?'cash':r<.75?'coin':r<.95?'supply':'gold'):d<35000?(r<.45?'coin':r<.9?'supply':'gold'):(r<.88?'supply':'gold');
-  chest={t,until:30};const b=$('#chest');b.innerHTML=chestSVG(t)+`<span class="cbar"><i id="cbarI"></i></span>`;
+  chest={t,until:30};ttImg('assets/story/found.webp');/* v683 상자가 나타날 때 뉴스 그림을 미리 풀어 둠(연 뒤에 늦게 뜨던 것) */const b=$('#chest');b.innerHTML=chestSVG(t)+`<span class="cbar"><i id="cbarI"></i></span>`;
   b.style.left=(30+Math.random()*48)+'%';b.style.top=(62+Math.random()*12)+'%';b.setAttribute('aria-label',CHEST[t].n+' 열기');
   pushAlert({kind:'chest',icon:chestSVG(t),title:`본공 지하 ${fmtD(S.depth)}에서 ${CHEST[t].n} 발견!`,text:'30초 안에 열지 않으면 다시 묻혀요.',btn:'열기'});}
 function chestTick(dt){if(titleOn||!$('#story').hidden||!$('#pick').hidden)return;
@@ -4481,7 +4481,7 @@ const NEWS={
 let newsGive=null;
 /* v675 발견 뉴스 사진: 땅굴 속 현금 항아리·엽전 항아리·금괴 상자·보급 상자(assets/story/found.webp 2x2) */
 const FOUND=['cash','coin','gold','supply'],FOUNDS={cash:[[118,66],[232,104,4],[196,122,4]],coin:[[150,62],[168,56,4],[120,118,4],[206,120,4]],gold:[[150,62],[176,58,6],[134,70,4],[238,110,4]],supply:[[136,66],[186,64,4],[62,114,4]]};
-const foundArt=t=>{const i=Math.max(0,FOUND.indexOf(t));return SV(u=>`<image href="assets/story/found.webp" x="${-320*(i%2)}" y="${-200*(i>>1)}" width="640" height="400" preserveAspectRatio="none"/>${stSpark(FOUNDS[t]||[])}`);};
+const foundArt=t=>{const i=Math.max(0,FOUND.indexOf(t));return SV(u=>`<rect width="320" height="200" fill="#3b2413"/><image href="assets/story/found.webp" x="${-320*(i%2)}" y="${-200*(i>>1)}" width="640" height="400" preserveAspectRatio="none"/>${stSpark(FOUNDS[t]||[])}`);};
 function openChest(){if(!chest)return;sfx('chest');const t=chest.t;chest=null;$('#chest').hidden=true;if(alertCur&&alertCur.kind==='chest')closeAlert();
   const cap=Math.max(200,dlCost(Math.min(DLOPEN,S.dl+1))*.35*MD().chest),ips=gateAt()?cap/240:incomePerSec(),d=fmtD(S.depth);let money=0,res=[];
   if(t==='cash')money=Math.round(Math.min(cap,Math.max(80,ips*60)));
@@ -7346,7 +7346,7 @@ const scUrl=(nm,se)=>`assets/scene/${nm}-${SCN_SEA.has(nm)?'all':se}.webp`,scNam
 function scImg(nm,u,se=seasonNow()){return lg(u+'b',SCN_UNDER.has(nm)?['#1576a0','#0a3050']:['#86b8de','#dbe8ee',SCN_SEA.has(nm)?'#2a6c9c':'#8a9a72'])+`<rect width="320" height="170" fill="url(#${u}b)"/>`+(SCN_UNDER.has(nm)?`<image href="${scUrl(nm,se)}" width="320" height="170" preserveAspectRatio="xMidYMid slice"/>`:/* v670 넓은 그림(1040x900)에서 창 자리(0,365,800x425)만 */`<svg x="0" y="0" width="320" height="170" viewBox="0 365 800 425" preserveAspectRatio="none"><image href="${scUrl(nm,se)}" width="1040" height="900" preserveAspectRatio="none"/></svg>`);}
 const scSeason=(id,u)=>scImg(scName(id),u);
 /* 지도를 보고 있을 때 이 나라 풍경을 한 장씩 미리 받아 둠(누르면 바로 보이게) */
-let scPre=0;function scPreload(){if(scPre)return;scPre=1;try{if(navigator.connection&&navigator.connection.saveData)return;}catch(e){}const A=['yanggu',...REG.map(r=>r.id)].map(i=>scUrl(scName(i),seasonNow()));const go=()=>{const a=A.shift();if(!a)return;const im=new Image();im.onload=im.onerror=()=>setTimeout(go,120);im.src=a;};setTimeout(go,2500);}
+let scPre=0;const scKeep=[];function scPreload(){if(scPre)return;scPre=1;try{if(navigator.connection&&navigator.connection.saveData)return;}catch(e){}const mg=isCN?['mj','mjspr']:isJP?['pk','pkspr']:['yuticon','yut','yutspr'],A=[/* v683 창을 연 뒤에야 받던 그림을 쉬는 틈에 하나씩: 보물 상자 뉴스·재료·미니게임·시추 현장 → 풍경 → 성전·드론·지옥 */'story/found','mat',...mg.map(k=>'mini/'+k),'scene/camp'].map(k=>`assets/${k}.webp`).concat(['yanggu',...REG.map(r=>r.id)].map(i=>scUrl(scName(i),seasonNow())),['temple/icon','temple/gate','temple/slab','temple/wall','item/drones','hell/eye-frame','hell/eye-white','hell/eye-iris','hell/strata',/* 도감 첫 화면 */...FOSSILS.slice(0,4).map(f=>'fossil/'+fosF(f.id))].map(k=>`assets/${k}.webp`));const go=()=>{const a=A.shift();if(!a)return;const im=new Image();scKeep.push(im);im.onload=im.onerror=()=>setTimeout(go,120);im.src=a;};setTimeout(go,2500);}
 // weather layer for a region's landscape picture (320x170)
 function artWx(id,u){if(SCN_UNDER.has(id)||id!=='yanggu'&&!REG.find(r=>r.id===id))return '';/* 바닷속엔 비·눈이 내리지 않음 */const w=id==='yanggu'?homeWx():wxOf(id),k=w.id,R='width="320" height="170"';let g='';
   const pat=(pid,pw,ph,body,dx,dy,dur)=>{dx=Math.round(dx/pw)*pw;dy=Math.round(dy/ph)*ph;const ax=Math.abs(dx)+pw,ay=Math.abs(dy)+ph;

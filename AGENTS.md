@@ -10,7 +10,7 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - `src/trypanon.html` — **게임 원본(여기만 고친다)**. `<style>` + 마크업 + `<script>` 한 덩어리(약 2만 줄, doctype/head 없음).
 - `index.html` — 배포용. 원본에서 만든다(직접 고치지 않음): `python3 tools/build-index.py src/trypanon.html index.html`
 - `tools/i18n/` — 영어·일본어 번역. `dict.tsv`(한국어\t영어\t일본어, `{}` = 숫자/이름 자리) → `python3 tools/i18n/build.py`
-- `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `stab.py`(안정성: http로 열어 훑기 + 없는 파일·WebGL 남음·NaN·깨진 저장·막 누르기), `endings.py`, `perf.py`, `slow.py`(18개 창을 하나씩 열어 여는 순간·그 뒤 속도, 절전은 꺼 둠). 결과는 `tools/tests/out/`(git 제외)
+- `tools/tests/` — Playwright 테스트 `smoke.py`(보통·하드, 오류 0이어야 함), `sweep.py`(모든 화면 훑기), `stab.py`(안정성: http로 열어 훑기 + 없는 파일·WebGL 남음·NaN·깨진 저장·막 누르기), `endings.py`, `perf.py`, `slow.py`(18개 창을 하나씩 열어 여는 순간·그 뒤 속도, 절전은 꺼 둠), `late.py`(느린 통신에서 창을 열 때 늦게 뜨는 그림 찾기 → 새 창 그림은 `scPreload` 목록에 넣을 것). 결과는 `tools/tests/out/`(git 제외)
 - `tools/agent/release.py` — 출시 한 번에(버전·번역·스모크·빌드·CHANGELOG·커밋·푸시)
 - `tools/agent/check.py` — 출시 뒤 전체 점검(버그·리소스·지연). `--quick`은 스모크·리소스만
 - `tools/agent/walk.py` — 눈으로 보는 점검(실제로 눌러 보고 화면 모음 찍기)
