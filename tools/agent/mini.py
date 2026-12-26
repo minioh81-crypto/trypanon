@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""미니게임만 켜서 눌러 보는 도구(v679). 사용: python3 tools/agent/mini.py jp|kr|cn [가로x세로] [ko|en|ja] [--slow]  →  tools/tests/out/mini_<나라>_<번호>.png + 한 장으로 mini_<나라>.png"""
+"""미니게임만 켜서 눌러 보는 도구(v679). 사용: python3 tools/agent/mini.py jp|kr|cn [가로x세로] [ko|en|ja] [--slow] [--hub]  →  tools/tests/out/mini_<나라>_<번호>.png + 한 장으로 mini_<나라>.png"""
 import asyncio,sys,json,pathlib
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'tools'/'tests'),str(ROOT/'tools'/'agent')];OUT=ROOT/'tools'/'tests'/'out'
 from playwright.async_api import async_playwright
@@ -26,7 +26,9 @@ async def main():
       async def hold(sel,ms):
         q=await pg.locator(sel).bounding_box();await pg.mouse.move(q['x']+q['width']/2,q['y']+q['height']/2);await pg.mouse.down();await pg.wait_for_timeout(ms);await pg.mouse.up()
       if SLOW:c=await cx.new_cdp_session(pg);await c.send('Emulation.setCPUThrottlingRate',{'rate':4})
-      await globals()[st](pg,ev,snap,hold)
+      if '--hub' in A:  # v681 지도 바로 가기 → 미니게임 창 → 게임 → 목록
+        await hub(pg,ev,snap,st)
+      else:await globals()[st](pg,ev,snap,hold)
       if SLOW:print('느린 폰 fps·가장 긴 멈춤:',await pg.evaluate(FPS,3000))
       ims=[Image.open(f).convert('RGB') for f in F];R=Image.new('RGB',(len(ims)*(w+8),h));[R.paste(i.resize((w,h)),(k*(w+8),0)) for k,i in enumerate(ims)];o=OUT/(f'mini_{st}.png' if (w,h)==(390,793) and lg=='ko' else f'mini_{st}_{w}x{h}_{lg}.png');R.save(o);print(o,'오류',len(E),E[:3]);await cx.close()
 async def jp(pg,ev,snap,hold):
@@ -50,4 +52,12 @@ async def cn(pg,ev,snap,hold):
   if SLOW:return
   await pg.click('#mjShuf');await pg.wait_for_timeout(180);await snap();await ev("mj.left=15");await pg.wait_for_timeout(700)
   await ev("mj.t=mj.t.map(()=>null);mj.pairs=18;mj.left=31;mjEnd(true)");await pg.wait_for_timeout(700);await snap();await pg.wait_for_timeout(2400);await snap()
+async def hub(pg,ev,snap,st):
+  await pg.wait_for_timeout(1500);await snap();await pg.click('#mapQuick [data-mqt]');await pg.wait_for_timeout(500);await snap()
+  await pg.click('#mapQuick [data-mq=game]');await pg.wait_for_timeout(700);await snap();await pg.click('[data-g=slot]');await pg.wait_for_timeout(700)
+  for i in range(2):
+    if not await ev("$('#mgame').hidden"):await pg.click('#mgBack');await pg.wait_for_timeout(300)
+  await snap();await pg.click('[data-g=drill]');await pg.wait_for_timeout(500);await pg.click('#ghBack');await pg.wait_for_timeout(300)
+  print('드릴 타이밍에서 뒤로 →',await ev("gh.v"),'· 뒤로 단추 숨김',await ev("$('#ghBack').hidden"));await pg.click('#ghClose');await pg.click('#gameBtn');await pg.wait_for_timeout(500);await snap()
+  await ev("$('.mggo').scrollIntoView({block:'end'})");await pg.wait_for_timeout(300);await snap();await pg.click('.mggo');await pg.wait_for_timeout(300);print('선물 상자에서 →',await ev("gh.v"),'· 뒤로 단추 숨김',await ev("$('#ghBack').hidden"))
 if __name__=='__main__':asyncio.run(main())
