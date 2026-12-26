@@ -29,6 +29,13 @@ say('[버그] 전체 훑기·안정성: '+(lines[-1] if lines else '출력 없�
 for l in lines[:-1]:
     if re.search(r'문제|오류|막 누르기',l) or l.startswith('   '):say('   '+l.strip()[:200])
 
+# 1-3) 노치 있는 폰·작은 폰에서 미니게임 창의 단추가 잘리지 않는지(v684)
+r=run('timeout 600 python3 tools/tests/fit.py',700)
+lines=[l for l in r.stdout.splitlines() if l.strip()]
+say('[화면] 창 맞춤: '+(lines[-1] if lines else '출력 없음 '+r.stderr[-200:]))
+for l in lines[:-1]:
+    if '문제' in l:say('   '+l.strip()[:200])
+
 # 2) 코드 위험 패턴
 bad = []
 for m in re.finditer(r'console\.log\(', src): bad.append('console.log 남음 @' + str(src.count('\n', 0, m.start()) + 1))

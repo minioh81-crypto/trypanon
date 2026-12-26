@@ -16,7 +16,7 @@ async def main(st):
   key=KEY[st];bad=[]
   async with async_playwright() as p:
     b=await p.chromium.launch(args=_common.GL)
-    cx=await b.new_context(viewport={'width':390,'height':793},device_scale_factor=2,has_touch=True,is_mobile=True);pg=await cx.new_page();errs=[]
+    cx=await b.new_context(viewport={'width':390,'height':793},device_scale_factor=2,has_touch=True,is_mobile=True);pg=await cx.new_page();errs=[];c=await cx.new_cdp_session(pg);await c.send('Emulation.setSafeAreaInsetsOverride',{'insets':{'top':59,'bottom':34}}) # v684 아이폰 홈 화면 앱처럼 노치·아래 여백을 넣고 봄
     pg.on('pageerror',lambda e:errs.append(str(e)[:250]));pg.on('console',lambda m:errs.append('con '+m.text[:200]) if m.type=='error' and 'net::' not in m.text and 'AudioContext' not in m.text else None);await _common.prep(pg)
     sv=json.dumps({'money':9e8,'depth':1.4e6,'dl':62,'story':True,'jstory':1,'wardSeen':1,'mode':'normal'})
     url=_common.page(sweep.J+shots.HOOK+"window.__E=s=>eval(s);",f'walk_{st}.html')
@@ -26,7 +26,7 @@ async def main(st):
     async def snap(n):
       f=str(OUT/f'walk1_{st}_{len(F):02d}.png');await pg.screenshot(path=f);F.append((n,f))
     async def start():
-      await pg.goto(url);await pg.wait_for_timeout(1300);await pg.dispatch_event('#tStart','click');await pg.wait_for_timeout(1500);await pg.evaluate("document.querySelectorAll('.pickin').forEach(e=>e.parentElement.hidden=true)")
+      await pg.goto(url);await c.send('Emulation.setSafeAreaInsetsOverride',{'insets':{'top':0,'bottom':0}});await c.send('Emulation.setSafeAreaInsetsOverride',{'insets':{'top':59,'bottom':34}});await pg.wait_for_timeout(1300);await pg.dispatch_event('#tStart','click');await pg.wait_for_timeout(1500);await pg.evaluate("document.querySelectorAll('.pickin').forEach(e=>e.parentElement.hidden=true)")
       await pg.evaluate("__E(\"Object.assign(S.own||{},{});S.unl=REG.map(r=>r.id)\")")
     await start();await pg.wait_for_timeout(800);await snap('지도')
     c=await cx.new_cdp_session(pg)
