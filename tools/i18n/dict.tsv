@@ -1688,7 +1688,7 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 📜 이번 판 획득 내역	📜 This round's rewards	📜 今回の獲得履歴
 📜 이번 판 획득 내역 · {}/{}번	📜 This round's rewards · {}/{}	📜 今回の獲得履歴 · {}/{}回
 📜 지난 판 획득 내역 · {}/{}번	📜 Last round's rewards · {}/{}	📜 前回の獲得履歴 · {}/{}回
-이번 판에서 아직 뽑은 캡슐이 없어요 · 10분마다 새 판(무료 1번 + 유료 {}번)	No capsules drawn this round yet · new round every 10 min (1 free + {} paid)	この回はまだカプセルを引いていません · 10分ごとに新しい回(無料1回 + 有料{}回)
+이번 판에서 아직 뽑은 캡슐이 없어요 · 한 시간마다 새 판(무료 1번 + 유료 {}번)	No capsules drawn this round yet · new round every hour (1 free + {} paid)	この回はまだカプセルを引いていません · 1時間ごとに新しい回(無料1回 + 有料{}回)
 입장하기	Enter	入場する
 🗾 일본으로 가기 · 세계 투어 2막	🗾 Go to Japan · World Tour Act 2	🗾 日本へ · ワールドツアー第2幕
 불의 고리 일본 열도 · 한국 진행은 그대로 남아요	Ring of Fire, the Japanese islands · your Korea progress stays	火の環・日本列島 · 韓国の進行はそのまま残ります
@@ -5041,6 +5041,10 @@ GNN 속보 · 대륙 곳곳 지진·홍수·황사	GNN Breaking · Quakes, flood
 나머지 · 재료 조금 또는 꽝	Otherwise · a little material or a miss	それ以外 · 素材少し または ハズレ
 맞히면 12%로 보너스 두 배	Wins have a 12% chance to double	当たると12%でボーナス2倍
 한 시간마다 무료 1판 + 베팅 2판 · 게임 속 돈만 써요	Every hour: 1 free + 2 bets · in-game money only	1時間ごとに無料1回 + ベット2回 · ゲーム内のお金だけ
-7 7 7 = 베팅의 16배	7 7 7 = 16× your bet	7 7 7 = ベットの16倍
 잭팟 머신	Jackpot Machine	ジャックポットマシン
 🎰 잭팟 머신	🎰 Jackpot	🎰 ジャックポット
+손잡이를 돌리면 캡슐이 나와요	Turn the knob for a capsule	ハンドルを回すとカプセルが出ます
+새 판까지	Next round in	次の回まで
+베팅의 16배	16× your bet	ベットの16倍
+📜 이번 판 획득 {}	📜 This round {}	📜 今回の獲得 {}
+📜 지난 판 획득 {}	📜 Last round {}	📜 前回の獲得 {}
