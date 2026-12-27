@@ -46,6 +46,10 @@ Claude(CLAUDE.md)와 ChatGPT Codex가 **같이 쓰는 규칙 파일**이다. 규
 - 메모리(v685): 다시 그리는 요소 때문에 `window`/`document`에 이벤트를 걸면 옛 요소가 안 지워짐 → 쓰는 동안만 걸고 뺄 것. 3D 화면을 닫을 때 Sprite가 있었으면 Sprite 도형(three.js 공용)도 `dispose()`. 번역 값에 `{2}`처럼 번호를 쓰면 어순을 바꿀 수 있음
 - 아티팩트 파일은 최대 512개. 지운 그림은 아티팩트에서도 `remove`로 뺄 것
 
+- 미니게임 공통 연출(v699): `cx*`(불티 `cxSpk`·고리·흔들림 `cxStep`/`cxDraw`, 큰 장면 `cxCin(O,종류,초)`+표 `CXC`, 소리 `cxSnd`). O = `yt`(윷놀이)·`pk.x`·`mj.x`. `O.hold` 동안 게임 시간이 멈추고 누르면 넘어감(`cxSkip`). 그림 `pkbig`·`mjbig`·`yutrel`(`bake.py` 같은 이름)
+- 미니게임 그림(v699): 새 그림은 `mgKeys()`에 넣을 것(지도에서 미리 받고 `mgEnter`가 준비된 뒤 화면을 바꿈). 큰 모음 그림(`relic_kr` 등)을 미니게임에서 바로 쓰지 말고 필요한 칸만 따로 구울 것 — 누르는 순간 멈추고 검은 화면이 보임
+- `tools/first-hour.py` — 새 이용자의 처음 2시간 시뮬(사건 시각표·긴 빈틈)
+
 ## 준비(처음 한 번)
 `pip install playwright && python3 -m playwright install chromium` (스모크·스크린샷용), Node(시뮬레이터용)
 

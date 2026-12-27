@@ -52,8 +52,26 @@ def yutbig():
     S=Image.new('RGBA',(1280,320),(0,0,0,0))
     for i,n in enumerate(('horse','dok','dokl','dokc')):S.paste(small(nks(n,640,16 if FAST else 30),320,320),(i*320,0))
     S.save(O+'/yutbig.webp',quality=86,alpha_quality=92,method=6)
+def yutrel():
+    """v699 윷판 유물 세 개(엽전·금관·금괴 112칸): 큰 유물 모음을 안 읽게 따로"""
+    import re
+    L=re.search(r"const REL_AT=\{kr:'([^']*)'",open(R+'/src/trypanon.html').read()).group(1).split();A=Image.open(R+'/assets/relic_kr.webp').convert('RGBA');S=Image.new('RGBA',(336,112),(0,0,0,0))
+    for i,n in enumerate(('yeop','crown','goldbar')):
+        j=L.index(n);S.paste(small(A.crop((j%7*224,j//7*224,j%7*224+224,j//7*224+224)),112,112),(i*112,0))
+    S.save(O+'/yutrel.webp',quality=88,alpha_quality=92,method=6)
+def pkbig():
+    """v699 파친코 연출 그림(320칸 2개): 만세 고양이 · 시무룩 고양이"""
+    S=Image.new('RGBA',(640,320),(0,0,0,0))
+    for i,n in enumerate(('catj','cats')):S.paste(small(nks(n,640,16 if FAST else 36),320,320),(i*320,0))
+    S.save(O+'/pkbig.webp',quality=86,alpha_quality=92,method=6)
+def mjbig():
+    """v699 마작 연출 그림: 큰 패 中·發·梅(240x320) · 금덩이(320x320)"""
+    t=gain(small(mini('tile',480,640,100),240,320),1.18);S=Image.new('RGBA',(1040,320),(0,0,0,0))
+    for i,k in enumerate(('dz','df','fm')):
+        c=t.copy();c.alpha_composite(face(k,2),(32,46));S.paste(c,(i*240,0))
+    S.paste(small(nks('ybao',640,16 if FAST else 30),320,320),(720,0));S.save(O+'/mjbig.webp',quality=86,alpha_quality=92,method=6)
 KIND=['m1','m2','m3','p1','p2','p3','s1','s2','s3','we','ws','ww','wn','dz','df','db','fm']# 게임 코드 MJK 와 같은 순서
-def face(k):
+def face(k,sz2=1):
     """패 앞면 새김(88x106 = 화면 44x53 의 2배)을 4배 크기로 그려 줄임: 어두운 새김 + 아래쪽 밝은 턱"""
     from PIL import ImageDraw,ImageFont
     import math
@@ -86,7 +104,7 @@ def face(k):
                 a=i*1.2566-1.57;u=x+math.cos(a)*15*q;v=y+math.sin(a)*15*q;r=11.5*q;d.ellipse(((u-r)*z,(v-r)*z,(u+r)*z,(v+r)*z),fill='#e2467c')
             r=6.5*q;d.ellipse(((x-r)*z,(y-r)*z,(x+r)*z,(y+r)*z),fill='#ffd84a')
     A=I.getchannel('A');lt=Image.new('RGBA',(W,H),(255,255,255,0));lt.putalpha(A.point(lambda v:int(v*.9)));dk=Image.new('RGBA',(W,H),(60,40,20,0));dk.putalpha(A.point(lambda v:int(v*.45)))
-    R=Image.new('RGBA',(W,H),(0,0,0,0));R.alpha_composite(lt,(0,5));R.paste(dk.crop((0,3,W,H)),(0,0),dk.crop((0,3,W,H)));R.alpha_composite(I);return R.resize((88,106),Image.LANCZOS)
+    R=Image.new('RGBA',(W,H),(0,0,0,0));R.alpha_composite(lt,(0,5));R.paste(dk.crop((0,3,W,H)),(0,0),dk.crop((0,3,W,H)));R.alpha_composite(I);return R.resize((int(88*sz2),int(106*sz2)),Image.LANCZOS)
 def mj():
     mini('mj',780,1586).crop((0,176,780,1536)).convert('RGB').save(O+'/mj.webp',quality=82,method=6)
     t=small(mini('tile',480,640,100),120,160);t=gain(t,1.18);S=Image.new('RGBA',(720,480),(0,0,0,0))

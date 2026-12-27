@@ -4253,9 +4253,6 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 던지기가 {}번 남았어요 · 한 번 더 누르면 나가요	{} throws left · press again to leave	あと{}回残っています・もう一度押すと出ます
 고를 짝이 없어 섞었어요	No pairs left — shuffled	組がないので混ぜました
 길이 막혔어요 · 두 번까지만 꺾여요	Blocked · two turns at most	道がふさがっています・曲がるのは2回まで
-中 짝! 큰돈	中 pair! Big money	中ペア！大金
-發 짝! 재료	發 pair! Materials	發ペア！素材
-梅 짝! 시간 +8초	梅 pair! +8 s	梅ペア！+8秒
 판을 다 비웠어요!	Board cleared!	全部消した！
 시간이 다 됐어요	Time's up	時間切れ
 {}/18쌍	{}/18 pairs	{}/18組
@@ -5079,3 +5076,22 @@ GNN 속보 · 대륙 곳곳 지진·홍수·황사	GNN Breaking · Quakes, flood
 다음엔 무조건 완주!	Next throw is home!	次は必ずゴール!
 표시된 윷만 뒤집히면 빽도예요	Only the marked stick up = Back-Do	印の棒だけ裏返るとバックト
 한 번 더!	Again!	もう1回!
+당첨!	Winner!	当たり！
+같은 숫자 세 개!	Three of a kind!	同じ数字が3つ！
+아깝다!	So close!	惜しい！
+꽉 채웠어요!	Gate filled!	満タン！
+대박 문이 열려요!	The jackpot gate opens!	大当りの扉が開く！
+큰돈!	Big money!	大金！
+재료!	Materials!	素材！
++8초	+8 s	+8秒
+시간이 늘었어요	More time!	時間が増えた
+서둘러요!	Hurry!	急いで！
+완성!	Complete!	完成！
+다음엔 더 빨리 해 봐요!	Go faster next time!	次はもっと速く！
+다음 할 일	Next up	次にやること
+{} 제작하기	Craft {}	{}を作る
+재료와 돈이 다 모였어요	You have everything you need	素材とお金がそろいました
+{}에서 {} 캐기	Mine {2} at {1}	{}で{}を掘る
+{}에서 {} 캐는 중	Mining {2} at {1}	{}で{}を採掘中
+{} 재료 {}/{}	{} materials {}/{}	{}の素材 {}/{}
+돈 모으기	Earn money	お金をためる
