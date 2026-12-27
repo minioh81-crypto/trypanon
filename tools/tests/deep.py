@@ -56,7 +56,7 @@ async def dbl(t):
     await t.e("ghClose()")
     await cnt('캡슐',"ghOpen('games');gh.v='gacha';ghRender()","gcGo()","gcS().paid+(1-gcS().free)",1);await t.w(9000)
     await t.e("gh&&(gh.busy=0);ghClose()")
-    await cnt('발굴기',"mgOpen()","mgSpin()","mg.spins+(MG_FREE-mg.free)",2);await t.w(6500);await t.e("mgClose()")
+    await cnt('잭팟',"mgOpen()","mgSpin()","mg.spins+(1-mg.free)+mg.paid",2);await t.w(6500);await t.e("mgClose()")
     await cnt('보물 상자',"chest=null;spawnChest()","openChest()","S.chests||0",1);await t.e("document.querySelector('#nOk')?.click()")
     await t.pg.evaluate("__A.inf()");await t.w(900);await t.e("SI.ex={};SI.ex[INF_REG[0].id]={s:Date.now()-9e8,m:120}")
     a=await t.e("Object.values(SI.res).reduce((x,y)=>x+y,0)");await t.e("infCollect(INF_REG[0].id)");b=await t.e("Object.values(SI.res).reduce((x,y)=>x+y,0)");await t.e("infCollect(INF_REG[0].id);infCollect(INF_REG[0].id)");c=await t.e("Object.values(SI.res).reduce((x,y)=>x+y,0)")
@@ -106,7 +106,7 @@ async def midnight(t):
     # 시계 +3일에 게임을 하고 되돌림
     await t.pg.evaluate("__jump(3*864e5)");await t.e("mgOpen();mgSpin()");await t.w(6500);await t.e("mgClose();ytOpen();ytThrow()");await t.w(2500);await t.e("ytClose();yt&&ytClose();gcS();S.gc.t=Date.now()+36e5;S.gc.free=0;S.gc.paid=99;localStorage.setItem('tp-dtnext',String(Date.now()+36e5));save()")
     await t.pg.evaluate("__jump(-3*864e5)");await t.e("ghOpen('games')");await t.w(1500)
-    for k,js in (('발굴기','mgReady()'),('윷놀이','ytReady()'),('캡슐','gcS().free>0'),('드릴 타이밍','dtReady()')):
+    for k,js in (('잭팟','mgReady()'),('윷놀이','ytReady()'),('캡슐','gcS().free>0'),('드릴 타이밍','dtReady()')):
         if not await t.e(js):bad(t.name,f'시계를 앞으로 갔다가 되돌리면 {k}이 며칠 잠김')
     await t.e("SI||infLoad();SI.ex[INF_REG[0].id]={s:Date.now()+3*864e5,m:120};S.estate.build={k:'neo',level:2,duration:60000,end:Date.now()+3*864e5};clkFix()")
     if await t.e("SI.ex[INF_REG[0].id].s>Date.now()+9e3||S.estate.build&&S.estate.build.end>Date.now()+70000"):bad(t.name,'시계를 되돌리면 무한 원정·내 땅 공사가 며칠 걸림')

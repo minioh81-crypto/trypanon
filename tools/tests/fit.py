@@ -34,7 +34,7 @@ async def main():
           if await ev('!!gh.dt.over'):break
       await pg.wait_for_timeout(1500);await snap('드릴 끝')
       await ev('gh.busy=0');await pg.evaluate("document.querySelector('#ghBack').click()");await pg.wait_for_timeout(400);await pg.click('[data-g=gacha]');await pg.wait_for_timeout(900);await snap('캡슐')
-      await ev("ghClose()");await ev({'kr':'mgOpen()','jp':'pkOpen()','cn':'mjOpen()'}[st]);await pg.wait_for_timeout(1200);await snap({'kr':'발굴기','jp':'파친코','cn':'마작'}[st])
+      await ev("ghClose()");await ev({'kr':'mgOpen()','jp':'pkOpen()','cn':'mjOpen()'}[st]);await pg.wait_for_timeout(1200);await snap({'kr':'잭팟','jp':'파친코','cn':'마작'}[st])
       if st=='kr':await ev('mgClose()');await ev('ytOpen()');await pg.wait_for_timeout(1000);await snap('윷놀이')
       I=[Image.open(f).convert('RGB').resize((w,h)) for f in F];R=Image.new('RGB',(len(I)*(w+8),h));[R.paste(i,(k*(w+8),0)) for k,i in enumerate(I)];R.save(OUT/f'fit_{st}_{w}x{h}.jpg',quality=85);BAD.extend(E);E and print('  문제 오류',E);await cx.close()
   print('fit problems',len(BAD))
