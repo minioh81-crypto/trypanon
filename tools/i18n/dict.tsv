@@ -788,9 +788,9 @@
 후타바사우루스	Futabasaurus	フタバサウルス
 데스모스틸루스	Desmostylus	デスモスチルス
 나우만코끼리	Naumann's elephant	ナウマンゾウ
-화산 퇴적층	Volcanic deposits	火山堆積層
+화산 퇴적층	Volcanic	火山堆積層
 맨틀 쐐기	Mantle wedge	マントルウェッジ
-섭입대	Subduction zone	沈み込み帯
+섭입대	Subduction	沈み込み帯
 해양 암석권	Oceanic lithosphere	海洋リソスフェア
 날씨(후지)	Weather (Fuji)	天気(富士)
 🇰🇷 한국 특수 영웅 {}개 (효과 30%)	🇰🇷 Korean special heroes ×{} (30% effect)	🇰🇷 韓国の特別英雄 {}個(効果30%)
@@ -1236,7 +1236,7 @@ NHK 뉴스	NHK News	NHKニュース
 🔨 표시 = 지금 제작할 수 있는 부품	🔨 = parts you can craft now:	🔨 = 今作れる部品
 출현 이벤트	Appearance event	出現イベント
 육상 재료	Land materials	陸上素材
-전이대	Transition zone	遷移帯
+전이대	Transition	遷移帯
 원정지 날씨	Expedition weather	遠征地の天気
 후지	Fuji	富士
 🌋 화산 활동! {}	🌋 Volcanic activity! {}	🌋 火山活動! {}
@@ -3849,7 +3849,7 @@ Lv.5부터	from Lv.5	Lv.5から
 · {}초 동안 태풍이 지나가는 곳마다 원정 피해 (바다 최대 −55%, 육상 최대 −35%) · 예상 경로는 지도에 점선	· for {}s expeditions suffer along its path (sea up to −55%, land up to −35%) · dotted line on the map	· {}秒間、台風が通る所の遠征に被害(海 最大−55%、陸 最大−35%) · 予想進路は地図の点線
 🏜️ 황사 · {} 부근{} ·	🏜️ Dust storm · near {}{} ·	🏜️ 黄砂 · {}付近{} ·
 🌊 황허 홍수 · {}{} ·	🌊 Yellow River flood · {}{} ·	🌊 黄河の洪水 · {}{} ·
-각성	Awakening	覚醒
+각성	Awaken	覚醒
 진급	Promotion	昇進
 ▲ 지금 {}할 수 있어요!	▲ {} available now!	▲ 今{}できます!
 다음 진급 Lv.{}	Next promotion Lv.{}	次の昇進 Lv.{}
@@ -3859,7 +3859,7 @@ Lv.5부터	from Lv.5	Lv.5から
 🔒 Lv.100에서 4차 직업 효과 ×1.25	🔒 At Lv.100, 4th job effect ×1.25	🔒 Lv.100で4次職の効果 ×1.25
 🔒 4차 직업 뒤 Lv.100	🔒 Lv.100 after the 4th job	🔒 4次職の後 Lv.100
 고유 기술 · {}	Unique skill · {}	固有スキル · {}
-🎖 {}(으)로 진급	🎖 Promoted to {}	🎖 {}に昇進
+🎖 {}(으)로 진급	🎖 Promote to {}	🎖 {}に昇進
 🔒 주인공 Lv.{}부터	🔒 From hero Lv.{}	🔒 主人公 Lv.{}から
 ↺ 직업 다시 고르기 · {}	↺ Choose job again · {}	↺ 職業を選び直す · {}
 홋카이도 동쪽 앞바다	Off eastern Hokkaido	北海道東方沖
@@ -4620,3 +4620,381 @@ B{}층 도달	Reach B{}	B{}階に到達
 무한 드릴러	Infinite Driller	無限のドリラー
 지구의 심장	Heart of the Earth	地球の心臓
 시간을 뚫은 자	Piercer of Time	時を貫いた者
+태산 변성암 바닥	Mt. Tai metamorphic floor	泰山の変成岩の底
+암석권 바닥	Base of the lithosphere	岩石圏の底
+기반암 위 (반대편)	Above bedrock (far side)	基盤岩の上 (反対側)
+구름 위로 솟은 수천 개의 돌기둥. 단단한 석영 사암을 깎아 베어링을 만든다.	Thousands of stone pillars above the clouds. Hard quartz sandstone is cut into bearings.	雲の上にそびえる数千の石柱。硬い石英砂岩を削ってベアリングを作る。
+후난	Hunan	湖南
+석영 사암 기둥 지형	Quartz sandstone pillars	石英砂岩の柱状地形
+칼날 같은 화강암 절벽의 서악. 화강암 속 석영으로 정밀 센서를 만든다.	The Western Mountain with knife-edge granite cliffs. Quartz in the granite makes precision sensors.	刃のような花崗岩の断崖が続く西岳。花崗岩の石英で精密センサーを作る。
+산시(陝西)	Shaanxi	陝西
+물 위에 솟은 둥근 봉우리들. 층층이 쌓인 석회암으로 충격 흡수 장치를 만든다.	Rounded peaks rising from the water. Layered limestone becomes shock absorbers.	水面からそびえる丸い峰々。幾重にも重なる石灰岩で衝撃吸収装置を作る。
+카르스트 석회암 봉우리	Karst limestone peaks	カルストの石灰岩峰
+세계 텅스텐의 고향인 남쪽 산맥. 단단한 텅스텐으로 드릴 비트를 벼린다.	Southern ranges, home of the world's tungsten. Hard tungsten is forged into drill bits.	世界のタングステンの故郷、南の山脈。硬いタングステンでドリルビットを鍛える。
+광둥·후난·장시	Guangdong · Hunan · Jiangxi	広東・湖南・江西
+화강암 속 텅스텐 광맥	Tungsten veins in granite	花崗岩中のタングステン鉱脈
+산시(陝西)·간쑤	Shaanxi · Gansu	陝西・甘粛
+세계 최대의 희토류 광산. 희토류 자석으로 내압 실린더의 밸브를 만든다.	The world's largest rare-earth mine. Rare-earth magnets make the pressure cylinder valves.	世界最大のレアアース鉱山。レアアース磁石で耐圧シリンダーのバルブを作る。
+탄산염암 속 희토류 광상	Rare-earth deposit in carbonatite	炭酸塩岩中のレアアース鉱床
+신화 속 신선이 산다는 산. 강물에 구른 연옥(軟玉)으로 절연체를 깎는다.	Mountains where immortals live in legend. River-tumbled nephrite is carved into insulators.	神話の仙人が住むという山。川に磨かれた軟玉で絶縁体を削り出す。
+신장·칭하이	Xinjiang · Qinghai	新疆・青海
+사문암 속 연옥(허톈 옥)	Nephrite in serpentinite (Hetian jade)	蛇紋岩中の軟玉(ホータン玉)
+소금 호수가 반짝이는 높은 분지. 암염 결정으로 냉각 코어를 채운다.	A high basin of glittering salt lakes. Rock salt crystals fill the cooling core.	塩湖がきらめく高地の盆地。岩塩の結晶で冷却コアを満たす。
+칭하이	Qinghai	青海
+고원 염호 (암염·칼륨염)	Plateau salt lake (rock salt · potash)	高原の塩湖 (岩塩・カリ塩)
+붉은 흙의 땅, 2천 년 된 구리 광산. 구리를 뽑아 케이블을 꼰다.	Red-earth land with a 2,000-year-old copper mine. Copper is drawn and twisted into cables.	赤土の地、2千年続く銅山。銅を引き抜いてケーブルをよる。
+퇴적암 속 구리 광상	Copper deposit in sedimentary rock	堆積岩中の銅鉱床
+소나무와 운해로 유명한 산. 화강암을 깎아 정밀 센서 받침을 만든다.	Famous for its pines and sea of clouds. Granite is cut into sensor mounts.	松と雲海で名高い山。花崗岩を削って精密センサーの台座を作る。
+안후이	Anhui	安徽
+화강암 봉우리	Granite peak	花崗岩の峰
+붉은 노을빛 절벽의 산. 붉은 사암으로 베어링을 굽는다.	Mountains of sunset-red cliffs. Red sandstone is fired into bearings.	夕焼け色の断崖の山。赤い砂岩でベアリングを焼く。
+붉은 사암·역암 (단샤 지형)	Red sandstone · conglomerate (Danxia landform)	赤色砂岩・礫岩 (丹霞地形)
+다섯 봉우리가 평평한 문수보살의 산. 오래된 편마암으로 하우징을 보강한다.	Five flat-topped peaks sacred to Manjushri. Ancient gneiss reinforces the housing.	五つの平らな峰を持つ文殊菩薩の山。古い片麻岩でハウジングを補強する。
+산시(山西)	Shanxi	山西
+원생대 변성암	Proterozoic metamorphic rock	原生代の変成岩
+수백 년 동안 텅스텐을 캐 온 광산 마을. 텅스텐으로 드릴 비트를 벼린다.	A mining town with a long tungsten history. Tungsten is forged into drill bits.	長年タングステンを掘ってきた鉱山町。タングステンでドリルビットを鍛える。
+장시	Jiangxi	江西
+석영맥 텅스텐 광상	Quartz-vein tungsten deposit	石英脈タングステン鉱床
+세계에서 가장 높은 봉우리. 꼭대기의 옛 바다 석회암으로 충격 흡수 장치를 만든다.	The highest peak on Earth. Ancient sea limestone from the summit becomes shock absorbers.	世界最高峰。頂上にある太古の海の石灰岩で衝撃吸収装置を作る。
+시짱	Tibet	チベット
+정상부 오르도비스기 석회암	Ordovician limestone at the summit	山頂部のオルドビス紀石灰岩
+남쪽 바다 깊은 곳. 해저 아래 얼어붙은 메탄 하이드레이트를 캔다.	Deep in the southern sea. Mine methane hydrate frozen beneath the seabed.	南の海の深いところ。海底下で凍ったメタンハイドレートを掘る。
+대륙사면 퇴적층	Continental slope sediment	大陸斜面の堆積層
+수천 미터 깊이의 바다 분지. 해저에 깔린 망간 단괴를 줍는다.	An ocean basin thousands of meters deep. Collect manganese nodules strewn on the seabed.	深さ数千メートルの海盆。海底に広がるマンガン団塊を拾う。
+심해 분지 바닥	Deep basin floor	深海盆の底
+보하이해	Bohai Sea	渤海
+강희통보 동전	Kangxi Tongbao coin	康熙通宝
+경태람 법랑 그릇	Cloisonné enamel bowl	景泰藍の琺瑯鉢
+필승 교니 활자	Bi Sheng clay type	畢昇の膠泥活字
+여요 청자 병	Ru ware celadon vase	汝窯の青磁瓶
+붉은 칠 조각 함	Carved red lacquer box	彫漆の箱
+아육왕 사리탑	Ashoka reliquary stupa	阿育王塔
+진나라 돌 갑옷	Qin stone armor	秦の石鎧
+병마용 무사 토용	Terracotta warrior figure	兵馬俑の武士俑
+포폐(삽 모양 돈)	Spade money	布幣(鋤形の貨幣)
+도폐(칼 모양 돈)	Knife money	刀幣(刀形の貨幣)
+월왕 구천 검	Sword of Goujian	越王勾践剣
+청동 과(꺾창)	Bronze dagger-axe	青銅の戈
+당나라 해수포도경	Tang lion-and-grapevine mirror	唐の海獣葡萄鏡
+양사오 채도 항아리	Yangshao painted pottery jar	仰韶文化の彩陶壺
+바이써 주먹도끼	Bose hand axe	百色のハンドアックス
+저우커우뎬 찍개	Zhoukoudian chopper	周口店のチョッパー
+쉬자야오 찌르개	Xujiayao point	許家窯の尖頭器
+딩춘 긁개	Dingcun scraper	丁村のスクレイパー
+쯔궁 공룡 발자국	Zigong dinosaur footprint	自貢の恐竜足跡
+마멘키사우루스 뼈	Mamenchisaurus bone	マメンチサウルスの骨
+난하이 1호 금 허리띠	Nanhai No.1 gold belt	南海1号の金の帯
+은정(은덩이)	Silver ingot	銀錠
+난하이 1호 청자 접시	Nanhai No.1 celadon dish	南海1号の青磁皿
+돌 닻	Stone anchor	石の碇
+정화 함대 청화 항아리	Zheng He fleet blue-and-white jar	鄭和艦隊の青花壺
+청장 삼엽충 화석	Chengjiang trilobite fossil	澄江の三葉虫化石
+나라의 일이라면,	For my country,	国のためならば、
+비록 죽는다고 한들,	even at the cost of my life,	たとえ死のうとも、
+피하지 않겠습니다!	I will not turn away!	逃げはしません!
+기마 출격!	Cavalry, charge!	騎馬、出撃!
+하늘의 운행을 살폈으니,	I have read the motions of the heavens.	天の運行を観たゆえ、
+자격루야, 때를 알려라!	Water clock, sound the hour!	自撃漏よ、時を告げよ!
+산둥 태산 기슭에서 25억 년 된 땅을 뚫고 지구 중심을 지나, 반대편 아르헨티나 팜파스까지 뚫습니다.	From the foot of Mt. Tai in Shandong, drill through 2.5-billion-year-old ground, past the Earth's core, to the Pampas of Argentina.	山東・泰山のふもとから25億年前の大地を貫き、地球の中心を通って反対側のアルゼンチン・パンパまで掘り抜きます。
+돈이 없습니다. 땅을 파서 실력을 증명하면 투자자들이 찾아옵니다. 누적 투자금 {}	You have no money. Prove yourself by digging and investors will come. Total invested {}	お金がありません。掘って実力を示せば投資家が訪れます。累計投資額 {}
+삼국 촉한의 승상, 깃털 부채의 책략가 · 「와룡」	Chancellor of Shu Han, the strategist with the feather fan · "Sleeping Dragon"	蜀漢の丞相、羽扇の軍師 · 「臥龍」
+「병마용 군단 출격」 본공·원정 굴착량	"Terracotta Army marches" bore & expedition digging	「兵馬俑軍団出撃」本坑·遠征の掘削量
+「보선 함대 출항」 해상 원정 굴착량	"Treasure Fleet sets sail" sea expedition digging	「宝船艦隊出航」海上遠征の掘削量
+「지동의가 울린다」 원정 재료	"The seismoscope rings" expedition materials	「地動儀が鳴る」遠征素材
+저장이 깨져 있어 1분 전 예비본으로 되살렸어요	The save was damaged, so it was restored from a backup made 1 min earlier	セーブが壊れていたため、1分前の予備から復元しました
+굴착 지원 효과 +10% → +15%	Drilling support bonus +10% → +15%	掘削支援の効果 +10% → +15%
+굴착 지원 효과 +18%	Drilling support bonus +18%	掘削支援の効果 +18%
+굴착 지원 충전 30분 → 24분	Drilling support recharge 30 → 24 min	掘削支援の再使用 30分 → 24分
+충전 20분	Recharge 20 min	再使用 20分
+해상 원정 지원 시간 15분 → 20분	Sea expedition support 15 → 20 min	海上遠征支援 15分 → 20分
+해상 지원 25분	Sea support 25 min	海上支援 25分
+✨ 각성 · {} · 효과 ×{}	✨ Awakened · {} · effect ×{}	✨ 覚醒 · {} · 効果 ×{}
+장영실	Jang Yeong-sil	蔣英実
+대호군 장영실	General Jang Yeong-sil	大護軍 蔣英実
+이노 다다타카	Ino Tadataka	伊能忠敬
+측량가 이노	Surveyor Ino	測量家 伊能
+육상 원정 재료	Land expedition materials	陸上遠征の素材
+첫 번째 방문 · 가을	First visit · Autumn	一度目の訪問 · 秋
+두 번째 방문 · 겨울	Second visit · Winter	二度目の訪問 · 冬
+세 번째 방문 · 봄	Third visit · Spring	三度目の訪問 · 春
+(천하삼분지계 2배)	(Longzhong Plan ×2)	(天下三分の計 2倍)
+보물 상자 등장	Treasure chest appearance	宝箱の出現
+원정 자원 추가 획득 확률	Extra expedition resource chance	遠征資源の追加獲得確率
+🇨🇳 지구 중심 도달 · 지맥 안정 장치 설치! 그대로 반대편 아르헨티나까지 뚫어요	🇨🇳 Core reached · earth-vein stabilizer installed! Keep drilling to Argentina	🇨🇳 地球の中心に到達 · 地脈安定装置を設置! そのまま反対側のアルゼンチンまで掘ります
+· 전부 모으면 본공 굴착력·보상 +2% 추가	· collect all for an extra +2% main bore power & rewards	· 全部集めると本坑の掘削力·報酬 +2% 追加
+(키츠네)	(Kitsune)	(キツネ)
+🎖 조각 {}/{}	🎖 Shards {}/{}	🎖 かけら {}/{}
+🎖 지옥 조각 {}/{}	🎖 Hell shards {}/{}	🎖 地獄のかけら {}/{}
+🏠 초가집 찾아가기 ({}/3)	🏠 Visit the thatched cottage ({}/3)	🏠 草ぶきの家を訪ねる ({}/3)
+🎖 지옥 시추에서 보스를 잡으면 영웅 조각이 나와요 · {}/{}	🎖 Hell bosses drop hero shards · {}/{}	🎖 地獄掘削のボスを倒すと英雄のかけらが出ます · {}/{}
+🎖 지옥 시추에서 보스를 잡으면 이 나라 영웅 조각이 나와요(하급 3% · 중급 5% · 상급 10% · 왕 25% · 50마리 못 얻으면 확정) · {}	🎖 Hell bosses drop this country's hero shards (low 3% · mid 5% · high 10% · king 25% · guaranteed after 50 misses) · {}	🎖 地獄掘削のボスからこの国の英雄のかけらが出ます(下級3% · 中級5% · 上級10% · 王25% · 50体出なければ確定) · {}
+🏠 삼고초려: 초가집을 세 번(하루 한 번) 찾아가야 제갈량이 합류해요 · 방문 {}/3 · {}	🏠 Three Visits: call at the cottage three times (once a day) and Zhuge Liang joins · visits {}/3 · {}	🏠 三顧の礼:草ぶきの家を三度(1日1回)訪ねると諸葛亮が加わります · 訪問 {}/3 · {}
+굴착력 +{}% · 수입 +{}%	Drill power +{}% · income +{}%	掘削力 +{}% · 収入 +{}%
+· 굴착력 +{}% · 수입 +{}%	· Drill power +{}% · income +{}%	· 掘削力 +{}% · 収入 +{}%
+청동 마차 본공·수입 +{}%	Bronze Chariot bore & income +{}%	銅車馬 本坑·収入 +{}%
+연노 원정 +{}%	Repeating crossbow expeditions +{}%	連弩 遠征 +{}%
+보선 해상 +{}% · 굴착 +{}%	Treasure Ship sea +{}% · digging +{}%	宝船 海上 +{}% · 掘削 +{}%
+원정 +{}% · 재해 −{}%	Expeditions +{}% · disasters −{}%	遠征 +{}% · 災害 −{}%
+· 원정 +{}% · 재해 −{}%	· Expeditions +{}% · disasters −{}%	· 遠征 +{}% · 災害 −{}%
+지동의 원정 +{}% · 재해 −{}%	Seismoscope expeditions +{}% · disasters −{}%	地動儀 遠征 +{}% · 災害 −{}%
+상한의 원정 +{}% · 재해 −{}%	Quadrant expeditions +{}% · disasters −{}%	象限儀 遠征 +{}% · 災害 −{}%
+계승 +{}%	Legacy +{}%	継承 +{}%
+🧭 계승 +{}%	🧭 Legacy +{}%	🧭 継承 +{}%
+⏰ 계승 재료 −{}%	⏰ Legacy materials −{}%	⏰ 継承 素材 −{}%
+혼천의 본공 +{}% · 수입 +{}%	Armillary sphere bore +{}% · income +{}%	渾天儀 本坑 +{}% · 収入 +{}%
+세트: 상한의와 함께 출현	Set: appears with the quadrant	セット:象限儀とともに出現
+세트: 혼천의와 함께 출현	Set: appears with the armillary sphere	セット:渾天儀とともに出現
+— 다른 캐릭터로 바꿔도 계속 적용	— keeps applying even if you switch heroes	— 他のキャラに替えても適用
+· {}초 뒤 출항	· sails in {}s	· {}秒後に出航
+· ⚓ {}초 뒤 출항	· ⚓ sails in {}s	· ⚓ {}秒後に出航
+· 계승(두 단계 이상 보유): {} +{}%	· Legacy (own two or more ranks): {} +{}%	· 継承(2段階以上所持):{} +{}%
+· 세트({} + {}): 출현 효과 +50%p · 시간 ×1.25 · 확률 ×1.3	· Set ({} + {}): appearance bonus +50%p · time ×1.25 · chance ×1.3	· セット({} + {}):出現効果 +50%p · 時間 ×1.25 · 確率 ×1.3
+· 출현 이벤트 {}({} +{}%, {}초, 확률 {}%/분):	· Appearance event {} ({} +{}%, {}s, chance {}%/min):	· 出現イベント {}({} +{}%、{}秒、確率 {}%/分):
+· ⚓ 구키 계승(요시타카·수군 대장 모두 보유): 굴착력 +{}%	· ⚓ Kuki legacy (own both): drill power +{}%	· ⚓ 九鬼の継承(両方所持):掘削力 +{}%
+· 🔥 오다 계승(노부나가·검은 갑옷 모두 보유): 육상 원정 재료 +{}%	· 🔥 Oda legacy (own both): land materials +{}%	· 🔥 織田の継承(両方所持):陸上素材 +{}%
+· 🧭 이노 계승(다다타카·측량가 모두 보유): 원정 굴착력 +{}%	· 🧭 Ino legacy (own both): expedition power +{}%	· 🧭 伊能の継承(両方所持):遠征掘削力 +{}%
+· ⏰ 장영실 계승(장영실·대호군 모두 보유): 부품 강화 재료 −{}% 추가	· ⏰ Jang Yeong-sil legacy (own both): part upgrade materials −{}% more	· ⏰ 蔣英実の継承(両方所持):部品強化素材 −{}% 追加
+구키를 착용해야 발동	Wear Kuki to trigger	九鬼を着用すると発動
+노부나가를 착용해야 발동	Wear Nobunaga to trigger	信長を着用すると発動
+이노를 착용해야 발동	Wear Ino to trigger	伊能を着用すると発動
+장영실을 착용해야 발동	Wear Jang Yeong-sil to trigger	蔣英実を着用すると発動
+세트(구키 + 철갑선)	Set (Kuki + Ironclad)	セット(九鬼 + 鉄甲船)
+세트(노부나가 + 화승총)	Set (Nobunaga + Matchlock)	セット(信長 + 火縄銃)
+세트(이노 + 상한의)	Set (Ino + Quadrant)	セット(伊能 + 象限儀)
+세트(장영실 + 혼천의)	Set (Jang Yeong-sil + Armillary Sphere)	セット(蔣英実 + 渾天儀)
+— 출현 때 포문 일제 사격 · 출현 굴착량 +50%p · 시간 ×1.25 · 확률 ×1.3	— full broadside on appearance · digging +50%p · time ×1.25 · chance ×1.3	— 出現時に一斉砲撃 · 出現掘削量 +50%p · 時間 ×1.25 · 確率 ×1.3
+— 출현 때 3단 사격 · 출현 재료 +50%p · 시간 ×1.25 · 확률 ×1.3	— three-rank volley on appearance · materials +50%p · time ×1.25 · chance ×1.3	— 出現時に三段撃ち · 出現素材 +50%p · 時間 ×1.25 · 確率 ×1.3
+— 출현 때 상한의가 함께 나와요 · 출현 재료 +50%p · 시간 ×1.25 · 확률 ×1.3	— the quadrant appears too · materials +50%p · time ×1.25 · chance ×1.3	— 出現時に象限儀も登場 · 出現素材 +50%p · 時間 ×1.25 · 確率 ×1.3
+— 출현 수입 +50%p · 시간 ×1.25 · 확률 ×1.3	— appearance income +50%p · time ×1.25 · chance ×1.3	— 出現収入 +50%p · 時間 ×1.25 · 確率 ×1.3
+· 출현 이벤트 「한 걸음씩 측량」(원정 재료 +{}%, {}초, 확률 {}%/분):	· Appearance event "Surveying step by step" (expedition materials +{}%, {}s, chance {}%/min):	· 出現イベント「一歩ずつ測量」(遠征素材 +{}%、{}秒、確率 {}%/分):
+· 출현 이벤트 「자격루가 울린다」(본공 수입 +{}%, {}초, 확률 {}%/분):	· Appearance event "The water clock rings" (main bore income +{}%, {}s, chance {}%/min):	· 出現イベント「自撃漏が鳴る」(本坑収入 +{}%、{}秒、確率 {}%/分):
+📐 상한의	📐 Quadrant	📐 象限儀
+🌐 혼천의	🌐 Armillary Sphere	🌐 渾天儀
+— 아산 현충사에 전하는 이순신 장군의 장검 한 쌍.	— a pair of Admiral Yi's long swords kept at Hyeonchungsa Shrine, Asan.	— 牙山の顕忠祠に伝わる李舜臣将軍の一対の長剣。
+— 세잎 무늬 고리 손잡이의 신라 금동 큰칼.	— a gilt-bronze Silla great sword with a trefoil ring pommel.	— 三葉文の環頭を持つ新羅の金銅大刀。
+· 보유: 원정 굴착력 +{}%, 원정 재료(육상·해상) +{}%	· Owned: expedition power +{}%, expedition materials (land & sea) +{}%	· 所持:遠征掘削力 +{}%、遠征素材(陸·海) +{}%
+스킨 구매!	skin purchased!	スキンを購入!
+정화 보선	Treasure Ship	鄭和の宝船
+⚓ {} 자동 출항을 껐어요	⚓ {}: auto-sail off	⚓ {}の自動出航をオフにしました
+🔒 먼저 {}을(를) 보유해야 살 수 있어요	🔒 You need {} first to buy this	🔒 先に{}を所持すると買えます
+🔒 먼저 {}을(를) 보유해야 승급할 수 있어요	🔒 You need {} first to promote	🔒 先に{}を所持すると昇級できます
+🔒 먼저 {}을(를) 열어야 해요	🔒 Unlock {} first	🔒 先に{}を開放してください
+원정 채집량 +{}%	Expedition gathering +{}%	遠征の採集量 +{}%
+{} 채집소 · {}(으)로 바꾸는 중 · 30분 정비 · 모인 {} {}개 창고로	{} site · switching to {} · 30 min refit · stored {} ×{} moved to storage	{}採集所 · {}に切り替え中 · 整備30分 · たまった{} {}個を倉庫へ
+{} 채집소 · {}(으)로 바꾸는 중 · 30분 정비	{} site · switching to {} · 30 min refit	{}採集所 · {}に切り替え中 · 整備30分
+영지 건설 시간 −{}	Land build time −{}	領地の建設時間 −{}
+육상 원정 재료 +{}%	Land expedition materials +{}%	陸上遠征の素材 +{}%
+채집 지원 +{} · 10분	Gathering support +{} · 10 min	採集支援 +{} · 10分
+🔧 정비 중 · {} 뒤 채집 시작	🔧 Refitting · gathering starts in {}	🔧 整備中 · {}後に採集開始
+{} · {} · 시간당 {}개	{} · {} · {} per hour	{} · {} · 毎時{}個
+{} · {} · 시간당 {}개 ({}%)	{} · {} · {} per hour ({}%)	{} · {} · 毎時{}個 ({}%)
+{} 중 · {}	{} in progress · {}	{}中 · {}
+현재 {} · 다음 {}	Now {} · next {}	現在 {} · 次 {}
+지원 중 · {}	Supporting · {}	支援中 · {}
+지금 캐는 자원과 같아요	That's the resource you are already gathering	今掘っている資源と同じです
+🔒 {}은(는) {}을(를) 보유해야 지을 수 있어요	🔒 {} requires owning {} to build	🔒 {}は{}を所持すると建てられます
+{}층으로 올라가기	Go up to {}F	{}階へ上がる
+· 밝은 칸을 누르면 옮겨요 (모든 층이 함께 움직여요)	· tap a bright tile to move it (all floors move together)	· 明るいマスを押すと移動します (全階が一緒に動きます)
+한국 시추사, 인류 최초로 지구를 관통하다 · 대한민국 양구 → 우루과이 몬테비데오 12,742km · 세계 기록 공식 인증 ·	Korean driller is first to pierce the Earth · Yanggu, Korea → Montevideo, Uruguay 12,742km · official world record ·	韓国の掘削師、人類で初めて地球を貫通 · 韓国・楊口 → ウルグアイ・モンテビデオ 12,742km · 世界記録公式認定 ·
+양구→몬테비데오 · 후지→남대서양 · 태산→팜파스	Yanggu→Montevideo · Fuji→South Atlantic · Mt. Tai→Pampas	楊口→モンテビデオ · 富士→南大西洋 · 泰山→パンパ
+지구를 세 번 관통한 최초의 시추사	First driller to pierce the Earth three times	地球を三度貫通した初の掘削師
+이 구멍, 새 실크로드로 만듭시다!	Let's turn this hole into a new Silk Road!	この穴を新しいシルクロードにしましょう!
+부에노스아이레스	Buenos Aires	ブエノスアイレス
+베이징 ⇄ 부에노스아이레스	Beijing ⇄ Buenos Aires	北京 ⇄ ブエノスアイレス
+CCTV 뉴스	CCTV News	CCTVニュース
+대륙의 지진·황사, 이유 없이 잠잠	Continent's quakes and dust storms go quiet	大陸の地震·黄砂、理由なく静まる
+전문가들 “원인 불명” · 쓰촨 여진 멎고 · 황허 물길 안정 · 베이징 하늘 맑음 · 정부 “특별한 조치는 없었다”	Experts: "cause unknown" · Sichuan aftershocks stop · Yellow River steady · clear skies in Beijing · Officials: "no special measures taken"	専門家「原因不明」 · 四川の余震が停止 · 黄河の流れ安定 · 北京は晴れ · 政府「特別な措置はなかった」
+대륙은 오늘도 평온하다	The continent is at peace today	大陸は今日も平穏だ
+지맥이 가라앉고 있어요!	The earth veins are calming!	地脈が静まっています!
+쓰촨	Sichuan	四川
+홍수	flood	洪水
+황사	dust storm	黄砂
+쓰촨 지진	Sichuan quake	四川 地震
+황허 홍수	Yellow River flood	黄河 洪水
+베이징 황사	Beijing dust storm	北京 黄砂
+대륙이 잠잠해졌다	The continent fell quiet	大陸が静まった
+¡Mirá! 땅에서 사람이 나왔어!	¡Mirá! Someone came out of the ground!	¡Mirá! 地面から人が出てきた!
+세 번째 관통! ¡Felicitaciones!	Third time through! ¡Felicitaciones!	三度目の貫通! ¡Felicitaciones!
+아르헨티나 팜파스 · 12,742km	Argentine Pampas · 12,742km	アルゼンチン・パンパ · 12,742km
+팜파스 한가운데	In the middle of the Pampas	パンパの真ん中
+중심에 닿았다. 케이블 끝에 매달린 지맥 안정 장치가 천천히 내려간다.	We reached the center. The earth-vein stabilizer slowly descends on its cable.	中心に到達した。ケーブルに吊るした地脈安定装置がゆっくり降りていく。
+"장치 가동! 지맥이 가라앉고 있어요!"	"Stabilizer online! The earth veins are calming!"	「装置作動! 地脈が静まっています!」
+중국 대륙	Mainland China	中国大陸
+쓰촨의 흔들림이 멎고, 황허는 제 물길로 돌아가고, 하늘의 황사가 걷혔다.	Sichuan stopped shaking, the Yellow River returned to its course, and the dust cleared from the sky.	四川の揺れが止まり、黄河は元の流れに戻り、空の黄砂が晴れた。
+절반 왔다. 이제 그대로 반대편, 아르헨티나 팜파스까지 뚫는다!	Halfway there. Now straight on to the far side, the Argentine Pampas!	半分来た。このまま反対側、アルゼンチンのパンパまで掘り抜く!
+끝없는 초원 한가운데, 땅이 솟구치며 드릴이 고개를 내밀었다.	In the middle of an endless plain the ground heaved, and the drill poked out its head.	果てしない草原の真ん中で大地が盛り上がり、ドリルが顔を出した。
+가우초들	Gauchos	ガウチョたち
+"¡Mirá! 땅에서 사람이 나왔어!" 말을 탄 가우초들이 달려왔다.	"¡Mirá! Someone came out of the ground!" Gauchos on horseback came galloping.	「¡Mirá! 地面から人が出てきた!」馬に乗ったガウチョたちが駆けつけた。
+오벨리스크 광장에 한·일·중·아르헨티나 깃발이 함께 올랐다. 다나카 요시와 린 웨이도 달려왔다.	The flags of Korea, Japan, China and Argentina rose together at the Obelisk plaza. Tanaka Yoshi and Lin Wei came running too.	オベリスク広場に韓・日・中・アルゼンチンの旗がともに揚がった。田中ヨシと林偉も駆けつけた。
+증서엔 세 나라를 관통한 이름이 새겨졌다. 지구본 위에서 세 개의 구멍이 반짝인다.	The certificate bears the name that pierced three nations. Three holes glitter on the globe.	証書には三つの国を貫いた名が刻まれた。地球儀の上で三つの穴が輝いている。
+"이 구멍, 새 실크로드로 만듭시다!" 투자자들이 지구 관통 철도를 제안했다.	"Let's turn this hole into a new Silk Road!" The investors proposed a railway through the Earth.	「この穴を新しいシルクロードにしましょう!」投資家たちが地球貫通鉄道を提案した。
+지맥이 잠잠해진 땅속을 따라 진공 튜브를 이었다. 12,742km 지구 관통 터널.	Vacuum tubes were laid through the now-quiet earth. A 12,742km tunnel through the planet.	地脈が静まった地中に真空チューブをつないだ。12,742kmの地球貫通トンネル。
+베이징역	Beijing Station	北京駅
+실크로드 맨틀선 개통식. 베이징에서 부에노스아이레스까지 단 42분.	Opening day of the Silk Road Mantle Line. Beijing to Buenos Aires in just 42 minutes.	シルクロード・マントル線の開通式。北京からブエノスアイレスまでわずか42分。
+아무도 없는 초원 한가운데로 드릴이 조용히 올라왔다.	The drill rose quietly in the middle of an empty plain.	誰もいない草原の真ん中に、ドリルが静かに上がってきた。
+그날 밤 중국	That night in China	その夜の中国
+"대륙의 지진·황사, 이유 없이 잠잠" — 아무도 그 이유를 몰랐다.	"Continent's quakes and dust storms go quiet" — nobody knew why.	「大陸の地震·黄砂、理由なく静まる」— 誰もその理由を知らなかった。
+아무도 모르겠지. 그래도 괜찮아. 대륙은 무사하니까.	No one will ever know. That's fine. The continent is safe.	誰も知らないだろう。それでいい。大陸は無事なのだから。
+지평선	Horizon	地平線
+노을 진 지평선 너머, 다음 무대가 희미하게 빛나고 있었다.	Beyond the sunset horizon, the next stage glimmered faintly.	夕焼けの地平線の向こうで、次の舞台がかすかに光っていた。
+시추사, 6,371km 지점에서	The driller, at 6,371km	掘削師、6,371km地点にて
+구멍을 실크로드 맨틀선 철도로 만든다	Turn the hole into the Silk Road Mantle Line	穴をシルクロード・マントル線の鉄道にする
+아무에게도 알리지 않고 초원으로 나온다	Surface on the plain without telling anyone	誰にも知らせず草原に出る
+아르헨티나 팜파스 바로 아래	Just below the Argentine Pampas	アルゼンチン・パンパのすぐ下
+🇨🇳 지맥 안정 장치 설치 완료 · 이제 반대편 아르헨티나까지 뚫어요	🇨🇳 Earth-vein stabilizer installed · now drill on to Argentina	🇨🇳 地脈安定装置の設置完了 · 次は反対側のアルゼンチンまで掘ります
+{}일 만에 완주	cleared in {} days	{}日で完走
+중국편 완주! 엔딩 3종을 모두 모으면 칭호 「세 나라의 영웅」이 생겨요.	China cleared! Collect all 3 endings for the title 'Hero of Three Nations'.	中国編クリア！エンディング3種をすべて集めると称号「三つの国の英雄」を獲得。
+태산에서 아르헨티나까지 · 일본 진행은 그대로 남아요	From Mt. Tai to Argentina · your Japan progress is kept	泰山からアルゼンチンまで · 日本の進行はそのまま残ります
+{} 기슭부터 다시 · 엔딩·도감·내 땅은 그대로	Start again from the foot of {} · endings, collection and land are kept	{}のふもとからもう一度 · エンディング·図鑑·土地はそのまま
+(기록이 없어 1부 클리어 기본 상태로 시작)	(No record, starting from the basic Part 1 clear state)	(記録がないため第1部クリアの基本状態で開始)
+🔒 한국·일본 영웅 보유 효과	🔒 Korean & Japanese hero bonuses	🔒 韓国·日本の英雄の所持効果
+쌍 장검	Twin swords	一対の長剣
+환두대도	Ring-pommel sword	環頭大刀
+혼천의	Armillary Sphere	渾天儀
+상한의	Quadrant	象限儀
+군배	War fan	軍配
+명검	Fine katana	名刀
+구키	Kuki	九鬼
+오다	Oda	織田
+이노	Ino	伊能
+노부나가	Nobunaga	信長
+이순신	Yi Sun-sin	李舜臣
+김유신	Kim Yu-sin	金庾信
+구키★★	Kuki★★	九鬼★★
+구키★★★	Kuki★★★	九鬼★★★
+오다★★	Oda★★	織田★★
+오다★★★	Oda★★★	織田★★★
+이노★★	Ino★★	伊能★★
+이노★★★	Ino★★★	伊能★★★
+· 구키 세트: 포문 일제 사격	· Kuki set: full broadside	· 九鬼セット:一斉砲撃
+· 오다 세트: 3단 사격	· Oda set: three-rank volley	· 織田セット:三段撃ち
+🐉 지동의 보유	🐉 Seismoscope owned	🐉 地動儀を所持
+🗾 구키 보유(일본 영웅 30%)	🗾 Kuki owned (Japanese hero 30%)	🗾 九鬼を所持(日本の英雄30%)
+🗾 오다 보유(일본 영웅 30%)	🗾 Oda owned (Japanese hero 30%)	🗾 織田を所持(日本の英雄30%)
+⛵ 구키 보유	⛵ Kuki owned	⛵ 九鬼を所持
+🏯 오다 보유	🏯 Oda owned	🏯 織田を所持
+🧭 이노 보유	🧭 Ino owned	🧭 伊能を所持
+📐 상한의 보유	📐 Quadrant owned	📐 象限儀を所持
+· 최소 40%	· minimum 40%	· 最低40%
+{} 계승 · {}/3단계 보유	{} legacy · {}/3 ranks owned	{}の継承 · {}/3段階を所持
+{} · 세 단계 모두라 2배	{} · ×2 for owning all three ranks	{} · 3段階すべてなので2倍
+{} · 세 단계 모두 모으면 2배	{} · ×2 when you own all three ranks	{} · 3段階すべて集めると2倍
+🌐 혼천의 (보유)	🌐 Armillary Sphere (owned)	🌐 渾天儀 (所持)
+🌐 혼천의 (보유, 효과 30%)	🌐 Armillary Sphere (owned, 30% effect)	🌐 渾天儀 (所持、効果30%)
+{} · 외 {}개	{} · +{} more	{} · ほか{}個
+{} · 외 {}건	{} · +{} more	{} · ほか{}件
+· 🎖 훈장 +{}	· 🎖 Medals +{}	· 🎖 勲章 +{}
+· 두꺼운 얼음을 뚫어야 해요 · 유전 생산 +25%	· thick ice to drill through · field output +25%	· 厚い氷を掘り抜く必要があります · 油田の生産 +25%
+기지 {}/{} · 본공·원정 굴착력 +{}%	Base {}/{} · bore & expedition power +{}%	基地 {}/{} · 本坑·遠征掘削力 +{}%
+· 내 기록 {}위	· my rank {}	· 自分の記録 {}位
+다 뽑았어요 ·	All drawn ·	全部引きました ·
+뒤에 다시	until the next round	後にもう一度
+이번 판	This round	今回
+지난 판	Last round	前回
+📜 {} 획득 내역	📜 {}: what you got	📜 {}の獲得履歴
+🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요	🗾🐉♾️ Japan · China · Infinite Land test on · pick one in the title World Tour	🗾🐉♾️ 日本・中国・無限の地テスト オン · タイトルのワールドツアーで選べます
+일본·중국·무한의 땅 테스트 꺼짐	Japan · China · Infinite Land test off	日本・中国・無限の地テスト オフ
+🎁 안내 완료 선물	🎁 Guide completion gift	🎁 案内完了のプレゼント
+{}차 · Lv.{} · {}에서	Tier {} · Lv.{} · from {}	{}次 · Lv.{} · {}から
+거북선 포격	Turtle Ship broadside	亀甲船の砲撃
+화랑 돌격	Hwarang charge	花郎の突撃
+신기전 일제 발사	Singijeon rocket volley	神機箭の一斉発射
+철갑선 포문	Ironclad guns	鉄甲船の砲門
+철포 삼단 사격	Three-rank gun volley	鉄砲三段撃ち
+대지 측량 타격	Survey strike	大地測量の一撃
+병마용 돌격	Terracotta charge	兵馬俑の突撃
+연노 연사	Crossbow barrage	連弩の連射
+보선 함포	Treasure Ship cannon	宝船の艦砲
+지동의 진동	Seismoscope tremor	地動儀の震動
+바로 가기 펴기·접기	Open or close shortcuts	ショートカットを開く·閉じる
+지도 원래 크기	Reset map size	マップを元の大きさに
+원정지 날씨: 재료 {}% · 굴착 {}%	Expedition site weather: materials {}% · digging {}%	遠征地の天気:素材 {}% · 掘削 {}%
+해상 시추 · {}	Sea drilling · {}	海上掘削 · {}
+계승	Legacy	継承
+출현	appearance	出現
+재해	disasters	災害
+육상	Land	陸上
+지구	Earth	地球
+조각	Shards	かけら
+수정	Crystal	水晶
+기지	Base	基地
+지구를 두 번 관통한 드릴	The drill that pierced the Earth twice	地球を二度貫いたドリル
+· 3D 모형	· 3D model	· 3Dモデル
+집 안 · {}	Inside · {}	家の中 · {}
+한반도의 지리적 중심에서 지구 중심(6,371km)을 향해 드릴이 스스로 파 내려갑니다. 굴착 속도는 드릴 굴착력으로 정해지고, 앱을 닫아도 최대 1시간(내 땅에 집을 지으면 더 길게)까지 계속 팝니다.	From the geographic center of the Korean Peninsula, the drill digs by itself toward the Earth's core (6,371km). Speed depends on drill power, and it keeps digging for up to 1 hour after you close the app (longer if you build a house on your land).	朝鮮半島の地理的中心から地球の中心(6,371km)へ、ドリルがひとりでに掘り進みます。速度はドリルの掘削力で決まり、アプリを閉じても最大1時間(自分の土地に家を建てるともっと長く)掘り続けます。
+{} 굴착 속도는 드릴 굴착력으로 정해지고, 앱을 닫아도 최대 1시간(내 땅에 집을 지으면 더 길게)까지 계속 팝니다.	{} Speed depends on drill power, and it keeps digging for up to 1 hour after you close the app (longer if you build a house on your land).	{} 速度はドリルの掘削力で決まり、アプリを閉じても最大1時間(自分の土地に家を建てるともっと長く)掘り続けます。
+중심까지 {}	{} to the core	中心まで {}
+반대편까지 {}	{} to the far side	反対側まで {}
+특수 캐릭터 · 보유 효과: 본공·원정 굴착력 +{}% (다른 캐릭터로 바꿔도 유지) · 이순신 장군을 착용 중이면 가끔 지도에 출현해 「필사즉생 필생즉사」를 외치고 본공·원정 굴착량 +100% (보통 60초 / 하드 40초)	Special character · Owned bonus: bore & expedition power +{}% (kept even if you switch) · While worn, Admiral Yi sometimes appears on the map with his battle cry: bore & expedition digging +100% (Normal 60s / Hard 40s)	特別キャラ · 所持効果:本坑·遠征掘削力 +{}%(他のキャラに替えても維持) · 着用中は時々マップに現れ「必死則生 必生則死」と叫び、本坑·遠征の掘削量 +100%(ノーマル60秒 / ハード40秒)
+이순신 장군 승급 · 삼도수군통제사 충무공 · 이순신 장군을 보유해야 구매 가능 · 보유 효과: 본공·원정 굴착력 +{}% (장군 효과 대체) · 착용 시 출현 이벤트: 굴착량 +150%, 시간 ×1.5 (보통 90초 / 하드 60초), 출현 확률 ×1.25 · 거북선 세트면 굴착량 +200%	Promotion of Admiral Yi · Commander of the Three Provinces' Navy · requires Admiral Yi · Owned bonus: bore & expedition power +{}% (replaces the Admiral's bonus) · Appearance event while worn: digging +150%, time ×1.5 (Normal 90s / Hard 60s), chance ×1.25 · with the Turtle Ship set, digging +200%	李舜臣将軍の昇級 · 三道水軍統制使 忠武公 · 李舜臣将軍の所持が必要 · 所持効果:本坑·遠征掘削力 +{}%(将軍効果を置換) · 着用時の出現イベント:掘削量 +150%、時間 ×1.5(ノーマル90秒 / ハード60秒)、確率 ×1.25 · 亀甲船セットなら掘削量 +200%
+충무공 이순신 승급 · 나라를 구한 성웅 · 충무공 이순신을 보유해야 구매 가능 · 보유 효과: 본공·원정 굴착력 +{}% (충무공 효과 대체) · 착용 시 출현 이벤트: 굴착량 +200%, 시간 ×1.8, 출현 확률 ×1.5 · 거북선 세트면 굴착량 +250% · 세 단계 모두 보유하면 계승 2배	Promotion of Chungmugong Yi · the hero who saved the nation · requires Chungmugong Yi · Owned bonus: bore & expedition power +{}% (replaces the previous bonus) · Appearance event while worn: digging +200%, time ×1.8, chance ×1.5 · with the Turtle Ship set, digging +250% · own all three ranks for legacy ×2	忠武公 李舜臣の昇級 · 国を救った聖雄 · 忠武公 李舜臣の所持が必要 · 所持効果:本坑·遠征掘削力 +{}%(忠武公効果を置換) · 着用時の出現イベント:掘削量 +200%、時間 ×1.8、確率 ×1.5 · 亀甲船セットなら掘削量 +250% · 3段階すべて所持で継承2倍
+명장 김유신 승급 · 죽은 뒤 왕(흥무대왕)으로 높여진 김유신 · 명장 김유신을 보유해야 구매 가능 · 보유 효과: 육상 원정 재료 +{}%, 본공·원정 굴착력 +{}% · 착용 시 출현 이벤트: 육상 재료 +200%, 시간 ×1.8, 출현 확률 ×1.5 · 세 단계 모두 보유하면 계승 2배	Promotion of Great General Kim · honored as King Heungmu after his death · requires Great General Kim Yu-sin · Owned bonus: land expedition materials +{}%, bore & expedition power +{}% · Appearance event while worn: land materials +200%, time ×1.8, chance ×1.5 · own all three ranks for legacy ×2	名将 金庾信の昇級 · 死後に興武大王と追尊された金庾信 · 名将 金庾信の所持が必要 · 所持効果:陸上遠征の素材 +{}%、本坑·遠征掘削力 +{}% · 着用時の出現イベント:陸上素材 +200%、時間 ×1.8、確率 ×1.5 · 3段階すべて所持で継承2倍
+검은 갑옷의 노부나가 승급 · 스스로 「제육천마왕」이라 부른 천하인 · 보유 효과: 육상 원정 재료 +12%, 굴착력 +3% · 출현 이벤트 육상 재료 +200%, 시간 ×1.8 · 세 단계 모두 보유하면 계승 2배(+3%)	Promotion of Black-armored Nobunaga · the warlord who called himself the "Demon King" · Owned bonus: land expedition materials +12%, drill power +3% · Appearance event land materials +200%, time ×1.8 · own all three ranks for legacy ×2 (+3%)	黒い鎧の信長の昇級 · 自ら「第六天魔王」と名乗った天下人 · 所持効果:陸上遠征の素材 +12%、掘削力 +3% · 出現イベント 陸上素材 +200%、時間 ×1.8 · 3段階すべて所持で継承2倍(+3%)
+{} · 보유 효과: {} · 착용하면 가끔 지도에 출현({} +100%)	{} · Owned bonus: {} · while worn, sometimes appears on the map ({} +100%)	{} · 所持効果:{} · 着用すると時々マップに出現({} +100%)
+{} 승급 · {} · 보유 효과: {} · 둘 다 보유하면 계승	Promotion of {} · {} · Owned bonus: {} · own both for the legacy bonus	{}の昇級 · {} · 所持効果:{} · 両方所持すると継承
+조선 세종 때의 과학자 · 혼천의·자격루·측우기를 만들었어요 · 보유 효과: 부품 강화 재료 −{}% · 착용하면 가끔 지도에 출현해 「자격루가 울린다」 본공 수입 +100%	Scientist of King Sejong's Joseon · built the armillary sphere, water clock and rain gauge · Owned bonus: part upgrade materials −{}% · while worn, sometimes appears on the map: "The water clock rings", main bore income +100%	朝鮮・世宗の時代の科学者 · 渾天儀·自撃漏·測雨器を作りました · 所持効果:部品強化素材 −{}% · 着用すると時々マップに現れ「自撃漏が鳴る」本坑収入 +100%
+장영실 승급 · 붉은 관복과 금 서대 · 보유 효과: 부품 강화 재료 −{}%, 본공 수입 +{}% · 둘 다 보유하면 계승(재료 −{}%)	Promotion of Jang Yeong-sil · red court robe and gold belt · Owned bonus: part upgrade materials −{}%, main bore income +{}% · own both for the legacy bonus (materials −{}%)	蔣英実の昇級 · 赤い官服と金の犀帯 · 所持効果:部品強化素材 −{}%、本坑収入 +{}% · 両方所持すると継承(素材 −{}%)
+특수 소장품 · 하늘의 해·달·별 움직임을 재던 조선의 천문 기구 · 보유 효과: 본공 굴착력 +{}%, 본공 수입 +{}% · 장영실과 함께 보유하면 출현 보너스가 커져요(세트 효과)	Special collectible · Joseon instrument that tracked the sun, moon and stars · Owned bonus: main bore power +{}%, main bore income +{}% · with Jang Yeong-sil, the appearance bonus grows (set bonus)	特別コレクション · 太陽·月·星の動きを測った朝鮮の天文器具 · 所持効果:本坑掘削力 +{}%、本坑収入 +{}% · 蔣英実と一緒に所持すると出現ボーナスが増えます(セット効果)
+에도 시대 측량가 · 쉰 살에 측량을 배워 일본 해안을 걸어서 지도로 만든 인물 · 보유 효과: 원정 굴착력 +{}%, 천재지변 피해 −{}% · 착용하면 가끔 지도에 출현(원정 재료 +100%)	Edo-era surveyor · took up surveying around fifty and mapped Japan's coast on foot · Owned bonus: expedition power +{}%, disaster damage −{}% · while worn, sometimes appears on the map (expedition materials +100%)	江戸時代の測量家 · 五十歳で測量を学び、日本の海岸を歩いて地図にした人物 · 所持効果:遠征掘削力 +{}%、天災の被害 −{}% · 着用すると時々マップに出現(遠征素材 +100%)
+이노 승급 · 가미시모와 펼친 일본 지도 · 보유 효과: 원정 굴착력 +{}%, 원정 재료 +{}%, 천재지변 피해 −{}% · 둘 다 보유하면 계승 +{}%	Promotion of Ino · kamishimo and an open map of Japan · Owned bonus: expedition power +{}%, expedition materials +{}%, disaster damage −{}% · own both for legacy +{}%	伊能の昇級 · 裃と広げた日本地図 · 所持効果:遠征掘削力 +{}%、遠征素材 +{}%、天災の被害 −{}% · 両方所持すると継承 +{}%
+특수 소장품 · 별의 높이를 재어 위도를 알아내던 놋쇠 측량 기구 · 보유 효과: 원정 굴착력 +{}%, 천재지변 피해 −{}% · 이노와 함께 보유하면 출현 때 상한의가 함께 나와요(세트 효과)	Special collectible · brass instrument that found latitude from the height of stars · Owned bonus: expedition power +{}%, disaster damage −{}% · with Ino, the quadrant appears beside him (set bonus)	特別コレクション · 星の高さから緯度を求めた真鍮の測量器具 · 所持効果:遠征掘削力 +{}%、天災の被害 −{}% · 伊能と一緒に所持すると出現時に象限儀も登場(セット効果)
+{} 열림!	{} unlocked!	{} 開放!
+{} 직업 · {}	{} Job · {}	{} 職業 · {}
+{} 직업 · 각성 {}	{} Job · Awakened {}	{} 職業 · 覚醒 {}
+가구나 캐릭터를 누르면 옮기거나 방향을 바꿀 수 있어요. 계단도 눌러서 옮기거나 돌릴 수 있고, 위 층 버튼이나 계단 표시를 눌러 층을 바꿔요.	Tap furniture or the character to move or turn it. You can move or turn the stairs too, and change floors with the floor buttons or the stair mark.	家具やキャラを押すと移動や向きの変更ができます。階段も押して移動·回転でき、上の階ボタンや階段の印で階を変えます。
+📜 이번 판 획득 내역 · {}	📜 This round's results · {}	📜 今回の獲得履歴 · {}
+📜 지난 판 획득 내역 · {}	📜 Last round's results · {}	📜 前回の獲得履歴 · {}
+{}「삼국통일의 기세」 육상 원정 재료 +{}% · {}초	{}"Unification spirit" land expedition materials +{}% · {}s	{}「三国統一の気勢」陸上遠征の素材 +{}% · {}秒
+청동 마차	Bronze Chariot	銅車馬
+연노	Repeating Crossbow	連弩
+지동의	Seismoscope	地動儀
+보선	Treasure Ship	宝船
+재료 그대로	materials unchanged	素材そのまま
+그대로	unchanged	そのまま
+날씨	weather	天気
+원정지 날씨: 재료 그대로 · 굴착 {}%	Expedition site weather: materials unchanged · digging {}%	遠征地の天気:素材そのまま · 掘削 {}%
+원정지 날씨: 재료 {}% · 굴착 그대로	Expedition site weather: materials {}% · digging unchanged	遠征地の天気:素材 {}% · 掘削そのまま
+🏆 칭호는 모을수록 효과가 겹치고, 하나를 골라 달면 그 효과가 2배예요. 📍 단계 보상과 🎴 행운 카드, 📋 오늘의 목표도 챙기세요.	🏆 Title effects stack, and the one you wear counts ×2. Don't forget 📍 stage rewards, 🎴 lucky cards and 📋 daily goals.	🏆 称号は集めるほど効果が重なり、つけた1つは効果が2倍です。📍 段階の報酬、🎴 幸運カード、📋 今日の目標もお忘れなく。
+☀️ 맑음	☀️ Sunny	☀️ 晴れ
+☁️ 흐림	☁️ Cloudy	☁️ くもり
+{}차 · Lv.{}	Tier {} · Lv.{}	{}次 · Lv.{}
+{}종 / {}종	{} / {}	{} / {}種
+{}칸 / {}칸	{} / {}	{} / {}マス
+다음 「{}」까지 {}점	next rank "{}" in {} pts	次の「{}」まで {}点
+· {} 앞바다	· off {}	· {}沖
+중국 · {}회차 · {}일째	China · Run {} · Day {}	中国 · {}周目 · {}日目
+거센 바람 · 굴착 {}%	Strong wind · digging {}%	強風 · 掘削 {}%
+산둥성 지역 사업	Shandong regional project	山東省の地域事業
+산시성 과제	Shaanxi Province project	陝西省の課題
+타이산 정밀 공구	Taishan Precision Tools	泰山精密工具
+황허 굴착기계	Huanghe Excavators	黄河掘削機械
+보하이 해양 플랜트	Bohai Offshore Plant	渤海海洋プラント
+화산 특수강	Huashan Special Steel	華山特殊鋼
+밍싱 베어링	Mingxing Bearing	明星ベアリング
+웨이라이 센서 테크	Weilai Sensor Tech	未来センサーテック
+윈하이 케이블	Yunhai Cable	雲海ケーブル
+칭룽 중공업	Qinglong Heavy Industries	青龍重工業
+톈허 에너지 그룹	Tianhe Energy Group	天和エネルギーグループ
+진위 테크 홀딩스	Jinyu Tech Holdings	金玉テックホールディングス
+위안양 소재 그룹	Yuanyang Materials Group	遠洋素材グループ
+신루 모빌리티	Xinlu Mobility	新路モビリティ
+싱허 항공 그룹	Xinghe Aerospace Group	星河航空グループ
+중국 모드	China mode	中国モード
+{}차	Tier {}	{}次
+태산 변성암	Metamorphic	変成岩
+암석권	Lithosphere	岩石圏
+연약권	Astheno.	岩流圏
+대륙 지각	Continent	大陸地殻
+팜파스	Pampas	パンパ
+1차	Tier 1	1次
+2차	Tier 2	2次
+3차	Tier 3	3次
+4차	Tier 4	4次
+민간 투자 · {}차	Private investment · round {}	民間投資 · {}次
+정부 지원 · {}차	Government support · round {}	政府支援 · {}次
+단체 후원 · {}차	Group sponsorship · round {}	団体後援 · {}次
+중소·중견기업 · {}차	SMEs & mid-size firms · round {}	中小·中堅企業 · {}次
+대기업 투자 · {}차	Conglomerate investment · round {}	大企業投資 · {}次
+{}(으)로 진급	Promote to {}	{}に昇進
+(날씨 효과 대신)	(instead of weather)	(天気効果の代わり)
+날씨 효과 대신	instead of weather	天気効果の代わり

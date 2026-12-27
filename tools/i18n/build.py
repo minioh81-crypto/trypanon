@@ -22,7 +22,7 @@ $('#mLang').addEventListener('click',e=>{const b=e.target.closest('[data-lang]')
 if(UILANG!=='ko'){(()=>{const li=UILANG==='en'?1:2,en=li===1,HG=/[가-힣]/,D=new Map(),PAT=[],SUB=[];
   const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   for(const l of __DATA__.split('\n')){const p=l.split('\t'),k=p[0],v=p[li];if(!v)continue;
-    if(k.includes('{}')){const lits=k.split('{}');const longest=lits.filter(x=>HG.test(x)).reduce((a,b)=>b.length>a.length?b:a,'');if(longest.trim().length<2&&!/^[가-힣] /.test(k))continue;PAT.push({re:new RegExp('^\\s*'+lits.map(x=>esc(x)).join('([\\s\\S]*?)')+'\\s*$'),lit:longest.trim(),v,n:lits.join('').length});}
+    if(k.includes('{}')){const lits=k.split('{}');const longest=lits.filter(x=>HG.test(x)).reduce((a,b)=>b.length>a.length?b:a,'');if(longest.trim().length<2&&!/^[가-힣] /.test(k))continue;PAT.push({sh:!k.includes('·')&&/^\{\}/.test(k)&&lits.join('').trim().length<=5,re:new RegExp('^\\s*'+lits.map(x=>esc(x)).join('([\\s\\S]*?)')+'\\s*$'),lit:longest.trim(),v,n:lits.join('').length});}
     else{D.set(k,v);if(k.length>=3&&HG.test(k))SUB.push([k,v]);}}
   PAT.sort((a,b)=>b.n-a.n);SUB.sort((a,b)=>b[0].length-a[0].length);
   const C=new Map(),RUN=/[가-힣][가-힣0-9 ·]*[가-힣]|[가-힣]/g;
@@ -36,8 +36,8 @@ if(UILANG!=='ko'){(()=>{const li=UILANG==='en'?1:2,en=li===1,HG=/[가-힣]/,D=ne
   let depth=0;
   const tr=t=>{if(!t||!HG.test(t))return t;let o=C.get(t);if(o!=null)return o;const tt=t.trim();
     o=D.get(tt);if(o!=null)o=t.replace(tt,o);
-    else{o=null;if(depth<4){for(const p of PAT){if(!tt.includes(p.lit))continue;const m=p.re.exec(tt);if(!m)continue;depth++;let i=0;const v=p.v.replace(/\{(\d?)\}/g,(_,q)=>{i++;return tr(m[q||i]||'');})/* v685 {2}처럼 번호를 쓰면 어순을 바꿀 수 있음 */;depth--;o=t.replace(tt,v);break;}}
-      if(o==null){o=t;for(const [k,v] of SUB){if(o.length<k.length)continue;if(o.includes(k)){o=o.split(k).join(v);if(!HG.test(o))break;}}
+    else{o=null;if(depth<4){for(const p of PAT){if(!tt.includes(p.lit))continue;const m=p.re.exec(tt);if(!m||(p.sh&&m[1].includes(' · ')))continue;/* v693 짧은 틀(「{}일째」)이 「중국 · 1회차 · 1일째」를 통째로 삼켜 어순이 깨지던 것 */depth++;let i=0;const v=p.v.replace(/\{(\d?)\}/g,(_,q)=>{i++;return tr(m[q||i]||'');})/* v685 {2}처럼 번호를 쓰면 어순을 바꿀 수 있음 */;depth--;o=t.replace(tt,v);break;}}
+      if(o==null&&depth<4&&tt.includes(' · ')&&!D.has(tt)){depth++;const ps=tt.split(' · ').map(tr);depth--;if(!ps.some(x=>HG.test(x)))o=t.replace(tt,()=>ps.join(' · '));}/* 점으로 나눠 조각마다 다 번역되면 그걸로 */if(o==null){o=t;for(const [k,v] of SUB){if(o.length<k.length)continue;if(o.includes(k)){o=o.split(k).join(v);if(!HG.test(o))break;}}
         if(HG.test(o)){for(const [re,f] of NUM)o=o.replace(re,f);o=o.replace(RUN,word);}}}
     if(C.size>8000)C.clear();C.set(t,o);return o;};
   const AT=['title','aria-label','placeholder','alt'];

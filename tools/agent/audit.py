@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """전체 화면 자동 점검(v667): 숨은 창까지 하나씩 열어 화면 폭 여러 개에서 잘린 글자(…)·화면 밖으로 나간 것·깨진 그림·빈 화면을 찾는다.
-사용: python3 tools/agent/audit.py [폭x높이,…] [언어]  (기본 360x640,390x793,430x932 ko) → tools/tests/out/audit_<폭>_<번호>.png (6장씩, 눈으로 볼 것) + 목록 출력"""
+사용: python3 tools/agent/audit.py [폭x높이,…] [언어] [kr|jp|cn]  (기본 360x640,390x793,430x932 ko) → tools/tests/out/audit_<폭>_<번호>.png (6장씩, 눈으로 볼 것) + 목록 출력"""
 import asyncio,sys,json,pathlib
 ROOT=pathlib.Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'tools'/'tests'),str(ROOT/'tools'/'agent')];OUT=ROOT/'tools'/'tests'/'out'
 from playwright.async_api import async_playwright
 import _common,shots,sweep
 from PIL import Image,ImageDraw,ImageFont,ImageStat
-SZ=[tuple(map(int,s.split('x'))) for s in (sys.argv[1] if len(sys.argv)>1 else '360x640,390x793,430x932').split(',')];LG=sys.argv[2] if len(sys.argv)>2 else 'ko'
+SZ=[tuple(map(int,s.split('x'))) for s in (sys.argv[1] if len(sys.argv)>1 else '360x640,390x793,430x932').split(',')];LG=sys.argv[2] if len(sys.argv)>2 else 'ko';ST=sys.argv[3] if len(sys.argv)>3 else 'kr';KEY='trypanon-save-'+(ST if ST!='kr' else 'v1') # v693 나라도 고름(jp·cn)
 CHK=r"""()=>{const W=innerWidth,H=innerHeight,o=[],seen=new Set();const vis=e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>H)return null;const s=getComputedStyle(e);if(s.visibility==='hidden'||s.display==='none'||+s.opacity<.05)return null;return r;};
  const scr=e=>{for(let p=e.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/(auto|scroll)/.test(s.overflowX)&&p.scrollWidth>p.clientWidth+2)return true;}return false;};
  const top=e=>{const r=e.getBoundingClientRect(),x=Math.min(W-2,Math.max(1,r.left+r.width/2)),y=Math.min(H-2,Math.max(1,r.top+r.height/2)),t=document.elementFromPoint(x,y);return t&&(e===t||e.contains(t)||t.contains(e));};
@@ -20,7 +20,7 @@ CHK=r"""()=>{const W=innerWidth,H=innerHeight,o=[],seen=new Set();const vis=e=>{
 async def one(b,W,H,all_):
   cx=await b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=True,is_mobile=True);pg=await cx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]));await _common.prep(pg);T,B=(59,34) if W>=390 else (0,0);cd=await cx.new_cdp_session(pg) # v685 노치·아래 여백
   sv=json.dumps({'money':8.8e9,'depth':3.2e6,'dl':88,'story':True,'jstory':1,'wardSeen':1,'storySeen':1,'mode':'hard','own':['sex:yi','sex:yi2','sex:kim'],'name':'시추왕'})
-  await pg.add_init_script(f"if(!localStorage.getItem('trypanon-save-v1')){{localStorage.setItem('tp-tut','done');localStorage.setItem('tp-lang','{LG}');localStorage.setItem('tp-nathint','9');localStorage.setItem('tp-jptest','1');localStorage.setItem('tp-cntest','1');localStorage.setItem('trypanon-save-v1',{json.dumps(sv)})}}")
+  await pg.add_init_script(f"if(!localStorage.getItem('{KEY}')){{localStorage.setItem('tp-tut','done');localStorage.setItem('tp-lang','{LG}');localStorage.setItem('tp-stage','{ST}');localStorage.setItem('tp-nathint','9');localStorage.setItem('tp-jptest','1');localStorage.setItem('tp-cntest','1');localStorage.setItem('{KEY}',{json.dumps(sv)})}}")
   await pg.goto(_common.page(sweep.J+shots.HOOK+"window.__E=s=>eval(s);",f'audit_{W}.html'));await cd.send('Emulation.setSafeAreaInsetsOverride',{'insets':{'top':T,'bottom':B}});await pg.evaluate('([t,l])=>{window.__SA=t;window.__LG=l}',[[T,B],LG]);await pg.wait_for_timeout(1300);F=[]
   E=lambda s:pg.evaluate('s=>{try{return __E(s)}catch(e){return "ERR "+e.message}}',s)
   async def snap(n,ms=700,js=None):
@@ -46,10 +46,13 @@ async def one(b,W,H,all_):
   for k,n in (('sex','옷장 주인공'),('hero','옷장 영웅'),('dskin','옷장 드릴'),('hair','옷장 헤어'),('hat','옷장 모자'),('outfit','옷장 의상'),('item','옷장 소품')):await snap(n,700,f"$('#ward').hidden&&__W.openWard();wTab='{k}';renderWard()")
   await E(CL);await snap('게임장',700,"__W.ghOpen()");await snap('게임장 아래',400,"document.querySelectorAll('#ghub .dsheet,#ghub .scroll,#ghBody').forEach(e=>e.scrollTop=9999)");await snap('업적',600,"$('#ghub [data-g=ach]').click()");await E(CL)
   await snap('캡슐',900,"__W.ghOpen();gh.v='gacha';ghRender()");await snap('드릴 타이밍',900,"gh.v='drill';gh.dt=null;ghRender()");await E(CL)
+  await snap('미니게임 고르기',700,"ghOpen('games')");await E("$('#ghub').hidden=true")
+  for o,c,n in {'jp':[('pkOpen()','pkClose();pk&&pkClose()','파친코')],'cn':[('mjOpen()','mjClose()','마작')]}.get(ST,[('ytOpen()','ytClose();yt&&ytClose()','윷놀이'),('mgOpen()','mgClose()','잭팟')]):await snap(n,1500,o);await E(c)
   await snap('박물관',1500,"window.__hm=1;renderGal();$('#gal').hidden=false");await E(CL);await snap('세계 투어',900,"window.__tourOpen()");await E("(document.querySelector('#stgSheet').closest('section')||document.querySelector('#stgSheet')).hidden=true");await E(CL)
   await snap('기록실',600,"$('#mRec').click()");await E(CL);await snap('이야기',900,"openStory()");await E(CL)
   await pg.evaluate("__A.inf()");await snap('무한 시추',1300)
   for m,n in (('card','행운 카드'),('goal','오늘의 목표')):await snap(n,500,f"$('#ifStgPop').hidden=false;infPopR('{m}')")
+  await snap('무한 단계',600,"$('#ifStgPop').hidden=true;$('#ifStgB').click()");await snap('무한 칭호',600,"$('#ifStgPop').hidden=true;$('#ifTtlB').click()")
   await E("$('#ifStgPop').hidden=true")
   for t,n in (('up','무한 강화'),('dr','무한 드론'),('map','무한 원정'),('sk','무한 스킨')):await snap(n,700,f"infTab='{t}';infRender()");await snap(n+' 아래',400,"document.querySelectorAll('#infWin *').forEach(e=>{if(e.scrollHeight>e.clientHeight+40&&/auto|scroll/.test(getComputedStyle(e).overflowY))e.scrollTop=9999})")
   await E("infClose()");await pg.evaluate("__A.oil()");await E("OL.sea.z.forEach((z,i)=>{if(i<3){z.st='well';z.oil=1}else if(i<5)z.sc=1});OL.oil=98765;OL.cash=1.2e9;for(const k in OL.pr)OL.pr[k]=12345;olSel=4;olRender()")
