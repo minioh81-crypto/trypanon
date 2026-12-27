@@ -4228,26 +4228,26 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 구슬이 {}개 남았어요 · 한 번 더 누르면 나가요	{} balls left · press again to leave	玉が{}個残っています・もう一度押すと出ます
 윷놀이	Yutnori	ユンノリ
 🎋 윷놀이	🎋 Yutnori	🎋 ユンノリ
-던지기 {}번 · 도깨비를 잡으면 한 번 더 · {}분마다 열려요	{} throws · catch a goblin to throw again · opens every {} min	{}回投げる・鬼を捕まえるともう1回・{}分ごと
+던지기 {}번 · 도깨비를 잡으면 한 번 더 · {}분마다 열려요	{} throws · catch a Dokkaebi to throw again · opens every {} min	{}回投げる・トッケビを捕まえるともう1回・{}分ごと
 던지기	Throw	投げる
 번 남음	 left	回残り
 갈 곳을 누르세요	Tap where to go	行き先をタップ
 큰 보물은 딱 멈춰야 얻어요	Land exactly on big treasures	大きな宝はぴったり止まると獲得
-도깨비를 잡으면 한 번 더 던져요	Catch a goblin to throw again	鬼を捕まえるともう1回投げる
+도깨비를 잡으면 한 번 더 던져요	Catch a Dokkaebi to throw again	トッケビを捕まえるともう1回投げる
 작은 보상은 지나가기만 해도 주워요	Pick up small rewards as you pass	小さな報酬は通るだけで獲得
 말 두 개가 겹치면 보상이 2배	Stack both horses for 2× rewards	駒が重なると報酬2倍
 막대를 가운데에!	Stop in the middle!	真ん中で止めて！
 노란 칸에 멈추면 윷·모가 잘 나와요	Yellow = better throws	黄色で止めると大きい目
 칸 앞으로	 steps forward	マス進む
 도착	GOAL	到着
-완주!	Lap done!	ゴール！
+완주!	Home!	ゴール!
 잡았다! 한 번 더	Caught! Throw again	捕まえた！もう1回
 잡혔어요… 처음으로	Caught… back to start	捕まった…最初から
 업었다! 보상 2배	Stacked! 2× rewards	重なった！報酬2倍
 한 번 더	again!	もう1回
 던지기 +2번!	+2 throws!	投げる +2回！
 완주 {}번	Laps {}	ゴール {}回
-도깨비 잡기 {}번	Goblins {}	鬼 {}回
+도깨비 잡기 {}번	Dokkaebis {}	トッケビ {}回
 한 판 더 · {}	Play again · {}	もう1回・{}
 이번 판은 여기까지예요	That's all for now	今回はここまで
 던지기가 {}번 남았어요 · 한 번 더 누르면 나가요	{} throws left · press again to leave	あと{}回残っています・もう一度押すと出ます
@@ -4276,7 +4276,7 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 같은 패를 이어 판을 비워요	Link matching tiles to clear the board	同じ牌をつないで全部消そう
 세기를 골라 구슬을 쏘고 777을 노려요	Set your power, shoot, aim for 777	強さを決めて玉を打ち777をねらえ
 레버를 당겨 777을 맞춰요	Pull the lever for 777	レバーを引いて777をそろえよう
-윷을 던져 보물을 줍고 도깨비를 잡아요	Throw sticks, grab treasure, catch goblins	ユッを投げて宝を集め鬼を捕まえよう
+윷을 던져 보물을 줍고 도깨비를 잡아요	Throw sticks, grab treasure, catch Dokkaebis	ユッを投げて宝を集めトッケビを捕まえよう
 딱 맞춰 눌러 깊이 내려가요	Tap on time to dig deeper	タイミングよく押して深く掘ろう
 딱 맞춰 눌러 깊이 내려가요 · 🏆 최고 {}층	Tap on time to dig deeper · 🏆 Best {}F	タイミングよく押して深く · 🏆最高{}層
 금화와 재료가 든 캡슐이 나와요	Capsules with coins and materials	コインと素材入りのカプセル
@@ -4488,22 +4488,22 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 말 두 개를 먼저 들여보내요!	Get both pieces home first!	コマ2つを先にゴールさせよう!
 말 두 개를 먼저 들여보내면 이겨요	Get both pieces home first to win	コマ2つを先にゴールさせたら勝ち
 잡으면 처음으로 보내고 한 번 더	Catch: send it back & throw again	捕まえると振り出しへ・もう1回
-도깨비 차례예요	Goblin's turn	鬼の番です
-도깨비 차례	Goblin turn	鬼の番
+도깨비 차례예요	Dokkaebi's turn	トッケビの番です
+도깨비 차례	Dokkaebi turn	トッケビの番
 내 차례	My turn	自分の番
 나	Me	自分
 말이 들어왔어요!	Piece home!	コマがゴール!
-도깨비 말이 들어갔어요	Goblin piece got home	鬼のコマがゴール
-잡혔어요! 도깨비가 한 번 더	Caught! Goblin throws again	捕まった! 鬼がもう1回
-도깨비가 업었다!	Goblin stacked!	鬼が重ねた!
+도깨비 말이 들어갔어요	Dokkaebi piece got home	トッケビのコマがゴール
+잡혔어요! 도깨비가 한 번 더	Caught! Dokkaebi throws again	捕まった! トッケビがもう1回
+도깨비가 업었다!	Dokkaebi stacked!	トッケビが重ねた!
 승리!	Victory!	勝利!
-도깨비가 이겼어요	The goblin won	鬼の勝ち
+도깨비가 이겼어요	Dokkaebi won	トッケビの勝ち
 시간 끝!	Time's up!	時間切れ!
-🎉 도깨비를 이겼어요!	🎉 You beat the goblin!	🎉 鬼に勝った!
-내 말 {}/2 · 도깨비 {}/2	Me {}/2 · Goblin {}/2	自分 {}/2 · 鬼 {}/2
+🎉 도깨비를 이겼어요!	🎉 You beat Dokkaebi!	🎉 トッケビに勝った!
+내 말 {}/2 · 도깨비 {}/2	Me {}/2 · Dokkaebi {}/2	自分 {}/2 · トッケビ {}/2
 잡기 {}번 · 잡힘 {}번	Caught {} · Lost {}	捕まえた {}回 · 捕まった {}回
 아직 놀이 중이에요 · 한 번 더 누르면 나가요	Game in progress · tap again to leave	まだゲーム中です・もう一度押すと出ます
-도깨비보다 먼저 말 두 개를 들여보내요	Get two pieces home before the goblin	鬼より先にコマ2つをゴールさせよう
+도깨비보다 먼저 말 두 개를 들여보내요	Get two pieces home before Dokkaebi	トッケビより先にコマ2つをゴールさせよう
 🎮 새 판이 열렸어요! 무료로 다시 시작해요	🎮 A new free round has opened!	🎮 新しい回が開きました! 無料で再スタート
 깊이	Depth	深さ
 보물	Treasure	宝
@@ -5048,3 +5048,34 @@ GNN 속보 · 대륙 곳곳 지진·홍수·황사	GNN Breaking · Quakes, flood
 베팅의 16배	16× your bet	ベットの16倍
 📜 이번 판 획득 {}	📜 This round {}	📜 今回の獲得 {}
 📜 지난 판 획득 {}	📜 Last round {}	📜 前回の獲得 {}
+딱 맞았어요!	Perfect!	ぴったり!
+한 번 더 던져요!	Throw again!	もう1回投げよう!
+최고예요! 한 번 더 던져요!	The best! Throw again!	最高! もう1回投げよう!
+도깨비가 한 번 더 던져요	Dokkaebi throws again	トッケビがもう1回投げます
+윷!	Yut!	ユッ!
+모!	Mo!	モ!
+낙!	Miss!	落ち!
+도깨비 윷!	Dokkaebi Yut!	トッケビがユッ!
+도깨비 모!	Dokkaebi Mo!	トッケビがモ!
+잡았다!	Caught!	捕まえた!
+잡혔어요!	You got caught!	捕まった!
+도깨비 말은 처음으로! 한 번 더!	Dokkaebi back to start! Go again!	トッケビは最初から! もう1回!
+빽도!	Back-Do!	バックト!
+도깨비 빽도!	Dokkaebi Back-Do!	トッケビがバックト!
+한 칸 뒤로 물러나요	Step back one space	1マス戻ります
+도깨비가 한 칸 물러나요	Dokkaebi steps back	トッケビが1マス戻ります
+한 칸 뒤로	1 space back	1マス戻る
+뒤로	Back	戻る
+윷가락이 판 밖으로 나갔어요	A stick flew off the mat	棒が場外に出ました
+도깨비 완주!	Dokkaebi home!	トッケビがゴール!
+말 하나가 들어왔어요!	One piece is home!	コマが1つゴール!
+업었다!	Stacked!	重なった!
+이제 같이 움직이고 보상도 2배!	Move together · 2× rewards!	一緒に動いて報酬も2倍!
+도깨비를 이겼어요!	You beat Dokkaebi!	トッケビに勝ちました!
+다음엔 꼭 이겨 봐요!	You'll win next time!	次は勝とう!
+승부를 못 냈어요	No winner this time	勝負がつきませんでした
+연속 {}번!	{} in a row!	{}回連続!
+완주 직전	Almost home	ゴール目前
+다음엔 무조건 완주!	Next throw is home!	次は必ずゴール!
+표시된 윷만 뒤집히면 빽도예요	Only the marked stick up = Back-Do	印の棒だけ裏返るとバックト
+한 번 더!	Again!	もう1回!

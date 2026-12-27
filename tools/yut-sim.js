@@ -5,7 +5,7 @@ const N=+process.argv[2]||20000;if(process.argv[3])YTD.aim=+process.argv[3];if(p
 const SK={'아무렇게나':[()=>Math.abs(Math.sin(Math.random()*6.283)),0],'보통':[()=>Math.min(1,Math.abs((Math.random()+Math.random()-1)*.8)),.7],'잘함':[()=>Math.abs((Math.random()+Math.random()-1)*.3),1]};
 function game(acc,skill){const G=ytDeal(),P=[0,1].map(()=>[{n:-1,r:'o'},{n:-1,r:'o'}]);let T=YTV.T,m=0,r=0,cat=0,lost=0,who=0,win=2,th=0,used=0;
   const pick=(n,k)=>{const g=G[n];if(!g)return;G[n]=null;if(g.k==='m')m+=YTV.sm*k;else if(g.k==='r')r+=YTV.sr*2.4*k;else if(g.k==='coin')m+=YTV.k5*k;else if(g.k==='gold')m+=YTV.k15*k;else if(g.k==='crown')r+=YTV.k10*4*k;else{const q=Math.random();if(q<.4)T+=YTV.bt;else if(q<.75)m+=YTV.bag*k;else r+=YTV.k10*4.8*k;}};
-  while(T>0){const me=P[who],fo=P[1-who],k=who?ytRollD():ytRoll(acc());th+=!who;let dt=who?1.6:3.6,again=k>=4;if(k){const o=ytBest(ytOpts(me,k),me,fo,who?null:G,who?YTD.skill:skill),e=o.p[o.p.length-1],w=o.h.length;dt+=.21*o.p.length;
+  while(T>0){const me=P[who],fo=P[1-who],k0=who?ytRollD():ytRoll(acc()),k=k0<0&&!ytOpts(me,-1).length?1:k0;th+=!who;let dt=who?1.6:3.6,again=k>=4;if(k){const o=ytBest(ytOpts(me,k),me,fo,who?null:G,who?YTD.skill:skill),e=o.p[o.p.length-1],w=o.h.length;dt+=.21*o.p.length;
       if(!who)for(const n of o.p)if(n!=='F'&&!ytBig(n))pick(n,w);
       if(e==='F'){for(const i of o.h)me[i]={n:YTE,r:'o'};if(!who){m+=YTV.fin*w;r+=YTV.fr*4*w;}if(me.every(h=>h.n===YTE)){win=who;used+=dt;break;}}
       else{for(const i of o.h)me[i]={n:e,r:e===28?o.r:e===15||e===5||e===10?'o':o.r};if(!who&&ytBig(e))pick(e,w);const c=fo.filter(f=>f.n===e);if(c.length){for(const f of c){f.n=-1;f.r='o';}again=1;if(who)lost++;else{cat++;m+=YTV.cat*c.length;}}}}

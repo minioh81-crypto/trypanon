@@ -42,10 +42,16 @@ def yut():
         a=small(nks('stick',450,25,i*30),150,150).crop((57,0,93,150));S.paste(a,(i*36,0))
     S.paste(small(nks('pouch',390,36),130,130),(440,0));S.paste(small(nks('dok',420,36),140,140),(160,160));S.paste(small(nks('horse',420,36),140,140),(300,160))
     S.save(O+'/yutspr.webp',quality=88,alpha_quality=92,method=6)
+    yutbig()
     c=Image.new('RGBA',(120,120),(0,0,0,0))
     for i,(f,a) in enumerate(((0,28),(6,4),(0,-22))):
         k=S.crop((f*36,0,f*36+36,150)).resize((26,108),Image.LANCZOS);q=Image.new('RGBA',(120,120),(0,0,0,0));q.paste(k,(47+(i-1)*-22,6));c.alpha_composite(q.rotate(a,Image.BICUBIC,center=(60+(i-1)*-22,60)))
     c.resize((96,96),Image.LANCZOS).save(O+'/yuticon.webp',quality=88)
+def yutbig():
+    """v698 연출용 큰 그림(320칸 4개): 말 · 도깨비 · 웃는 도깨비 · 어질어질 도깨비"""
+    S=Image.new('RGBA',(1280,320),(0,0,0,0))
+    for i,n in enumerate(('horse','dok','dokl','dokc')):S.paste(small(nks(n,640,16 if FAST else 30),320,320),(i*320,0))
+    S.save(O+'/yutbig.webp',quality=86,alpha_quality=92,method=6)
 KIND=['m1','m2','m3','p1','p2','p3','s1','s2','s3','we','ws','ww','wn','dz','df','db','fm']# 게임 코드 MJK 와 같은 순서
 def face(k):
     """패 앞면 새김(88x106 = 화면 44x53 의 2배)을 4배 크기로 그려 줄임: 어두운 새김 + 아래쪽 밝은 턱"""
