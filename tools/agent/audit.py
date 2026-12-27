@@ -47,7 +47,7 @@ async def one(b,W,H,all_):
   await E(CL);await snap('게임장',700,"__W.ghOpen()");await snap('게임장 아래',400,"document.querySelectorAll('#ghub .dsheet,#ghub .scroll,#ghBody').forEach(e=>e.scrollTop=9999)");await snap('업적',600,"$('#ghub [data-g=ach]').click()");await E(CL)
   await snap('캡슐',900,"__W.ghOpen();gh.v='gacha';ghRender()");await snap('드릴 타이밍',900,"gh.v='drill';gh.dt=null;ghRender()");await E(CL)
   await snap('미니게임 고르기',700,"ghOpen('games')");await E("$('#ghub').hidden=true")
-  for o,c,n in {'jp':[('pkOpen()','pkClose();pk&&pkClose()','파친코')],'cn':[('mjOpen()','mjClose()','마작')]}.get(ST,[('ytOpen()','ytClose();yt&&ytClose()','윷놀이'),('mgOpen()','mgClose()','잭팟')]):await snap(n,1500,o);await E(c)
+  for o,c,n in {'jp':[('pkOpen()','pkClose();pk&&pkClose()','파친코')],'cn':[('mjOpen()','mjClose()','마작')]}.get(ST,[('ytOpen()','ytClose();yt&&ytClose()','윷놀이'),('mgOpen()','mgClose()','발굴기')]):await snap(n,1500,o);await E(c)
   await snap('박물관',1500,"window.__hm=1;renderGal();$('#gal').hidden=false");await E(CL);await snap('세계 투어',900,"window.__tourOpen()");await E("(document.querySelector('#stgSheet').closest('section')||document.querySelector('#stgSheet')).hidden=true");await E(CL)
   await snap('기록실',600,"$('#mRec').click()");await E(CL);await snap('이야기',900,"openStory()");await E(CL)
   await pg.evaluate("__A.inf()");await snap('무한 시추',1300)

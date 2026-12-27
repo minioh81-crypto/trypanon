@@ -10,6 +10,8 @@ for l in open('dict.tsv').read().strip().split('\n'):
 for n in range(1,6):
   for l in open(f'tr{n}.tsv').read().strip('\n').split('\n'):
     i,e,j=l.split('\t');ent[f[int(i)]]=(e,j)
+# v695 실제 기관·상표 이름은 뺌(게임에서 지어낸 이름으로 바꿈)
+for k in ('구독자 120만 유튜버','국립심부시추연구원','양구 농협 조합장','지역 농협','국립중앙박물관','양구군청 지역 사업','강원특별자치도 과제','산업통상자원부 R&D','한국지질자원연구원 공동 과제','과학기술정보통신부 국책 과제','한국 고생물 학회','대한 케이블','한라 중공업'):ent.pop(k)
 # fixes: 능력치 ja
 ent['능력치']=('Stats','能力値')
 rows=['\t'.join([k,e.replace('\n',' '),j.replace('\n',' ')]) for k,(e,j) in ent.items()]

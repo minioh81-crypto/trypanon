@@ -348,9 +348,7 @@
 새 회차 시작	Start new run	新しい周回を開始
 세계 기록	World record	世界記録
 속보	Breaking news	速報
-잭팟 머신	Jackpot Machine	ジャックポットマシン
 그만하기	Stop	やめる
-배당표	Payouts	配当表
 꽝	Miss	ハズレ
 꽝! 다음 기회에…	Miss! Next time…	ハズレ!また次回…
 돌아가는 중…	Spinning…	回転中…
@@ -543,7 +541,6 @@
 보통 1부	Normal Part 1	ノーマル 第1部
 아이콘 = 그 지역 재료	Icon = local material	アイコン = その地域の素材
 흐림 = 잠김	Cloudy = locked	くもり = ロック
-잭팟 · 큰 돈	Jackpot · big money	ジャックポット · 大金
 눈 모양	Eyes	目
 ★ 김유신 장군	★ General Kim Yu-sin	★ 金庾信将軍
 ★★ 명장 김유신	★★ Great General Kim Yu-sin	★★ 名将 金庾信
@@ -1085,8 +1082,6 @@
 IT 창업가 출신 엔젤	Angel and former IT founder	IT起業家出身のエンジェル
 해외 교민 투자 모임	Overseas community investors	海外在住者の投資会
 유명 배우 개인 투자	Famous actor's personal investment	有名俳優の個人投資
-시즈오카현 지역 사업	Shizuoka Prefecture project	静岡県の地域事業
-야마나시현 과제	Yamanashi Prefecture grant	山梨県の課題
 국가 R&D 과제	National R&D project	国家R&D課題
 지질 조사 공동 과제	Joint geological survey	地質調査の共同課題
 국가 전략 기술 지원	National strategic tech support	国家戦略技術支援
@@ -1201,7 +1196,6 @@ IT 창업가 출신 엔젤	Angel and former IT founder	IT起業家出身のエ�
 모호면 (지각·맨틀 경계)	Moho (crust–mantle boundary)	モホ面(地殻・マントル境界)
 대서양 해저 퇴적층	Atlantic seabed sediments	大西洋海底の堆積層
 우루과이 앞바다 해저	Seabed off Uruguay	ウルグアイ沖の海底
-NHK 뉴스	NHK News	NHKニュース
 도쿄 ⇄ 몬테비데오	Tokyo ⇄ Montevideo	東京 ⇄ モンテビデオ
 전문가들 “원인 불명” · 후지산·아소산·사쿠라지마 일제히 안정 · 정부 “특별한 조치는 없었다”	Experts: "cause unknown" · Fuji, Aso and Sakurajima all calm at once · Government: "we took no special action"	専門家「原因不明」 · 富士山・阿蘇山・桜島が一斉に安定 · 政府「特別な措置はしていない」
 ¡Otra vez! 또 당신이군요!	¡Otra vez! You again!	¡Otra vez! またあなたですか!
@@ -1242,7 +1236,6 @@ NHK 뉴스	NHK News	NHKニュース
 🌋 화산 활동! {}	🌋 Volcanic activity! {}	🌋 火山活動! {}
 🌊 해저 열수 분출! {}	🌊 Hydrothermal eruption! {}	🌊 海底熱水噴出! {}
 🗾 일본 · {}회차 · {}일째	🗾 Japan · Run {} · Day {}	🗾 日本 · {}周目 · {}日目
-NHK 뉴스 · 속보	NHK News · Breaking	NHKニュース・速報
 “후지산과 사쿠라지마에 동시에 분화 경보가 내려졌습니다. 열도 곳곳에서 지진이 이어지고 있습니다.”	"Eruption alerts have been issued for both Mt. Fuji and Sakurajima. Earthquakes continue across the archipelago."	「富士山と桜島に同時に噴火警報が出されました。列島各地で地震が続いています。」
 “불의 고리 아래 맨틀이 요동치고 있습니다. 지구를 관통한 당신의 드릴만이 맨틀을 안정시킬 수 있어요.”	"The mantle beneath the Ring of Fire is churning. Only your drill — the one that pierced the Earth — can stabilize it."	「環太平洋火山帯の下でマントルが揺れ動いています。地球を貫いたあなたのドリルだけがマントルを安定させられます。」
 후지산 기슭에서 똑바로 내려가 지구 중심에 맨틀 안정 장치를 놓고, 그대로 반대편 남대서양까지 뚫는다. 이번엔 한 번에 12,742km.	Drill straight down from the foot of Mt. Fuji, place the mantle stabilizer at the Earth's center, then keep going to the South Atlantic. 12,742 km in one go this time.	富士山のふもとからまっすぐ掘り下げ、地球の中心にマントル安定装置を置き、そのまま反対側の南大西洋まで掘り抜く。今回は一気に12,742km。
@@ -1341,7 +1334,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 본공 굴착력 +2% · 본공 굴착 보상 +2%	Main bore drill power +2% · main bore dig reward +2%	本坑の掘削力 +2% · 本坑の掘削報酬 +2%
 광화문 이순신 장군 동상	Statue of Admiral Yi Sun-sin, Gwanghwamun	光化門の李舜臣将軍像
 세종대왕 동상	Statue of King Sejong the Great	世宗大王像
-남산서울타워	N Seoul Tower	Nソウルタワー
 경복궁 근정전	Geunjeongjeon Hall, Gyeongbokgung	景福宮 勤政殿
 광화문	Gwanghwamun Gate	光化門
 숭례문	Sungnyemun Gate	崇礼門
@@ -1355,7 +1347,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 광안대교 주탑과 케이블	Gwangan Bridge towers and cables	広安大橋の主塔とケーブル
 첨성대	Cheomseongdae Observatory	瞻星台
 석굴암 본존불	Seokguram Grotto Buddha	石窟庵 本尊仏
-도쿄 타워	Tokyo Tower	東京タワー
 금각사	Kinkaku-ji	金閣寺
 오사카성	Osaka Castle	大阪城
 후시미 이나리 센본도리이	Fushimi Inari Senbon Torii	伏見稲荷 千本鳥居
@@ -1872,7 +1863,6 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 황학루	Yellow Crane Tower	黄鶴楼
 톈먼산	Tianmen Mountain	天門山
 구이린 리강	Li River, Guilin	桂林 漓江
-상하이 동방명주	Oriental Pearl Tower, Shanghai	上海 東方明珠
 베이징 북쪽 바다링 · 산등성이를 따라 수천 km 이어진 성벽	Badaling, north of Beijing · walls running thousands of km along ridges	北京北の八達嶺・尾根沿いに数千kmの城壁
 베이징 · 명·청 황제의 궁궐 한가운데 큰 전각	Beijing · the great hall at the heart of the Ming–Qing palace	北京・明清皇帝の宮殿の中心の大殿
 베이징 · 황제가 풍년을 빌던 둥근 제단 · 하늘에 제사 지내던 태산과 같은 뜻	Beijing · round altar where emperors prayed for harvests, like rites at Mt. Tai	北京・皇帝が豊作を祈った円い祭壇・泰山の祭天と同じ意味
@@ -2016,15 +2006,10 @@ TRYPANON JP · 로봇 드릴	TRYPANON JP · Robot Drill	TRYPANON JP・ロボッ�
 태산 아래서 큰일이 났구먼. 마을 사람들 마음을 모아 보태겠네.	Something big is happening under Mt. Tai. The village will chip in.	泰山の下で大ごとだ。村のみんなで力を合わせよう。
 다퉁 탄광 노동자회	Datong Coal Miners' Club	大同炭鉱労働者会
 평생 탄광에서 보낸 우리 눈에도 대단하오. 요령 하나 알려 주지.	Even to us lifelong coal miners, that's impressive. Here's a tip.	一生を炭鉱で過ごした我々にもすごいと思う。コツを教えよう。
-시안 역사박물관	Xi'an History Museum	西安歴史博物館
 역사 박물관	History museum	歴史博物館
 쯔궁 공룡 연구소	Zigong Dinosaur Institute	自貢恐竜研究所
 화석 연구 기관	Fossil research institute	化石研究機関
-황푸 조선소	Huangpu Shipyard	黄浦造船所
 시추선 한 척 새로 띄워 드리겠습니다. 바다는 저희가 책임지죠.	We'll launch a new drill ship for you. Leave the sea to us.	掘削船を一隻新しく浮かべます。海はお任せを。
-실크로드 딥 펀드	Silk Road Deep Fund	シルクロード・ディープファンド
-쿤룬 지열 에너지	Kunlun Geothermal Energy	崑崙地熱エネルギー
-창어 우주개발	Chang'e Space Development	嫦娥宇宙開発
 사합원 (베이징 안뜰집)	Siheyuan (Beijing courtyard house)	四合院(北京の中庭住宅)
 토루 (푸젠 원형 흙집)	Tulou (Fujian round earth house)	土楼(福建の円形土楼)
 수향 가옥 (강남 물가 집)	Water-town house (Jiangnan)	水郷の家(江南)
@@ -2732,18 +2717,7 @@ Lv.5에서 첫 직업을 고를 수 있어요	Pick your first class at Lv.5	Lv.5
 영향 없음	No effect	影響なし
 게임을 {}분 켜두면	Keep the game on for {} min	ゲームを{}分つけておくと
 폭주!	RAGE!	暴走!
-롯데월드타워	Lotte World Tower	ロッテワールドタワー
-롯데월드 매직아일랜드	Lotte World Magic Island	ロッテワールド・マジックアイランド
-남산타워	N Seoul Tower	Nソウルタワー
-동대문디자인플라자	Dongdaemun Design Plaza	東大門デザインプラザ
-도쿄 스카이트리	Tokyo Skytree	東京スカイツリー
-도쿄돔	Tokyo Dome	東京ドーム
 도쿄도청	Tokyo Metropolitan Government Building	東京都庁
-레인보우 브리지	Rainbow Bridge	レインボーブリッジ
-중국존	CITIC Tower	中国尊
-베이징 국가체육장	Beijing National Stadium	北京国家体育場
-CCTV 본사	CCTV Headquarters	中央電視台本部
-워터큐브	Water Cube	ウォーターキューブ
 산악 전망공원	Mountain Lookout Park	山の展望公園
 도시 기상 관측소	City Weather Observatory	都市気象観測所
 도시 방재센터	City Disaster Center	都市防災センター
@@ -4204,7 +4178,6 @@ Lv.5부터	from Lv.5	Lv.5から
 · 연습 {}/{}	 · Practice {}/{}	 · 練習 {}/{}
 저장을 읽지 못했어요 · 기록을 지키려고 저장을 멈췄어요. 게임을 완전히 닫았다가 다시 켜 주세요	Could not read your save · Saving is paused to protect your progress. Please close the game completely and open it again	セーブを読み込めませんでした · 記録を守るため保存を止めました。ゲームを完全に閉じてから開き直してください
 중국 첫 시추 시작	First dig in China	中国で初めての掘削
-CCTV 뉴스 · 속보	CCTV News · Breaking	CCTVニュース・速報
 “쓰촨에 강진, 황허는 넘치고 황사가 베이징 하늘을 덮었습니다. 대륙 곳곳의 땅이 흔들리고 있습니다.”	“A strong quake in Sichuan, the Yellow River flooding, and yellow dust over Beijing. The ground is shaking all across the continent.”	「四川で強い地震、黄河は氾濫し、黄砂が北京の空を覆いました。大陸各地で大地が揺れています。」
 “태산 아래 지맥이 뒤틀리고 있어요. 지구를 두 번이나 관통한 당신의 드릴이라면, 지구 중심에 지맥 안정 장치를 놓을 수 있어요.”	“The earth veins beneath Mt. Tai are twisting. Your drill has pierced the Earth twice. It can place an earth-vein stabilizer at the core.”	「泰山の下で地脈がねじれています。地球を二度も貫いたあなたのドリルなら、地球の中心に地脈安定装置を置けます。」
 황제들이 하늘에 제사 지내던 태산 기슭에서 지구 중심까지 내려가 안정 장치를 놓고, 그대로 반대편 아르헨티나 팜파스까지 뚫는다.	From the foot of Mt. Tai, where emperors once made offerings to heaven, drill to the Earth's core, place the stabilizer, then push on to the Pampas of Argentina.	皇帝たちが天を祭った泰山のふもとから地球の中心まで掘り下げて安定装置を置き、そのまま反対側のアルゼンチン・パンパスまで掘り抜く。
@@ -4212,7 +4185,6 @@ CCTV 뉴스 · 속보	CCTV News · Breaking	CCTVニュース・速報
 “새 로봇 드릴입니다. 진시황의 면류관을 씌워 봤어요! 처음부터 다시 키워 주세요.”	“Here is the new robot drill. We gave it the crown of Qin Shi Huang! Please build it up from scratch.”	「新しいロボットドリルです。始皇帝の冠をかぶせてみました!また最初から育ててください。」
 “이번엔 중국이라고? 황사 심하다던데 마스크 꼭 쓰고, 밥은 꼭 챙겨 먹어라. 이거라도 보태 써.” 첫 번째 투자자는 이번에도 어머니!	“China this time? I hear the dust is bad, so wear a mask and don't skip meals. Here, take this too.” Once again, Mom is the first investor!	「今度は中国だって?黄砂がひどいそうだからマスクをして、ごはんもちゃんと食べるのよ。少しだけど使って。」最初の投資家は今回もお母さん!
 명산과 바다에서 중국 재료를 모아 로봇 드릴을 키우자. 지진·황사·홍수에 대비해 내 땅에 불탑 사원도 지어 두자.	Gather Chinese materials from the great mountains and seas to build up the robot drill. Build a pagoda temple on My Land too, ready for quakes, dust and floods.	名山と海で中国の素材を集めてロボットドリルを育てよう。地震・黄砂・洪水に備えて、マイランドに仏塔の寺院も建てておこう。
-CCTV 속보 · 대륙 곳곳 지진·홍수·황사	CCTV Breaking · Quakes, floods and dust	CCTV速報・大陸各地で地震・洪水・黄砂
 태산 기슭	Foot of Mt. Tai	泰山のふもと
 아르헨티나 팜파스	Argentine Pampas	アルゼンチン・パンパス
 한국·일본 영웅 · 30%	Korean & Japanese heroes · 30%	韓国・日本の英雄・30%
@@ -4326,7 +4298,6 @@ TRYPANON CN · 로봇 드릴	TRYPANON CN · Robot Drill	TRYPANON CN・ロボッ�
 상부 지각 (북중국 강괴 · 화강암)	Upper crust (North China Craton · granite)	上部地殻（北中国地塊・花崗岩）
 암석권 맨틀 (얇아진 북중국 뿌리)	Lithospheric mantle (thinned North China root)	リソスフェアマントル（薄くなった北中国の根）
 팜파스 퇴적층 (아르헨티나)	Pampas sediments (Argentina)	パンパス堆積層（アルゼンチン）
-🎰 잭팟 머신	🎰 Jackpot	🎰 ジャックポット
 🤖 드릴 스킨을 사면 제작 탭에서 골라 쓸 수 있어요. 스킨 보유 효과는	🤖 Buy drill skins, then pick one in the Craft tab. Skin bonuses apply	🤖 ドリルスキンを買うと製作タブで選べます。スキンの所持効果は
 사서 갖고 있기만 해도	just by owning them	買って持っているだけで
 적용돼요(하드 60%). 「기본」은 원래 드릴, {}는 처음부터 무료(효과 없음).	(60% in Hard). “Basic” is the original drill; {} is free from the start (no bonus).	適用されます(ハード60%)。「基本」は元のドリル、{}は最初から無料(効果なし)。
@@ -4799,7 +4770,6 @@ B{}층 도달	Reach B{}	B{}階に到達
 이 구멍, 새 실크로드로 만듭시다!	Let's turn this hole into a new Silk Road!	この穴を新しいシルクロードにしましょう!
 부에노스아이레스	Buenos Aires	ブエノスアイレス
 베이징 ⇄ 부에노스아이레스	Beijing ⇄ Buenos Aires	北京 ⇄ ブエノスアイレス
-CCTV 뉴스	CCTV News	CCTVニュース
 대륙의 지진·황사, 이유 없이 잠잠	Continent's quakes and dust storms go quiet	大陸の地震·黄砂、理由なく静まる
 전문가들 “원인 불명” · 쓰촨 여진 멎고 · 황허 물길 안정 · 베이징 하늘 맑음 · 정부 “특별한 조치는 없었다”	Experts: "cause unknown" · Sichuan aftershocks stop · Yellow River steady · clear skies in Beijing · Officials: "no special measures taken"	専門家「原因不明」 · 四川の余震が停止 · 黄河の流れ安定 · 北京は晴れ · 政府「特別な措置はなかった」
 대륙은 오늘도 평온하다	The continent is at peace today	大陸は今日も平穏だ
@@ -4960,8 +4930,6 @@ CCTV 뉴스	CCTV News	CCTVニュース
 · {} 앞바다	· off {}	· {}沖
 중국 · {}회차 · {}일째	China · Run {} · Day {}	中国 · {}周目 · {}日目
 거센 바람 · 굴착 {}%	Strong wind · digging {}%	強風 · 掘削 {}%
-산둥성 지역 사업	Shandong regional project	山東省の地域事業
-산시성 과제	Shaanxi Province project	陝西省の課題
 타이산 정밀 공구	Taishan Precision Tools	泰山精密工具
 황허 굴착기계	Huanghe Excavators	黄河掘削機械
 보하이 해양 플랜트	Bohai Offshore Plant	渤海海洋プラント
@@ -4997,3 +4965,71 @@ CCTV 뉴스	CCTV News	CCTVニュース
 🔒태평양	🔒Pacific	🔒太平洋
 보통 {}부 · {}회차 · {}일째	Normal {} · Run {} · Day {}	ノーマル{}部·{}周·{}日目
 하드 {}부 · {}회차 · {}일째	Hard {} · Run {} · Day {}	ハード{}部·{}周·{}日目
+한빛 스카이타워	Hanbit Sky Tower	ハンビット・スカイタワー
+별빛 놀이공원	Starlight Park	星明かり遊園地
+은빛 디자인관	Silver Design Hall	銀色デザイン館
+도쿄 하늘탑	Tokyo Heaven Spire	東京そら塔
+흰지붕 야구장	White Roof Ballpark	白屋根の球場
+무지개 다리	Seven-Color Bridge	七色の橋
+베이징 구름탑	Beijing Cloud Tower	北京雲の塔
+붉은 그물 경기장	Red Lattice Stadium	赤い網目スタジアム
+베이징 방송탑	Beijing Broadcast Tower	北京放送塔
+물방울 수영장	Droplet Pool	しずくのプール
+남산 전망탑	Namsan Lookout Tower	南山展望塔
+도쿄 붉은 철탑	Tokyo Red Steel Tower	東京の赤い鉄塔
+상하이 구슬 방송탑	Shanghai Bead TV Tower	上海の玉の放送塔
+GNN 일본 · 속보	GNN Japan · Breaking	GNN日本・速報
+GNN 중국 · 속보	GNN China · Breaking	GNN中国・速報
+GNN 일본	GNN Japan	GNN日本
+GNN 중국	GNN China	GNN中国
+GNN 속보 · 대륙 곳곳 지진·홍수·황사	GNN Breaking · Quakes, floods and dust	GNN速報・大陸各地で地震・洪水・黄砂
+나라 보물 박물관	Museum of National Treasures	国の宝物博物館
+장안 보물 박물관	Chang'an Treasure Museum	長安宝物博物館
+심부 시추 연구원	Deep Drilling Institute	深部掘削研究院
+양구 마을 조합장	Yanggu Village Co-op Chief	楊口の村の組合長
+지역 농업 조합	Local farming co-op	地域の農業組合
+양구 지역 사업	Yanggu local project	楊口の地域事業
+강원 지역 과제	Gangwon regional project	江原の地域課題
+나라 산업 기술 과제	National industry tech project	国の産業技術課題
+지질 자원 연구소 공동 과제	Joint project with the Geology Institute	地質資源研究所との共同課題
+나라 과학 기술 과제	National science project	国の科学技術課題
+고생물 연구 학회	Paleontology Research Society	古生物研究学会
+백두 중공업	Baekdu Heavy Industries	白頭重工業
+한길 케이블	Hangil Cable	ハンギルケーブル
+시즈오카 지역 사업	Shizuoka regional project	静岡の地域事業
+야마나시 지역 과제	Yamanashi regional project	山梨の地域課題
+산둥 지역 사업	Shandong regional project	山東の地域事業
+산시 지역 과제	Shaanxi regional project	陝西の地域課題
+청룡 지열 에너지	Blue Dragon Geothermal	青龍地熱エネルギー
+용강 조선소	Longjiang Shipyard	龍江造船所
+은하 우주개발	Galaxy Space Development	銀河宇宙開発
+비단길 딥 펀드	Silkway Deep Fund	絹の道ディープファンド
+구독자 120만 영상 크리에이터 · {}	Video creator with 1.2M subscribers · {}	登録者120万人の動画クリエイター · {}
+보물 발굴기	Treasure Digger	お宝発掘機
+⛏️ 보물 발굴기	⛏️ Treasure Digger	⛏️ お宝発掘機
+드릴 셋을 내려 같은 보물을 모아요	Lower three drills and match the treasures	3本のドリルを下ろして同じ宝を集めよう
+드릴 셋을 내려 흙 속 보물을 캐요	Lower three drills to dig up buried treasure	3本のドリルで土の中の宝を掘ろう
+⛏️ 파 내려가는 중…	⛏️ Digging down…	⛏️ 掘り進み中…
+⛏️ 발굴하기	⛏️ Dig	⛏️ 発掘する
+이번 발굴 끝	Digs done	今回の発掘は終了
+한 시간마다 다시 열려요	Opens again every hour	1時間ごとに開きます
+무료 {}번 남음	{} free left	無料 残り{}回
+이번 발굴은 끝났어요 · 조금 뒤에 다시 열려요	These digs are done · opens again soon	今回の発掘は終了 · 少し後にまた開きます
+👑 대발견! 금관 세 개 · {}	👑 Great find! Three gold crowns · {}	👑 大発見! 金冠3つ · {}
+금관	Gold crown	金冠
+금괴	Gold bar	金塊
+청자	Celadon	青磁
+엽전	Old coins	葉銭
+합계 {} · {}번	Total {} · {} digs	合計 {} · {}回
+무엇이 나오나요?	What can I find?	何が出る?
+금관 3개 6% · 큰돈 (처음 찾기 전엔 20%)	3 crowns 6% · big money (20% until your first)	金冠3つ 6% · 大金 (初めて見つけるまでは20%)
+같은 재료 3개 15% · 재료 많이 + 돈	3 of a material 15% · lots of it + money	同じ素材3つ 15% · 素材たくさん + お金
+같은 재료 2개 28% · 재료 + 돈	2 of a material 28% · material + money	同じ素材2つ 28% · 素材 + お金
+나머지 · 재료 조금 (빈손은 없어요)	Otherwise · a little material (never empty)	それ以外 · 素材少し (空振りなし)
+12%는 보상 두 배	12% chance of double rewards	12%で報酬2倍
+한 시간마다 무료 2번 · 돈은 들지 않아요	2 free digs every hour · costs nothing	1時間ごとに無料2回 · お金はかかりません
+보상 두 배!	Double rewards!	報酬2倍!
+작은 보상 · {}	Small reward · {}	小さな報酬 · {}
+· {}번	· {} digs	· {}回
+양구 지역 사업 · 약 {}	Yanggu local project · about {}	楊口の地域事業 · 約 {}
+강원 지역 과제 · 약 {}	Gangwon regional project · about {}	江原の地域課題 · 約 {}
