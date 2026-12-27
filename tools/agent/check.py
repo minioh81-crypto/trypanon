@@ -41,6 +41,7 @@ bad = []
 for m in re.finditer(r'console\.log\(', src): bad.append('console.log 남음 @' + str(src.count('\n', 0, m.start()) + 1))
 for m in re.finditer(r'debugger;', src): bad.append('debugger 남음 @' + str(src.count('\n', 0, m.start()) + 1))
 for m in re.finditer(r'data:(image|audio|model)/[a-z0-9+.-]+;base64,[A-Za-z0-9+/]{2000,}', src): bad.append('큰 base64 그림/소리(assets로 옮길 것) @' + str(src.count('\n', 0, m.start()) + 1))
+if 'DEVONLY' in open('index.html').read(): bad.append('배포본에 테스트 열기 남음') # v694
 say(f'[코드] 위험 패턴 {len(bad)}개' + ('' if not bad else ': ' + ', '.join(bad[:6])))
 
 # 3) 리소스: 파일 크기, 안 쓰는 assets, 없는 assets

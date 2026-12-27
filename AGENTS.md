@@ -90,6 +90,7 @@ Claude 세션만: 이어서 아티팩트 https://claude.ai/artifact/BycMex7TzF2S
 ## 코드 지도 (src/trypanon.html 안에서 이름으로 검색)
 - **공통 상태·저장:** `S`(나라별 저장, localStorage `trypanon-save-kr/jp/cn`), `save()`, `isJP`/`isCN`, `GVER`, `won()`, `fmtD()`, `toast()`, `$()`
 - **본편 시추(캔버스):** `drawDrill`, `TIERS`(드릴 단계), `view`('bore' 등), 엔딩 `playStab` 외
+- **테스트 열기(v694):** `JPTEST`/`CNTEST`(localStorage `tp-jptest`·`tp-cntest`)는 점검 도구만 씀. 줄 끝 `/*DEVONLY*/` 표시를 보고 `tools/build-index.py`가 배포본에서 false로 바꿈. 화면에서 켜는 단추는 다시 만들지 말 것(앱으로 포장하면 주소가 localhost라 주소로는 못 가림)
 - **나라 영웅 이벤트:** `playYi`(이순신), `playKim`(김유신), `playJpGen`, `playCnGen`, `playSup`; 음성 `yiVoice`/`kimVoice`/`jpVoice`/`cnVoice`; 창이 열려 있으면 미루는 `evBlock()`
 - **미니게임:** 창 `ghOpen('games')`(카드 `mgHub`, 지도 `#mapQuick [data-mq=game]`, 빨간 점 `#mqDot`·`mgN()`, 창은 `#ghub.fl` 떠 있는 카드. 같은 SVG를 두 창에 쓰면 색 이름(id)이 겹쳐 색이 빠짐 → 이름을 바꿔 쓸 것, `svgref.js`가 찾음), 선물 상자는 `ghOpen()`, 드릴 타이밍 `gh.dt`(`dtStart`/`dtStop`). v679~ 파친코 `pk*`(물리 `pkSim`·보상 `PKV`), 윷놀이 `yt*`(v691 도깨비와 2분 경주: 규칙·도깨비 수 고르기 `YT 시작~끝`(`ytVal`/`ytBest`, 솜씨 `YTD`)·보상 `YTV`, 말 고르기 직접/자동 `S.ytAuto`, 쉬는 시간 `S.ytNext`), 사천성 마작 `mj*`(`mjPath` 길 찾기, `mjDeal`, `mjTap`, `mjDraw`)는 모두 `#mgame.full` 안 캔버스 한 장(좌표 390x793, 위 88은 잘림 = `PKOY`) · 창을 켜 둔 채 쉬는 시간이 지나면 새 판 `mgStale` · 공통 효과 `fxBurst`/`fxRain`/`fxDraw`, 글씨 `pkText`/`pkGold`(번역 `cvT`)
 - **세계 투어(타이틀):** `tourHTML`, 그림 `TOURART.kr/jp/cn`, `INFANIM`, `TUART`, `tStart`(숨김 버튼)

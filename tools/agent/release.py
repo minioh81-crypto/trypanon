@@ -28,5 +28,5 @@ r=run('git add -A && git -c user.name=minioh81-crypto -c user.email=minioh81@gma
 if not a.no_push:
     r=run('git push -q origin main && git push -q origin main:gh-pages');print(r.stdout,r.stderr[-300:])
 print(run('git log --oneline -1').stdout)
-o=ROOT/'tools'/'tests'/'out';o.mkdir(parents=True,exist_ok=True);s=open(p).read()
+o=ROOT/'tools'/'tests'/'out';o.mkdir(parents=True,exist_ok=True);s=open(ROOT/'index.html').read();s=s[s.index('<body>\n')+7:s.rindex('\n</body>')]#  v694 배포본과 같은 내용(테스트 열기 뺀 것)
 (o/'artifact-index.html').write_text('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>트리파논</title></head><body>\n'+s+'\n</body></html>\n')

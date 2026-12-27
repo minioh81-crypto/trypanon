@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Build a standalone index.html (GitHub Pages / any phone browser) from the artifact fragment trypanon.html.
 The artifact host adds <!doctype>, <head> and the viewport for us; a plain web host does not, so we add them here."""
-import sys,pathlib
-src=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/home/claude/trypanon.html').read_text()
+import sys,pathlib,re
+# v694: 점검 도구만 쓰는 테스트 열기를 배포본에서 뺌(앱으로 포장하면 주소가 localhost라 주소로는 못 가림)
+def strip(s):
+    s,n=re.subn(r"const \[JPTEST,CNTEST\]=.*?/\*DEVONLY\*/","const JPTEST=false,CNTEST=false;",s)
+    assert n==1 and 'DEVONLY' not in s,'테스트 열기 줄을 못 찾음'
+    return s
+src=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '/home/claude/trypanon.html').read_text();src=strip(src)
 head='''<!doctype html>
 <html lang="ko">
 <head>

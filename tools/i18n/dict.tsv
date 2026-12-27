@@ -470,7 +470,7 @@
 보통 체형	Average	標準
 오렌지 작업복	Orange coverall	オレンジ作業服
 안전 조끼	Safety vest	安全ベスト
-랜턴 안전모	Lantern helmet	ランタンヘルメット
+랜턴 안전모	Lantern helmet	ランタン帽
 밀짚모자	Straw hat	麦わら帽子
 잠수복	Diving suit	潜水服
 잠수 마스크	Diving mask	潜水マスク
@@ -789,7 +789,7 @@
 데스모스틸루스	Desmostylus	デスモスチルス
 나우만코끼리	Naumann's elephant	ナウマンゾウ
 화산 퇴적층	Volcanic	火山堆積層
-맨틀 쐐기	Mantle wedge	マントルウェッジ
+맨틀 쐐기	Mantle wedge	マントル楔
 섭입대	Subduction	沈み込み帯
 해양 암석권	Oceanic lithosphere	海洋リソスフェア
 날씨(후지)	Weather (Fuji)	天気(富士)
@@ -891,7 +891,7 @@
 홋카이도	Hokkaido	北海道
 니가타	Niigata	新潟
 가고시마	Kagoshima	鹿児島
-태평양	Pacific Ocean	太平洋
+태평양	Pacific	太平洋
 동중국해	East China Sea	東シナ海
 태평양 먼 바다	Open Pacific	太平洋の遠洋
 도호쿠	Tohoku	東北
@@ -2554,7 +2554,7 @@ H빔	H-beam	H形鋼
 특기는 한 번 선택할 수 있습니다.	Choose your specialty once.	特技は一度だけ選べます。
 Lv.5에서 본공 또는 원정 특기를 선택할 수 있습니다.	Choose a main bore or expedition specialty at Lv.5.	Lv.5で本坑か遠征の特技を選べます。
 굴착 지원 {}/2	Drilling Support {}/2	掘削支援 {}/2
-다음 지원 {}	Next support {}	次の支援 {}
+다음 지원 {}	Support {}	次の支援 {}
 다음 레벨까지 {} XP	{} XP to the next level	次のレベルまで {} XP
 보유 {}/2	Stored {}/2	保有 {}/2
 본공 굴착력 +10% · {} 남음	Main Bore Power +10% · {} remaining	本坑掘削力 +10% · 残り {}
@@ -2844,7 +2844,7 @@ Lv.3 완공 시 도시 재료 보관 확대	City material storage expands at Lv.
 남은 {}/{}회 · {}초	{}/{} left · {}s	残り{}/{}回 · {}秒
 다른 곳 시추 중	Drilling elsewhere	他で掘削中
 🌊 {} · 깊이 {}m	🌊 {} · depth {}m	🌊 {} · 深さ{}m
-📡 탐사선 {}/{}	📡 Survey ships {}/{}	📡 探査船 {}/{}
+📡 탐사선 {}/{}	📡 Ships {}/{}	📡 探査船 {}/{}
 🛢 유전 {} · 숨은 유전 2~3곳	🛢 Fields {} · 2–3 hidden	🛢 油田 {} · 隠れ油田2〜3か所
 다른 바다(서해·남해·태평양·인도양·대서양)는 다음 업데이트에서 열려요	Other seas (Yellow Sea, South Sea, Pacific, Indian, Atlantic) open in a later update	他の海（黄海・南海・太平洋・インド洋・大西洋）は次のアップデートで開放
 구획을 눌러 고르세요. 📡 탐사선을 보내면 <b>🔥 유력 · 🌤 가능성 · 🧊 희박</b>으로 알려 줘요. 힌트일 뿐이라 <b>끝까지 시추해야</b> 기름이 있는지 알 수 있어요.	Tap a block to choose it. A 📡 survey ship reports <b>🔥 promising · 🌤 possible · 🧊 unlikely</b>. It's only a hint — you only know if there's oil <b>after drilling all the way</b>.	区画をタップして選んでね。📡探査船を送ると<b>🔥有望・🌤可能性・🧊薄い</b>で教えてくれる。ヒントにすぎず、<b>最後まで掘らないと</b>油があるか分からない。
@@ -3832,7 +3832,6 @@ Lv.5부터	from Lv.5	Lv.5から
 필살기	Ultimate	必殺技
 보스를 잡으면 나오는 영웅 조각 · 지옥 밖에서도 옷장 영웅 칸에서 언제든 강화	Hero shards drop from bosses · enhance any time in the wardrobe's Heroes tab	ボスを倒すと出る英雄の欠片 · 地獄の外でも衣装の英雄欄でいつでも強化
 · 옷장 영웅 칸에서 강화할 수 있어요!	· you can enhance in the wardrobe's Heroes tab!	· 衣装の英雄欄で強化できます!
-테스트: 바로 열기	Test: open now	テスト: すぐ開く
 새로 시작해요 (드릴 Lv.1, 부품 0). 한국·일본 기록은 그대로 남고 언제든 돌아갈 수 있어요.	Start fresh (drill Lv.1, no parts). Your Korea and Japan progress stays and you can return any time.	新しく始めます(ドリルLv.1、部品0)。韓国·日本の記録はそのまま残り、いつでも戻れます。
 중국 진행으로 이어서 해요. 다른 나라 진행은 그대로 저장돼요.	Continue your China progress. Other lands stay saved.	中国の続きから始めます。他の国の進行はそのまま保存されます。
 3막 · 중국으로	Act 3 · To China	第3幕 · 中国へ
@@ -3999,7 +3998,6 @@ Lv.5부터	from Lv.5	Lv.5から
 안드로말리우스	Andromalius	アンドロマリウス
 🎖 영웅 조각 +1 (보유 {}개){}	🎖 Hero shard +1 (owned {}){}	🎖 英雄の欠片 +1 (所持{}個){}
 게임을 켜둔 시간이 {}분 더 쌓이면 균열이 열려요	The rift opens after {} more min of play	あと{}分プレイすると亀裂が開きます
-3초 뒤 균열이 열려요 (테스트)	Rift opens in 3s (test)	3秒後に亀裂が開きます (テスト)
 블랙홀이 열렸다 · {}분{} 동안 지옥을 판다{}	The black hole is open · dig Hell for {} min{}{}	ブラックホールが開いた · {}分{}間 地獄を掘る{}
 한 번 더: 균열 닫고 나가기	Tap again: close the rift and leave	もう一度: 亀裂を閉じて出る
 지옥 {}단계가 열렸어요 · 균열이 다시 차오릅니다	Hell stage {} is open · the rift is recharging	地獄{}段階が開きました · 亀裂が再び満ちていきます
@@ -4892,8 +4890,6 @@ CCTV 뉴스	CCTV News	CCTVニュース
 이번 판	This round	今回
 지난 판	Last round	前回
 📜 {} 획득 내역	📜 {}: what you got	📜 {}の獲得履歴
-🗾🐉♾️ 일본·중국·무한의 땅 테스트 켜짐 · 타이틀 세계 투어에서 고르세요	🗾🐉♾️ Japan · China · Infinite Land test on · pick one in the title World Tour	🗾🐉♾️ 日本・中国・無限の地テスト オン · タイトルのワールドツアーで選べます
-일본·중국·무한의 땅 테스트 꺼짐	Japan · China · Infinite Land test off	日本・中国・無限の地テスト オフ
 🎁 안내 완료 선물	🎁 Guide completion gift	🎁 案内完了のプレゼント
 {}차 · Lv.{} · {}에서	Tier {} · Lv.{} · from {}	{}次 · Lv.{} · {}から
 거북선 포격	Turtle Ship broadside	亀甲船の砲撃
@@ -4998,3 +4994,6 @@ CCTV 뉴스	CCTV News	CCTVニュース
 {}(으)로 진급	Promote to {}	{}に昇進
 (날씨 효과 대신)	(instead of weather)	(天気効果の代わり)
 날씨 효과 대신	instead of weather	天気効果の代わり
+🔒태평양	🔒Pacific	🔒太平洋
+보통 {}부 · {}회차 · {}일째	Normal {} · Run {} · Day {}	ノーマル{}部·{}周·{}日目
+하드 {}부 · {}회차 · {}일째	Hard {} · Run {} · Day {}	ハード{}部·{}周·{}日目
