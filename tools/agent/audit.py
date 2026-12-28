@@ -36,7 +36,7 @@ async def one(b,W,H,all_):
   await E("S.unl=REG.map(r=>r.id);for(const r of REG)S.res[r.res]=123456;for(const r of RELICS)S.relic[r.id]=S.relic[r.id]||3;for(const l of LANDMARKS)S.lm&&(S.lm[l.id]=[0,1,2,3,4]);const h=hlLoad();h.hfU=1234;h.got=Array.from({length:40},(_,i)=>72-i);for(const n of h.got)h.sl[n]=3;h.ct=[72,40,30];hlSave();save()")
   await snap('지도',900,"show('map')");await snap('성전 알림',500,"tmLoad();TMS.n=0;TMS.left=300;tmSpot();tmAlert();tmMark()");await snap('성전 안내',500,"$('#tmAl').hidden=true;tmGate()")
   await snap('성전 시추',2300,"tmEnter()");await snap('성전 결과',1500,"tmShard(3);TMR.t=.01");await E("tmClose()")
-  await snap('원정 창',800,"openRegion(REG[0].id)");await pg.evaluate("document.querySelectorAll('#region details,#rCard details').forEach(e=>e.open=true)");await snap('원정 창 펼침',400);await E(CL)
+  await snap('원정 창',800,"openRegion(REG[0].id)");await pg.evaluate("document.querySelectorAll('#rpop details').forEach(e=>e.open=true)");await snap('원정 창 펼침',400);await E(CL)
   await snap('원정 시추',1800,"openExp(REG[0]);startHere()");await E("show('map')")
   NAV=lambda v:f"document.querySelector('nav.tabs [data-tab={v}]').click()";await snap('본공',1400,NAV('bore'))
   for v,n in (('craft','제작'),('store','창고'),('shop','도감'),('invest','투자')):await snap(n,900,NAV(v));await snap(n+' 아래',500,"document.querySelectorAll('.view:not([hidden]) .scroll,.scroll').forEach(e=>{if(e.offsetParent)e.scrollTop=e.scrollHeight})")
