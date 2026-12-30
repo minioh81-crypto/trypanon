@@ -15158,7 +15158,9 @@ function estateBubbles(){
 function estateTabsSync(){
   const box=$('#estCards');if(!box)return;const q=estateState().build;
   const keys=Object.keys(estatePlots()).filter(k=>estCatOf(k)===estCat&&estateWorks(k));
-  const all=Object.keys(estatePlots()).filter(estateWorks),cats={};for(const k of all)if(q?.k!==k&&(estCanBuild(k)||estNew(k)))cats[estCatOf(k)]=1;
+  /* v706 초록불 = 지을·강화할 게 있음, 또는 아직 안 본 완공(그 칸을 열면 본 것) · 최대 레벨 시설은 켜지 않음(시설마다 눌러야 꺼져서 다 지은 뒤에도 남던 것) */
+  if(view==='land'&&!document.hidden){const D=estateState().done;let c=0;for(const k of keys)if(D?.[k]){delete D[k];c=1;}if(c)save();}
+  const all=Object.keys(estatePlots()).filter(estateWorks),cats={};for(const k of all)if(q?.k!==k&&(estCanBuild(k)||estNew(k)&&!estDone(k)))cats[estCatOf(k)]=1;
   $('#landView').querySelectorAll('[data-est-cat]').forEach(b=>b.toggleAttribute('data-dot',!!cats[b.dataset.estCat]));
   const sig=estCat+'|'+estatePick+'|'+keys.map(k=>k+estateLv(k)+(q?.k===k)+!!estateLock(k)+estCanBuild(k)+estDone(k)+estNew(k)).join(',');if(box.dataset.sig===sig)return;box.dataset.sig=sig;
   box.innerHTML=keys.map(k=>{const lv=estateLv(k),locked=!!estateLock(k)&&!lv,can=q?.k!==k&&estCanBuild(k),dn=q?.k!==k&&estDone(k),st=q?.k===k?'공사 중':dn?'✓ 완료 Lv.'+lv:can?(lv?'▲ 강화 가능':'▲ 건설 가능'):lv?(estateLock(k)?'Lv.'+lv:'Lv.'+lv+' · 강화'):locked?'잠김':'빈 부지';
