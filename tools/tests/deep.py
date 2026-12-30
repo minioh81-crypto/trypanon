@@ -94,6 +94,20 @@ async def pause(t,st):
     if r['left'] is not None and r['left']<-1:bad(t.name,'지옥 남은 시간 '+str(r))
     await t.pg.evaluate("__W.close()");await t.pg.evaluate("__A.inf()");await t.w(700);await t.hide(3600e3);await t.pg.evaluate("__A.oil&&0");await t.e("infClose()");await t.pg.evaluate("__A.oil()");await t.w(700);await t.hide(3600e3);await t.e("olClose()")
     await t.done()
+async def midnight0(t,cc):
+    """v705 미션이 모두 0인 채로 해가 바뀌어도 선물 상자의 출석·미션이 새 날 것으로 바뀌는지"""
+    await t.open('해넘이 '+cc,cc)
+    await t.pg.evaluate('ms=>__jump(ms)',await t.e("new Date(new Date().getFullYear(),11,31,23,59,55).getTime()-Date.now()"))
+    await t.e("ghOpen();attClaim()");await t.w(6500)
+    if not await t.e("/보상 받기/.test($('#ghBody').innerText.slice(0,500))&&attCan()"):bad(t.name,'선물 상자를 켜 둔 채 해가 바뀌면 출석이 어제 그대로')
+    nx="new Date(new Date().setHours(23,59,56,0)).getTime()-Date.now()"
+    await t.e("ghClose();show('store')");await t.pg.evaluate('ms=>__jump(ms)',await t.e(nx));await t.w(1500);a=await t.e("S.shopDay.d+$('#v-store .shdeal').innerText")
+    await t.w(5000);b_=await t.e("S.shopDay.d+$('#v-store .shdeal').innerText")
+    if a==b_ or not await t.e("S.shopDay.d===dayKey()"):bad(t.name,'창고를 켜 둔 채 자정이 지나면 특가가 어제 그대로')
+    await t.pg.evaluate("__A.oil()");await t.e("olTab='ct';olRender()");await t.pg.evaluate('ms=>__jump(ms)',await t.e(nx));await t.w(1500);a=await t.e("OL.ct.day")
+    await t.w(5000)
+    if not await t.e("OL.ct.day===dayKey()"):bad(t.name,'유전 계약 창을 켜 둔 채 자정이 지나면 계약이 어제 그대로')
+    await t.done()
 async def midnight(t):
     """선물 상자를 켜 둔 채 자정 넘기기 · 시계를 앞으로 갔다가 되돌리기"""
     await t.open('자정·시계')
@@ -153,7 +167,7 @@ async def soak(t,n):
     await t.done()
 async def main():
     srv=stab.serve();a=[x for x in sys.argv[1:] if not x.startswith('--')];n=int(([x[7:] for x in sys.argv if x.startswith('--soak=')] or [6])[0])
-    J=[('dbl',lambda t:dbl(t)),('away',lambda t:away(t)),('pause-kr',lambda t:pause(t,'kr')),('pause-jp',lambda t:pause(t,'jp')),('pause-cn',lambda t:pause(t,'cn')),('midnight',lambda t:midnight(t)),('quota',lambda t:quota(t)),('nothree',lambda t:nothree(t)),('big',lambda t:big(t)),('soak',lambda t:soak(t,n))]
+    J=[('dbl',lambda t:dbl(t)),('away',lambda t:away(t)),('pause-kr',lambda t:pause(t,'kr')),('pause-jp',lambda t:pause(t,'jp')),('pause-cn',lambda t:pause(t,'cn')),('midnight',lambda t:midnight(t)),('newyear-kr',lambda t:midnight0(t,'kr')),('newyear-jp',lambda t:midnight0(t,'jp')),('newyear-cn',lambda t:midnight0(t,'cn')),('quota',lambda t:quota(t)),('nothree',lambda t:nothree(t)),('big',lambda t:big(t)),('soak',lambda t:soak(t,n))]
     async with async_playwright() as p:
         b=await p.chromium.launch(args=_common.GL)
         for k,f in J:
