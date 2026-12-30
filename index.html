@@ -1437,7 +1437,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v704 · 2026-12-29</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v705 · 2026-12-30</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -18848,7 +18848,7 @@ tick(performance.now());
 return {dispose,select,reload};
 }
 /* v702 할 일이 있는 탭에 빨간 점 */function olTabDot(){const T=alOil().tab;document.querySelectorAll('#olWin [data-ot]').forEach(b=>b.classList.toggle('nt',!!T[b.dataset.ot]&&b.dataset.ot!==olTab));}
-function olTick(force){if(!olWinOn())return;if((olTick.dn=(olTick.dn||0)+1)%8===0)olTabDot();const D=OL.drill;icTx($('#olMoney'),'🛢',topWon(OL.cash));if(olTab==='base')deepView?.update();
+function olTick(force){if(!olWinOn())return;if((olTick.dn=(olTick.dn||0)+1)%8===0)olTabDot();const D=OL.drill;icTx($('#olMoney'),'🛢',topWon(OL.cash));if(olTab==='base')deepView?.update();if(olTab==='ct'){const k=dayKey();if(olTick.day&&olTick.day!==k)olRender();olTick.day=k;}else olTick.day='';/* v705 켜 둔 채 자정이 지나면 새 계약으로 */
   if(olTab==='drill'&&D){const a=document.querySelector('[data-old]');if(a)a.textContent=Math.floor(D.d).toLocaleString();const b=document.querySelector('[data-olb]');if(b)b.style.width=(D.d/olB(D)*100).toFixed(1)+'%';
     const L=olLayAt(D.d/olB(D)),c=document.querySelector('[data-oln]');if(c)c.textContent=L.n;}
   if(olTab==='sea'&&OL.scan){const c=document.querySelector('[data-olc]');if(c)c.textContent=Math.max(0,Math.ceil((OL.scan.end-Date.now())/1000));}
@@ -19084,7 +19084,7 @@ function clkFix(){const n=Date.now(),L=5000,e=S.estate;let c=0;
 setInterval(()=>{try{clkFix();}catch(_){}},5000);
 const MG_CD=60,/* v613 10분 → 1시간 */mgReady=()=>!S.mgNext||Date.now()>=S.mgNext||clkBad(S.mgNext,MG_CD),mgLeft=()=>{const s=Math.max(0,Math.ceil(((S.mgNext||0)-Date.now())/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
 function mgSchedule(){S.mgNext=Date.now()+MG_CD*60000;S.mgOn=0;S.mgShown=0;}
-function mgTick(dt){mgTick.b=(mgTick.b||0)+dt;if(mgTick.b>1){mgTick.b=0;ghBadge();dexBadge();}const c=$('#mgChip');if(c&&!c.hidden)c.hidden=true;}
+function mgTick(dt){mgTick.b=(mgTick.b||0)+dt;if(mgTick.b>1){mgTick.b=0;ghBadge();dexBadge();const k=dayKey();if(mgTick.day&&mgTick.day!==k&&view==='store')show('store');mgTick.day=k;/* v705 창고를 켜 둔 채 자정이 지나면 새 특가로 */}const c=$('#mgChip');if(c&&!c.hidden)c.hidden=true;}
 function mgUnit(){const cap=Math.max(300,dlCost(Math.min(DLOPEN,S.dl+1))*.2),ips=gateAt()?cap/240:incomePerSec();return Math.round(Math.min(cap,Math.max(150,ips*20)));}
 /* v697 미니게임 전용 기본 금액: 수입 10초치(전 20초) · 최소 15(전 150: 초반에 한 시간 미니게임이 4~6시간치 수입이던 것). 출석·미션·업적은 mgUnit 그대로 */function mgMU(){const cap=Math.max(300,dlCost(Math.min(DLOPEN,S.dl+1))*.2);return Math.max(1,Math.round(Math.min(cap/2,Math.max(15,incomePerSec()*10))));}
 function mgMats(){const pool=[...new Set(REG.filter(isUnl).map(x=>x.res))];while(pool.length<3)pool.push(['원유','석영','장석'][pool.length]);return pool.sort(()=>Math.random()-.5).slice(0,4);}
@@ -19486,7 +19486,7 @@ function alTick(){if(AL.n-->0)return;AL.n=4;if(window.__infOn||window.__oilOn)re
 function ghBadge(){const b=$('#gameBadge');if(b)b.hidden=!(attCan()||msnCan()||achCan()>0);{const g=mgN()>0;alTick();for(const [q,on] of[['#mqDot',g||AL.o||AL.i],['#mqDot2',g],['#mqDotO',AL.o],['#mqDotI',AL.i]]){const e=$(q);if(e&&e.hidden===!!on)e.hidden=!on;}}if(gh&&!gh.busy){const e=$('#gcT');if(e)e.textContent=gcLeft();// 준비 상태가 '바뀔 때만' 다시 그림(전에는 준비된 동안 1초마다 다시 그려 보상 알림이 계속 다시 뜨고 화면이 튐)
     const rs=[mgReady(),dtReady(),gcS().free>0,ytReady()].join();if(gh.rs!==undefined&&rs!==gh.rs&&(gh.v==='home'||gh.v==='games')){gh.rs=rs;ghRender();return;}gh.rs=rs;
     if(gh.msnGot&&Date.now()-(gh.msnGot.at||0)>5000){gh.msnGot=null;if(gh.v==='home'){ghRender();return;}}
-    const e2=$('#mgT');if(e2&&!mgReady())e2.textContent=mgLeft();const e4=$('#ytT');if(e4&&!ytReady())e4.textContent=ytLeft();if(gh.v==='gacha'&&gh.cd&&gcS().free)ghRender();if(gh.v==='home'&&S.msn){const sig=msnS().list.map(msnCur).join();if(gh.msig!==undefined&&sig!==gh.msig)ghRender();gh.msig=sig;}const e3=$('#dtT');if(e3&&!dtReady())e3.textContent=dtLeft();if(gh.v==='drill'&&gh.dt&&!gh.dt.on)dtUI();}}
+    const e2=$('#mgT');if(e2&&!mgReady())e2.textContent=mgLeft();const e4=$('#ytT');if(e4&&!ytReady())e4.textContent=ytLeft();if(gh.v==='gacha'&&gh.cd&&gcS().free)ghRender();if(gh.v==='home'&&S.msn){const sig=dayKey()+':'+msnS().list.map(msnCur).join();/* v705 날짜도: 미션이 모두 0이면 자정이 지나도 어제 출석·미션이 남던 것 */if(gh.msig!==undefined&&sig!==gh.msig)ghRender();gh.msig=sig;}const e3=$('#dtT');if(e3&&!dtReady())e3.textContent=dtLeft();if(gh.v==='drill'&&gh.dt&&!gh.dt.on)dtUI();}}
 // 캡슐 뽑기 소리: 동전 → 손잡이 드르륵 → 탁! → 달그락(구르는 동안) → 툭 떨어짐 → 뽁 열림
 function gcSnd(k,n){const c=slOK();if(!c)return;const t=c.currentTime;
   if(k==='crank'){for(let i=0;i<8;i++){const tt=t+i*.09;noise({t:tt,f:2400+((i*37)%5)*160,q:5,d:.022,v:.2});tone({t:tt,f:260+i*14,d:.03,v:.05,type:'square'});}tone({t,f:120,f2:170,d:.75,v:.05,type:'sawtooth',lp:420});}
@@ -20146,7 +20146,7 @@ const SHOP_BUY=3,SHOP_SELL=1.6,SHOP_LV=.02,SHOP_DEMAND=.05; // v162: 급할 때 
 const resBase=k=>{const r=REG.find(x=>x.res===k),ps=PARTS.filter(q=>q.res===k||q.sub===k),lv=ps.length?Math.min(...ps.map(q=>Math.min(L(q.id),MAXLV-1))):Math.min(MAXLV-1,Math.floor(S.dl/5));
   return .3*MONC[lv]/RESC[lv]*Math.pow(r?r.diff:1,.25);}; // .3: the v57 tables made money/material ratios ~10x steeper
 const shopMul=()=>1+SHOP_LV*(S.dl-1);
-const shopDay=()=>{const d=new Date().toISOString().slice(0,10);if(!S.shopDay||S.shopDay.d!==d)S.shopDay={d,b:{}};return S.shopDay;};
+const shopDay=()=>{const d=dayKey();/* v705 세계 표준시라 한국에선 아침 9시에 바뀌던 것 → 안내대로 자정 */if(!S.shopDay||S.shopDay.d!==d)S.shopDay={d,b:{}};return S.shopDay;};
 const demand=k=>1+SHOP_DEMAND*(shopDay().b[k]||0)/100;
 /* v454 오늘의 특가: 날마다 해금한 재료 3가지를 40% 싸게(재료마다 하루 300개까지) */
 const shopDeals=()=>{const sd=shopDay();if(!sd.deal){const L=[...new Set(REG.filter(isUnl).map(r=>r.res))];let h=0;for(const c of sd.d)h=(h*31+c.charCodeAt(0))>>>0;const out=[];for(let i=0;i<3&&L.length;i++){h=(h*1103515245+12345)>>>0;out.push(L.splice(h%L.length,1)[0]);}sd.deal=out;}return sd.deal;};
@@ -20203,7 +20203,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=704;
+const GVER=705;
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
 let instEv=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
