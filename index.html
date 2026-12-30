@@ -1437,7 +1437,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v705 · 2026-12-30</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v706 · 2026-12-30</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -15177,7 +15177,9 @@ function estateBubbles(){
 function estateTabsSync(){
   const box=$('#estCards');if(!box)return;const q=estateState().build;
   const keys=Object.keys(estatePlots()).filter(k=>estCatOf(k)===estCat&&estateWorks(k));
-  const all=Object.keys(estatePlots()).filter(estateWorks),cats={};for(const k of all)if(q?.k!==k&&(estCanBuild(k)||estNew(k)))cats[estCatOf(k)]=1;
+  /* v706 초록불 = 지을·강화할 게 있음, 또는 아직 안 본 완공(그 칸을 열면 본 것) · 최대 레벨 시설은 켜지 않음(시설마다 눌러야 꺼져서 다 지은 뒤에도 남던 것) */
+  if(view==='land'&&!document.hidden){const D=estateState().done;let c=0;for(const k of keys)if(D?.[k]){delete D[k];c=1;}if(c)save();}
+  const all=Object.keys(estatePlots()).filter(estateWorks),cats={};for(const k of all)if(q?.k!==k&&(estCanBuild(k)||estNew(k)&&!estDone(k)))cats[estCatOf(k)]=1;
   $('#landView').querySelectorAll('[data-est-cat]').forEach(b=>b.toggleAttribute('data-dot',!!cats[b.dataset.estCat]));
   const sig=estCat+'|'+estatePick+'|'+keys.map(k=>k+estateLv(k)+(q?.k===k)+!!estateLock(k)+estCanBuild(k)+estDone(k)+estNew(k)).join(',');if(box.dataset.sig===sig)return;box.dataset.sig=sig;
   box.innerHTML=keys.map(k=>{const lv=estateLv(k),locked=!!estateLock(k)&&!lv,can=q?.k!==k&&estCanBuild(k),dn=q?.k!==k&&estDone(k),st=q?.k===k?'공사 중':dn?'✓ 완료 Lv.'+lv:can?(lv?'▲ 강화 가능':'▲ 건설 가능'):lv?(estateLock(k)?'Lv.'+lv:'Lv.'+lv+' · 강화'):locked?'잠김':'빈 부지';
@@ -20203,7 +20205,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=705;
+const GVER=706;
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
 let instEv=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
