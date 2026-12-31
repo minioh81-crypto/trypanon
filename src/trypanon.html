@@ -1418,7 +1418,7 @@ nav.tabs button.tmdot::after{content:"";position:absolute;top:6px;left:50%;margi
   <div class="mhd">초기화</div>
   <button class="ghost danger" type="button" id="mReset2">엔딩·시추사 경력은 남기고 초기화</button>
   <button class="ghost danger" type="button" id="mReset">게임 초기화 (엔딩 기록까지 모두)</button>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v707 · 2026-12-31</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><p class="wnote" id="mVer" style="opacity:.6;margin:0;flex:1 1 auto;cursor:default;user-select:none">게임 버전 v708 · 2026-12-31</p><button class="ghost sm" type="button" id="mReload" style="padding:6px 12px;border-radius:10px">🔄 최신 버전 받기</button></div>
   <p class="wnote" id="mNote">초기화하면 깊이, 부품, 드릴 단계, 자원, 유물, 옷장, 투자자가 모두 처음 상태로 돌아갑니다. 「모두」는 지옥·해양 유전·무한의 땅·업적까지 지워요.</p>
   <button class="primary" type="button" id="mClose">닫기</button></div></section>
 <div class="alert" id="alert" hidden role="status"></div>
@@ -4995,6 +4995,11 @@ function buildMap(){if(isJP){const lg0=document.querySelector('.mlegend');if(lg0
   if(isJP)g+=`<g style="pointer-events:none">${REG.map(r=>{const q=jpPos()[r.id];if(Math.hypot(q.x-q.x0,q.y-q.y0)<6)return '';return `<path d="M${q.x0.toFixed(1)},${q.y0.toFixed(1)} L${q.x.toFixed(1)},${q.y.toFixed(1)}" stroke="#fff" stroke-width=".7" stroke-dasharray="1.6 1.4" opacity=".75"/><circle cx="${q.x0.toFixed(1)}" cy="${q.y0.toFixed(1)}" r="1.8" fill="#fff" stroke="#2b211c" stroke-width=".5"/>`;}).join('')}</g>`;
   // v332 중국: 실제 위치에 가깝게 둔 뒤 겹치는 이름표만 옆으로
   const CNLB=isCN?{bayan:[0,-11,'middle'],wutai:[-10,3,'end'],bohai:[13,3,'start'],loess:[10,9,'start'],zhangjiajie:[-10,3,'end'],danxia:[-10,3,'end'],taishan:[10,3,'start'],huangshan:[10,3,'start'],shenhu:[16,3,'start']}:{};if(isCN)document.documentElement.classList.add('cnst');
+  /* v708 영어·일본어는 이름이 길어 자리를 따로 둠: [글씨 가운데 x, y] (아이콘 기준, 글씨 길이를 재서 안 겹치는 자리) */
+  if(isCN){let L='ko';try{L=localStorage.getItem('tp-lang')||'ko';}catch(_){}
+    const M={en:{taishan:[8,-10],huashan:[-19,14],guilin:[-19,10],nanling:[-20,15],loess:[-34,-3],kunlun:[-21,15],dongchuan:[-3,15],huangshan:[30,0],danxia:[28,-6],wutai:[-20,15],dayu:[6,15],ecs:[32,20],scsb:[0,20],bohai:[34,3]},
+      ja:{taishan:[16,10],nanling:[-2,15],loess:[25,8],huangshan:[17,0],wutai:[-21,6],dayu:[2,15],ecs:[20,20],scsb:[0,20],bohai:[27,3]}}[L]||{};
+    for(const k in M)CNLB[k]=[M[k][0],M[k][1],'middle'];}
   for(const r of REG){const x=+mapX(r).toFixed(1),y=+mapY(r).toFixed(1),LB=CNLB[r.id];g+=LB?node(r.id,r.t==='sea'?'sea':'land',x,y,r.n,LB[0],LB[2],LB[1],r.res):r.t==='sea'||isJP?node(r.id,r.t==='sea'?'sea':'land',x,y,r.n,0,'middle',isJP?15:19,r.res):(o=>o?node(r.id,'land',+(x+o[0]).toFixed(1),+(y+o[1]).toFixed(1),r.n,-11,'end',4,r.res):node(r.id,'land',x,y,r.n,r.lx??10,r.la||'start',4,r.res))(!isJP&&WXO[r.id]);}
   g+=node('yanggu','base',+(isJP?JPP(...HOME)[0]:PX(HOME[0])-7).toFixed(1),+(isJP?JPP(...HOME)[1]:PY(HOME[1])).toFixed(1),SN('양구 본공','후지 본공','태산 본공'),isJP?11:-11,isJP?'start':'end',4);
   ODAP=null;if(isJPo){ODAP=ODAR.map(([lo,la])=>JPP(lo,la));g+=`<g id="mOda" style="pointer-events:none;display:none"><g id="mOdaPos"><g id="mOdaDir">${marchSVG()}</g></g></g>`;}
@@ -20186,7 +20191,7 @@ function armReset(b,keep){if(b.dataset.armed){resetGame(keep);return;}b.dataset.
 $('#menuBtn').addEventListener('click',()=>{renderSeasonSeg();renderSndSeg();const b=$('#mReset');delete b.dataset.armed;b.textContent='게임 초기화 (엔딩 기록까지 모두)';const b2=$('#mReset2');delete b2.dataset.armed;b2.textContent='엔딩·시추사 경력은 남기고 초기화';$('#menu').hidden=false;try{bkLastShow();}catch(e){}});
 $('#mClose').addEventListener('click',()=>$('#menu').hidden=true);
 // reload past the browser / home-screen cache: same page with a fresh query string (progress is in localStorage, so nothing is lost)
-const GVER=707;
+const GVER=708;
 // home-screen icon: Android Chrome/Samsung Internet raise beforeinstallprompt (one-tap install); iPhone and other cases get the menu steps
 let instEv=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(/^https?:/.test(location.protocol)&&'serviceWorker' in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
